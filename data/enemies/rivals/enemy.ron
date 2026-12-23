@@ -1,0 +1,26 @@
+// The Rivals: two fighters who answer your first attack of the turn (one answer a turn, between them), so the order of
+// your attacks is the fight. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    pools: (
+        (
+            // The two fighters take their places.
+            monsters: ["rv_lead", "rv_understudy", "rv_glove"],
+            spells: ["rv_feint", "rv_cue_card", "rv_rehearsal"],
+            traps: ["rv_challenge", "rv_ovation", "rv_curtain_call", "rv_bad_review"],
+        ),
+        (
+            // The first finisher, and the duel is on.
+            monsters: ["rv_lead", "rv_understudy", "rv_riposte"],
+            spells: ["rv_feint", "rv_cue_card", "rv_duel"],
+            traps: ["rv_challenge", "rv_ovation", "rv_curtain_call", "rv_bad_review"],
+        ),
+        (
+            // Nobody leaves before it ends.
+            monsters: ["rv_understudy", "rv_riposte", "rv_encore"],
+            spells: ["rv_cue_card", "rv_duel", "rv_feint"],
+            traps: ["rv_challenge", "rv_ovation", "rv_curtain_call", "rv_bad_review"],
+        ),
+    ),
+)

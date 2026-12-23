@@ -1,0 +1,23 @@
+// The Gleaners summon Gleaner Foehn, whose summon effect halves the ATK of your monster with the highest ATK. Swell
+// answers monster effects, so a window opens before it resolves. Negated, Knight keeps its 1000 ATK; Swell goes to
+// the graveyard and destroys Foehn.
+#![enable(implicit_some)]
+(
+    rule: "A negated monster effect doesn't resolve; the monster is destroyed by Swell",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "gleaners",
+    board: (
+        player: (defense: ["knight"], set: ["swell"]),
+    ),
+    enemy_turn: (monsters: ["gl_foehn"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, player: (spell_traps: ["swell"]), enemy: (monsters: ["gl_foehn"]))),
+        Legal([Trap("swell"), Pass]),
+        Do(Trap("swell")),
+        Expect((
+            player: (spell_traps: [], graveyard: ["swell"], atk: [("knight", 1000)]),
+            enemy: (monsters: []),
+        )),
+    ],
+)

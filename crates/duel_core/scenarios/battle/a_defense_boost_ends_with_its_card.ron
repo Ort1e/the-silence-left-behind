@@ -1,0 +1,28 @@
+// A test field spell gives the enemy's monsters 600 DEF: its Knight in defense goes from 1200 to 1800. Rest destroys
+// the field spell, and the Knight is back to 1200: your Sexton (600 ATK) then takes 600, not 1200 (8000 -> 7400).
+#![enable(implicit_some)]
+(
+    rule: "A continuous DEF boost holds while its card is face up, and ends when it leaves the field",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_ramparts",
+            kind: FieldSpell,
+            archetypes: ["dirgewrought"],
+            role: Some(Enabler),
+            effects: [(trigger: Continuous, action: BoostDef(filter: (monster: true), amount: 600))],
+        ),
+    ],
+    board: (
+        player: (hand: ["rest"], monsters: ["sexton"], graveyard: ["knight", "knight"]),
+        enemy: (defense: ["knight"], field: "test_ramparts"),
+    ),
+    steps: [
+        Expect((enemy: (def: [("knight", 1800)]))),
+        Do(Spell(card: "rest", target: EnemyField)),
+        Expect((enemy: (def: [("knight", 1200)]))),
+        Do(Attack(attacker: "sexton", target: "knight")),
+        Expect((player: (life: 7400), enemy: (monsters: ["knight"]))),
+    ],
+)

@@ -1,0 +1,20 @@
+// An enemy monster held for its next turn doesn't attack then, and attacks the turn after: Reed Lurker (1400 ATK),
+// held, faces your empty field; in its first turn your life stays at 8000, in its second it attacks directly
+// (8000 -> 6600).
+#![enable(implicit_some)]
+(
+    rule: "A held enemy monster doesn't attack in its next turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "mire",
+    board: (
+        enemy: (monsters: ["mi_reed_lurker"], held: ["mi_reed_lurker"]),
+    ),
+    steps: [
+        // The enemy's turn: Reed Lurker sits out.
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 8000), enemy: (monsters: ["mi_reed_lurker"]))),
+        // The next enemy turn: it attacks.
+        Do(EndTurn),
+        Expect((turn: 3, player: (life: 6600))),
+    ],
+)

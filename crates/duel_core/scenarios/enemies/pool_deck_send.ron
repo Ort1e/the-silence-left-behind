@@ -1,0 +1,17 @@
+// The spell sends a Dirgewrought monster from the deck to the graveyard: the pool's only one goes there.
+#![enable(implicit_some)]
+(
+    rule: "An enemy sends a card of its pool to its graveyard, as from a deck",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    test_cards: [
+        (id: "tc_big", kind: Monster, level: 8, atk: 100, def: 100, archetypes: ["dirgewrought"]),
+        (id: "tc_send", kind: Spell, effects: [(trigger: OnActivate, action: SendFromDeckToGraveyard((archetype: Some("dirgewrought"), monster: true)))]),
+    ],
+    enemy_turn: (monsters: ["tc_big"], spells: ["tc_send"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: ["tc_big"]))),
+    ],
+)

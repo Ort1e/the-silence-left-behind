@@ -1,0 +1,18 @@
+// The Verdict is your field spell here: each attack declared against you costs the enemy 300. The Ringborn have 300
+// life points left; on their turn Ringborn Tollhound (1400 ATK) attacks you directly, the toll takes their last 300 and
+// you win before the attack lands: your 8000 stay whole.
+#![enable(implicit_some)]
+(
+    rule: "An enemy that can't pay the toll of its attack loses the fight",
+    doc: "docs/design/game-design.md#enemy-design",
+    board: (
+        player: (field: "vv_the_verdict"),
+        enemy: (monsters: ["rb_tollhound"], life: 300),
+    ),
+    steps: [
+        Expect((player: (spell_traps: ["vv_the_verdict"]), enemy: (monsters: ["rb_tollhound"], life: 300))),
+        // The enemy's turn: Ringborn Tollhound declares its attack.
+        Do(EndTurn),
+        Expect((outcome: Won, player: (life: 8000), enemy: (life: 0))),
+    ],
+)

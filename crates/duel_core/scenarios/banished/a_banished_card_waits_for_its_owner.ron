@@ -1,0 +1,28 @@
+// The Flooded Pit's Scale is banished by your Evening Verse: nothing comes back at once. On the Pit's turn, its
+// activated effect calls Scale back from the banished cards (`BanishedIgnition`), if there is room.
+#![enable(implicit_some)]
+(
+    rule: "An enemy activates the effect of a card in its banished cards during its main phase",
+    doc: "docs/design/enemies.md#the-flooded-pit",
+    against: "pit",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+        enemy: (monsters: ["pt_scale"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Evening Verse's on-summon effect: banish 1 card the opponent controls, Scale.
+        Do(Use(target: Enemy("pt_scale"))),
+        // Scale stays banished: its effect is activated by its owner, not automatic.
+        Expect((
+            enemy: (monsters: [], banished: ["pt_scale"]),
+        )),
+        // The Pit's turn: its ability step activates Scale and Scale comes back.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            enemy: (monsters: ["pt_scale"], banished: []),
+        )),
+    ],
+)

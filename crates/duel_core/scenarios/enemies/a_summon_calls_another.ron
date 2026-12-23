@@ -1,0 +1,17 @@
+// Symbiote Sporemother, summoned from the pool beside another Symbiote (Symbiote Mosscap, already on the field), calls
+// one more Symbiote from its pool: Symbiote Vinelet. Three monsters end on the enemy's field. (With no other Symbiote
+// on its field, it would call nobody.)
+#![enable(implicit_some)]
+(
+    rule: "An enemy summon effect can summon another monster from its pool, when an ally is already there",
+    doc: "docs/design/enemies.md#the-symbiotes",
+    against: "symbiotes",
+    board: (enemy: (monsters: ["sy_mosscap"])),
+    enemy_turn: (monsters: ["sy_sporemother", "sy_vinelet"], spells: [], traps: []),
+    steps: [
+        Expect((turn: 1, enemy: (monsters: ["sy_mosscap"]))),
+        // The enemy's turn: it summons Sporemother, which calls Vinelet.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["sy_mosscap", "sy_sporemother", "sy_vinelet"]))),
+    ],
+)

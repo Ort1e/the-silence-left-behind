@@ -1,0 +1,21 @@
+// A trap has no graveyard effect, except the Masque's (Dirgewrought's subset of the Old Theater): set on the field it
+// answers once, then banished from the graveyard it acts again. Missed Cue, banished from the graveyard, sets the
+// next Masque trap from the deck: Fallen Prop, the deck's only one (Knight and Sexton around it are not traps and
+// stay), so the deck goes from 3 cards to 2.
+#![enable(implicit_some)]
+(
+    rule: "A Masque trap in the graveyard can be banished for its effect",
+    doc: "docs/design/class-dirgewrought.md#the-masque",
+    board: (
+        player: (graveyard: ["masque_missed_cue"], deck: ["knight", "masque_fallen_prop", "sexton"]),
+    ),
+    steps: [
+        Do(Graveyard(card: "masque_missed_cue")),
+        Expect((player: (
+            graveyard: [],
+            banished: ["masque_missed_cue"],
+            spell_traps: ["masque_fallen_prop"],
+            deck_size: 2,
+        ))),
+    ],
+)

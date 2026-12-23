@@ -1,0 +1,14 @@
+// A chest offers a class relic; the player may leave it. The run keeps its starter relic only (1), and the chest is
+// done: the map goes on.
+#![enable(implicit_some)]
+Run(
+    rule: "A chest's relic can be refused, and the chest is then done",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        ClimbTo(Chest),
+        Go(Chest),
+        Expect((at: Chest, relics: 1)),
+        Leave,
+        Expect((at: Map, relics: 1)),
+    ],
+)

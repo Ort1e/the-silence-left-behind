@@ -1,0 +1,15 @@
+// Requiem (3 energy) shuffles every banished card back into the deck: Knight, Sexton and Clangbone all go, there is
+// nothing to choose. The empty deck ends with 3 cards.
+#![enable(implicit_some)]
+(
+    rule: "An effect that takes every banished card back asks nothing",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    powers: ["requiem"],
+    board: (
+        player: (energy: 3, banished: ["knight", "sexton", "clangbone"], deck: []),
+    ),
+    steps: [
+        Do(Power()),
+        Expect((prompt: false, player: (banished: [], deck_size: 3, energy: 0))),
+    ],
+)

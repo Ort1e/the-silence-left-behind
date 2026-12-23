@@ -1,0 +1,15 @@
+// The boss of the Deep Forest beaten with 3000 life left: the run arrives in the Old Theater with full life, at the
+// bottom of a map of its own, shaped as the first one.
+#![enable(implicit_some)]
+Run(
+    rule: "A boss leads to the next biome's map, with full life on arrival",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        ClimbTo(Boss),
+        Go(Boss),
+        WinWith(3000),
+        Upgrade("soaring_spire"),
+        Expect((at: Map, biome: "old_theater", floor: 0, start_life: 8000, deck_has: ["soaring_spire"])),
+        Map((floors: 12, boss_on_top: true, one_chest_one_rest: true, events: (3, 4), no_enemy_twice: true, no_event_twice: true)),
+    ],
+)

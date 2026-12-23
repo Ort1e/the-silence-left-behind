@@ -1,0 +1,21 @@
+// The enemy's Evening Verse, summoned from its Knight and Sexton, uses its on-summon effect: it banishes your
+// Clangbone (nothing in its banished pile to attach instead), paying one material (Sexton, to its graveyard). Then it attacks you directly (8000 -> 5400).
+#![enable(implicit_some)]
+(
+    rule: "An enemy Effigy uses its on-summon effect",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "dirgewrought",
+    board: (
+        player: (monsters: ["clangbone"]),
+        enemy: (monsters: ["knight", "sexton"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: [], vestiges: ["evening_verse"]),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (life: 5900, monsters: [], banished: ["clangbone"]),
+            enemy: (monsters: ["evening_verse"], graveyard: ["sexton"]),
+        )),
+    ],
+)

@@ -1,0 +1,74 @@
+[package]
+name = "client"
+version = "1.9.0"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Game window (Bevy): draws the presenter, sends clicks and drags; no rules"
+
+[features]
+default = ["sound", "pads"]
+# Reads controllers on Linux (gilrs, libudev). Windows and the web always do. Off too for the portable Linux release:
+# nix's libudev needs a newer glibc.
+pads = ["bevy/bevy_gilrs"]
+# Off for the portable Linux release (glibc 2.31): alsa-lib from nix needs a newer glibc.
+sound = ["dep:rodio", "dep:cpal"]
+# Local only: faster links while working on the client.
+dynamic_linking = ["bevy/dynamic_linking"]
+
+[dependencies]
+duel_core = { version = "0.1.0", path = "../duel_core" }
+presenter = { version = "0.1.0", path = "../presenter" }
+cardgen = { version = "0.1.0", path = "../cardgen" }
+# Pinned: Bevy breaks its API about 3 times a year.
+bevy = { version = "=0.20.1", default-features = false, features = [
+    "default_app", "ui_api", "ui_bevy_render", "bevy_ui_widgets", "bevy_picking", "ui_picking", "std",
+    "bevy_winit", "default_font",
+    # A controller's buttons and sticks (`input/pad/`); reading the device is `bevy_gilrs`, below.
+    "gamepad",
+    # The report's Copy button.
+    "system_clipboard",
+] }
+# The time of a report: `std::time` panics in a browser.
+web-time = "1.1"
+rodio = { version = "0.23", default-features = false, features = ["playback", "vorbis"], optional = true }
+hound = "3"
+
+[dev-dependencies]
+presenter = { version = "0.1.0", path = "../presenter", features = ["test-support"] }
+duel_core = { version = "0.1.0", path = "../duel_core", features = ["test-support"] }
+# Which characters the font has (already built, by winit).
+ttf-parser = "0.25"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["multi_threaded", "x11", "wayland"] }
+
+# Send report, from a computer (a browser has `fetch`).
+# `ring`, not ureq's default `aws-lc`: that one doesn't build for Windows with MinGW.
+ureq = { version = "3", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
+
+# The web: one thread (so no special server headers), WebGL2, the data inside the program.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["webgl2", "web", "bevy_gilrs"] }
+duel_core = { version = "0.1.0", path = "../duel_core", features = ["embedded"] }
+# The report's download, the sound (WebAudio, without the `sound` feature's libraries), fullscreen.
+web-sys = { version = "0.3", features = ["AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam", "AudioScheduledSourceNode", "BaseAudioContext", "Blob", "BlobPropertyBag", "Document", "Element", "EventTarget", "GainNode", "HtmlAnchorElement", "HtmlElement", "Location", "Navigator", "OrientationLockType", "RequestInit", "Response", "Screen", "ScreenOrientation", "Url", "Window"] }
+# The music: fetched and decoded by the browser.
+js-sys = "0.3"
+wasm-bindgen-futures = "0.4"
+# Not used in the code: must be the version of wasm-bindgen-cli in flake.nix.
+wasm-bindgen = "=0.2.130"
+
+# Windows reads controllers through the system: no library to find, so not behind `pads`.
+[target.'cfg(target_os = "windows")'.dependencies]
+bevy = { version = "=0.20.1", default-features = false, features = ["bevy_gilrs"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Without it the build looks for libwayland.
+winit = { version = "0.30", default-features = false, features = ["wayland-dlopen"] }
+cpal = { version = "0.18", features = ["pulseaudio"], optional = true }
+
+[lints]
+workspace = true

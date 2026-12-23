@@ -1,0 +1,21 @@
+// The Gleaners Accord by themselves after the turn's normal summon: 1 herald, Gleaner Foehn (level 3, already on the
+// field), and non-heralds, Gleaner Bise (level 4, summoned from the pool this turn), whose levels add up to exactly the
+// Accord's: Gleaner Ironquill, level 7 (3 + 4), from its vestiges. Both materials go to the graveyard.
+// It needs no card: count the levels, kill the herald.
+#![enable(implicit_some)]
+(
+    rule: "An enemy Accord summons itself from exactly 1 herald and non-heralds whose levels add up to its level",
+    doc: "docs/design/game-design.md#accord",
+    against: "gleaners",
+    first: Player,
+    board: (
+        enemy: (monsters: ["gl_foehn"]),
+    ),
+    enemy_turn: (monsters: ["gl_bise"], spells: [], traps: [], vestiges: ["gl_ironquill"]),
+    steps: [
+        Expect((turn: 1, enemy: (monsters: ["gl_foehn"]))),
+        // The enemy's turn: it summons Gleaner Bise, then Accords.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["gl_ironquill"], graveyard: ["gl_foehn", "gl_bise"]))),
+    ],
+)

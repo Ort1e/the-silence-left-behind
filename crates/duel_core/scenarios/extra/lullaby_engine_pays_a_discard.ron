@@ -1,0 +1,17 @@
+// The short proof for the help's "Show me" of extra/lullaby_engine_discards_to_search: Lullaby Engine (Cortege, from
+// Sexton) is summoned, you take its effect and choose the card that pays (Knight, not Clangbone); Hollow Plate, the
+// deck's one Reliquary card, goes to your hand with no question.
+#![enable(implicit_some)]
+(
+    rule: "A summon effect with a discard cost asks which card pays",
+    doc: "docs/design/class-dirgewrought.md#identity",
+    board: (
+        player: (monsters: ["sexton"], hand: ["knight", "clangbone"], deck: ["hollow_plate"]),
+    ),
+    steps: [
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Do(Use()),
+        Do(Pay("knight")),
+        Expect((player: (hand: ["clangbone", "hollow_plate"], graveyard: ["sexton", "knight"], deck_size: 0))),
+    ],
+)

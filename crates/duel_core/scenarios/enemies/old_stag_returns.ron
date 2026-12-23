@@ -1,0 +1,16 @@
+// A fallen stag returns on the Old Stag's next turn in a form of the current phase, without tributes: here its field
+// starts empty (as after its stag fell), and Antlered Buck (level 6, from its pool, which would otherwise need a
+// tribute) comes with none. A lone enemy summons only then (docs/design/enemies.md).
+#![enable(implicit_some)]
+(
+    rule: "The Old Stag's fallen stag returns without tributes",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    enemy_turn: (monsters: ["os_buck"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (monsters: []))),
+        // The enemy's turn: Buck, with no tribute.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["os_buck"], graveyard: []))),
+    ],
+)

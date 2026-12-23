@@ -1,0 +1,120 @@
+//! Cortege, Effigy and Accord materials (the enemy's Amalgams: `game/enemy/vestiges.rs`).
+
+use crate::card::{CardId, Kind, Materials, Trigger};
+use crate::game::Game;
+
+impl Game {
+    /// Cortege materials: all match the filter, `with_one` is met, and the Cortege rating is reached
+    /// (a Cortege material counts as 1 or as its rating). At least 2 materials for a Cortege-2 or more.
+    pub(in crate::game) fn cortege_materials_ok(&self, cards: &[CardId], m: &Materials) -> bool {
+        let k = cards.len();
+        if k == 0 || (m.count >= 2 && k < 2) {
+            return false;
+        }
+        if !cards.iter().all(|&c| m.filter.matches(self.card(c))) {
+            return false;
+        }
+        if let Some(one) = &m.with_one
+            && !cards.iter().any(|&c| one.matches(self.card(c)))
+        {
+            return false;
+        }
+        let max: usize = cards
+            .iter()
+            .map(|&c| {
+                let d = self.card(c);
+                if d.kind == Kind::Cortege {
+                    usize::from(d.cortege_rating.max(1))
+                } else {
+                    1
+                }
+            })
+            .sum();
+        k <= usize::from(m.count) && usize::from(m.count) <= max
+    }
+
+    /// Effigy materials: exactly `count` matching cards (same level if asked), or the alternate set.
+    pub(in crate::game) fn effigy_materials_ok(&self, cards: &[CardId], m: &Materials) -> bool {
+        let level = cards.first().map_or(0, |&c| self.card(c).level);
+        let ok = cards.len() == usize::from(m.count)
+            && cards.iter().all(|&c| {
+                let d = self.card(c);
+                m.filter.matches(d) && !d.no_effigy_material
+            })
+            && m.with_one
+                .as_ref()
+                .is_none_or(|one| cards.iter().any(|&c| one.matches(self.card(c))))
+            && (!m.same_level || (level > 0 && cards.iter().all(|&c| self.card(c).level == level)));
+        ok || m
+            .or
+            .as_ref()
+            .is_some_and(|o| self.effigy_materials_ok(cards, o))
+    }
+
+    /// Graveyard indices a Finale-style Cortege summon of `cortege` would banish (cards without a
+    /// graveyard effect first), if the graveyard holds a legal set.
+    pub(in crate::game) fn graveyard_cortege_materials(
+        &self,
+        cortege: CardId,
+    ) -> Option<Vec<usize>> {
+        let m = self.card(cortege).materials.as_ref()?;
+        let gy = &self.board.player.graveyard;
+        let mut idx: Vec<usize> = (0..gy.len())
+            .filter(|&i| self.card(gy[i]).kind.is_monster())
+            .collect();
+        idx.sort_by_key(|&i| {
+            self.card(gy[i])
+                .effects
+                .iter()
+                .any(|e| e.trigger == Trigger::BanishFromGraveyard)
+        });
+        for k in 1..=usize::from(m.count) {
+            for combo in combinations(&idx, k) {
+                let cards: Vec<CardId> = combo.iter().map(|&i| gy[i]).collect();
+                if self.cortege_materials_ok(&cards, m) {
+                    return Some(combo);
+                }
+            }
+        }
+        None
+    }
+
+    pub(crate) fn zone_cards(&self, zones: &[usize]) -> Vec<CardId> {
+        zones
+            .iter()
+            .filter_map(|&z| self.board.player.monsters[z].as_ref().map(|m| m.card))
+            .collect()
+    }
+
+    /// Accord materials: all match the filter, exactly one is a herald, and the levels add up to
+    /// the Accord monster's level.
+    pub(in crate::game) fn accord_materials_ok(&self, cards: &[CardId], accord: CardId) -> bool {
+        let d = self.card(accord);
+        let Some(m) = &d.materials else {
+            return false;
+        };
+        let levels: u32 = cards.iter().map(|&c| u32::from(self.card(c).level)).sum();
+        cards.len() >= usize::from(m.count).max(2)
+            && cards.iter().all(|&c| m.filter.matches(self.card(c)))
+            && cards.iter().filter(|&&c| self.card(c).herald).count() == 1
+            && levels == u32::from(d.level)
+    }
+}
+
+/// All k-element combinations of `items`, in order.
+pub(in crate::game) fn combinations(items: &[usize], k: usize) -> Vec<Vec<usize>> {
+    if k == 0 {
+        return vec![vec![]];
+    }
+    if items.len() < k {
+        return vec![];
+    }
+    let mut out = Vec::new();
+    for i in 0..=items.len() - k {
+        for mut rest in combinations(&items[i + 1..], k - 1) {
+            rest.insert(0, items[i]);
+            out.push(rest);
+        }
+    }
+    out
+}

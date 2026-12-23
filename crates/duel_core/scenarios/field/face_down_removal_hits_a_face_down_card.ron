@@ -1,0 +1,17 @@
+// The control of `face_down_removal_misses_it`: with a set card of the enemy's (Lychgate Barred Way) next to the field (`rb_overgrown_ring`)
+// spell, your power Cadenza (destroy a face-down card) can be used, on Barred Way and never on the field spell.
+#![enable(implicit_some)]
+(
+    rule: "Removal of face-down cards can hit a set card",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "lychgate",
+    powers: ["cadenza"],
+    board: (
+        player: (energy: 3),
+        enemy: (field: "rb_overgrown_ring", set: ["barred_way"]),
+    ),
+    steps: [
+        Can(Power(target: Enemy("barred_way"))),
+        Cannot(Power(target: EnemyField)),
+    ],
+)

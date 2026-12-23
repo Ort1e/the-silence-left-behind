@@ -1,0 +1,23 @@
+// Sexton (attack position) turns to defense position before the battle phase; it can't turn again that turn, and a
+// monster in defense position can't attack. Knight (in defense) turns to attack position, then Knight can attack.
+#![enable(implicit_some)]
+(
+    rule: "A monster changes battle position once a turn, before the battle phase",
+    doc: "docs/design/game-design.md#life-points--fatigue",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton"], defense: ["knight"]),
+    ),
+    steps: [
+        Can(Position("sexton")),
+        Can(Position("knight")),
+        Do(Position("sexton")),
+        Expect((player: (defense: ["sexton", "knight"]))),
+        Cannot(Position("sexton")),
+        Cannot(Attack(attacker: "sexton")),
+        Do(Position("knight")),
+        Expect((player: (defense: ["sexton"]))),
+        Cannot(Position("knight")),
+        Can(Attack(attacker: "knight")),
+    ],
+)

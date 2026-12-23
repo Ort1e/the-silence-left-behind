@@ -1,0 +1,18 @@
+// French words of data/archetypes/dirgewrought/archetype.ron, by id.
+(
+    name: "Forgeglas",
+    intro: "Quelqu'un fredonnait cet air. Vous vous souvenez de l'air, et pas de la voix.",
+    powers: {
+        "overture": "Ouverture",
+        "requiem": "Requiem",
+        "cadenza": "Cadence",
+        "interlude": "Interlude",
+        "finale": "Finale",
+    },
+    relics: {
+        "rusted_music_box": "Boîte à musique rouillée",
+        "mourners_bell": "Cloche des endeuillés",
+        "broken_metronome": "Métronome brisé",
+        "tuning_fork": "Diapason",
+    },
+)

@@ -1,0 +1,24 @@
+// Ringborn Shared Oath, the Ringborn's amalgam spell, summons Ringborn Champion of Sand (2 Ringborn monsters) from its
+// vestiges: 1 material that was on its field before the turn (Ringborn Toothbearer), the other from its field (Ringborn
+// Houndmaster, summoned from the pool this turn). Both go to the graveyard. Champion of Sand then attacks you directly
+// (2400: 8000 -> 5600) and tags out, as Ringborn monsters do.
+#![enable(implicit_some)]
+(
+    rule: "An enemy amalgam spell summons from 1 monster already on its field and others from its field or pool",
+    doc: "docs/design/game-design.md#amalgam",
+    first: Player,
+    board: (
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    enemy_turn: (monsters: ["rb_houndmaster"], spells: ["rb_shared_oath"], traps: [], vestiges: ["rb_champion_of_sand"]),
+    steps: [
+        Expect((turn: 1, enemy: (monsters: ["rb_toothbearer"]))),
+        // The enemy's turn: Ringborn Houndmaster, then Shared Oath, then Champion of Sand's attack.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (life: 5600),
+            enemy: (graveyard: ["rb_toothbearer", "rb_houndmaster"]),
+        )),
+    ],
+)

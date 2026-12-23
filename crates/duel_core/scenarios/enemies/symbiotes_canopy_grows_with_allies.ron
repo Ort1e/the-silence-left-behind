@@ -1,0 +1,16 @@
+// Symbiote Shared Canopy, the enemy's field spell, gives each Symbiote 100 ATK per other Symbiote. With two of them,
+// Symbiote Mosscap goes from 1300 to 1400; Symbiote Burrfang, which gains 300 per other Symbiote by itself, goes from
+// 1700 to 2100 (300 of its own + 100 of the Canopy).
+#![enable(implicit_some)]
+(
+    rule: "A field spell can boost each monster for each of its allies",
+    doc: "docs/design/enemies.md#the-symbiotes",
+    against: "symbiotes",
+    board: (enemy: (field: "sy_shared_canopy", monsters: ["sy_mosscap", "sy_burrfang"])),
+    steps: [
+        Expect((enemy: (
+            spell_traps: ["sy_shared_canopy"],
+            atk: [("sy_mosscap", 1400), ("sy_burrfang", 2100)],
+        ))),
+    ],
+)

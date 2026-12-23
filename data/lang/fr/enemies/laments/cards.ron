@@ -1,0 +1,16 @@
+// French words of data/enemies/laments/cards.ron, by id.
+{
+    "la_tear": (name: "Complainte Larme", flavor: "Payée à l'heure. Celle-ci est gratuite."),
+    "la_sob": (name: "Complainte Sanglot", flavor: "Il se relève, car il faut bien que quelqu'un soit entendu."),
+    "la_willow": (name: "Complainte Saule", flavor: "Courbé si bas que rien n'ose se tenir plus haut."),
+    "la_salt": (name: "Complainte Sel", flavor: "Ce qui reste quand toutes les larmes ont séché."),
+    "la_choir": (name: "Complainte Chœur", flavor: "Engagé par rangée, il remplit toute la salle."),
+    "la_weep": (name: "Complainte Pleurs", flavor: "Le premier sanglot est une réplique. Les autres suivent."),
+    "la_wake": (name: "Complainte Veillée", flavor: "Trois nuits de pleurs, et les morts se lèvent pour être remerciés."),
+    "la_hall": (name: "Complainte Salle", flavor: "Chaque siège vide porte le deuil de quelqu'un."),
+    "la_requiem": (name: "Complainte Requiem", flavor: "On ne vous a pas prié d'assister. On vous a prié de tomber."),
+    "la_urn": (name: "Complainte Urne", flavor: "Ce qui s'en verse n'est pas de l'eau."),
+    "la_bell": (name: "Complainte Cloche", flavor: "Un glas par tour, et une de plus tombe."),
+    "la_vigil": (name: "Complainte Veillée", flavor: "Elle veille les morts, et s'en réchauffe."),
+    "la_mourning": (name: "Complainte Deuil", flavor: "Reculez. La maison est en deuil."),
+}

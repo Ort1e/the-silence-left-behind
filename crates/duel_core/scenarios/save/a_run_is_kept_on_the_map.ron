@@ -1,0 +1,16 @@
+// The save keeps the run as it was on the map: closed and opened again, it goes on the same. After a first fight
+// won at 7000 (1000 taken, a quarter lost: the next start at 7750) and no card taken, the reloaded run is on floor 1
+// with 7750 life and the starter's 13 cards.
+#![enable(implicit_some)]
+Run(
+    rule: "A run closed on the map goes on the same when the game is opened again",
+    doc: "docs/design/game-design.md#saved-progress",
+    steps: [
+        Go(Fight),
+        WinWith(7000),
+        Take([]),
+        // The game is closed on the map and opened again.
+        Reload,
+        Expect((at: Map, floor: 1, start_life: 7750, deck_size: 13)),
+    ],
+)

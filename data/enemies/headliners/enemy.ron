@@ -1,0 +1,28 @@
+// The Headliners: a few big stars that tribute the extras to come on stage, each with an effect on summon; a
+// continuous spell pays them back. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // The extras leave the field as the stars come on.
+    tag_out: false,
+    pools: (
+        (
+            // The extras fill the stage.
+            monsters: ["hl_handbill", "hl_usher", "hl_lamplighter"],
+            spells: ["hl_ovation", "hl_curtain_call", "hl_footlights"],
+            traps: ["hl_velvet_rope", "hl_stage_door", "hl_standing_room"],
+        ),
+        (
+            // The first stars come on.
+            monsters: ["hl_usher", "hl_lamplighter", "hl_billing", "hl_spotlight"],
+            spells: ["hl_ovation", "hl_curtain_call", "hl_footlights"],
+            traps: ["hl_velvet_rope", "hl_stage_door", "hl_encore"],
+        ),
+        (
+            // The biggest names, each with the stage cleared for it.
+            monsters: ["hl_billing", "hl_spotlight", "hl_marquee", "hl_throne"],
+            spells: ["hl_ovation", "hl_curtain_call", "hl_footlights"],
+            traps: ["hl_velvet_rope", "hl_encore", "hl_standing_room"],
+        ),
+    ),
+)

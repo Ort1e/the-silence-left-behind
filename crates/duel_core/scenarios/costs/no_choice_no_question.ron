@@ -1,0 +1,20 @@
+// Staccato: banish 3 cards from your graveyard; destroy 1 monster the opponent controls. With exactly 3 cards in the
+// graveyard (Knight, Sexton, Clangbone) they all pay, nothing to ask; Ringborn Toothbearer is destroyed.
+#![enable(implicit_some)]
+(
+    rule: "A cost with no choice is paid without asking",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    first: Enemy,
+    board: (
+        player: (hand: ["staccato"], graveyard: ["knight", "sexton", "clangbone"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "staccato", target: Enemy("rb_toothbearer"))),
+        Expect((
+            prompt: false,
+            player: (banished: ["knight", "sexton", "clangbone"], graveyard: ["staccato"]),
+            enemy: (monsters: [], graveyard: ["rb_toothbearer"]),
+        )),
+    ],
+)

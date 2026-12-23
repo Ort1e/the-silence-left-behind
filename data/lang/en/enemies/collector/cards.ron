@@ -1,0 +1,13 @@
+// English words of data/enemies/collector/cards.ron, by id.
+{
+    "co_label": (name: "Collector Label", flavor: "A name, in a neat hand. The thing it named is gone."),
+    "co_shelf": (name: "Collector Shelf", flavor: "It has room for one more. It always has."),
+    "co_showcase": (name: "Collector Showcase", flavor: "Glass so clean you only see yourself inside."),
+    "co_lot": (name: "Collector Lot", flavor: "Sold as one. Nobody asked what it held."),
+    "co_cabinet": (name: "Collector Cabinet", flavor: "Every drawer is full, and every drawer is yours."),
+    "co_curio": (name: "Collector Curio", flavor: "A small thing, taken from the top. You will not miss it."),
+    "co_haul": (name: "Collector Haul", flavor: "Two at once, and the shelf still wants more."),
+    "co_catalogue": (name: "Collector Catalogue", flavor: "Reach for it and it writes you down."),
+    "co_ledger": (name: "Collector Ledger", flavor: "Every entry costs you two."),
+    "co_lock": (name: "Collector Lock", flavor: "Behind glass, and not for you."),
+}

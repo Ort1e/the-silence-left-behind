@@ -1,0 +1,17 @@
+// The Prompters' Echo (pr_echo) gains 300 ATK for the turn when Cue mills your deck (once a turn): the Echo (1700 ATK) hits you for 2000. Your deck is hinge, wick and knell_golem.
+#![enable(implicit_some)]
+(
+    rule: "WhenOpponentMilled: a card of the opponent milled makes the enemy card act",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick", "knell_golem"]),
+        enemy: (monsters: ["pr_echo"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["pr_cue"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (life: 6000))),
+    ],
+)

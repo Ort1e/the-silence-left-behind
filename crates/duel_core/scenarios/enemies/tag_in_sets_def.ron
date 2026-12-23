@@ -1,0 +1,19 @@
+// Ringborn Toothbearer, on the enemy's field, attacks you directly (1100: 8000 -> 6900) and tags out; Ringborn
+// Sandwarden comes in from the pool and its tag-in sets its DEF to 1400 instead of 1000. (Two Mire Peat Sleepers in
+// defense fill the other zones, so Sandwarden can only come by tagging in.)
+#![enable(implicit_some)]
+(
+    rule: "A tag-in effect can set the incoming monster's DEF",
+    doc: "docs/design/enemies.md#ringborn",
+    board: (enemy: (monsters: ["rb_toothbearer"], defense: ["mi_peat_sleeper", "mi_peat_sleeper"])),
+    enemy_turn: (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    steps: [
+        // The enemy's turn: Toothbearer attacks, tags out, Sandwarden tags in.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (life: 6900),
+            enemy: (monsters: ["rb_sandwarden", "mi_peat_sleeper", "mi_peat_sleeper"], def: [("rb_sandwarden", 1400)]),
+        )),
+    ],
+)

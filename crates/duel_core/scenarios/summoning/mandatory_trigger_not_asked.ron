@@ -1,0 +1,14 @@
+// Headliner Billing's on-summon effect (500 damage to the enemy) is marked mandatory ("must"): summoned by tributing
+// Knight (level 5: one tribute), it takes effect with no question open, and the enemy's life shows it.
+#![enable(implicit_some)]
+(
+    rule: "A mandatory on-summon effect is used without asking",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["hl_billing"], monsters: ["knight"]),
+    ),
+    steps: [
+        Do(Summon(card: "hl_billing", tributes: ["knight"])),
+        Expect((prompt: false, player: (monsters: ["hl_billing"], graveyard: ["knight"]), enemy: (life: 5500))),
+    ],
+)

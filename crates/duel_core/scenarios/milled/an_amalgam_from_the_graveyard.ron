@@ -1,0 +1,19 @@
+// Lament Wake mills 3 monsters (the pool has none), then an Amalgam rises from the graveyard: Lament Choir needs 2
+// Laments there (Tear and Sob, put there by the board), banishes them and is summoned (3000 ATK: you take 3000).
+// Your deck (hinge, wick) only gives you cards to draw, or to lose.
+#![enable(implicit_some)]
+(
+    rule: "Amalgam from the graveyard: the materials are banished from the graveyard, the field is not touched",
+    doc: "docs/design/enemies.md#laments",
+    against: "laments",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick"], life: 100000),
+        enemy: (graveyard: ["la_tear", "la_sob"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["la_wake"], traps: [], vestiges: ["la_choir"]),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: [], banished: ["la_tear", "la_sob"]), player: (life: 97000))),
+    ],
+)

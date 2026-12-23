@@ -1,0 +1,25 @@
+// Burrower Kinkeepers emerge when an ally is destroyed, one per destruction: Reliquary - Hollow Plate (2100 ATK)
+// destroys the face-down Burrower Rootgrub (1200 DEF); one Kinkeeper emerges face-up in attack position and halves
+// your strongest monster's ATK (Hollow Plate: 2100 -> 1050), the other stays hidden in defense.
+#![enable(implicit_some)]
+(
+    rule: "A destruction makes one face-down enemy monster emerge, not all",
+    doc: "docs/design/enemies.md#the-burrowers",
+    against: "burrowers",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (face_down: ["bu_rootgrub", "bu_kinkeeper", "bu_kinkeeper"]),
+    ),
+    steps: [
+        Expect((
+            player: (atk: [("hollow_plate", 2100)]),
+            enemy: (defense: ["bu_rootgrub", "bu_kinkeeper", "bu_kinkeeper"]),
+        )),
+        Do(Attack(attacker: "hollow_plate", target: "bu_rootgrub")),
+        Expect((
+            player: (atk: [("hollow_plate", 1050)]),
+            enemy: (monsters: ["bu_kinkeeper", "bu_kinkeeper"], defense: ["bu_kinkeeper"], graveyard: ["bu_rootgrub"]),
+        )),
+    ],
+)

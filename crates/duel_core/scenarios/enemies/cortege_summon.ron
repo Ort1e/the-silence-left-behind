@@ -1,0 +1,33 @@
+// After its normal summon, the enemy Cortege summons from its vestiges: the highest-ATK Cortege whose materials are on
+// its field, with the lowest-ATK ones. It summons Lychgate Sill (1200 ATK) next to Hinge (1400) and Lock (2300), then
+// a test Cortege-2 of 2 Lychgate monsters (2600 ATK) with Sill and Hinge, which go to its graveyard. Lock and the
+// Cortege attack you directly (8000 -> 3100).
+#![enable(implicit_some)]
+(
+    rule: "An enemy Cortege summons from its vestiges with its weakest materials",
+    doc: "docs/design/class-lychgate.md#vestiges-cortege",
+    against: "lychgate",
+    test_cards: [
+        (
+            id: "test_cortege",
+            kind: Cortege,
+            archetypes: ["lychgate"],
+            cortege_rating: 2,
+            atk: 2600,
+            materials: Some((count: 2, filter: (archetype: Some("lychgate"), monster: true))),
+            role: Some(Boss),
+        ),
+    ],
+    board: (
+        enemy: (monsters: ["hinge", "lock"]),
+    ),
+    enemy_turn: (monsters: ["sill"], spells: [], traps: [], vestiges: ["test_cortege"]),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (life: 3100),
+            enemy: (monsters: ["lock", "test_cortege"], graveyard: ["hinge", "sill"]),
+        )),
+    ],
+)

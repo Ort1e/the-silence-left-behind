@@ -1,0 +1,21 @@
+// Letting the destruction window go changes nothing: Ringborn Tollhound (1400 ATK) destroys Masque - Hollow Lead
+// (1000 ATK, 8000 -> 7600), Masque - Curtain Call opens a window, you pass, and the trap stays set for later.
+#![enable(implicit_some)]
+(
+    rule: "Passing the window after a destruction keeps the trap set",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["masque_hollow_lead"], set: ["masque_curtain_call"]),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, player: (monsters: [], graveyard: ["masque_hollow_lead"], life: 7600))),
+        Do(Pass),
+        Expect((
+            window: false,
+            turn: 2,
+            player: (graveyard: ["masque_hollow_lead"], spell_traps: ["masque_curtain_call"]),
+        )),
+    ],
+)

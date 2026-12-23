@@ -1,0 +1,29 @@
+// The Old Stag: one giant. A single monster that grows with what it wears; its equips go before it does.
+// Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // It stays, alone, until it falls; then the form of the current phase comes back.
+    tag_out: false,
+    lone: true,
+    pools: (
+        (
+            // A young animal.
+            monsters: ["os_yearling", "os_browser", "os_hoof"],
+            spells: ["os_rutting_ground", "os_velvet", "os_long_winter"],
+            traps: ["os_startle", "os_bellow", "os_shed_tine"],
+        ),
+        (
+            // Full grown.
+            monsters: ["os_buck", "os_hart", "os_rutting_stag"],
+            spells: ["os_rutting_ground", "os_velvet", "os_crown", "os_rut"],
+            traps: ["os_startle", "os_bellow", "os_trample"],
+        ),
+        (
+            // Older than the paths.
+            monsters: ["os_hoar_runner", "os_hoar_crown", "os_old_stag"],
+            spells: ["os_rutting_ground", "os_crown", "os_hoar_tines", "os_hoofbeat"],
+            traps: ["os_trample", "os_shed_tine", "os_stare"],
+        ),
+    ),
+)

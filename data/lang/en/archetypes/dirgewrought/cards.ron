@@ -1,0 +1,161 @@
+// English words of data/archetypes/dirgewrought/cards.ron, by id.
+{
+    // ---------- Main deck monsters ----------
+    "sexton": (
+        name: "Dirgewrought Sexton",
+        flavor: "It digs the grave and hums while it works. Someone taught it the tune.",
+    ),
+    "lyre_wraith": (
+        name: "Dirgewrought Lyre Wraith",
+        flavor: "Its strings are made of the things said too late.",
+    ),
+    "clangbone": (
+        name: "Dirgewrought Clangbone",
+        flavor: "Struck once, it remembers how to stand.",
+    ),
+    "brass_lament": (
+        name: "Dirgewrought Brass Lament",
+        flavor: "Loud enough that grief has to wait outside.",
+    ),
+    "pipewraith": (
+        name: "Dirgewrought Pipewraith",
+        flavor: "It breathes in, and the whole chapel sighs.",
+    ),
+    "knell_golem": (
+        name: "Dirgewrought Knell Golem",
+        flavor: "One beat for each who is not here.",
+    ),
+    "viol_shade": (
+        name: "Dirgewrought Viol Shade",
+        flavor: "The bow moves. The hand does not exist. The melody is yours.",
+    ),
+    "knight": (
+        name: "Dirgewrought Knight",
+        flavor: "It guards a song, not a door.",
+    ),
+    // ---------- Reliquary (Machine relics, own tag: Dirgewrought searches skip them) ----------
+    "chalice_of_hush": (
+        name: "Reliquary - Chalice of Hush",
+        flavor: "Poured out, never emptied.",
+    ),
+    "scepter_of_silence": (
+        name: "Reliquary - Scepter of Silence",
+        flavor: "A raised hand, and the choir remembers it was never there.",
+    ),
+    "crown_of_ash": (
+        name: "Reliquary - Crown of Ash",
+        flavor: "It rules over a kingdom no one remembers losing.",
+    ),
+    "hollow_plate": (
+        name: "Reliquary - Hollow Plate",
+        flavor: "Nobody inside. It still salutes.",
+    ),
+    "aegis_of_hush": (
+        name: "Reliquary - Aegis of Hush",
+        flavor: "It does not stop blows. It stops the sound of them.",
+    ),
+    "heirs_of_ash": (
+        name: "Reliquary - Heirs of Ash",
+        flavor: "Every heir inherited the same silence.",
+    ),
+    "ash_remembers": (
+        name: "Reliquary - Ash Remembers",
+        flavor: "Cold, but it keeps the shape of your hand.",
+    ),
+    "regalia_clash": (
+        name: "Reliquary - Regalia Clash",
+        flavor: "Old kings quarrel, and the wind takes both.",
+    ),
+    // ---------- Spells ----------
+    "rest": (
+        name: "Dirgewrought Rest",
+        flavor: "The music stops, and whatever waited in the silence goes with it.",
+    ),
+    "staccato": (
+        name: "Dirgewrought Staccato",
+        flavor: "One note, cut short. Something else ends with it.",
+    ),
+    "reprise": (
+        name: "Dirgewrought Reprise",
+        flavor: "Again, from the part you tried to forget.",
+    ),
+    "unfinished_spire": (
+        name: "Dirgewrought Unfinished Spire",
+        flavor: "The song was meant to reach the sky. It stops mid-bar, and so do you.",
+    ),
+    "soaring_spire": (
+        name: "Dirgewrought Soaring Spire",
+        flavor: "The bar is finished. The sky listens, and does not answer.",
+    ),
+    "buried_spire": (
+        name: "Dirgewrought Buried Spire",
+        flavor: "Turned downward, the song finds someone who was waiting for it.",
+    ),
+    // ---------- Traps ----------
+    "downbeat": (
+        name: "Dirgewrought Downbeat",
+        flavor: "Before the first note, a breath. That breath is all you have to hold on to.",
+    ),
+    "fermata": (
+        name: "Dirgewrought Fermata",
+        flavor: "The conductor holds the note. The blow has to wait for it.",
+    ),
+    "swell": (
+        name: "Dirgewrought Swell",
+        flavor: "It only ever gets louder when no one is listening.",
+    ),
+    // ---------- Vestiges ----------
+    "lullaby_engine": (
+        name: "Dirgewrought Lullaby Engine",
+        flavor: "Wound by hand, every night, for a listener who stopped coming.",
+    ),
+    "drowned_cantor": (
+        name: "Drowned Cantor",
+        flavor: "She sings from underneath. We call it a lullaby; she never says.",
+    ),
+    "wound_lullaby": (
+        name: "Dirgewrought Wound Lullaby",
+        flavor: "Played to the end, for once.",
+    ),
+    "maestro_of_dust": (
+        name: "Dirgewrought Maestro of Dust",
+        flavor: "He conducts the empty chairs.",
+    ),
+    "evening_verse": (
+        name: "Dirgewrought Evening Verse",
+        flavor: "The last line is always about the one who left first.",
+    ),
+    // ---------- The Masque ----------
+    "masque_hollow_lead": (
+        name: "Masque - Hollow Lead",
+        flavor: "It knows every line. It has no mouth to say them.",
+    ),
+    "masque_understudy": (
+        name: "Masque - Understudy",
+        flavor: "It waited in the wings for a role that never came free. Now they all have.",
+    ),
+    "masque_gilded_visor": (
+        name: "Masque - Gilded Visor",
+        flavor: "The gold is paint. The bow is real.",
+    ),
+    "masque_missed_cue": (
+        name: "Masque - Missed Cue",
+        flavor: "Someone was supposed to come in here.",
+    ),
+    "masque_fallen_prop": (
+        name: "Masque - Fallen Prop",
+        flavor: "A wooden sword, split where a hand once held it too tight.",
+    ),
+    "masque_curtain_call": (
+        name: "Masque - Curtain Call",
+        flavor: "The house is empty. They bow anyway.",
+    ),
+    "masque_empty_stage": (
+        name: "Masque - Empty Stage",
+        flavor: "The lamps still find their marks.",
+    ),
+    "masque_last_bow": (
+        name: "Masque - Last Bow",
+        flavor: "It will not leave the stage until someone claps.",
+    ),
+}

@@ -1,0 +1,19 @@
+// A few random paths climb a grid of floors; each step moves at most one column and never crosses another. The
+// cells they visit are the nodes, so every path meets the same floors: the chest floor in the middle, the rest
+// floor right before the boss. Checked on 50 maps.
+#![enable(implicit_some)]
+Run(
+    rule: "Every path climbs 12 floors to one boss, meets one chest in the middle and one rest site before the boss",
+    doc: "docs/design/game-design.md#run-structure",
+    seeds: 50,
+    steps: [
+        Map((
+            floors: 12,
+            chest_floor: 6,
+            rest_floor: 12,
+            boss_on_top: true,
+            one_chest_one_rest: true,
+            one_column_steps: true,
+        )),
+    ],
+)

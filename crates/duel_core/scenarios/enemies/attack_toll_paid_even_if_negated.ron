@@ -1,0 +1,22 @@
+// The Verdict (the enemy's field spell: each attack declared against it costs the attacker 300) takes its toll on
+// declaring: Dirgewrought Knight attacks Thornledger Briar Pup, which negates the first attack declared each turn;
+// nothing battles and both monsters stay, but you have paid 300 (8000 -> 7700).
+#![enable(implicit_some)]
+(
+    rule: "An attack toll is paid even when the attack is negated",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "verdant_verdict",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (field: "vv_the_verdict", monsters: ["tl_briar_pup"]),
+    ),
+    steps: [
+        Expect((player: (life: 8000), enemy: (spell_traps: ["vv_the_verdict"]))),
+        Do(Attack(attacker: "knight", target: "tl_briar_pup")),
+        Expect((
+            player: (life: 7700, monsters: ["knight"]),
+            enemy: (monsters: ["tl_briar_pup"], spell_traps: ["vv_the_verdict"]),
+        )),
+    ],
+)

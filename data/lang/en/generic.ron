@@ -1,0 +1,69 @@
+// English words of data/generic.ron, by id.
+(
+    staples: {
+        "cold_embers": (
+            name: "Cold Embers",
+            flavor: "They left in a hurry. The fire waited for them.",
+        ),
+        "fallen_trunk": (
+            name: "Fallen Trunk",
+            flavor: "It fell on a day no one was listening.",
+        ),
+        "root_pry": (
+            name: "Root Pry",
+            flavor: "Something was put here to be found, or to be kept. You pull anyway.",
+        ),
+        "second_breath": (
+            name: "Second Breath",
+            flavor: "You had stopped counting them.",
+        ),
+        "felling_season": (
+            name: "Felling Season",
+            flavor: "Someone had marked every trunk. Someone else came for them.",
+        ),
+        "hard_frost": (
+            name: "Hard Frost",
+            flavor: "By morning, nothing that was hidden under the leaves still worked.",
+        ),
+        "uprooting": (
+            name: "Uprooting",
+            flavor: "The hole it leaves is deeper than the thing was tall.",
+        ),
+        "rust_eaten_blade": (
+            name: "Rust-Eaten Blade",
+            flavor: "The tree held it longer than any hand did.",
+        ),
+        "keen_blade": (
+            name: "Keen Blade",
+            flavor: "Sharpened, it looks like it belonged to someone.",
+        ),
+        "living_blade": (
+            name: "Living Blade",
+            flavor: "The wood never let go. It only changed what it was holding.",
+        ),
+        "rotting_burden": (
+            name: "Rotting Burden",
+            flavor: "It grew in your hand while you were not looking.",
+        ),
+        "black_water": (
+            name: "Black Water",
+            flavor: "You reached in to the elbow. It was not cold.",
+        ),
+        "mirror_water": (
+            name: "Mirror Water",
+            flavor: "It shows the one who strikes, a moment before.",
+        ),
+        "deep_water": (
+            name: "Deep Water",
+            flavor: "Whatever glimmers down there has stopped pretending to be close.",
+        ),
+    },
+    relics: {
+        "travelers_flask": "Traveler's Flask",
+        "iron_thorn": "Iron Thorn",
+        "hunters_charm": "Hunter's Charm",
+        "worn_compass": "Worn Compass",
+        "ashen_coin": "Ashen Coin",
+        "quiet_bell": "Quiet Bell",
+    },
+)

@@ -1,0 +1,15 @@
+// Elder of the Watch (2100 ATK) gains 700 while you have 4000 life or less. Hourglass of the Watch takes you from
+// 4500 to 3700: 2800. Dawn of the Watch takes you back to 4300: 2100.
+#![enable(implicit_some)]
+(
+    rule: "A boost for low life lasts exactly while your life is low",
+    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    board: (player: (hand: ["watch_hourglass", "watch_dawn"], monsters: ["watch_elder"], life: 4500)),
+    steps: [
+        Expect((player: (atk: [("watch_elder", 2100)]))),
+        Do(Spell(card: "watch_hourglass")),
+        Expect((player: (atk: [("watch_elder", 2800)], life: 3700))),
+        Do(Spell(card: "watch_dawn")),
+        Expect((player: (atk: [("watch_elder", 2100)], life: 4300))),
+    ],
+)

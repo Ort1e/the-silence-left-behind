@@ -1,0 +1,12 @@
+// Interlude: set 1 Dirgewrought trap from your deck (Swell).
+#![enable(implicit_some)]
+(
+    rule: "Interlude sets a Dirgewrought trap from your deck",
+    doc: "docs/design/class-dirgewrought.md#the-5-archetype-powers",
+    powers: ["interlude"],
+    board: (player: (deck: ["swell"], energy: 3)),
+    steps: [
+        Do(Power()),
+        Expect((player: (spell_traps: ["swell"], deck_size: 0))),
+    ],
+)

@@ -1,0 +1,20 @@
+// Gleaner Levanter (level 4, already on the enemy's field) and Gleaner Bise (level 4, summoned from its pool this turn)
+// add up to 8, the level of Gleaner Carrion Sovereign, the Accord of its vestiges; but an Accord needs exactly 1 herald
+// and neither is one (Gleaner Foehn is): no Accord, both stay on the field and nothing goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "An enemy Accord summons itself from exactly 1 herald and non-heralds whose levels add up to its level",
+    doc: "docs/design/game-design.md#accord",
+    against: "gleaners",
+    first: Player,
+    board: (
+        enemy: (monsters: ["gl_levanter"]),
+    ),
+    enemy_turn: (monsters: ["gl_bise"], spells: [], traps: [], vestiges: ["gl_carrion_sovereign"]),
+    steps: [
+        Expect((turn: 1, enemy: (monsters: ["gl_levanter"]))),
+        // The enemy's turn: it summons Gleaner Bise, then would Accord.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["gl_levanter", "gl_bise"], graveyard: []))),
+    ],
+)

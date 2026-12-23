@@ -1,0 +1,18 @@
+// Lullaby Engine (Cortege-1) comes out of Sexton and stays in attack position: it can't turn to defense, while Knight,
+// not a Cortege monster, can (the same board with the rule's exception: Knight is the control).
+#![enable(implicit_some)]
+(
+    rule: "A Cortege monster is never in defense position: it can't change to it",
+    doc: "docs/design/game-design.md#cortege",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton", "knight"], extra: ["lullaby_engine"]),
+    ),
+    steps: [
+        Can(Position("knight")),
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Cannot(Position("lullaby_engine")),
+        Can(Position("knight")),
+        Expect((player: (monsters: ["knight", "lullaby_engine"], defense: []))),
+    ],
+)

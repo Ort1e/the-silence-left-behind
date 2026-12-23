@@ -1,0 +1,43 @@
+// Lychgate: death is a door. It pays life, and what it banishes comes back.
+// Design: docs/design/class-lychgate.md
+(
+    design_doc: Some("docs/design/class-lychgate.md"),
+    // The Watch: its cards have this tag and not "lychgate", so Knock, Vigil and the Threshold don't touch them.
+    subsets: ["watch"],
+    // Starter deck: 12 main deck cards, at most 4 different monsters. No Vestiges: the Corteges are found in rewards.
+    starter: (
+        main: [
+            ("wick", 1),        // Resource: the returning body
+            ("sill", 2),        // Wall: holds the field, heals when banished
+            ("hasp", 1),        // Beater: banished, it searches a Lychgate spell
+            ("lintel", 3),      // Resource: sends a monster through the gate
+            ("threshold", 1),   // Enabler (Unique): the destroyed are banished
+            ("vigil", 2),       // Resource: graveyard to banished, some life back
+            ("tithe", 1),       // Answer
+            ("barred_way", 1),  // Protection
+        ],
+        extra: [],
+    ),
+    // The 5 archetype powers (docs/design/class-lychgate.md). Energy numbers: data/rules.ron.
+    unlocked_at_start: ["lantern"],
+    unlocks: ["ferry", "unbar", "dusk"],
+    powers: [
+        (id: "knock", basic: true, action: BanishFromDeck((archetype: Some("lychgate"), monster: true))),
+        (id: "lantern", action: GainLife(1000)),
+        (id: "ferry", action: AddBanishedToHand((archetype: Some("lychgate"), monster: true))),
+        (id: "unbar", action: DestroyCards(zones: SpellTrap)),
+        (id: "dusk", action: Draw(2)),
+    ],
+    // Class relics: passive, one found in the run's chest. `draft: true`: designed, not implemented, never drops.
+    relics: [
+        (id: "coffin_nail", effect: Some(LowerLifeCost(amount: 100))),
+        (
+            id: "lych_lantern",
+            effect: Some(StartBanished(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+        ),
+        (id: "gate_moss", draft: true),
+        // The starter relic: owned from the first fight, never in a chest.
+        (id: "ferryman_obol", effect: Some(HealAfterWin(amount: 300))),
+    ],
+    starter_relic: "ferryman_obol",
+)

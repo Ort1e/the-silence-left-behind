@@ -1,0 +1,17 @@
+// Lychgate starts with the Ferryman's Obol; same rule as Dirgewrought's Mourner's Bell (`a_run_starts_with_its_class_starter_relic`).
+#![enable(implicit_some)]
+Run(
+    rule: "A run starts with its class's starter relic, which the chest never gives",
+    doc: "docs/design/game-design.md#run-structure",
+    class: "lychgate",
+    seeds: 5,
+    steps: [
+        Expect((relics: 1)),
+        ClimbTo(Chest),
+        Expect((relics: 1)),
+        Go(Chest),
+        Expect((at: Chest, relics: 1)),
+        TakeRelic,
+        Expect((at: Map, relics: 2)),
+    ],
+)

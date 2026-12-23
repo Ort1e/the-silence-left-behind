@@ -1,0 +1,22 @@
+// The enemy's field spell Threshold banishes the Lychgate monsters destroyed: Wick (1500 ATK), destroyed in battle by
+// a Hollow Plate (2100), is banished and comes back once the battle is over (600 damage, then 600 paid: 8000 -> 6800),
+// with one more counter (+100: 1600 ATK). Destroyed again the same turn by the other Hollow Plate (500 damage:
+// 6800 -> 6300), its return is used up: it stays banished.
+#![enable(implicit_some)]
+(
+    rule: "Under the Threshold a destroyed Lychgate monster is banished, and returns once per turn",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate", "hollow_plate"]),
+        enemy: (monsters: ["wick"], field: "threshold"),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["threshold"], atk: [("wick", 1500)], life: 8000))),
+        Do(Attack(attacker: "hollow_plate", target: "wick")),
+        Expect((enemy: (monsters: ["wick"], graveyard: [], banished: [], life: 6800, atk: [("wick", 1600)]))),
+        Do(Attack(attacker: "hollow_plate", target: "wick")),
+        Expect((enemy: (spell_traps: ["threshold"], monsters: [], banished: ["wick"], life: 6300))),
+    ],
+)

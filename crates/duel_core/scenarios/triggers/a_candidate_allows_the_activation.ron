@@ -1,0 +1,13 @@
+// The control of `no_candidate_no_activation`: with Sexton (a Machine) in the graveyard, Heirs of Ash has something to
+// special summon, so it can be played.
+#![enable(implicit_some)]
+(
+    rule: "An effect with a candidate can be activated",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["heirs_of_ash"], graveyard: ["sexton"]),
+    ),
+    steps: [
+        Can(Spell(card: "heirs_of_ash", target: Card("sexton"))),
+    ],
+)

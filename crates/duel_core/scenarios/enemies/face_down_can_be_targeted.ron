@@ -1,0 +1,19 @@
+// While face-down, an enemy monster has no effect but can be attacked and targeted, and counts as a face-down card:
+// your power Cadenza (you have 3 energy), which destroys face-down cards, destroys the face-down Burrower Rootgrub.
+#![enable(implicit_some)]
+(
+    rule: "A face-down enemy monster counts as a face-down card for your effects",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "burrowers",
+    powers: ["cadenza"],
+    board: (
+        player: (energy: 3),
+        enemy: (face_down: ["bu_rootgrub"]),
+    ),
+    steps: [
+        Expect((player: (energy: 3), enemy: (monsters: ["bu_rootgrub"], defense: ["bu_rootgrub"]))),
+        // Cadenza, aimed at the face-down Rootgrub.
+        Do(Power(target: Enemy("bu_rootgrub"))),
+        Expect((enemy: (monsters: [], graveyard: ["bu_rootgrub"]))),
+    ],
+)

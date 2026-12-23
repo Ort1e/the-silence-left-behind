@@ -1,0 +1,20 @@
+// An enemy monster returned to the hand goes back to its pool: the enemy has no hand, no graveyard gets it.
+// You cast the Mire's Slow Sink (here in your hand) on Peat Sleeper, the enemy's one monster: it leaves the field
+// and appears in none of the enemy's piles.
+#![enable(implicit_some)]
+(
+    rule: "An enemy monster returned to the hand leaves the fight's piles",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "mire",
+    board: (
+        player: (hand: ["mi_slow_sink"]),
+        enemy: (monsters: ["mi_peat_sleeper"]),
+    ),
+    steps: [
+        Do(Spell(card: "mi_slow_sink", target: Enemy("mi_peat_sleeper"))),
+        Expect((
+            player: (hand: [], graveyard: ["mi_slow_sink"]),
+            enemy: (monsters: [], hand: [], graveyard: [], banished: []),
+        )),
+    ],
+)

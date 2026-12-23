@@ -1,0 +1,53 @@
+//! The inventory, with clicks: powers stay equipped, and can change before the first move.
+
+use super::fight;
+use crate::target::{Go, Key, RunGo, SetupGo};
+use crate::tests::kit::{go, run, walk_to_fight};
+use presenter::Screen;
+
+#[test]
+fn powers_are_chosen_in_the_inventory() {
+    let mut app = run(20);
+    {
+        let mut f = fight(&mut app);
+        let s = &mut f.session;
+        let mut run = s.flow.run().cloned().expect("a run");
+        run.unlockable = ["cadenza", "requiem"].map(String::from).to_vec();
+        assert!(run.unlock_power(&s.content).is_some());
+        s.flow.set_run(Some(run));
+    }
+    go(&mut app, Go::Run(RunGo::Inventory));
+    assert_eq!(fight(&mut app).session.screen, Screen::Inventory);
+    let count = fight(&mut app).session.power_choices().len();
+    assert!(
+        count > 1,
+        "two powers to choose from: a choice, not a list of one"
+    );
+    for i in 0..count {
+        if fight(&mut app).chosen(Go::Setup(SetupGo::Power(i))) {
+            go(&mut app, Go::Setup(SetupGo::Power(i)));
+        }
+    }
+    assert!(
+        !fight(&mut app).can(Go::Setup(SetupGo::StartFight)),
+        "at least one power"
+    );
+    // Esc leaves, the invalid choice forgotten.
+    fight(&mut app).key(Key::Cancel);
+    app.update();
+    assert_eq!(fight(&mut app).session.screen, Screen::Map);
+    go(&mut app, Go::Run(RunGo::Inventory));
+    assert!(
+        fight(&mut app).can(Go::Setup(SetupGo::StartFight)),
+        "the equipped ones are kept"
+    );
+    go(&mut app, Go::Setup(SetupGo::StartFight));
+    assert_eq!(fight(&mut app).session.screen, Screen::Map);
+    // The next fight has them.
+    walk_to_fight(&mut app, 1);
+    assert!(fight(&mut app).can(Go::Run(RunGo::ChangePowers)));
+    go(&mut app, Go::Run(RunGo::ChangePowers));
+    assert_eq!(fight(&mut app).session.screen, Screen::Inventory);
+    go(&mut app, Go::Setup(SetupGo::StartFight));
+    assert_eq!(fight(&mut app).session.screen, Screen::Fight);
+}

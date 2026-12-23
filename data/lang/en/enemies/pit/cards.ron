@@ -1,0 +1,18 @@
+// English words of data/enemies/pit/cards.ron, by id.
+{
+    "pt_scale": (name: "Pit Scale", flavor: "It plays the same note, every time it returns."),
+    "pt_fin": (name: "Pit Fin", flavor: "It keeps time better than the conductor did."),
+    "pt_gill": (name: "Pit Gill", flavor: "It breathes where the musicians cannot."),
+    "pt_brine": (name: "Pit Brine", flavor: "The water remembers the last chord, and stings."),
+    "pt_eddy": (name: "Pit Eddy", flavor: "The seats turn slowly, all facing the stage."),
+    "pt_undertow": (name: "Pit Undertow", flavor: "It pulls, and what it takes comes back wet."),
+    "pt_maestro": (name: "Pit Maestro", flavor: "He conducts from under the water, and the water obeys."),
+    "pt_drowned_chorus": (name: "Pit Drowned Chorus", flavor: "Forty voices, one breath, held for years."),
+    "pt_rising_water": (name: "Pit Rising Water", flavor: "Another row of seats goes under."),
+    "pt_flood": (name: "Pit Flood", flavor: "The doors were never the way out."),
+    "pt_backwash": (name: "Pit Backwash", flavor: "What left the stage returns to it."),
+    "pt_ebb": (name: "Pit Ebb", flavor: "Your blow lands where it was, and it is gone."),
+    "pt_whirl": (name: "Pit Whirl", flavor: "Your arm is heavier than it was."),
+    "pt_current": (name: "Pit Current", flavor: "It leans on you, gently."),
+    "pt_riptide": (name: "Pit Riptide", flavor: "Under the surface, a second tide."),
+}

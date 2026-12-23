@@ -1,0 +1,22 @@
+// Lychgate Usher (Cortege-2) sends Wick and Hinge to the graveyard as materials; on summon it asks, then you pick which
+// one to banish: Wick. Wick acts when banished: you are asked, pay 600 (8000 -> 7400) and it comes back. Hinge stays in
+// the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "Banish from your own graveyard: you pick the card, and its effect when banished happens",
+    doc: "docs/design/class-lychgate.md#card-list",
+    against: "lychgate",
+    board: (
+        player: (monsters: ["wick", "hinge"], extra: ["usher"]),
+    ),
+    steps: [
+        Do(Cortege(card: "usher", materials: ["wick", "hinge"])),
+        Expect((prompt: true, player: (monsters: ["usher"], graveyard: ["wick", "hinge"]))),
+        Do(Use()),
+        Legal([Pick("wick"), Pick("hinge")]),
+        Do(Pick("wick")),
+        Expect((prompt: true, player: (banished: ["wick"], graveyard: ["hinge"]))),
+        Do(Use()),
+        Expect((prompt: false, player: (monsters: ["usher", "wick"], banished: [], graveyard: ["hinge"], life: 7400))),
+    ],
+)

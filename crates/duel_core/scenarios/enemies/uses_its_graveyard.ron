@@ -1,0 +1,17 @@
+// Clangbone, in the graveyard, is banished to bring back the other monster.
+#![enable(implicit_some)]
+(
+    rule: "An enemy uses the graveyard effects of its cards in its turn",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    test_cards: [
+        (id: "tc_big", kind: Monster, level: 8, atk: 100, def: 100, archetypes: ["dirgewrought"]),
+    ],
+    board: (enemy: (graveyard: ["tc_big", "clangbone"])),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (monsters: ["tc_big"], banished: ["clangbone"], graveyard: []))),
+    ],
+)

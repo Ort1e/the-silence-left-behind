@@ -1,0 +1,19 @@
+// Burrower Tremor, the only card of the enemy's pool, makes a face-down Burrower emerge at once, whatever its trigger:
+// Burrower Loamjaw (it emerges when attacked), face-down on the enemy's field, comes up in attack position, burns you
+// 400 and attacks you directly for 1400 (8000 -> 6200).
+#![enable(implicit_some)]
+(
+    rule: "An unearthing spell makes a face-down monster emerge, off its trigger",
+    doc: "docs/design/enemies.md#the-burrowers",
+    against: "burrowers",
+    board: (
+        enemy: (face_down: ["bu_loamjaw"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["bu_tremor"], traps: []),
+    steps: [
+        Expect((enemy: (monsters: ["bu_loamjaw"], defense: ["bu_loamjaw"]))),
+        // The enemy's turn: Tremor, then Loamjaw's attack.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["bu_loamjaw"], defense: []), player: (life: 6200))),
+    ],
+)

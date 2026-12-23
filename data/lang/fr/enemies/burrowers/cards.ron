@@ -1,0 +1,67 @@
+// French words of data/enemies/burrowers/cards.ron, by id.
+{
+    "bu_rootgrub": (
+        name: "Larve des racines Fouisseur",
+        flavor: "Elle mange le bois mort. Elle ne demande pas à qui était la maison.",
+    ),
+    "bu_loamjaw": (
+        name: "Mâchoire de terreau Fouisseur",
+        flavor: "La terre était meuble, à cet endroit. Vous avez compris trop tard qu'elle respirait.",
+    ),
+    "bu_moundback": (
+        name: "Porte-tertre Fouisseur",
+        flavor: "L'herbe pousse dessus. On y a posé une pierre, autrefois.",
+    ),
+    "bu_tremor": (
+        name: "Secousse Fouisseur",
+        flavor: "Les tasses ont tremblé sur l'étagère, dans une maison où il n'y avait personne.",
+    ),
+    "bu_sinkhole": (
+        name: "Gouffre Fouisseur",
+        flavor: "Il y avait un puits ici, et avant lui, une route.",
+    ),
+    "bu_hollow_roots": (
+        name: "Racines creuses Fouisseur",
+        flavor: "Sous la forêt, il y en a une autre, faite des espaces entre les racines.",
+    ),
+    "bu_dust_veil": (
+        name: "Voile de poussière Fouisseur",
+        flavor: "Quand il retombe, les traces ont disparu. Les vôtres aussi.",
+    ),
+    "bu_startled_nest": (
+        name: "Nid effarouché Fouisseur",
+        flavor: "Tout le nid dormait. Vous auriez fait de même.",
+    ),
+    "bu_snag_root": (
+        name: "Racine crochue Fouisseur",
+        flavor: "Elle vous tient la cheville comme le ferait un enfant.",
+    ),
+    "bu_gulletworm": (
+        name: "Ver-gosier Fouisseur",
+        flavor: "Tout au fond, quelque chose porte encore une boucle de ceinture.",
+    ),
+    "bu_kinkeeper": (
+        name: "Garde-lignée Fouisseur",
+        flavor: "Il attendait l'autre. Il l'attend encore, un peu.",
+    ),
+    "bu_spadeclaw": (
+        name: "Griffe-bêche Fouisseur",
+        flavor: "Elle déterre ce qui était enterré, et le laisse sur l'herbe.",
+    ),
+    "bu_groundswell": (
+        name: "Houle de terre Fouisseur",
+        flavor: "Rien n'avait bougé au-dessus. Au-dessous, tout avait bougé.",
+    ),
+    "bu_cave_in": (
+        name: "Éboulement Fouisseur",
+        flavor: "Les mineurs ont laissé leurs lampes. Personne n'est revenu les chercher.",
+    ),
+    "bu_deepmaw": (
+        name: "Gueule d'abîme Fouisseur",
+        flavor: "Elle était déjà vieille quand on a ouvert le premier chemin. Le dernier ne l'a pas réveillée.",
+    ),
+    "bu_upheaval": (
+        name: "Soulèvement Fouisseur",
+        flavor: "D'un seul coup, la terre s'est souvenue.",
+    ),
+}

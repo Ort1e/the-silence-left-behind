@@ -1,0 +1,11 @@
+// Whatever the save has unlocked, a run starts with the basic power only: the unlocked ones are found again in
+// each run, through its events.
+#![enable(implicit_some)]
+Run(
+    rule: "A run starts with the basic power only, whatever the save has unlocked",
+    doc: "docs/design/game-design.md#rewards--powers",
+    unlocked: ["requiem", "interlude"],
+    steps: [
+        Expect((powers: ["overture"], equipped: ["overture"])),
+    ],
+)

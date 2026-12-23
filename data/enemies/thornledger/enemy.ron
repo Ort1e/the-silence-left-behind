@@ -1,0 +1,28 @@
+// Thornledger: high-DEF walls that stay, stall spells, traps that burn, stop or reflect
+// attacks. Wins on damage while the player can't connect. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // Its walls stay on the field after battling.
+    tag_out: false,
+    pools: (
+        (
+            // Walls, stall, burn on traps.
+            monsters: ["tl_bramblewall", "tl_tallyman", "tl_snarewing"],
+            spells: ["tl_ember", "tl_cinder", "tl_lien"],
+            traps: ["tl_clause", "tl_summons", "tl_truce_clause", "tl_levy"],
+        ),
+        (
+            // The engine: Scorched Ledger burns every turn, Briar Pup blocks, Scorch brings a wall back, Reckoning reflects.
+            monsters: ["tl_briar_pup", "tl_tallyman", "tl_cinderblade", "tl_bramblewall"],
+            spells: ["tl_scorched_ledger", "tl_scorch", "tl_ember", "tl_bramblestorm"],
+            traps: ["tl_reckoning", "tl_clause", "tl_truce_clause", "tl_audit"],
+        ),
+        (
+            // Finishers: a burning monster, big heal and stall spells, traps that burn or destroy.
+            monsters: ["tl_ember_maid", "tl_briar_pup", "tl_cinderblade"],
+            spells: ["tl_scorched_ledger", "tl_pyre", "tl_foreclosure", "tl_bramblestorm"],
+            traps: ["tl_reckoning", "tl_forfeit", "tl_truce_clause", "tl_levy"],
+        ),
+    ),
+)

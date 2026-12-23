@@ -1,0 +1,19 @@
+// The Old Passage gives, for this run only, a random power the save has unlocked and the run doesn't own. A new
+// save has Cadenza unlocked, so that is the one. It comes unequipped; you choose the loadout (1 to 3 powers).
+#![enable(implicit_some)]
+Run(
+    rule: "An event can give, for this run only, a power the save has unlocked",
+    doc: "docs/design/game-design.md#rewards--powers",
+    seed: 9,
+    steps: [
+        Go(Named("old_passage")),
+        // The event's first option: take the power.
+        Choose(0),
+        Leave,
+        Expect((at: Map, powers: ["overture", "cadenza"], equipped: ["overture"])),
+        // A loadout can't be empty.
+        Cannot(Equip([])),
+        Equip(["overture", "cadenza"]),
+        Expect((equipped: ["overture", "cadenza"])),
+    ],
+)

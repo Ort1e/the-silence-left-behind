@@ -1,0 +1,28 @@
+// The Burrowers: most of them are set face-down and emerge when their trigger happens. The hint of a face-down one tells
+// when attacking it is safe. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // They stay on the field after battling.
+    tag_out: false,
+    pools: (
+        (
+            // The underground threat, modest effects.
+            monsters: ["bu_rootgrub", "bu_loamjaw"],
+            spells: ["bu_tremor", "bu_sinkhole", "bu_hollow_roots"],
+            traps: ["bu_startled_nest"],
+        ),
+        (
+            // Ambushes, and the ones a death wakes up.
+            monsters: ["bu_gulletworm", "bu_kinkeeper", "bu_spadeclaw", "bu_moundback"],
+            spells: ["bu_hollow_roots", "bu_tremor", "bu_groundswell"],
+            traps: ["bu_cave_in", "bu_startled_nest", "bu_dust_veil"],
+        ),
+        (
+            // The apex, and everything surfacing at once.
+            monsters: ["bu_deepmaw", "bu_gulletworm", "bu_kinkeeper", "bu_spadeclaw"],
+            spells: ["bu_hollow_roots", "bu_upheaval", "bu_groundswell"],
+            traps: ["bu_cave_in", "bu_startled_nest", "bu_snag_root"],
+        ),
+    ),
+)

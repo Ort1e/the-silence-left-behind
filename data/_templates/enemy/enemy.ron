@@ -1,0 +1,26 @@
+// Copy this folder to data/enemies/<your_enemy_id>/ and fill it in; _templates/lang/en/enemy/ to data/lang/en/enemies/<your_enemy_id>/.
+// Pools: enemy turns 1–3, 4–6, 7+. Design: 3–4 cards per type per pool (`deck.pool_size` in rules.ron).
+// A test (templates_load) loads these templates as if copied: keep them valid.
+(
+    life_points: 6000,                  // design range: 4000–8000
+    design_doc: Some("docs/design/enemies.md"),
+    // boss: true,                     // the map's last node only; LP range: boss_life_points of its biome (biomes.ron)
+    // doctrine: true,                 // manifests a Doctrine: the boss never reveals its flavor texts
+    // start_field: Some("my_field"),  // its field spell, in play when the fight starts
+    // lone: true,                      // it summons only while it controls no monster (default: false)
+    // tag_out: false,                  // monsters stay after battling (default: they tag out)
+    // fixed_zone: Some((card: "my_trap", zone: 1)), // always set in this spell/trap zone (from 0), kept free for it
+    pools: (
+        (monsters: ["my_enemy_monster"], spells: [], traps: []),
+        (monsters: ["my_enemy_monster"], spells: [], traps: []),
+        (monsters: ["my_enemy_monster"], spells: [], traps: []),
+    ),
+    // A pool can also have `vestiges: [...]`: Accord monsters (summoned when a `herald: true` monster and others on the
+    // field add up to its level) and Amalgam monsters (summoned by a spell of the pool with `AmalgamSummon`), and
+    // Cortege monsters (summoned after its normal summon when their materials are on the field; they go to the graveyard),
+    // and Effigy monsters (after the Cortege; their materials stay attached).
+    // A playable Doctrine's enemy has no cards of its own: its pools name the class's cards (data/archetypes/<class>/).
+    // `beyond: [...]`: monsters never drawn, only banished from there (`BanishFromDeck`); they need `ReturnBanished`.
+    // Optional, docs only: the pools once draft cards are implemented (draft cards allowed).
+    // planned_pools: Some(( (monsters: [], spells: [], traps: []), (...), (...) )),
+)

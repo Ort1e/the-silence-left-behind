@@ -1,0 +1,34 @@
+// When one of your monsters is destroyed (in battle or by an effect), a window opens if you have a set trap that
+// answers it: Masque - Curtain Call destroys an enemy card of your choice. Ringborn Tollhound (1400 ATK) destroys
+// Masque - Hollow Lead (1000 ATK): 8000 -> 7600. You aim Curtain Call at Tollhound (the enemy's field spell, Ringborn
+// Overgrown Ring, was the other target and stays). The destruction itself isn't undone.
+#![enable(implicit_some)]
+(
+    rule: "When your monster is destroyed, a trap can answer, aimed at the card you choose",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["masque_hollow_lead"], set: ["masque_curtain_call"]),
+        enemy: (field: "rb_overgrown_ring"),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            window: true,
+            player: (monsters: [], graveyard: ["masque_hollow_lead"], spell_traps: ["masque_curtain_call"], life: 7600),
+        )),
+        // One move per enemy card it can destroy, or let it go.
+        Legal([
+            TrapAt(card: "masque_curtain_call", target: Enemy("rb_tollhound")),
+            TrapAt(card: "masque_curtain_call", target: EnemyField),
+            Pass,
+        ]),
+        Do(TrapAt(card: "masque_curtain_call", target: Enemy("rb_tollhound"))),
+        Expect((
+            window: false,
+            turn: 2,
+            player: (graveyard: ["masque_hollow_lead", "masque_curtain_call"]),
+            enemy: (monsters: [], graveyard: ["rb_tollhound"], spell_traps: ["rb_overgrown_ring"]),
+        )),
+    ],
+)

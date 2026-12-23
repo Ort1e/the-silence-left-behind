@@ -1,0 +1,16 @@
+// The Root's Bargain: "Take what shines" adds a curse (Rotting Burden) to the deck, then asks for 1 of 3 Rare cards of
+// your class. The other choice leaves with nothing.
+#![enable(implicit_some)]
+Run(
+    rule: "An event can add a curse to the deck and offer Rare cards of your class in exchange",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    seed: 2,
+    steps: [
+        Go(Named("root_bargain")),
+        Choose(0),
+        Expect((at: Event, deck_has: ["rotting_burden"])),
+        PickFirst,
+        Leave,
+        Expect((at: Map, deck_has: ["rotting_burden"])),
+    ],
+)

@@ -1,0 +1,5 @@
+music.ogg: "Unsolved Investigation" by isaiah658 (2018).
+Source: https://opengameart.org/content/unsolved-investigation
+License: CC0 1.0 (public domain dedication), as listed on the page. No attribution required.
+
+web/music.m4a: the same track converted to mono AAC 56 kbps for the browser build (Safari/iOS do not play Ogg Vorbis). Same CC0 1.0 license.

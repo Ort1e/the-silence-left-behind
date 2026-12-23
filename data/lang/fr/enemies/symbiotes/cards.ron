@@ -1,0 +1,67 @@
+// French words of data/enemies/symbiotes/cards.ron, by id.
+{
+    "sy_mosscap": (
+        name: "Coiffe de mousse Symbiote",
+        flavor: "Elle pousse là où quelqu'un s'est couché pour se reposer.",
+    ),
+    "sy_vinelet": (
+        name: "Jeune liane Symbiote",
+        flavor: "Elle s'appuie sur tout ce qui se tient près d'elle.",
+    ),
+    "sy_barkbrother": (
+        name: "Frère d'écorce Symbiote",
+        flavor: "La cicatrice qu'il porte est celle d'un autre arbre.",
+    ),
+    "sy_shared_canopy": (
+        name: "Canopée partagée Symbiote",
+        flavor: "Aucune feuille, là-haut, ne sait de quelle branche elle vient.",
+    ),
+    "sy_pollen_drift": (
+        name: "Pollen à la dérive Symbiote",
+        flavor: "Il se pose de la même façon sur tout, la pierre ou la peau.",
+    ),
+    "sy_rising_sap": (
+        name: "Sève montante Symbiote",
+        flavor: "En bas, quelque chose donne. En haut, quelque chose ne demande pas.",
+    ),
+    "sy_thorn_pact": (
+        name: "Pacte d'épines Symbiote",
+        flavor: "L'accord s'est fait avant qu'il y ait des mots.",
+    ),
+    "sy_woven_roots": (
+        name: "Racines tissées Symbiote",
+        flavor: "Celle qui est morte soutient encore les autres.",
+    ),
+    "sy_clinging_ivy": (
+        name: "Lierre tenace Symbiote",
+        flavor: "Il a tenu le mur si longtemps qu'il n'y a plus de mur.",
+    ),
+    "sy_nectar_stag": (
+        name: "Cerf à nectar Symbiote",
+        flavor: "Les abeilles vivent dans sa ramure. Il marche lentement, pour elles.",
+    ),
+    "sy_sporemother": (
+        name: "Mère des spores Symbiote",
+        flavor: "Elle n'a jamais été seule. Elle ne connaîtrait pas le mot.",
+    ),
+    "sy_burrfang": (
+        name: "Croc-bardane Symbiote",
+        flavor: "Seul, il n'a que sa faim.",
+    ),
+    "sy_strangling_root": (
+        name: "Racine étrangleuse Symbiote",
+        flavor: "Une étreinte, vue d'assez loin.",
+    ),
+    "sy_old_grudge": (
+        name: "Vieille rancune Symbiote",
+        flavor: "L'un est tombé il y a des années. Les autres ont poussé vers l'endroit.",
+    ),
+    "sy_colony_heart": (
+        name: "Cœur de la colonie Symbiote",
+        flavor: "Écoutez assez longtemps : il bat un peu à contretemps de lui-même.",
+    ),
+    "sy_full_bloom": (
+        name: "Pleine floraison Symbiote",
+        flavor: "Un seul jour, tout à la fois. Personne n'est venu voir.",
+    ),
+}

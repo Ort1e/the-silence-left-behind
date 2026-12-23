@@ -1,0 +1,25 @@
+// The normal summon is spent (Knight). A test spell draws Rotting Burden: it stays in hand, the turn ends freely; next
+// turn (Sexton is drawn too), its summon is the only move.
+#![enable(implicit_some)]
+(
+    rule: "A drawn card that must be summoned waits for your next normal summon when this turn's is already used",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(1))]),
+    ],
+    board: (
+        player: (hand: ["knight", "tc_draw"], deck: ["sexton", "rotting_burden"]),
+    ),
+    steps: [
+        Do(Summon(card: "knight")),
+        Do(Spell(card: "tc_draw")),
+        Expect((player: (hand: ["rotting_burden"]))),
+        Can(EndTurn),
+        Do(EndTurn),
+        Expect((turn: 2, player: (hand: ["rotting_burden", "sexton"]))),
+        Cannot(EndTurn),
+        Do(Summon(card: "rotting_burden")),
+        Expect((player: (graveyard: ["rotting_burden", "tc_draw"], hand: ["sexton"]))),
+    ],
+)

@@ -1,0 +1,17 @@
+// Watch Vesper (1000 ATK, a Wall) has "when this monster is attacked, once while face-up: destroy the attacker".
+// Two Reed Lurkers (1400 ATK each) face it in the enemy's turn: the first attacks it and is destroyed at the
+// declaration (no damage), the second finds the wall spent, destroys it and deals 400 (8000 -> 7600).
+#![enable(implicit_some)]
+(
+    rule: "A wall destroys the first monster that attacks it, once while face-up",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "mire",
+    board: (
+        player: (monsters: ["watch_vesper"]),
+        enemy: (monsters: ["mi_reed_lurker", "mi_reed_lurker"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (graveyard: ["watch_vesper"], life: 7600), enemy: (monsters: ["mi_reed_lurker"], graveyard: ["mi_reed_lurker"]))),
+    ],
+)

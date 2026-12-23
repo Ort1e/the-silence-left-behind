@@ -1,0 +1,63 @@
+// French words of data/events.ron, by id; the choices' labels in their order.
+{
+    "forgotten_offering": (
+        name: "L'Offrande oubliée",
+        text: "Un vieil autel de pierre se dresse sous les racines d'un arbre immense. Ses offrandes ont pourri depuis longtemps, mais quelque chose demeure.",
+        choices: ["Laisser quelque chose", "Prendre ce qui reste"],
+    ),
+    "last_campsite": (
+        name: "Le Dernier Campement",
+        text: "Un foyer froid, quelques affaires éparses, et les traces d'un départ précipité.",
+        choices: ["Fouiller les affaires", "Se reposer un instant"],
+    ),
+    "hollow_well": (
+        name: "Le Puits creux",
+        text: "Un puits se dresse dans une clairière. L'eau est noire, et quelque chose luit tout au fond.",
+        choices: ["Plonger la main dans le puits", "Ne pas y toucher"],
+    ),
+    "forgotten_blade": (
+        name: "Une lame oubliée",
+        text: "Une arme rouillée est plantée dans un tronc. Le bois a poussé autour d'elle.",
+        choices: ["Prendre la lame", "La laisser là"],
+    ),
+    "old_passage": (
+        name: "Le Vieux Passage",
+        text: "Un vieux passage s'ouvre là où il ne devrait pas y en avoir. Ses pierres portent des symboles étrangement familiers.",
+        choices: ["Suivre les marques", "Faire demi-tour"],
+    ),
+    "root_bargain": (
+        name: "Le Marché des racines",
+        text: "Un arbre fendu de l'intérieur, et dans la fente, quelque chose de brillant. Les racines tout autour sont tendues, comme si elles retenaient une dette.",
+        choices: ["Prendre ce qui brille", "Le laisser aux racines"],
+    ),
+    "verdant_spring": (
+        name: "La Source verdoyante",
+        text: "Une eau claire coule entre les racines. Un instant, la forêt semble presque accueillante.",
+        choices: ["Boire à la source", "Cueillir ce qui pousse autour"],
+    ),
+    "ghost_light": (
+        name: "La Servante",
+        text: "Une lampe brûle encore sur la scène vide. Rien d'autre ne bouge, et pourtant elle ne semble pas abandonnée.",
+        choices: ["Entrer dans la lumière", "S'asseoir à côté"],
+    ),
+    "dressing_room": (
+        name: "La Loge",
+        text: "Un miroir cerné d'ampoules mortes, une chaise encore tiède, et un costume préparé pour quelqu'un qui n'est pas venu.",
+        choices: ["Essayer le costume", "S'asseoir un moment"],
+    ),
+    "ticket_booth": (
+        name: "Le Guichet",
+        text: "Derrière la vitre, il reste un billet. Il porte un numéro de place, mais pas de date.",
+        choices: ["Payer le billet", "Laisser quelque chose au guichet"],
+    ),
+    "prompt_box": (
+        name: "Le Trou du souffleur",
+        text: "Sous la scène, un texte usé à force d'être manipulé. Chaque réplique est annotée d'une main qui semble familière.",
+        choices: ["Lire les marges", "Brûler le texte"],
+    ),
+    "orchestra_stand": (
+        name: "Le Pupitre de l'orchestre",
+        text: "Une partition reste ouverte sur sa dernière mesure écrite. Celui qui l'a écrite ne s'est pas arrêté exprès.",
+        choices: ["Jouer la dernière mesure", "Refermer la partition"],
+    ),
+}

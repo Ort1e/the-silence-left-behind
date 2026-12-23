@@ -1,0 +1,67 @@
+// English words of data/enemies/mire/cards.ron, by id.
+{
+    "mi_sink_leech": (
+        name: "Mire Sinkleech",
+        flavor: "It takes a little, and waits for you not to mind.",
+    ),
+    "mi_reed_lurker": (
+        name: "Mire Reed Lurker",
+        flavor: "The reeds lean one way. The wind blows the other.",
+    ),
+    "mi_peat_sleeper": (
+        name: "Mire Peat Sleeper",
+        flavor: "Whoever lay down here hasn't finished resting.",
+    ),
+    "mi_sunken_field": (
+        name: "Mire Sunken Field",
+        flavor: "There was a field here. The furrows still show, underneath.",
+    ),
+    "mi_silt_grip": (
+        name: "Mire Silt Grip",
+        flavor: "The more you pull, the more it has of you.",
+    ),
+    "mi_slow_sink": (
+        name: "Mire Slow Sink",
+        flavor: "No splash. You only notice the height of things has changed.",
+    ),
+    "mi_still_water": (
+        name: "Mire Still Water",
+        flavor: "The blow lands. The water doesn't move.",
+    ),
+    "mi_sucking_silt": (
+        name: "Mire Sucking Silt",
+        flavor: "It was firm when you looked.",
+    ),
+    "mi_leech_bloom": (
+        name: "Mire Leech Bloom",
+        flavor: "From the bank, they look like fallen leaves.",
+    ),
+    "mi_silt_strangler": (
+        name: "Mire Silt Strangler",
+        flavor: "It holds on long after there is nothing to hold.",
+    ),
+    "mi_reed_warden": (
+        name: "Mire Reed Warden",
+        flavor: "The first step is always the one it takes.",
+    ),
+    "mi_peat_maw": (
+        name: "Mire Peat Maw",
+        flavor: "It gives things back. It chooses where.",
+    ),
+    "mi_peat_swallow": (
+        name: "Mire Peat Swallow",
+        flavor: "Tools go first. Then the memory of having had them.",
+    ),
+    "mi_bog_undertow": (
+        name: "Mire Bog Undertow",
+        flavor: "Under the green, something is still moving.",
+    ),
+    "mi_drowned_host": (
+        name: "Mire Drowned Host",
+        flavor: "All of them stand up together, and none of them in a hurry.",
+    ),
+    "mi_quaking_bog": (
+        name: "Mire Quaking Bog",
+        flavor: "The whole ground breathes in when something new arrives.",
+    ),
+}

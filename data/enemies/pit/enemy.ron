@@ -1,0 +1,28 @@
+// The Flooded Pit: drowned musicians and the fish that came after them. They banish themselves to dodge and wait in
+// the banished cards, their owner calling them back when it chooses. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    tag_out: false,
+    pools: (
+        (
+            // Shallow water.
+            monsters: ["pt_scale", "pt_fin", "pt_gill"],
+            spells: ["pt_rising_water", "pt_flood", "pt_backwash"],
+            traps: ["pt_ebb", "pt_whirl", "pt_current"],
+        ),
+        (
+            // The water deepens.
+            monsters: ["pt_fin", "pt_gill", "pt_brine", "pt_eddy"],
+            spells: ["pt_rising_water", "pt_flood", "pt_backwash"],
+            traps: ["pt_ebb", "pt_whirl", "pt_current"],
+        ),
+        (
+            // Over the head: the herald Gill comes back and the orchestra Accords.
+            monsters: ["pt_gill", "pt_fin", "pt_brine", "pt_undertow"],
+            vestiges: ["pt_maestro", "pt_drowned_chorus"],
+            spells: ["pt_rising_water", "pt_flood", "pt_backwash"],
+            traps: ["pt_ebb", "pt_riptide", "pt_current"],
+        ),
+    ),
+)

@@ -1,0 +1,14 @@
+// After each won fight, 5 cards of the class are offered, each slot rolling a rarity (`reward` in data/rules.ron).
+// One card at most twice; Unique cards never. Checked on 50 runs, on the reward of the first fight won.
+#![enable(implicit_some)]
+Run(
+    rule: "A won fight offers 5 cards of your class, one card at most twice, never a Unique card",
+    doc: "docs/design/game-design.md#rewards--powers",
+    seeds: 50,
+    steps: [
+        ClimbTo(Fight),
+        Go(Fight),
+        Win,
+        Expect((at: Reward, offer: (size: 5, at_most_copies: 2, no_rarity: [Unique], own_class: true))),
+    ],
+)

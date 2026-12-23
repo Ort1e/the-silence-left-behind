@@ -1,0 +1,18 @@
+// The Laments' Bell mills 1 monster of its pool at the start of the Laments' turn: the pool is Lament Willow alone, which goes
+// to the graveyard (your deck, hinge and wick, only gives you cards to draw) before the enemy can summon it (the Bell, tagged out, joins it).
+#![enable(implicit_some)]
+(
+    rule: "AtTurnStart works with a Lament word too: a Bell mills its own pool",
+    doc: "docs/design/enemies.md#laments",
+    against: "laments",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick"], life: 8000),
+        enemy: (monsters: ["la_bell"]),
+    ),
+    enemy_turn: (monsters: ["la_willow"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: ["la_bell", "la_willow"]))),
+    ],
+)

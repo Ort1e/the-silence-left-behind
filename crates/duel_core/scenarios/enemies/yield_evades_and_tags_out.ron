@@ -1,0 +1,22 @@
+// Ringborn Yield, the enemy's set trap, answers your attack: Reliquary - Hollow Plate (2100) attacks Ringborn
+// Toothbearer (1100); the Ringborn take no battle damage (their 6000 stay, instead of 5000) and Toothbearer isn't
+// destroyed, then it tags out for Ringborn Sandwarden, from its pool. Yield goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "An enemy trap can make its attacked monster evade the battle and tag out",
+    doc: "docs/design/enemies.md#ringborn",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["rb_toothbearer"], set: ["rb_yield"]),
+    ),
+    enemy_turn: (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (life: 6000, monsters: ["rb_toothbearer"], spell_traps: ["rb_yield"]))),
+        Do(Attack(attacker: "hollow_plate", target: "rb_toothbearer")),
+        Expect((
+            player: (monsters: ["hollow_plate"]),
+            enemy: (life: 6000, monsters: ["rb_sandwarden"], spell_traps: [], graveyard: ["rb_yield"]),
+        )),
+    ],
+)

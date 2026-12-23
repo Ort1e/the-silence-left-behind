@@ -1,0 +1,21 @@
+// Lyre Wraith, banished from the graveyard, special summons a Dirgewrought monster from the deck (Sexton or
+// Clangbone): you pick Sexton. Sexton's own summon effect is asked once Lyre Wraith's effect has ended, and sends
+// Clangbone, the last card of the deck, to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A monster summoned by an effect has its trigger asked after that effect ends",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (graveyard: ["lyre_wraith"], deck: ["sexton", "clangbone"]),
+    ),
+    steps: [
+        Do(Graveyard(card: "lyre_wraith")),
+        // Lyre Wraith asks which monster it summons.
+        Legal([Pick("sexton"), Pick("clangbone")]),
+        Do(Pick("sexton")),
+        // Lyre Wraith's effect is over: now Sexton's asks.
+        Expect((prompt: true, player: (monsters: ["sexton"], banished: ["lyre_wraith"]))),
+        Do(Use()),
+        Expect((prompt: false, player: (graveyard: ["clangbone"], deck_size: 0))),
+    ],
+)

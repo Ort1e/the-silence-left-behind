@@ -1,0 +1,176 @@
+// The Tragedy (boss) cards. Card text is generated from `effects`. Design: docs/design/enemies.md
+[
+    // ---------- Act 1: walls ----------
+    (
+        id: "tr_prologue",
+        kind: FieldSpell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: Continuous, action: BoostDef(filter: (archetype: Some("tragedy"), monster: true), amount: 500))],
+    ),
+    (
+        id: "tr_chorus",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("warrior"),
+        level: 4,
+        atk: 1400,
+        def: 1900,
+        defense_position: true,
+        effects: [(trigger: OnSummon, action: SummonFromPool((archetype: Some("tragedy"), monster: true)), once_per_turn: true)],
+    ),
+    (
+        id: "tr_mourner",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("warrior"),
+        level: 4,
+        atk: 1800,
+        def: 1900,
+        defense_position: true,
+        // A wall: it destroys the first monster that attacks it.
+        effects: [(trigger: WhenAttacked, action: DestroyAttacker)],
+    ),
+    (
+        id: "tr_colossus",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("warrior"),
+        level: 6,
+        atk: 2600,
+        def: 2800,
+        // The great wall: it holds an attack a turn, destroys the first monster that attacks it and guards the others.
+        effects: [
+            (trigger: Continuous, action: BlockAttack, once_per_turn: true),
+            (trigger: WhenAttacked, action: DestroyAttacker),
+            (trigger: Continuous, action: ProtectAllies((archetype: Some("tragedy"), monster: true)), once_per_turn: true),
+        ],
+    ),
+    (
+        id: "tr_omen",
+        kind: Spell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: OnActivate, action: DestroyCards(zones: SpellTrap))],
+    ),
+    (
+        id: "tr_interval",
+        kind: Spell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: OnActivate, action: GainLife(800))],
+    ),
+    (
+        id: "tr_soliloquy",
+        kind: Spell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: OnActivate, action: Burn(500))],
+    ),
+    (
+        id: "tr_hesitation",
+        kind: Trap,
+        archetypes: ["tragedy"],
+        effects: [(trigger: WhenEnemyAttacks, action: NegateAttack, once_per_fight: true)],
+    ),
+    (
+        id: "tr_aside",
+        kind: Trap,
+        archetypes: ["tragedy"],
+        effects: [(trigger: WhenEnemyMonsterEffect, action: NegateEffect)],
+    ),
+    (
+        id: "tr_trapdoor",
+        kind: Trap,
+        archetypes: ["tragedy"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: HoldSummoned)],
+    ),
+    // ---------- Act 2: duels ----------
+    (
+        id: "tr_dagger",
+        kind: FieldSpell,
+        archetypes: ["tragedy"],
+        // One attacker a side, and its champions armed: +300 ATK while the act lasts.
+        effects: [
+            (trigger: Continuous, action: OneAttacker),
+            (trigger: Continuous, action: BoostAtk(filter: (archetype: Some("tragedy"), monster: true), amount: 300)),
+        ],
+    ),
+    (
+        id: "tr_champion",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("warrior"),
+        level: 4,
+        atk: 1900,
+        def: 1400,
+        effects: [(trigger: Continuous, action: ExtraAttack)],
+    ),
+    (
+        id: "tr_avenger",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("warrior"),
+        level: 4,
+        atk: 1900,
+        def: 1000,
+        effects: [(trigger: Continuous, action: BurnOnBattleDestroy(500))],
+    ),
+    (
+        id: "tr_kinslayer",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("warrior"),
+        level: 6,
+        atk: 2900,
+        def: 1800,
+        effects: [(trigger: OnSummon, action: DestroyCards(zones: Monster)), (trigger: Continuous, action: Piercing)],
+    ),
+    (
+        id: "tr_challenge",
+        kind: Spell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: OnActivate, action: TurnBoostAtk(filter: (archetype: Some("tragedy"), monster: true), amount: 500))],
+    ),
+    (
+        id: "tr_riposte",
+        kind: Trap,
+        archetypes: ["tragedy"],
+        effects: [(trigger: WhenEnemyAttacks, action: HalveAttackerAtk)],
+    ),
+    // ---------- Act 3: the finale ----------
+    (
+        id: "tr_catharsis",
+        kind: FieldSpell,
+        archetypes: ["tragedy"],
+        // The finale brings its hero on stage, whatever the tributes.
+        effects: [
+            (trigger: Continuous, action: BoostAllAtk(filter: (monster: true), amount: 500)),
+            (trigger: OnActivate, action: SpecialSummonFromDeck((archetype: Some("tragedy"), race: Some("hero"), monster: true))),
+        ],
+    ),
+    (
+        id: "tr_protagonist",
+        kind: Monster,
+        archetypes: ["tragedy"],
+        race: Some("hero"),
+        level: 8,
+        atk: 3200,
+        def: 2500,
+        effects: [(trigger: OnSummon, action: DestroyCards(zones: Monster)), (trigger: Continuous, action: Piercing)],
+    ),
+    (
+        id: "tr_fate",
+        kind: Spell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: OnActivate, action: Burn(900))],
+    ),
+    (
+        id: "tr_exodus",
+        kind: Spell,
+        archetypes: ["tragedy"],
+        effects: [(trigger: OnActivate, action: DestroyCards(zones: Monster))],
+    ),
+    (
+        id: "tr_denial",
+        kind: Trap,
+        archetypes: ["tragedy"],
+        effects: [(trigger: WhenOwnMonsterDestroyed, action: Burn(600))],
+    ),
+]

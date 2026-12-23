@@ -1,0 +1,25 @@
+// An Old Theater enemy (The Veiled) changes pool every 2 of its turns (`pool_turns: 2` in biomes.ron), not 3:
+// pool 2, which holds only a Ringborn Toothbearer (pool 1 is empty), plays from the enemy's 3rd turn.
+// (Empty deck and a lot of life: three turns of fatigue and no hand to discard.)
+#![enable(implicit_some)]
+(
+    rule: "In the Old Theater, the enemy plays its pool 2 from its 3rd turn and its pool 3 from its 5th",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "veiled",
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        // Two enemy turns, from the empty pool 1.
+        Do(EndTurn), Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: []))),
+        // The enemy's 3rd turn: pool 2.
+        Do(EndTurn),
+        Expect((turn: 4, enemy: (monsters: ["rb_toothbearer"]))),
+    ],
+)

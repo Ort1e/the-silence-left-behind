@@ -1,0 +1,18 @@
+(
+    name: "My Archetype",
+    // A short thought or memory, shown on the map when a run starts (tone: docs/lore/narrative.md).
+    intro: "One sentence, two at most.",
+    powers: {
+        "my_basic_power": "My Basic Power",
+        "my_power_2": "Second",
+        "my_power_3": "Third",
+    },
+    relics: {
+        "my_relic": "My Relic",
+        "my_draft_relic": "Idea",
+    },
+    // The text of the draft relics.
+    drafts: {
+        "my_draft_relic": "What it would do.",
+    },
+)

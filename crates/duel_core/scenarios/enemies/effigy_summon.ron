@@ -1,0 +1,34 @@
+// After its Cortege summon, the enemy Dirgewrought summons its Effigy from its vestiges: two Machines of the same
+// level with the lowest total ATK, which stay attached to it (not in the graveyard). Sexton and Clangbone (600 ATK
+// each) become the test Effigy (2600 ATK); Knight (1000 ATK) stays. Knight and the Effigy attack you directly
+// (8000 -> 4400).
+#![enable(implicit_some)]
+(
+    rule: "An enemy Effigy summons from its vestiges with its weakest materials attached",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "dirgewrought",
+    test_cards: [
+        (
+            id: "test_effigy",
+            kind: Effigy,
+            archetypes: ["dirgewrought"],
+            race: Some("machine"),
+            atk: 2600,
+            def: 2100,
+            materials: Some((count: 2, filter: (race: Some("machine"), monster: true), same_level: true)),
+            role: Some(Boss),
+        ),
+    ],
+    board: (
+        enemy: (monsters: ["knight", "sexton", "clangbone"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: [], vestiges: ["test_effigy"]),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (life: 4400),
+            enemy: (monsters: ["knight", "test_effigy"], graveyard: []),
+        )),
+    ],
+)

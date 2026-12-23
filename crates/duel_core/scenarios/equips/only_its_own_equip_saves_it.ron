@@ -1,0 +1,21 @@
+// Only an equip the monster wears saves it: Regalia Clash (cost: the Knight of your deck to the graveyard) destroys
+// Yearling, which wears nothing. Velvet, on the other stag (Browser), and Startle, a set trap, don't save it:
+// Yearling goes to the graveyard, Velvet and Startle stay where they were.
+#![enable(implicit_some)]
+(
+    rule: "An equip of another monster, or a set card, doesn't save a monster from destruction",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["knight"]),
+        enemy: (monsters: ["os_yearling", "os_browser"], set: ["os_startle"], equips: [("os_velvet", "os_browser")]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["os_startle", "os_velvet"], atk: [("os_yearling", 1400), ("os_browser", 1600)]))),
+        Do(Spell(card: "regalia_clash", target: Enemy("os_yearling"))),
+        Expect((
+            player: (graveyard: ["knight", "regalia_clash"]),
+            enemy: (monsters: ["os_browser"], graveyard: ["os_yearling"], spell_traps: ["os_startle", "os_velvet"]),
+        )),
+    ],
+)

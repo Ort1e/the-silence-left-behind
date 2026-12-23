@@ -1,0 +1,14 @@
+// Brass Lament mills 2 (the pool's Downbeat, twice) and searches Downbeat, which its spell or trap then sets; the
+// enemy banishes one milled Downbeat for its draw.
+#![enable(implicit_some)]
+(
+    rule: "An enemy pays a mill from its pool and plays the card it searched",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    enemy_turn: (monsters: ["brass_lament"], traps: ["downbeat"], spells: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: ["downbeat"], spell_traps: ["downbeat"]))),
+    ],
+)

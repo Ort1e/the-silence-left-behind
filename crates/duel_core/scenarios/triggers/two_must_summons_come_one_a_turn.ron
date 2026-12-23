@@ -1,0 +1,28 @@
+// A test spell draws 2: both Rotting Burdens. One normal summon a turn: the first is summoned now, the second the
+// turn after, each time with nothing else offered.
+#![enable(implicit_some)]
+(
+    rule: "Two drawn cards that must be summoned are summoned one after the other, one normal summon a turn",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(2))]),
+    ],
+    board: (
+        player: (hand: ["tc_draw"], deck: ["knight", "rotting_burden", "rotting_burden"]),
+    ),
+    steps: [
+        Do(Spell(card: "tc_draw")),
+        Expect((player: (hand: ["rotting_burden", "rotting_burden"]))),
+        Cannot(EndTurn),
+        Do(Summon(card: "rotting_burden")),
+        Expect((player: (hand: ["rotting_burden"], graveyard: ["tc_draw", "rotting_burden"]))),
+        Can(EndTurn),
+        Cannot(Summon(card: "rotting_burden")),
+        Do(EndTurn),
+        Expect((turn: 2, player: (hand: ["rotting_burden", "knight"]))),
+        Cannot(EndTurn),
+        Do(Summon(card: "rotting_burden")),
+        Can(EndTurn),
+    ],
+)

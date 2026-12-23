@@ -1,0 +1,23 @@
+// The window after a destruction opens only for a trap that answers it. Masque - Missed Cue answers attacks, not
+// destructions: Ringborn Tollhound (1400 ATK) attacks Masque - Hollow Lead (1000 ATK), you pass the attack window,
+// Hollow Lead is destroyed (8000 -> 7600) and the turn goes on with no second window; Missed Cue stays set.
+#![enable(implicit_some)]
+(
+    rule: "Without a trap that answers a destruction, no window opens after it",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["masque_hollow_lead"], set: ["masque_missed_cue"]),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        // The attack window, opened by Missed Cue.
+        Expect((window: true, player: (monsters: ["masque_hollow_lead"], spell_traps: ["masque_missed_cue"]))),
+        Do(Pass),
+        Expect((
+            window: false,
+            turn: 2,
+            player: (graveyard: ["masque_hollow_lead"], spell_traps: ["masque_missed_cue"], life: 7600),
+        )),
+    ],
+)

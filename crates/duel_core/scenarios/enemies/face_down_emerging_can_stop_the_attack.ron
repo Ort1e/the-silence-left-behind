@@ -1,0 +1,22 @@
+// Burrower Gulletworm, set face-down, emerges when attacked, and its effect destroys a monster: Reliquary - Hollow
+// Plate attacks it, Gulletworm emerges face-up in attack position and destroys Hollow Plate, so the attack never
+// happens: no battle, no damage, the enemy keeps its 8000.
+#![enable(implicit_some)]
+(
+    rule: "An emerging monster whose effect removes the attacker stops the attack",
+    doc: "docs/design/enemies.md#the-burrowers",
+    against: "burrowers",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (face_down: ["bu_gulletworm"]),
+    ),
+    steps: [
+        Expect((player: (monsters: ["hollow_plate"]), enemy: (defense: ["bu_gulletworm"]))),
+        Do(Attack(attacker: "hollow_plate", target: "bu_gulletworm")),
+        Expect((
+            player: (monsters: [], graveyard: ["hollow_plate"]),
+            enemy: (monsters: ["bu_gulletworm"], defense: [], life: 8000),
+        )),
+    ],
+)

@@ -1,0 +1,22 @@
+// English words of data/archetypes/lychgate/archetype.ron, by id.
+(
+    name: "Lychgate",
+    intro: "You left a door open once. You don't remember which side you were on.",
+    powers: {
+        "knock": "Knock",
+        "lantern": "Lantern",
+        "ferry": "Ferry",
+        "unbar": "Unbar",
+        "dusk": "Dusk",
+    },
+    relics: {
+        "coffin_nail": "Coffin Nail",
+        "lych_lantern": "Lych Lantern",
+        "gate_moss": "Gate Moss",
+        "ferryman_obol": "Ferryman's Obol",
+    },
+    // The text of the draft relics.
+    drafts: {
+        "gate_moss": "A third relic, written later.",
+    },
+)

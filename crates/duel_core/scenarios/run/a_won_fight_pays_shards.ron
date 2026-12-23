@@ -1,0 +1,14 @@
+// Memory shards are the run's one currency: a won fight pays some (the amount drawn from the run's seed,
+// `rules.shards`), a boss more. A run starts with none.
+#![enable(implicit_some)]
+Run(
+    rule: "A won fight pays memory shards",
+    seed: 2,
+    doc: "docs/design/game-design.md#memory-shards--the-reminder",
+    steps: [
+        Expect((shards: 0)),
+        Go(Fight),
+        Win,
+        Expect((shards: 13)),
+    ],
+)

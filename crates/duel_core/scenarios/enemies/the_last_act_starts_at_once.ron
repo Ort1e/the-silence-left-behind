@@ -1,0 +1,26 @@
+// A boss with `last_act_at_once` (The Tragedy, set on here, 12000 life points): its turn 1 passes act 2 (4500 is 37%), then
+// the player's Knight (1000 ATK) takes it to 3500 (29%, past the last act's 33%): act 3 starts at once, in the
+// player's turn, and its first card (a Ringborn Sandwarden) is summoned before the player acts again.
+#![enable(implicit_some)]
+(
+    rule: "A boss whose life falls to its last act's percent plays that act at once, in the player's turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "tragedy",
+    enemy_last_act_at_once: true,
+    board: (
+        player: (hand: ["knight"], deck: [], life: 100000),
+        enemy: (life: 4500),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: []))),
+        Do(Summon(card: "knight")),
+        Do(Attack(attacker: "knight")),
+        Expect((enemy: (life: 3500, monsters: ["rb_sandwarden"]))),
+    ],
+)

@@ -1,0 +1,14 @@
+// Losing a fight ends the run: the first fight lost, the run is over, with no node left to choose and no card
+// reward to take.
+#![enable(implicit_some)]
+Run(
+    rule: "Losing a fight ends the run",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        Go(Fight),
+        Lose,
+        Expect((at: Lost, choices: 0)),
+        // No reward after a loss, not even taking none.
+        Cannot(Take([])),
+    ],
+)

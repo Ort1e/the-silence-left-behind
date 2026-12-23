@@ -1,0 +1,16 @@
+// Aegis of Hush (level 5, 800 ATK / 2600 DEF) is "summoned in defense": tributing Knight, only the defense summon is
+// offered, and it lands in defense position.
+#![enable(implicit_some)]
+(
+    rule: "A monster summoned in defense by its own text is never summoned in attack position",
+    doc: "docs/generated/en/archetypes/dirgewrought.md#aegis_of_hush",
+    board: (
+        player: (hand: ["aegis_of_hush"], monsters: ["knight"]),
+    ),
+    steps: [
+        // In attack position: not offered.
+        Legal([Summon(card: "aegis_of_hush", tributes: ["knight"], defense: true), Cortege(card: "lullaby_engine", materials: ["knight"]), EndTurn, Position("knight")]),
+        Do(Summon(card: "aegis_of_hush", tributes: ["knight"], defense: true)),
+        Expect((player: (defense: ["aegis_of_hush"], graveyard: ["knight"]))),
+    ],
+)

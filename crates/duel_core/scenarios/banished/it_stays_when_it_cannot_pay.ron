@@ -1,0 +1,18 @@
+// Paying never ends a fight: your Evening Verse, summoned from Knight and Sexton, banishes Wick; with 600 life
+// points the enemy can't pay Wick's 600, so Wick stays banished and life stays at 600.
+#![enable(implicit_some)]
+(
+    rule: "An enemy monster that can't pay to return stays banished",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+        enemy: (monsters: ["wick"], life: 600),
+    ),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Evening Verse's on-summon effect: banish 1 card the opponent controls, Wick.
+        Do(Use(target: Enemy("wick"))),
+        Expect((enemy: (monsters: [], banished: ["wick"], life: 600))),
+    ],
+)

@@ -1,0 +1,14 @@
+// Lychgate Tithe: pay 500 life points; destroy 1 spell or trap the opponent controls. With exactly its cost, 500 life
+// points, the enemy can't pay (paying never ends a fight): nothing happens, it keeps 500 and your Swell stays set.
+#![enable(implicit_some)]
+(
+    rule: "An enemy that can't pay a spell's life cost doesn't play it",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (player: (set: ["swell"]), enemy: (life: 500)),
+    enemy_turn: (monsters: [], spells: ["tithe"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 500, graveyard: []), player: (spell_traps: ["swell"]))),
+    ],
+)

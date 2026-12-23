@@ -1,0 +1,20 @@
+// A boost to your monsters "until the end of this turn" given in your turn is gone in the enemy's turn: Gilded Visor,
+// banished from your graveyard in your main phase, gives Understudy (1000 -> 1500) 500 ATK; in the enemy's turn,
+// Understudy is back to 1000 and Tollhound (1400) beats it.
+#![enable(implicit_some)]
+(
+    rule: "A boost until the end of the turn, given in your turn, is gone by the enemy's",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["masque_understudy"], graveyard: ["masque_gilded_visor"]),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        // Gilded Visor's graveyard effect: banish it, Masque monsters gain 500 ATK this turn.
+        Do(Graveyard(card: "masque_gilded_visor")),
+        Expect((player: (atk: [("masque_understudy", 1500)], banished: ["masque_gilded_visor"]))),
+        // The enemy summons Tollhound and attacks.
+        Do(EndTurn),
+        Expect((turn: 2, player: (monsters: [], graveyard: ["masque_understudy"]))),
+    ],
+)

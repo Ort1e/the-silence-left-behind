@@ -1,0 +1,177 @@
+// The Flooded Pit cards: fish that wait in the banished cards and come back when their owner chooses (BanishedIgnition:
+// an activated effect of its main phase; the herald Gill's BanishedQuick: a quick effect, in answer or in its main
+// phase). Neither can be used on the turn the card was banished. Card text is generated from `effects`.
+[
+    (
+        id: "pt_scale",
+        kind: Monster,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 3,
+        atk: 1500,
+        def: 1000,
+        effects: [(trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true)],
+    ),
+    (
+        id: "pt_fin",
+        kind: Monster,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 4,
+        atk: 1900,
+        def: 1200,
+        effects: [(trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true)],
+    ),
+    (
+        // The herald: its quick effect brings it back, and whenever it is summoned the Pit may Accord (pool 3).
+        id: "pt_gill",
+        kind: Monster,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 4,
+        atk: 1400,
+        def: 1800,
+        herald: true,
+        effects: [
+            (trigger: BanishedQuick, action: ReturnBanished, once_per_turn: true),
+            (trigger: OnSummon, action: Accord),
+        ],
+    ),
+    (
+        id: "pt_brine",
+        kind: Monster,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 5,
+        atk: 2300,
+        def: 1500,
+        effects: [(trigger: OnSummon, action: Burn(500)), (trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true)],
+    ),
+    (
+        id: "pt_eddy",
+        kind: Monster,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 6,
+        atk: 2500,
+        def: 1800,
+        effects: [(trigger: OnSummon, action: DestroyCards(zones: SpellTrap)), (trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true)],
+    ),
+    (
+        id: "pt_undertow",
+        kind: Monster,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 7,
+        atk: 2600,
+        def: 2000,
+        effects: [(trigger: OnSummon, action: HalveOpponentAtk), (trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true)],
+    ),
+    (
+        // Accord: the herald Gill and Fin, level 4 + 4.
+        id: "pt_maestro",
+        kind: Accord,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 8,
+        atk: 2800,
+        def: 2000,
+        materials: Some((count: 2, filter: (archetype: Some("pit"), monster: true))),
+        effects: [
+            (trigger: OnSummon, action: DestroyCards(zones: Monster)),
+            (trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true),
+        ],
+    ),
+    (
+        // Accord: the herald Gill and Brine, level 4 + 5.
+        id: "pt_drowned_chorus",
+        kind: Accord,
+        archetypes: ["pit"],
+        race: Some("fish"),
+        level: 9,
+        atk: 3100,
+        def: 2200,
+        materials: Some((count: 2, filter: (archetype: Some("pit"), monster: true))),
+        effects: [
+            (trigger: OnSummon, action: HalveOpponentAtk),
+            (trigger: Continuous, action: Piercing),
+        ],
+    ),
+    // Each spell banishes one of the Pit's own fish from its graveyard as its cost: the fish pays, then waits in
+    // the banished cards to be called back.
+    (
+        id: "pt_rising_water",
+        kind: Spell,
+        archetypes: ["pit"],
+        effects: [(
+            trigger: OnActivate,
+            action: TurnBoostAtk(filter: (archetype: Some("pit"), monster: true), amount: 200),
+            cost: Some(Banish(count: 1, filter: (archetype: Some("pit"), monster: true))),
+        )],
+    ),
+    (
+        id: "pt_flood",
+        kind: Spell,
+        archetypes: ["pit"],
+        effects: [(
+            trigger: OnActivate,
+            action: Burn(500),
+            cost: Some(Banish(count: 1, filter: (archetype: Some("pit"), monster: true))),
+        )],
+    ),
+    (
+        id: "pt_backwash",
+        kind: Spell,
+        archetypes: ["pit"],
+        effects: [(
+            trigger: OnActivate,
+            action: GainLife(700),
+            cost: Some(Banish(count: 1, filter: (archetype: Some("pit"), monster: true))),
+        )],
+    ),
+    (
+        // Banishes a fish to dodge: it waits in the banished cards until its owner calls it back.
+        id: "pt_ebb",
+        kind: Trap,
+        archetypes: ["pit"],
+        effects: [
+            (
+                trigger: WhenEnemyAttacks,
+                cost: Some(BanishField(count: 1, filter: (archetype: Some("pit"), monster: true))),
+                action: NegateAttack,
+            ),
+        ],
+    ),
+    (
+        id: "pt_whirl",
+        kind: Trap,
+        archetypes: ["pit"],
+        effects: [
+            (
+                trigger: WhenEnemyAttacks,
+                cost: Some(BanishField(count: 1, filter: (archetype: Some("pit"), monster: true))),
+                action: HalveAttackerAtk,
+            ),
+        ],
+    ),
+    // When you attack, the Pit Accords if its materials are on the field (the herald among them).
+    (
+        id: "pt_current",
+        kind: Trap,
+        archetypes: ["pit"],
+        effects: [(trigger: WhenEnemyAttacks, action: Accord)],
+    ),
+    (
+        id: "pt_riptide",
+        kind: Trap,
+        archetypes: ["pit"],
+        effects: [
+            (
+                trigger: WhenEnemyAttacks,
+                cost: Some(BanishField(count: 1, filter: (archetype: Some("pit"), monster: true))),
+                action: DestroyCards(zones: Monster),
+                once_per_fight: true,
+            ),
+        ],
+    ),
+]

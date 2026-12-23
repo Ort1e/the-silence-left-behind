@@ -1,0 +1,32 @@
+// Verdant Verdict, the boss of the Deep Forest: The Verdict is in play from the start and every attack against it costs life.
+// Roots hold the first turns, ravens chip, the Guardian comes from turn 7. Design: docs/design/enemies.md
+(
+    life_points: 12000,
+    design_doc: Some("docs/design/enemies.md"),
+    boss: true,
+    start_field: Some("vv_the_verdict"),
+    // They stay on the field after battling.
+    tag_out: false,
+    // Its life calls the next phase too: at 66% and 33% of it, its next turn plays one pool ahead.
+    acts_at_life: [66, 33],
+    pools: (
+        (
+            // Roots: walls, and traps that cost you time.
+            monsters: ["vv_rootwall", "vv_buttress", "vv_rootling"],
+            spells: ["vv_subpoena", "vv_decree", "vv_session"],
+            traps: ["vv_stay_of_roots", "vv_contempt", "vv_entangling_writ"],
+        ),
+        (
+            // Ravens: small damage every turn, a sentence that grows. The Verdict comes back if it was destroyed.
+            monsters: ["vv_raven_witness", "vv_raven_crier", "vv_rootwall", "vv_rootling"],
+            spells: ["vv_the_verdict", "vv_mounting_sentence", "vv_decree", "vv_subpoena"],
+            traps: ["vv_gavel", "vv_contempt", "vv_entangling_writ"],
+        ),
+        (
+            // The Guardian and the finisher.
+            monsters: ["vv_guardian", "vv_raven_witness", "vv_raven_crier", "vv_buttress"],
+            spells: ["vv_the_verdict", "vv_final_sentence", "vv_mounting_sentence", "vv_decree"],
+            traps: ["vv_gavel", "vv_contempt", "vv_stay_of_roots"],
+        ),
+    ),
+)

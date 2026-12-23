@@ -1,0 +1,29 @@
+// Your test field spell has OneAttacker. The enemy's weak monster (500 ATK) comes first on its field, its strong one
+// (2000) second: only the strong one attacks you (8000 -> 6000).
+#![enable(implicit_some)]
+(
+    rule: "Under a one-attacker rule, the enemy attacks with its strongest monster that has something to beat",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "burrowers",
+    first: Player,
+    test_cards: [
+        (
+            id: "test_duel_ground",
+            kind: FieldSpell,
+            archetypes: ["dirgewrought"],
+            role: Some(Enabler),
+            effects: [(trigger: Continuous, action: OneAttacker)],
+        ),
+        (id: "test_page", kind: Monster, archetypes: ["dirgewrought"], role: Some(Beater), level: 4, atk: 500, def: 0),
+        (id: "test_champion", kind: Monster, archetypes: ["dirgewrought"], role: Some(Beater), level: 4, atk: 2000, def: 0),
+    ],
+    board: (
+        player: (field: "test_duel_ground"),
+        enemy: (monsters: ["test_page", "test_champion"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 6000))),
+    ],
+)

@@ -1,0 +1,25 @@
+// An effect that reads the ATK of the monster just destroyed reads it as it was on the field, bonuses included:
+// Knight (1000) wears Rust-Eaten Blade (+700 = 1700) and loses to Tollhammer (1800): 100 battle damage. Then the
+// enemy's set trap Spilled Oath burns half of 1700: 850 more (8000 -> 7050), and goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "The ATK of a destroyed monster is its last ATK on the field, bonuses included",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"], equips: [("rust_eaten_blade", "knight")]),
+        enemy: (monsters: ["rb_tollhammer"], set: ["rb_spilled_oath"]),
+    ),
+    steps: [
+        Expect((
+            player: (atk: [("knight", 1700)]),
+            enemy: (atk: [("rb_tollhammer", 1800)], spell_traps: ["rb_spilled_oath"]),
+        )),
+        Do(Attack(attacker: "knight", target: "rb_tollhammer")),
+        // 100 of battle damage, then 850.
+        Expect((
+            player: (monsters: [], life: 7050),
+            enemy: (monsters: ["rb_tollhammer"], spell_traps: [], graveyard: ["rb_spilled_oath"]),
+        )),
+    ],
+)

@@ -1,0 +1,20 @@
+// The enemy's set Fermata answers at once: your Latch (1600 ATK) is halved to 800 before the battle and loses to its
+// Hinge (1400): you take the 600 of difference.
+#![enable(implicit_some)]
+(
+    rule: "An enemy trap can halve the attacker's ATK before the battle",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (monsters: ["latch"]),
+        enemy: (monsters: ["hinge"], set: ["fermata"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "latch", target: "hinge")),
+        Expect((
+            window: false,
+            player: (monsters: [], graveyard: ["latch"], life: 7400),
+            enemy: (monsters: ["hinge"], spell_traps: [], graveyard: ["fermata"]),
+        )),
+    ],
+)

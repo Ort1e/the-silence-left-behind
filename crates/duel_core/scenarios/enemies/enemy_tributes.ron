@@ -1,0 +1,19 @@
+// Enemies tribute like the player (beta testers, 2026-11-28): a level 5–6 monster from its pool needs 1 of its
+// monsters, sent to the graveyard first (the one with the lowest ATK). Gleaner Chinook, a level 5 Gleaner, is summoned
+// by tributing Gleaner Foehn, the only monster on the enemy's field.
+#![enable(implicit_some)]
+(
+    rule: "An enemy's level 5 or higher monster tributes its monsters, as the player's does",
+    doc: "docs/design/game-design.md#vestiges--summoning",
+    against: "gleaners",
+    board: (
+        enemy: (monsters: ["gl_foehn"]),
+    ),
+    enemy_turn: (monsters: ["gl_chinook"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (monsters: ["gl_foehn"]))),
+        // The enemy's turn: it tributes Foehn for Chinook.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["gl_chinook"], graveyard: ["gl_foehn"]))),
+    ],
+)

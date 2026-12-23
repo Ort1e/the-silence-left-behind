@@ -1,0 +1,26 @@
+// Two equips that give the same ATK: the first one placed goes. Yearling (1400) wears Crown then Hoar Tines, both
+// +300 ATK (2000 in all); Regalia Clash (cost: the top Knight of your deck to the graveyard; the other Knight is
+// filler) destroys it: Crown goes instead, Hoar Tines stays (Yearling at 1700).
+#![enable(implicit_some)]
+(
+    rule: "Between equips of the same ATK, the first one goes instead of the monster",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["knight", "knight"]),
+        enemy: (monsters: ["os_yearling"], equips: [("os_crown", "os_yearling"), ("os_hoar_tines", "os_yearling")]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["os_crown", "os_hoar_tines"], atk: [("os_yearling", 2000)]))),
+        Do(Spell(card: "regalia_clash", target: Enemy("os_yearling"))),
+        Expect((
+            player: (graveyard: ["knight", "regalia_clash"], deck_size: 1),
+            enemy: (
+                monsters: ["os_yearling"],
+                graveyard: ["os_crown"],
+                spell_traps: ["os_hoar_tines"],
+                atk: [("os_yearling", 1700)],
+            ),
+        )),
+    ],
+)

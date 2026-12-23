@@ -1,0 +1,21 @@
+// A Ringborn monster that tags out brings another from the pool, whose tag-in effect is a monster effect: Swell
+// negates it. Ringborn Toothbearer tags out for Ringborn Sandwarden (tag-in: its DEF becomes 1400); the window
+// opens on that effect, and Swell goes to the graveyard. (The two Mire Peat Sleepers in defense only fill the
+// enemy's zones, so Sandwarden can only come by tagging in.)
+#![enable(implicit_some)]
+(
+    rule: "A tag-in effect is a monster effect your trap can negate",
+    doc: "docs/design/enemies.md#ringborn",
+    board: (
+        player: (set: ["swell"]),
+        enemy: (monsters: ["rb_toothbearer"], defense: ["mi_peat_sleeper", "mi_peat_sleeper"]),
+    ),
+    enemy_turn: (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    steps: [
+        Expect((player: (spell_traps: ["swell"]), enemy: (monsters: ["rb_toothbearer", "mi_peat_sleeper", "mi_peat_sleeper"]))),
+        Do(EndTurn),
+        Expect((window: true, enemy: (monsters: ["rb_sandwarden", "mi_peat_sleeper", "mi_peat_sleeper"]))),
+        Do(Trap("swell")),
+        Expect((player: (spell_traps: [], graveyard: ["swell"]))),
+    ],
+)

@@ -1,0 +1,17 @@
+// The Page (pr_page) and a deck of hinge, wick and knell_golem, as in at_turn_start_the_book_mills. The same Book, with no field spell: nothing mills at the start of the turn, the Page hits for 2100 only.
+#![enable(implicit_some)]
+(
+    rule: "AtTurnStart does nothing when its card is not on the field",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick", "knell_golem"]),
+        enemy: (monsters: ["pr_page"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (life: 5900))),
+    ],
+)

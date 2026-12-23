@@ -1,0 +1,32 @@
+[package]
+name = "presenter"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# No UI library here: the front end (client) depends on this, not the reverse.
+[features]
+# Lets other crates' tests set a session up.
+test-support = []
+
+[dependencies]
+duel_core = { version = "0.1.0", path = "../duel_core" }
+# `std::time` panics in a browser; natively this is `std::time`.
+web-time = "1.1"
+# The save file.
+ron = "0.12.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1"
+flate2 = "1.1"
+
+[dev-dependencies]
+duel_core = { version = "0.1.0", path = "../duel_core", features = ["test-support"] }
+
+# The save is in the browser's storage.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { version = "0.3", features = ["Storage", "Window"] }
+
+[lints]
+workspace = true

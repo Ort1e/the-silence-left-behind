@@ -1,0 +1,16 @@
+// A field spell works from its zone: the enemy's Scorched Ledger deals 400 damage at the start of each of its owner's
+// turns, so the enemy's first turn burns you (8000 -> 7600); the Ledger stays in its zone.
+#![enable(implicit_some)]
+(
+    rule: "A field spell's effect works from the field zone",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "thornledger",
+    board: (
+        enemy: (field: "tl_scorched_ledger"),
+    ),
+    steps: [
+        Expect((player: (life: 8000), enemy: (spell_traps: ["tl_scorched_ledger"]))),
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 7600), enemy: (spell_traps: ["tl_scorched_ledger"]))),
+    ],
+)

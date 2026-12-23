@@ -1,0 +1,18 @@
+// Ringborn Twinblade sits in defense position, and Sexton (600 ATK) is the only monster facing it: Twinblade
+// (1600 ATK) can beat it, so on its turn the enemy turns it to attack position and attacks: Sexton is destroyed
+// (1000 taken, 8000 -> 7000), then Twinblade attacks directly (1600, -> 5400) and tags out. A defender that
+// stayed in defense would not have attacked at all.
+#![enable(implicit_some)]
+(
+    rule: "The enemy turns a defending monster to attack position when it has a target it beats",
+    doc: "docs/design/game-design.md#life-points--fatigue",
+    first: Player,
+    board: (
+        player: (monsters: ["sexton"]),
+        enemy: (defense: ["rb_twinblade"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (monsters: [], life: 5400), enemy: (monsters: []))),
+    ],
+)

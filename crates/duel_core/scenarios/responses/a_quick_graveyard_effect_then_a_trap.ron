@@ -1,0 +1,20 @@
+// The short proof for the help's "Show me" of responses/a_quick_effect_then_a_trap: Ringborn Tollhound (1400 ATK)
+// attacks you directly. Your field spell, Dirgewrought Unfinished Spire, lets you use Lyre Wraith's graveyard effect during the enemy's turn: it is
+// banished to summon Knight, the deck's one Dirgewrought monster, with no question. The window stays open: Downbeat
+// negates the attack (you take only the fatigue of the empty deck on turn 2).
+#![enable(implicit_some)]
+(
+    rule: "A quick graveyard effect leaves the window open: a trap can still answer",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (field: "unfinished_spire", set: ["downbeat"], graveyard: ["lyre_wraith", "clangbone"], deck: ["knight"]),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Do(Graveyard(card: "lyre_wraith")),
+        Do(Trap("downbeat")),
+        // The attack was negated (the fatigue of the empty deck on turn 2 is the only damage).
+        Expect((window: false, turn: 2, player: (life: 7500, monsters: ["knight"], banished: ["lyre_wraith"], graveyard: ["clangbone", "downbeat"]))),
+    ],
+)

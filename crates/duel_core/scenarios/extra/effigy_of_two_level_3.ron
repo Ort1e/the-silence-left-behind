@@ -1,0 +1,23 @@
+// The Masque's Effigy, Last Bow, stands on two level 3 Machines (Hollow Lead and Understudy); summoned, it sets a
+// Masque trap from the deck: Missed Cue, while Knight, not a Masque trap, stays in the deck (1 card left). Evening
+// Verse takes the same pair (same-level Machines): the bridge between the two.
+#![enable(implicit_some)]
+(
+    rule: "An Effigy takes monsters of the same level as its materials",
+    doc: "docs/design/game-design.md#effigy",
+    board: (
+        player: (
+            monsters: ["masque_hollow_lead", "masque_understudy"],
+            extra: ["masque_last_bow", "evening_verse"],
+            deck: ["masque_missed_cue", "knight"],
+        ),
+    ),
+    steps: [
+        Can(Effigy(card: "evening_verse", materials: ["masque_hollow_lead", "masque_understudy"])),
+        Do(Effigy(card: "masque_last_bow", materials: ["masque_hollow_lead", "masque_understudy"])),
+        // Last Bow's optional on-summon effect asks; Use() takes it.
+        Expect((prompt: true)),
+        Do(Use()),
+        Expect((player: (monsters: ["masque_last_bow"], spell_traps: ["masque_missed_cue"], deck_size: 1))),
+    ],
+)

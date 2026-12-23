@@ -1,0 +1,25 @@
+// English words of data/archetypes/dirgewrought/archetype.ron, by id.
+(
+    name: "Dirgewrought",
+    intro: "Someone used to hum this. You remember the tune, and not the voice.",
+    powers: {
+        "overture": "Overture",
+        "requiem": "Requiem",
+        "cadenza": "Cadenza",
+        "interlude": "Interlude",
+        "finale": "Finale",
+    },
+    relics: {
+        "rusted_music_box": "Rusted Music Box",
+        "mourners_bell": "Mourner's Bell",
+        "broken_metronome": "Broken Metronome",
+        "silent_score": "Silent Score",
+        "tuning_fork": "Tuning Fork",
+        "spare_gears": "Spare Gears",
+    },
+    // The text of the draft relics.
+    drafts: {
+        "silent_score": "The first time each turn you banish a card from your graveyard, erode 1.",
+        "spare_gears": "Once per fight, when your fatigue counter would go up, shuffle 1 banished card into your deck instead.",
+    },
+)

@@ -1,0 +1,30 @@
+// Sucking Silt, the enemy's set trap, holds the monster you special summon: it can't attack this turn nor your next
+// one, then it can. Sexton becomes the material of Lullaby Engine (a Cortege, so a special summon); Sucking Silt
+// answers and goes to the graveyard. Your other monster, Knight, attacks as usual.
+#![enable(implicit_some)]
+(
+    rule: "A monster held on its summon can't attack that turn nor the next",
+    doc: "docs/design/enemies.md#the-mire",
+    against: "mire",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton", "knight"]),
+        enemy: (set: ["mi_sucking_silt"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["mi_sucking_silt"]))),
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Expect((
+            player: (monsters: ["lullaby_engine", "knight"], graveyard: ["sexton"]),
+            enemy: (spell_traps: [], graveyard: ["mi_sucking_silt"]),
+        )),
+        Cannot(Attack(attacker: "lullaby_engine")),
+        Can(Attack(attacker: "knight")),
+        // Your next turn: still held.
+        Do(EndTurn),
+        Cannot(Attack(attacker: "lullaby_engine")),
+        // The turn after: free.
+        Do(EndTurn),
+        Can(Attack(attacker: "lullaby_engine")),
+    ],
+)

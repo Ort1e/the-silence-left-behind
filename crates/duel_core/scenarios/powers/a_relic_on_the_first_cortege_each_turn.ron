@@ -1,0 +1,18 @@
+// "The first time each turn": the relic Broken Metronome gives 1 energy for the first Cortege summon of your turn, not
+// for the second. Two Lullaby Engines (Cortege-1: 1 Dirgewrought monster) are summoned in a row, one from Sexton, one
+// from Knight: energy goes 0 -> 1, then stays 1.
+#![enable(implicit_some)]
+(
+    rule: "A relic that acts on the first Cortege summon each turn acts once a turn",
+    doc: "docs/design/class-dirgewrought.md#relics",
+    relics: ["broken_metronome"],
+    board: (
+        player: (monsters: ["sexton", "knight"], extra: ["lullaby_engine", "lullaby_engine"], energy: 0),
+    ),
+    steps: [
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Expect((player: (energy: 1))),
+        Do(Cortege(card: "lullaby_engine", materials: ["knight"])),
+        Expect((player: (energy: 1, monsters: ["lullaby_engine", "lullaby_engine"]))),
+    ],
+)

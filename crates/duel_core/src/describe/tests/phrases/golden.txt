@@ -1,0 +1,2871 @@
+Filter.any.none
+  en: card | cards | monster | monsters
+  fr: carte | cartes | monstre | monstres
+Filter.tag.none
+  en: Dirgewrought card | Dirgewrought | Dirgewrought | Dirgewrought
+  fr: carte Forgeglas | cartes Forgeglas | monstre Forgeglas | monstres Forgeglas
+Filter.plural_tag.none
+  en: Gleaner card | Gleaners | Gleaner | Gleaners
+  fr: carte Glaneur | cartes Glaneurs | monstre Glaneur | monstres Glaneurs
+Filter.race.none
+  en: Machine | Machines | Machine | Machines
+  fr: monstre Machine | monstres Machine | monstre Machine | monstres Machine
+Filter.both.none
+  en: Dirgewrought Machine | Dirgewrought Machines | Dirgewrought Machine | Dirgewrought Machines
+  fr: monstre Machine Forgeglas | monstres Machine Forgeglas | monstre Machine Forgeglas | monstres Machine Forgeglas
+Filter.any.monster
+  en: monster | monsters | monster | monsters
+  fr: monstre | monstres | monstre | monstres
+Filter.tag.monster
+  en: Dirgewrought monster | Dirgewrought monsters | Dirgewrought monster | Dirgewrought monsters
+  fr: monstre Forgeglas | monstres Forgeglas | monstre Forgeglas | monstres Forgeglas
+Filter.plural_tag.monster
+  en: Gleaner monster | Gleaner monsters | Gleaner monster | Gleaner monsters
+  fr: monstre Glaneur | monstres Glaneurs | monstre Glaneur | monstres Glaneurs
+Filter.race.monster
+  en: Machine monster | Machine monsters | Machine monster | Machine monsters
+  fr: monstre Machine | monstres Machine | monstre Machine | monstres Machine
+Filter.both.monster
+  en: Dirgewrought Machine monster | Dirgewrought Machine monsters | Dirgewrought Machine monster | Dirgewrought Machine monsters
+  fr: monstre Machine Forgeglas | monstres Machine Forgeglas | monstre Machine Forgeglas | monstres Machine Forgeglas
+Filter.any.spell
+  en: spell | spells | spell | spells
+  fr: magie | magies | magie | magies
+Filter.tag.spell
+  en: Dirgewrought spell | Dirgewrought spells | Dirgewrought spell | Dirgewrought spells
+  fr: magie Forgeglas | magies Forgeglas | magie Forgeglas | magies Forgeglas
+Filter.plural_tag.spell
+  en: Gleaner spell | Gleaner spells | Gleaner spell | Gleaner spells
+  fr: magie Glaneur | magies Glaneurs | magie Glaneur | magies Glaneurs
+Filter.race.spell
+  en: Machine spell | Machine spells | Machine spell | Machine spells
+  fr: magie Machine | magies Machine | magie Machine | magies Machine
+Filter.both.spell
+  en: Dirgewrought Machine spell | Dirgewrought Machine spells | Dirgewrought Machine spell | Dirgewrought Machine spells
+  fr: magie Machine Forgeglas | magies Machine Forgeglas | magie Machine Forgeglas | magies Machine Forgeglas
+Filter.any.continuous
+  en: continuous spell | continuous spells | continuous spell | continuous spells
+  fr: magie continue | magies continues | magie continue | magies continues
+Filter.tag.continuous
+  en: Dirgewrought continuous spell | Dirgewrought continuous spells | Dirgewrought continuous spell | Dirgewrought continuous spells
+  fr: magie continue Forgeglas | magies continues Forgeglas | magie continue Forgeglas | magies continues Forgeglas
+Filter.plural_tag.continuous
+  en: Gleaner continuous spell | Gleaner continuous spells | Gleaner continuous spell | Gleaner continuous spells
+  fr: magie continue Glaneur | magies continues Glaneurs | magie continue Glaneur | magies continues Glaneurs
+Filter.race.continuous
+  en: Machine continuous spell | Machine continuous spells | Machine continuous spell | Machine continuous spells
+  fr: magie continue Machine | magies continues Machine | magie continue Machine | magies continues Machine
+Filter.both.continuous
+  en: Dirgewrought Machine continuous spell | Dirgewrought Machine continuous spells | Dirgewrought Machine continuous spell | Dirgewrought Machine continuous spells
+  fr: magie continue Machine Forgeglas | magies continues Machine Forgeglas | magie continue Machine Forgeglas | magies continues Machine Forgeglas
+Filter.any.field_spell
+  en: field spell | field spells | field spell | field spells
+  fr: magie de terrain | magies de terrain | magie de terrain | magies de terrain
+Filter.tag.field_spell
+  en: Dirgewrought field spell | Dirgewrought field spells | Dirgewrought field spell | Dirgewrought field spells
+  fr: magie de terrain Forgeglas | magies de terrain Forgeglas | magie de terrain Forgeglas | magies de terrain Forgeglas
+Filter.plural_tag.field_spell
+  en: Gleaner field spell | Gleaner field spells | Gleaner field spell | Gleaner field spells
+  fr: magie de terrain Glaneur | magies de terrain Glaneurs | magie de terrain Glaneur | magies de terrain Glaneurs
+Filter.race.field_spell
+  en: Machine field spell | Machine field spells | Machine field spell | Machine field spells
+  fr: magie de terrain Machine | magies de terrain Machine | magie de terrain Machine | magies de terrain Machine
+Filter.both.field_spell
+  en: Dirgewrought Machine field spell | Dirgewrought Machine field spells | Dirgewrought Machine field spell | Dirgewrought Machine field spells
+  fr: magie de terrain Machine Forgeglas | magies de terrain Machine Forgeglas | magie de terrain Machine Forgeglas | magies de terrain Machine Forgeglas
+Filter.any.spell_or_trap
+  en: spell or trap | spells or traps | spell or trap | spells or traps
+  fr: magie ou piège | magies ou pièges | magie ou piège | magies ou pièges
+Filter.tag.spell_or_trap
+  en: Dirgewrought spell or trap | Dirgewrought spells or traps | Dirgewrought spell or trap | Dirgewrought spells or traps
+  fr: magie ou piège Forgeglas | magies ou pièges Forgeglas | magie ou piège Forgeglas | magies ou pièges Forgeglas
+Filter.plural_tag.spell_or_trap
+  en: Gleaner spell or trap | Gleaner spells or traps | Gleaner spell or trap | Gleaner spells or traps
+  fr: magie ou piège Glaneur | magies ou pièges Glaneurs | magie ou piège Glaneur | magies ou pièges Glaneurs
+Filter.race.spell_or_trap
+  en: Machine spell or trap | Machine spells or traps | Machine spell or trap | Machine spells or traps
+  fr: magie ou piège Machine | magies ou pièges Machine | magie ou piège Machine | magies ou pièges Machine
+Filter.both.spell_or_trap
+  en: Dirgewrought Machine spell or trap | Dirgewrought Machine spells or traps | Dirgewrought Machine spell or trap | Dirgewrought Machine spells or traps
+  fr: magie ou piège Machine Forgeglas | magies ou pièges Machine Forgeglas | magie ou piège Machine Forgeglas | magies ou pièges Machine Forgeglas
+Filter.any.not_cortege
+  en: card (not a Cortege) | cards (not a Cortege) | monster (not a Cortege) | monsters (not a Cortege)
+  fr: carte (hors Cortège) | cartes (hors Cortège) | monstre (hors Cortège) | monstres (hors Cortège)
+Filter.tag.not_cortege
+  en: Dirgewrought card (not a Cortege) | Dirgewrought (not a Cortege) | Dirgewrought (not a Cortege) | Dirgewrought (not a Cortege)
+  fr: carte Forgeglas (hors Cortège) | cartes Forgeglas (hors Cortège) | monstre Forgeglas (hors Cortège) | monstres Forgeglas (hors Cortège)
+Filter.plural_tag.not_cortege
+  en: Gleaner card (not a Cortege) | Gleaners (not a Cortege) | Gleaner (not a Cortege) | Gleaners (not a Cortege)
+  fr: carte Glaneur (hors Cortège) | cartes Glaneurs (hors Cortège) | monstre Glaneur (hors Cortège) | monstres Glaneurs (hors Cortège)
+Filter.race.not_cortege
+  en: Machine (not a Cortege) | Machines (not a Cortege) | Machine (not a Cortege) | Machines (not a Cortege)
+  fr: monstre Machine (hors Cortège) | monstres Machine (hors Cortège) | monstre Machine (hors Cortège) | monstres Machine (hors Cortège)
+Filter.both.not_cortege
+  en: Dirgewrought Machine (not a Cortege) | Dirgewrought Machines (not a Cortege) | Dirgewrought Machine (not a Cortege) | Dirgewrought Machines (not a Cortege)
+  fr: monstre Machine Forgeglas (hors Cortège) | monstres Machine Forgeglas (hors Cortège) | monstre Machine Forgeglas (hors Cortège) | monstres Machine Forgeglas (hors Cortège)
+Filter.any.cortege
+  en: Cortege monster | Cortege monsters | Cortege monster | Cortege monsters
+  fr: monstre Cortège | monstres Cortège | monstre Cortège | monstres Cortège
+Filter.tag.cortege
+  en: Dirgewrought Cortege monster | Dirgewrought Cortege monsters | Dirgewrought Cortege monster | Dirgewrought Cortege monsters
+  fr: monstre Cortège Forgeglas | monstres Cortège Forgeglas | monstre Cortège Forgeglas | monstres Cortège Forgeglas
+Filter.plural_tag.cortege
+  en: Gleaner Cortege monster | Gleaner Cortege monsters | Gleaner Cortege monster | Gleaner Cortege monsters
+  fr: monstre Cortège Glaneur | monstres Cortège Glaneurs | monstre Cortège Glaneur | monstres Cortège Glaneurs
+Filter.race.cortege
+  en: Machine Cortege monster | Machine Cortege monsters | Machine Cortege monster | Machine Cortege monsters
+  fr: monstre Cortège Machine | monstres Cortège Machine | monstre Cortège Machine | monstres Cortège Machine
+Filter.both.cortege
+  en: Dirgewrought Machine Cortege monster | Dirgewrought Machine Cortege monsters | Dirgewrought Machine Cortege monster | Dirgewrought Machine Cortege monsters
+  fr: monstre Cortège Machine Forgeglas | monstres Cortège Machine Forgeglas | monstre Cortège Machine Forgeglas | monstres Cortège Machine Forgeglas
+Filter.any.trap
+  en: trap | traps | trap | traps
+  fr: piège | pièges | piège | pièges
+Filter.tag.trap
+  en: Dirgewrought trap | Dirgewrought traps | Dirgewrought trap | Dirgewrought traps
+  fr: piège Forgeglas | pièges Forgeglas | piège Forgeglas | pièges Forgeglas
+Filter.plural_tag.trap
+  en: Gleaner trap | Gleaner traps | Gleaner trap | Gleaner traps
+  fr: piège Glaneur | pièges Glaneurs | piège Glaneur | pièges Glaneurs
+Filter.race.trap
+  en: Machine trap | Machine traps | Machine trap | Machine traps
+  fr: piège Machine | pièges Machine | piège Machine | pièges Machine
+Filter.both.trap
+  en: Dirgewrought Machine trap | Dirgewrought Machine traps | Dirgewrought Machine trap | Dirgewrought Machine traps
+  fr: piège Machine Forgeglas | pièges Machine Forgeglas | piège Machine Forgeglas | pièges Machine Forgeglas
+Filter.or.two
+  en: Machine or Gleaner field spell | Machines or Gleaner field spells | Machine or Gleaner field spell | Machines or Gleaner field spells
+  fr: monstre Machine ou magie de terrain Glaneur | monstres Machine ou magies de terrain Glaneurs | monstre Machine ou magie de terrain Glaneur | monstres Machine ou magies de terrain Glaneurs
+Filter.or.three
+  en: Dirgewrought monster (not a Cortege) or Machine or Gleaner field spell | Dirgewrought monsters (not a Cortege) or Machines or Gleaner field spells | Dirgewrought monster (not a Cortege) or Machine or Gleaner field spell | Dirgewrought monsters (not a Cortege) or Machines or Gleaner field spells
+  fr: monstre Forgeglas (hors Cortège) ou monstre Machine ou magie de terrain Glaneur | monstres Forgeglas (hors Cortège) ou monstres Machine ou magies de terrain Glaneurs | monstre Forgeglas (hors Cortège) ou monstre Machine ou magie de terrain Glaneur | monstres Forgeglas (hors Cortège) ou monstres Machine ou magies de terrain Glaneurs
+Tag.Antlered
+  en: Antlered | Antlered card | Antlered | Antlered | Antlered
+  fr: Ramure | carte Ramure | cartes Ramures | monstre Ramure | monstres Ramures
+Tag.Burrower
+  en: Burrower | Burrower card | Burrowers | Burrower | Burrowers
+  fr: Fouisseur | carte Fouisseur | cartes Fouisseurs | monstre Fouisseur | monstres Fouisseurs
+Tag.Collector
+  en: Collector | Collector card | Collectors | Collector | Collectors
+  fr: Collectionneur | carte Collectionneur | cartes Collectionneurs | monstre Collectionneur | monstres Collectionneurs
+Tag.Dirgewrought
+  en: Dirgewrought | Dirgewrought card | Dirgewrought | Dirgewrought | Dirgewrought
+  fr: Forgeglas | carte Forgeglas | cartes Forgeglas | monstre Forgeglas | monstres Forgeglas
+Tag.Gleaner
+  en: Gleaner | Gleaner card | Gleaners | Gleaner | Gleaners
+  fr: Glaneur | carte Glaneur | cartes Glaneurs | monstre Glaneur | monstres Glaneurs
+Tag.Headliner
+  en: Headliner | Headliner card | Headliners | Headliner | Headliners
+  fr: Vedette | carte Vedette | cartes Vedettes | monstre Vedette | monstres Vedettes
+Tag.Headliner extra
+  en: Headliner extra | Headliner extra card | Headliner extras | Headliner extra | Headliner extras
+  fr: figurant | carte figurant | cartes figurants | monstre figurant | monstres figurants
+Tag.Lament
+  en: Lament | Lament card | Laments | Lament | Laments
+  fr: Complainte | carte Complainte | cartes Complaintes | monstre Complainte | monstres Complaintes
+Tag.Lychgate
+  en: Lychgate | Lychgate card | Lychgates | Lychgate | Lychgates
+  fr: Mortseuil | carte Mortseuil | cartes Mortseuils | monstre Mortseuil | monstres Mortseuils
+Tag.Masque
+  en: Masque | Masque card | Masques | Masque | Masques
+  fr: Masque | carte Masque | cartes Masques | monstre Masque | monstres Masques
+Tag.Mire
+  en: Mire | Mire card | Mires | Mire | Mires
+  fr: Fange | carte Fange | cartes Fanges | monstre Fange | monstres Fanges
+Tag.Pit
+  en: Pit | Pit card | Pits | Pit | Pits
+  fr: Fosse | carte Fosse | cartes Fosses | monstre Fosse | monstres Fosses
+Tag.Prompter
+  en: Prompter | Prompter card | Prompters | Prompter | Prompters
+  fr: Souffleur | carte Souffleur | cartes Souffleurs | monstre Souffleur | monstres Souffleurs
+Tag.Reliquary
+  en: Reliquary | Reliquary card | Reliquaries | Reliquary | Reliquaries
+  fr: Reliquaire | carte Reliquaire | cartes Reliquaires | monstre Reliquaire | monstres Reliquaires
+Tag.Ringborn
+  en: Ringborn | Ringborn card | Ringborn | Ringborn | Ringborn
+  fr: Arénide | carte Arénide | cartes Arénides | monstre Arénide | monstres Arénides
+Tag.Rival
+  en: Rival | Rival card | Rivals | Rival | Rivals
+  fr: Rival | carte Rival | cartes Rivaux | monstre Rival | monstres Rivaux
+Tag.Symbiote
+  en: Symbiote | Symbiote card | Symbiotes | Symbiote | Symbiotes
+  fr: Symbiote | carte Symbiote | cartes Symbiotes | monstre Symbiote | monstres Symbiotes
+Tag.Thornledger
+  en: Thornledger | Thornledger card | Thornledgers | Thornledger | Thornledgers
+  fr: Roncegreffe | carte Roncegreffe | cartes Roncegreffes | monstre Roncegreffe | monstres Roncegreffes
+Tag.Tragedy
+  en: Tragedy | Tragedy card | Tragedies | Tragedy | Tragedies
+  fr: Tragédie | carte Tragédie | cartes Tragédies | monstre Tragédie | monstres Tragédies
+Tag.Veiled
+  en: Veiled | Veiled card | Veiled | Veiled | Veiled
+  fr: Voilé | carte Voilé | cartes Voilés | monstre Voilé | monstres Voilés
+Tag.Verdant
+  en: Verdant | Verdant card | Verdants | Verdant | Verdants
+  fr: Sylvestre | carte Sylvestre | cartes Sylvestres | monstre Sylvestre | monstres Sylvestres
+Tag.Watch
+  en: Watch | Watch card | Watches | Watch | Watches
+  fr: Veilleur | carte Veilleur | cartes Veilleurs | monstre Veilleur | monstres Veilleurs
+Race.Beast
+  en: Beast | Beast | Beasts | Beast | Beasts
+  fr: Bête | monstre Bête | monstres Bête | monstre Bête | monstres Bête
+Race.Beast-Warrior
+  en: Beast-Warrior | Beast-Warrior | Beast-Warriors | Beast-Warrior | Beast-Warriors
+  fr: Bête-Guerrier | monstre Bête-Guerrier | monstres Bête-Guerrier | monstre Bête-Guerrier | monstres Bête-Guerrier
+Race.Dragon
+  en: Dragon | Dragon | Dragons | Dragon | Dragons
+  fr: Dragon | monstre Dragon | monstres Dragon | monstre Dragon | monstres Dragon
+Race.Fairy
+  en: Fairy | Fairy | Fairies | Fairy | Fairies
+  fr: Fée | monstre Fée | monstres Fée | monstre Fée | monstres Fée
+Race.Fish
+  en: Fish | Fish | Fish | Fish | Fish
+  fr: Poisson | monstre Poisson | monstres Poissons | monstre Poisson | monstres Poissons
+Race.Hero
+  en: Hero | Hero | Heroes | Hero | Heroes
+  fr: Héros | monstre Héros | monstres Héros | monstre Héros | monstres Héros
+Race.Insect
+  en: Insect | Insect | Insects | Insect | Insects
+  fr: Insecte | monstre Insecte | monstres Insecte | monstre Insecte | monstres Insecte
+Race.Machine
+  en: Machine | Machine | Machines | Machine | Machines
+  fr: Machine | monstre Machine | monstres Machine | monstre Machine | monstres Machine
+Race.Plant
+  en: Plant | Plant | Plants | Plant | Plants
+  fr: Plante | monstre Plante | monstres Plante | monstre Plante | monstres Plante
+Race.Pyro
+  en: Pyro | Pyro | Pyros | Pyro | Pyros
+  fr: Pyro | monstre Pyro | monstres Pyro | monstre Pyro | monstres Pyro
+Race.Reptile
+  en: Reptile | Reptile | Reptiles | Reptile | Reptiles
+  fr: Reptile | monstre Reptile | monstres Reptile | monstre Reptile | monstres Reptile
+Race.Rock
+  en: Rock | Rock | Rocks | Rock | Rocks
+  fr: Rocher | monstre Rocher | monstres Rocher | monstre Rocher | monstres Rocher
+Race.Spellcaster
+  en: Spellcaster | Spellcaster | Spellcasters | Spellcaster | Spellcasters
+  fr: Magicien | monstre Magicien | monstres Magiciens | monstre Magicien | monstres Magiciens
+Race.Warrior
+  en: Warrior | Warrior | Warriors | Warrior | Warriors
+  fr: Guerrier | monstre Guerrier | monstres Guerrier | monstre Guerrier | monstres Guerrier
+Race.Winged Beast
+  en: Winged Beast | Winged Beast | Winged Beasts | Winged Beast | Winged Beasts
+  fr: Bête ailée | monstre Bête ailée | monstres Bête ailée | monstre Bête ailée | monstres Bête ailée
+Race.Zombie
+  en: Zombie | Zombie | Zombies | Zombie | Zombies
+  fr: Zombie | monstre Zombie | monstres Zombies | monstre Zombie | monstres Zombies
+Action.SpecialSummonFromDeck.1
+  en: special summon 1 monster from your deck.
+  fr: invoquez spécialement 1 monstre depuis votre deck.
+Action.SpecialSummonFromDeck.1.can
+  en: On summon: you can special summon 1 monster from your deck.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre depuis votre deck.
+Action.SpecialSummonFromDeck.1.monster
+  en: Special summon 1 monster from your deck.
+  fr: Invoquez spécialement 1 monstre depuis votre deck.
+Action.SpecialSummonFromDeck.2
+  en: special summon 1 Dirgewrought from your deck.
+  fr: invoquez spécialement 1 monstre Forgeglas depuis votre deck.
+Action.SpecialSummonFromDeck.2.can
+  en: On summon: you can special summon 1 Dirgewrought from your deck.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre Forgeglas depuis votre deck.
+Action.SpecialSummonFromDeck.2.monster
+  en: Special summon 1 Dirgewrought from your deck.
+  fr: Invoquez spécialement 1 monstre Forgeglas depuis votre deck.
+Action.SpecialSummonFromDeck.3
+  en: special summon 1 Gleaner monster from your deck.
+  fr: invoquez spécialement 1 monstre Glaneur depuis votre deck.
+Action.SpecialSummonFromDeck.3.can
+  en: On summon: you can special summon 1 Gleaner monster from your deck.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre Glaneur depuis votre deck.
+Action.SpecialSummonFromDeck.3.monster
+  en: Special summon 1 Gleaner monster from your deck.
+  fr: Invoquez spécialement 1 monstre Glaneur depuis votre deck.
+Action.SpecialSummonFromGraveyard.1
+  en: special summon 1 monster from your graveyard.
+  fr: invoquez spécialement 1 monstre depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.1.can
+  en: On summon: you can special summon 1 monster from your graveyard.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.1.monster
+  en: Special summon 1 monster from your graveyard.
+  fr: Invoquez spécialement 1 monstre depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.2
+  en: special summon 1 Dirgewrought from your graveyard.
+  fr: invoquez spécialement 1 monstre Forgeglas depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.2.can
+  en: On summon: you can special summon 1 Dirgewrought from your graveyard.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre Forgeglas depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.2.monster
+  en: Special summon 1 Dirgewrought from your graveyard.
+  fr: Invoquez spécialement 1 monstre Forgeglas depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.3
+  en: special summon 1 Gleaner monster from your graveyard.
+  fr: invoquez spécialement 1 monstre Glaneur depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.3.can
+  en: On summon: you can special summon 1 Gleaner monster from your graveyard.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre Glaneur depuis votre cimetière.
+Action.SpecialSummonFromGraveyard.3.monster
+  en: Special summon 1 Gleaner monster from your graveyard.
+  fr: Invoquez spécialement 1 monstre Glaneur depuis votre cimetière.
+Action.SearchDeck.1
+  en: add 1 card from your deck to your hand.
+  fr: ajoutez 1 carte de votre deck à votre main.
+Action.SearchDeck.1.can
+  en: On summon: you can add 1 card from your deck to your hand.
+  fr: À l'invocation : vous pouvez ajouter 1 carte de votre deck à votre main.
+Action.SearchDeck.1.monster
+  en: Add 1 card from your deck to your hand.
+  fr: Ajoutez 1 carte de votre deck à votre main.
+Action.SearchDeck.2
+  en: add 1 Dirgewrought card from your deck to your hand.
+  fr: ajoutez 1 carte Forgeglas de votre deck à votre main.
+Action.SearchDeck.2.can
+  en: On summon: you can add 1 Dirgewrought card from your deck to your hand.
+  fr: À l'invocation : vous pouvez ajouter 1 carte Forgeglas de votre deck à votre main.
+Action.SearchDeck.2.monster
+  en: Add 1 Dirgewrought card from your deck to your hand.
+  fr: Ajoutez 1 carte Forgeglas de votre deck à votre main.
+Action.SearchDeck.3
+  en: add 1 Gleaner monster from your deck to your hand.
+  fr: ajoutez 1 monstre Glaneur de votre deck à votre main.
+Action.SearchDeck.3.can
+  en: On summon: you can add 1 Gleaner monster from your deck to your hand.
+  fr: À l'invocation : vous pouvez ajouter 1 monstre Glaneur de votre deck à votre main.
+Action.SearchDeck.3.monster
+  en: Add 1 Gleaner monster from your deck to your hand.
+  fr: Ajoutez 1 monstre Glaneur de votre deck à votre main.
+Action.SendFromDeckToGraveyard.1
+  en: send 1 card from your deck to the graveyard.
+  fr: envoyez 1 carte de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.1.can
+  en: On summon: you can send 1 card from your deck to the graveyard.
+  fr: À l'invocation : vous pouvez envoyer 1 carte de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.1.monster
+  en: Send 1 card from your deck to the graveyard.
+  fr: Envoyez 1 carte de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.2
+  en: send 1 Dirgewrought card from your deck to the graveyard.
+  fr: envoyez 1 carte Forgeglas de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.2.can
+  en: On summon: you can send 1 Dirgewrought card from your deck to the graveyard.
+  fr: À l'invocation : vous pouvez envoyer 1 carte Forgeglas de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.2.monster
+  en: Send 1 Dirgewrought card from your deck to the graveyard.
+  fr: Envoyez 1 carte Forgeglas de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.3
+  en: send 1 Gleaner monster from your deck to the graveyard.
+  fr: envoyez 1 monstre Glaneur de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.3.can
+  en: On summon: you can send 1 Gleaner monster from your deck to the graveyard.
+  fr: À l'invocation : vous pouvez envoyer 1 monstre Glaneur de votre deck au cimetière.
+Action.SendFromDeckToGraveyard.3.monster
+  en: Send 1 Gleaner monster from your deck to the graveyard.
+  fr: Envoyez 1 monstre Glaneur de votre deck au cimetière.
+Action.ShuffleBanishedIntoDeck.1
+  en: shuffle up to 3 banished cards into your deck.
+  fr: mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.1.can
+  en: On summon: you can shuffle up to 3 banished cards into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.1.monster
+  en: Shuffle up to 3 banished cards into your deck.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.2
+  en: shuffle up to 3 banished cards into your deck.
+  fr: mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.2.can
+  en: On summon: you can shuffle up to 3 banished cards into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.2.monster
+  en: Shuffle up to 3 banished cards into your deck.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.3
+  en: shuffle up to 3 banished cards into your deck, then draw 1.
+  fr: mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.3.can
+  en: On summon: you can shuffle up to 3 banished cards into your deck, then draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.3.monster
+  en: Shuffle up to 3 banished cards into your deck, then draw 1.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.4
+  en: shuffle up to 3 banished cards into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.4.can
+  en: On summon: you can shuffle up to 3 banished cards into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.4.monster
+  en: Shuffle up to 3 banished cards into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.5
+  en: shuffle up to 3 banished cards into your deck, then draw 2.
+  fr: mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.5.can
+  en: On summon: you can shuffle up to 3 banished cards into your deck, then draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.5.monster
+  en: Shuffle up to 3 banished cards into your deck, then draw 2.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.6
+  en: shuffle up to 3 banished cards into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.6.can
+  en: On summon: you can shuffle up to 3 banished cards into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.6.monster
+  en: Shuffle up to 3 banished cards into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.7
+  en: shuffle up to 3 banished Dirgewrought into your deck.
+  fr: mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.7.can
+  en: On summon: you can shuffle up to 3 banished Dirgewrought into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.7.monster
+  en: Shuffle up to 3 banished Dirgewrought into your deck.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.8
+  en: shuffle up to 3 banished Dirgewrought into your deck.
+  fr: mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.8.can
+  en: On summon: you can shuffle up to 3 banished Dirgewrought into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.8.monster
+  en: Shuffle up to 3 banished Dirgewrought into your deck.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.9
+  en: shuffle up to 3 banished Dirgewrought into your deck, then draw 1.
+  fr: mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.9.can
+  en: On summon: you can shuffle up to 3 banished Dirgewrought into your deck, then draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.9.monster
+  en: Shuffle up to 3 banished Dirgewrought into your deck, then draw 1.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.10
+  en: shuffle up to 3 banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.10.can
+  en: On summon: you can shuffle up to 3 banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.10.monster
+  en: Shuffle up to 3 banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.11
+  en: shuffle up to 3 banished Dirgewrought into your deck, then draw 2.
+  fr: mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.11.can
+  en: On summon: you can shuffle up to 3 banished Dirgewrought into your deck, then draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.11.monster
+  en: Shuffle up to 3 banished Dirgewrought into your deck, then draw 2.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.12
+  en: shuffle up to 3 banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.12.can
+  en: On summon: you can shuffle up to 3 banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.12.monster
+  en: Shuffle up to 3 banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: Mélangez dans votre deck jusqu'à 3 cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.13
+  en: shuffle up to 3 banished Machines into your deck.
+  fr: mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.13.can
+  en: On summon: you can shuffle up to 3 banished Machines into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.13.monster
+  en: Shuffle up to 3 banished Machines into your deck.
+  fr: Mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.14
+  en: shuffle up to 3 banished Machines into your deck.
+  fr: mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.14.can
+  en: On summon: you can shuffle up to 3 banished Machines into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.14.monster
+  en: Shuffle up to 3 banished Machines into your deck.
+  fr: Mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.15
+  en: shuffle up to 3 banished Machines into your deck, then draw 1.
+  fr: mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.15.can
+  en: On summon: you can shuffle up to 3 banished Machines into your deck, then draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.15.monster
+  en: Shuffle up to 3 banished Machines into your deck, then draw 1.
+  fr: Mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.16
+  en: shuffle up to 3 banished Machines into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.16.can
+  en: On summon: you can shuffle up to 3 banished Machines into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.16.monster
+  en: Shuffle up to 3 banished Machines into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: Mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.17
+  en: shuffle up to 3 banished Machines into your deck, then draw 2.
+  fr: mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.17.can
+  en: On summon: you can shuffle up to 3 banished Machines into your deck, then draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.17.monster
+  en: Shuffle up to 3 banished Machines into your deck, then draw 2.
+  fr: Mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.18
+  en: shuffle up to 3 banished Machines into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.18.can
+  en: On summon: you can shuffle up to 3 banished Machines into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.18.monster
+  en: Shuffle up to 3 banished Machines into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: Mélangez dans votre deck jusqu'à 3 monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.19
+  en: shuffle all your banished cards into your deck.
+  fr: mélangez dans votre deck toutes vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.19.can
+  en: On summon: you can shuffle all your banished cards into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck toutes vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.19.monster
+  en: Shuffle all your banished cards into your deck.
+  fr: Mélangez dans votre deck toutes vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.20
+  en: shuffle all your banished cards into your deck.
+  fr: mélangez dans votre deck toutes vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.20.can
+  en: On summon: you can shuffle all your banished cards into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck toutes vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.20.monster
+  en: Shuffle all your banished cards into your deck.
+  fr: Mélangez dans votre deck toutes vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.21
+  en: shuffle all your banished cards into your deck, then draw 1.
+  fr: mélangez dans votre deck toutes vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.21.can
+  en: On summon: you can shuffle all your banished cards into your deck, then draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck toutes vos cartes bannies, puis piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.21.monster
+  en: Shuffle all your banished cards into your deck, then draw 1.
+  fr: Mélangez dans votre deck toutes vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.22
+  en: shuffle all your banished cards into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: mélangez dans votre deck toutes vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.22.can
+  en: On summon: you can shuffle all your banished cards into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck toutes vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.22.monster
+  en: Shuffle all your banished cards into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: Mélangez dans votre deck toutes vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.23
+  en: shuffle all your banished cards into your deck, then draw 2.
+  fr: mélangez dans votre deck toutes vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.23.can
+  en: On summon: you can shuffle all your banished cards into your deck, then draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck toutes vos cartes bannies, puis piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.23.monster
+  en: Shuffle all your banished cards into your deck, then draw 2.
+  fr: Mélangez dans votre deck toutes vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.24
+  en: shuffle all your banished cards into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: mélangez dans votre deck toutes vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.24.can
+  en: On summon: you can shuffle all your banished cards into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck toutes vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.24.monster
+  en: Shuffle all your banished cards into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: Mélangez dans votre deck toutes vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.25
+  en: shuffle all your banished Dirgewrought into your deck.
+  fr: mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.25.can
+  en: On summon: you can shuffle all your banished Dirgewrought into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.25.monster
+  en: Shuffle all your banished Dirgewrought into your deck.
+  fr: Mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.26
+  en: shuffle all your banished Dirgewrought into your deck.
+  fr: mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.26.can
+  en: On summon: you can shuffle all your banished Dirgewrought into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.26.monster
+  en: Shuffle all your banished Dirgewrought into your deck.
+  fr: Mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.27
+  en: shuffle all your banished Dirgewrought into your deck, then draw 1.
+  fr: mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.27.can
+  en: On summon: you can shuffle all your banished Dirgewrought into your deck, then draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.27.monster
+  en: Shuffle all your banished Dirgewrought into your deck, then draw 1.
+  fr: Mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.28
+  en: shuffle all your banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.28.can
+  en: On summon: you can shuffle all your banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.28.monster
+  en: Shuffle all your banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: Mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.29
+  en: shuffle all your banished Dirgewrought into your deck, then draw 2.
+  fr: mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.29.can
+  en: On summon: you can shuffle all your banished Dirgewrought into your deck, then draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.29.monster
+  en: Shuffle all your banished Dirgewrought into your deck, then draw 2.
+  fr: Mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.30
+  en: shuffle all your banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.30.can
+  en: On summon: you can shuffle all your banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.30.monster
+  en: Shuffle all your banished Dirgewrought into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: Mélangez dans votre deck les cartes Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.31
+  en: shuffle all your banished Machines into your deck.
+  fr: mélangez dans votre deck les monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.31.can
+  en: On summon: you can shuffle all your banished Machines into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.31.monster
+  en: Shuffle all your banished Machines into your deck.
+  fr: Mélangez dans votre deck les monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.32
+  en: shuffle all your banished Machines into your deck.
+  fr: mélangez dans votre deck les monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.32.can
+  en: On summon: you can shuffle all your banished Machines into your deck.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.32.monster
+  en: Shuffle all your banished Machines into your deck.
+  fr: Mélangez dans votre deck les monstres Machine parmi vos cartes bannies.
+Action.ShuffleBanishedIntoDeck.33
+  en: shuffle all your banished Machines into your deck, then draw 1.
+  fr: mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.33.can
+  en: On summon: you can shuffle all your banished Machines into your deck, then draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les monstres Machine parmi vos cartes bannies, puis piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.33.monster
+  en: Shuffle all your banished Machines into your deck, then draw 1.
+  fr: Mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.34
+  en: shuffle all your banished Machines into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.34.can
+  en: On summon: you can shuffle all your banished Machines into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 1 carte.
+Action.ShuffleBanishedIntoDeck.34.monster
+  en: Shuffle all your banished Machines into your deck, then, if you shuffled 2 or more, draw 1.
+  fr: Mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte.
+Action.ShuffleBanishedIntoDeck.35
+  en: shuffle all your banished Machines into your deck, then draw 2.
+  fr: mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.35.can
+  en: On summon: you can shuffle all your banished Machines into your deck, then draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les monstres Machine parmi vos cartes bannies, puis piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.35.monster
+  en: Shuffle all your banished Machines into your deck, then draw 2.
+  fr: Mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.36
+  en: shuffle all your banished Machines into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.ShuffleBanishedIntoDeck.36.can
+  en: On summon: you can shuffle all your banished Machines into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck les monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piocher 2 cartes.
+Action.ShuffleBanishedIntoDeck.36.monster
+  en: Shuffle all your banished Machines into your deck, then, if you shuffled 2 or more, draw 2.
+  fr: Mélangez dans votre deck les monstres Machine parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 2 cartes.
+Action.NegateAttack.1
+  en: negate the attack.
+  fr: annulez l'attaque.
+Action.NegateAttack.1.can
+  en: On summon: you can negate the attack.
+  fr: À l'invocation : vous pouvez annuler l'attaque.
+Action.NegateAttack.1.monster
+  en: Negate the attack.
+  fr: Annulez l'attaque.
+Action.SetAtk.1
+  en: its ATK becomes 2100.
+  fr: son ATK devient 2100.
+Action.SetAtk.1.can
+  en: On summon: you can make its ATK 2100.
+  fr: À l'invocation : vous pouvez porter son ATK à 2100.
+Action.SetAtk.1.monster
+  en: Its ATK becomes 2100.
+  fr: Son ATK devient 2100.
+Action.SetDef.1
+  en: its DEF becomes 2300.
+  fr: sa DEF devient 2300.
+Action.SetDef.1.can
+  en: On summon: you can make its DEF 2300.
+  fr: À l'invocation : vous pouvez porter sa DEF à 2300.
+Action.SetDef.1.monster
+  en: Its DEF becomes 2300.
+  fr: Sa DEF devient 2300.
+Action.BoostAtk.1
+  en: monsters you control gain 300 ATK.
+  fr: les monstres que vous contrôlez gagnent 300 ATK.
+Action.BoostAtk.1.can
+  en: On summon: you can give 300 ATK to monsters you control.
+  fr: À l'invocation : vous pouvez donner 300 ATK aux monstres que vous contrôlez.
+Action.BoostAtk.1.monster
+  en: Other monsters you control gain 300 ATK.
+  fr: Les autres monstres que vous contrôlez gagnent 300 ATK.
+Action.BoostAtk.2
+  en: Dirgewrought you control gain 300 ATK.
+  fr: les monstres Forgeglas que vous contrôlez gagnent 300 ATK.
+Action.BoostAtk.2.can
+  en: On summon: you can give 300 ATK to Dirgewrought you control.
+  fr: À l'invocation : vous pouvez donner 300 ATK aux monstres Forgeglas que vous contrôlez.
+Action.BoostAtk.2.monster
+  en: Other Dirgewrought you control gain 300 ATK.
+  fr: Les autres monstres Forgeglas que vous contrôlez gagnent 300 ATK.
+Action.BoostAtk.3
+  en: Gleaner monsters you control gain 300 ATK.
+  fr: les monstres Glaneurs que vous contrôlez gagnent 300 ATK.
+Action.BoostAtk.3.can
+  en: On summon: you can give 300 ATK to Gleaner monsters you control.
+  fr: À l'invocation : vous pouvez donner 300 ATK aux monstres Glaneurs que vous contrôlez.
+Action.BoostAtk.3.monster
+  en: Other Gleaner monsters you control gain 300 ATK.
+  fr: Les autres monstres Glaneurs que vous contrôlez gagnent 300 ATK.
+Action.BoostAllAtk.1
+  en: every monster on the field gains 300 ATK.
+  fr: chaque monstre sur le terrain gagne 300 ATK.
+Action.BoostAllAtk.1.can
+  en: On summon: you can give 300 ATK to every monster on the field.
+  fr: À l'invocation : vous pouvez donner 300 ATK à chaque monstre sur le terrain.
+Action.BoostAllAtk.1.monster
+  en: Every monster on the field gains 300 ATK.
+  fr: Chaque monstre sur le terrain gagne 300 ATK.
+Action.BoostAllAtk.2
+  en: every Dirgewrought on the field gains 300 ATK.
+  fr: chaque monstre Forgeglas sur le terrain gagne 300 ATK.
+Action.BoostAllAtk.2.can
+  en: On summon: you can give 300 ATK to every Dirgewrought on the field.
+  fr: À l'invocation : vous pouvez donner 300 ATK à chaque monstre Forgeglas sur le terrain.
+Action.BoostAllAtk.2.monster
+  en: Every Dirgewrought on the field gains 300 ATK.
+  fr: Chaque monstre Forgeglas sur le terrain gagne 300 ATK.
+Action.BoostAllAtk.3
+  en: every Gleaner monster on the field gains 300 ATK.
+  fr: chaque monstre Glaneur sur le terrain gagne 300 ATK.
+Action.BoostAllAtk.3.can
+  en: On summon: you can give 300 ATK to every Gleaner monster on the field.
+  fr: À l'invocation : vous pouvez donner 300 ATK à chaque monstre Glaneur sur le terrain.
+Action.BoostAllAtk.3.monster
+  en: Every Gleaner monster on the field gains 300 ATK.
+  fr: Chaque monstre Glaneur sur le terrain gagne 300 ATK.
+Action.BoostDef.1
+  en: monsters you control gain 300 DEF.
+  fr: les monstres que vous contrôlez gagnent 300 DEF.
+Action.BoostDef.1.can
+  en: On summon: you can give 300 DEF to monsters you control.
+  fr: À l'invocation : vous pouvez donner 300 DEF aux monstres que vous contrôlez.
+Action.BoostDef.1.monster
+  en: Other monsters you control gain 300 DEF.
+  fr: Les autres monstres que vous contrôlez gagnent 300 DEF.
+Action.BoostDef.2
+  en: Dirgewrought you control gain 300 DEF.
+  fr: les monstres Forgeglas que vous contrôlez gagnent 300 DEF.
+Action.BoostDef.2.can
+  en: On summon: you can give 300 DEF to Dirgewrought you control.
+  fr: À l'invocation : vous pouvez donner 300 DEF aux monstres Forgeglas que vous contrôlez.
+Action.BoostDef.2.monster
+  en: Other Dirgewrought you control gain 300 DEF.
+  fr: Les autres monstres Forgeglas que vous contrôlez gagnent 300 DEF.
+Action.BoostDef.3
+  en: Gleaner monsters you control gain 300 DEF.
+  fr: les monstres Glaneurs que vous contrôlez gagnent 300 DEF.
+Action.BoostDef.3.can
+  en: On summon: you can give 300 DEF to Gleaner monsters you control.
+  fr: À l'invocation : vous pouvez donner 300 DEF aux monstres Glaneurs que vous contrôlez.
+Action.BoostDef.3.monster
+  en: Other Gleaner monsters you control gain 300 DEF.
+  fr: Les autres monstres Glaneurs que vous contrôlez gagnent 300 DEF.
+Action.EquipAtk.1
+  en: the equipped monster gains 500 ATK.
+  fr: le monstre équipé gagne 500 ATK.
+Action.EquipAtk.1.can
+  en: On summon: you can give 500 ATK to the equipped monster.
+  fr: À l'invocation : vous pouvez donner 500 ATK au monstre équipé.
+Action.EquipAtk.1.monster
+  en: The equipped monster gains 500 ATK.
+  fr: Le monstre équipé gagne 500 ATK.
+Action.CounterBoost.1
+  en: each tag-out adds a counter. Gleaners gain 200 ATK per counter.
+  fr: chaque relais ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.1.can
+  en: On summon: you can apply this effect: each tag-out adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque relais ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.1.monster
+  en: Each tag-out adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Chaque relais ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.2
+  en: each tag-out adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: chaque relais ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.2.can
+  en: On summon: you can apply this effect: each tag-out adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque relais ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.2.monster
+  en: Each tag-out adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Chaque relais ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.3
+  en: the start of each of your turns adds a counter. Gleaners gain 200 ATK per counter.
+  fr: le début de chacun de vos tours ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.3.can
+  en: On summon: you can apply this effect: the start of each of your turns adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : le début de chacun de vos tours ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.3.monster
+  en: The start of each of your turns adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Le début de chacun de vos tours ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.4
+  en: the start of each of your turns adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: le début de chacun de vos tours ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.4.can
+  en: On summon: you can apply this effect: the start of each of your turns adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : le début de chacun de vos tours ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.4.monster
+  en: The start of each of your turns adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Le début de chacun de vos tours ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.5
+  en: each monster you summon adds a counter. Gleaners gain 200 ATK per counter.
+  fr: chaque monstre que vous invoquez ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.5.can
+  en: On summon: you can apply this effect: each monster you summon adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque monstre que vous invoquez ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.5.monster
+  en: Each monster you summon adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Chaque monstre que vous invoquez ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.6
+  en: each monster you summon adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: chaque monstre que vous invoquez ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.6.can
+  en: On summon: you can apply this effect: each monster you summon adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque monstre que vous invoquez ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.6.monster
+  en: Each monster you summon adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Chaque monstre que vous invoquez ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.7
+  en: each of your monsters that emerges adds a counter. Gleaners gain 200 ATK per counter.
+  fr: chacun de vos monstres qui émerge ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.7.can
+  en: On summon: you can apply this effect: each of your monsters that emerges adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chacun de vos monstres qui émerge ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.7.monster
+  en: Each of your monsters that emerges adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Chacun de vos monstres qui émerge ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.8
+  en: each of your monsters that emerges adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: chacun de vos monstres qui émerge ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.8.can
+  en: On summon: you can apply this effect: each of your monsters that emerges adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chacun de vos monstres qui émerge ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.8.monster
+  en: Each of your monsters that emerges adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Chacun de vos monstres qui émerge ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.9
+  en: each card you return to the hand adds a counter. Gleaners gain 200 ATK per counter.
+  fr: chaque carte que vous renvoyez dans la main ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.9.can
+  en: On summon: you can apply this effect: each card you return to the hand adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque carte que vous renvoyez dans la main ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.9.monster
+  en: Each card you return to the hand adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Chaque carte que vous renvoyez dans la main ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.10
+  en: each card you return to the hand adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: chaque carte que vous renvoyez dans la main ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.10.can
+  en: On summon: you can apply this effect: each card you return to the hand adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque carte que vous renvoyez dans la main ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.10.monster
+  en: Each card you return to the hand adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Chaque carte que vous renvoyez dans la main ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.11
+  en: each of your cards that is banished adds a counter. Gleaners gain 200 ATK per counter.
+  fr: chacune de vos cartes qui est bannie ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.11.can
+  en: On summon: you can apply this effect: each of your cards that is banished adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chacune de vos cartes qui est bannie ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.11.monster
+  en: Each of your cards that is banished adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Chacune de vos cartes qui est bannie ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.12
+  en: each of your cards that is banished adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: chacune de vos cartes qui est bannie ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.12.can
+  en: On summon: you can apply this effect: each of your cards that is banished adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chacune de vos cartes qui est bannie ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.12.monster
+  en: Each of your cards that is banished adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Chacune de vos cartes qui est bannie ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.13
+  en: each card of the opponent's deck that you mill adds a counter. Gleaners gain 200 ATK per counter.
+  fr: chaque carte du deck adverse que vous broyez ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.13.can
+  en: On summon: you can apply this effect: each card of the opponent's deck that you mill adds a counter. Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque carte du deck adverse que vous broyez ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.13.monster
+  en: Each card of the opponent's deck that you mill adds a counter. Gleaners gain 200 ATK per counter.
+  fr: Chaque carte du deck adverse que vous broyez ajoute 1 compteur. Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.14
+  en: each card of the opponent's deck that you mill adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: chaque carte du deck adverse que vous broyez ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.14.can
+  en: On summon: you can apply this effect: each card of the opponent's deck that you mill adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque carte du deck adverse que vous broyez ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.CounterBoost.14.monster
+  en: Each card of the opponent's deck that you mill adds a counter (max 4). Gleaners gain 200 ATK per counter.
+  fr: Chaque carte du deck adverse que vous broyez ajoute 1 compteur (max 4). Les monstres Glaneurs gagnent 200 ATK par compteur.
+Action.NextPoolEarly.1
+  en: next turn, your monster comes from your next pool.
+  fr: au prochain tour, votre monstre vient de votre réserve suivante.
+Action.NextPoolEarly.1.can
+  en: On summon: you can apply this effect: next turn, your monster comes from your next pool.
+  fr: À l'invocation : vous pouvez appliquer cet effet : au prochain tour, votre monstre vient de votre réserve suivante.
+Action.NextPoolEarly.1.monster
+  en: Next turn, your monster comes from your next pool.
+  fr: Au prochain tour, votre monstre vient de votre réserve suivante.
+Action.EvadeAndTagOut.1
+  en: you take no battle damage from that battle and it isn't destroyed by it, then it tags out.
+  fr: vous ne subissez aucun dégât de cette bataille et il n'est pas détruit par celle-ci, puis il passe le relais.
+Action.EvadeAndTagOut.1.can
+  en: On summon: you can apply this effect: you take no battle damage from that battle and it isn't destroyed by it, then it tags out.
+  fr: À l'invocation : vous pouvez appliquer cet effet : vous ne subissez aucun dégât de cette bataille et il n'est pas détruit par celle-ci, puis il passe le relais.
+Action.EvadeAndTagOut.1.monster
+  en: You take no battle damage from that battle and it isn't destroyed by it, then it tags out.
+  fr: Vous ne subissez aucun dégât de cette bataille et il n'est pas détruit par celle-ci, puis il passe le relais.
+Action.BurnOnBattleDestroy.1
+  en: when it destroys a monster by battle, deal 500 damage.
+  fr: quand il détruit un monstre en bataille, infligez 500 dégâts.
+Action.BurnOnBattleDestroy.1.can
+  en: When it destroys a monster by battle, deal 500 damage.
+  fr: Quand il détruit un monstre en bataille, infligez 500 dégâts.
+Action.BurnOnBattleDestroy.1.monster
+  en: When it destroys a monster by battle, deal 500 damage.
+  fr: Quand il détruit un monstre en bataille, infligez 500 dégâts.
+Action.Draw.1
+  en: draw 1.
+  fr: piochez 1 carte.
+Action.Draw.1.can
+  en: On summon: you can draw 1.
+  fr: À l'invocation : vous pouvez piocher 1 carte.
+Action.Draw.1.monster
+  en: Draw 1.
+  fr: Piochez 1 carte.
+Action.Draw.2
+  en: draw 2.
+  fr: piochez 2 cartes.
+Action.Draw.2.can
+  en: On summon: you can draw 2.
+  fr: À l'invocation : vous pouvez piocher 2 cartes.
+Action.Draw.2.monster
+  en: Draw 2.
+  fr: Piochez 2 cartes.
+Action.NegateEffect.1
+  en: negate it.
+  fr: annulez cet effet.
+Action.NegateEffect.1.can
+  en: On summon: you can negate it.
+  fr: À l'invocation : vous pouvez annuler cet effet.
+Action.NegateEffect.1.monster
+  en: Negate it.
+  fr: Annulez cet effet.
+Action.QuickGraveyardEffects.1
+  en: during the enemy's turn, you can use the graveyard effect of 1 card (when they attack or activate an effect).
+  fr: pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'une carte (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.1.can
+  en: On summon: you can apply this effect: during the enemy's turn, you can use the graveyard effect of 1 card (when they attack or activate an effect).
+  fr: À l'invocation : vous pouvez appliquer cet effet : pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'une carte (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.1.monster
+  en: During the enemy's turn, you can use the graveyard effect of 1 card (when they attack or activate an effect).
+  fr: Pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'une carte (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.2
+  en: during the enemy's turn, you can use the graveyard effect of 1 Dirgewrought card (when they attack or activate an effect).
+  fr: pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'une carte Forgeglas (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.2.can
+  en: On summon: you can apply this effect: during the enemy's turn, you can use the graveyard effect of 1 Dirgewrought card (when they attack or activate an effect).
+  fr: À l'invocation : vous pouvez appliquer cet effet : pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'une carte Forgeglas (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.2.monster
+  en: During the enemy's turn, you can use the graveyard effect of 1 Dirgewrought card (when they attack or activate an effect).
+  fr: Pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'une carte Forgeglas (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.3
+  en: during the enemy's turn, you can use the graveyard effect of 1 Gleaner monster (when they attack or activate an effect).
+  fr: pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'un monstre Glaneur (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.3.can
+  en: On summon: you can apply this effect: during the enemy's turn, you can use the graveyard effect of 1 Gleaner monster (when they attack or activate an effect).
+  fr: À l'invocation : vous pouvez appliquer cet effet : pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'un monstre Glaneur (quand l'ennemi attaque ou active un effet).
+Action.QuickGraveyardEffects.3.monster
+  en: During the enemy's turn, you can use the graveyard effect of 1 Gleaner monster (when they attack or activate an effect).
+  fr: Pendant le tour de l'ennemi, vous pouvez utiliser l'effet de cimetière d'un monstre Glaneur (quand l'ennemi attaque ou active un effet).
+Action.AddBanishedToHand.1
+  en: add 1 banished card to your hand.
+  fr: ajoutez à votre main 1 carte parmi vos cartes bannies.
+Action.AddBanishedToHand.1.can
+  en: On summon: you can add 1 banished card to your hand.
+  fr: À l'invocation : vous pouvez ajouter à votre main 1 carte parmi vos cartes bannies.
+Action.AddBanishedToHand.1.monster
+  en: Add 1 banished card to your hand.
+  fr: Ajoutez à votre main 1 carte parmi vos cartes bannies.
+Action.AddBanishedToHand.2
+  en: add 1 banished Dirgewrought card to your hand.
+  fr: ajoutez à votre main 1 carte Forgeglas parmi vos cartes bannies.
+Action.AddBanishedToHand.2.can
+  en: On summon: you can add 1 banished Dirgewrought card to your hand.
+  fr: À l'invocation : vous pouvez ajouter à votre main 1 carte Forgeglas parmi vos cartes bannies.
+Action.AddBanishedToHand.2.monster
+  en: Add 1 banished Dirgewrought card to your hand.
+  fr: Ajoutez à votre main 1 carte Forgeglas parmi vos cartes bannies.
+Action.AddBanishedToHand.3
+  en: add 1 banished Gleaner monster to your hand.
+  fr: ajoutez à votre main 1 monstre Glaneur parmi vos cartes bannies.
+Action.AddBanishedToHand.3.can
+  en: On summon: you can add 1 banished Gleaner monster to your hand.
+  fr: À l'invocation : vous pouvez ajouter à votre main 1 monstre Glaneur parmi vos cartes bannies.
+Action.AddBanishedToHand.3.monster
+  en: Add 1 banished Gleaner monster to your hand.
+  fr: Ajoutez à votre main 1 monstre Glaneur parmi vos cartes bannies.
+Action.SetFromDeck.1
+  en: set 1 card from your deck.
+  fr: posez 1 carte depuis votre deck.
+Action.SetFromDeck.1.can
+  en: On summon: you can set 1 card from your deck.
+  fr: À l'invocation : vous pouvez poser 1 carte depuis votre deck.
+Action.SetFromDeck.1.monster
+  en: Set 1 card from your deck.
+  fr: Posez 1 carte depuis votre deck.
+Action.SetFromDeck.2
+  en: set 1 Dirgewrought card from your deck.
+  fr: posez 1 carte Forgeglas depuis votre deck.
+Action.SetFromDeck.2.can
+  en: On summon: you can set 1 Dirgewrought card from your deck.
+  fr: À l'invocation : vous pouvez poser 1 carte Forgeglas depuis votre deck.
+Action.SetFromDeck.2.monster
+  en: Set 1 Dirgewrought card from your deck.
+  fr: Posez 1 carte Forgeglas depuis votre deck.
+Action.SetFromDeck.3
+  en: set 1 Gleaner monster from your deck.
+  fr: posez 1 monstre Glaneur depuis votre deck.
+Action.SetFromDeck.3.can
+  en: On summon: you can set 1 Gleaner monster from your deck.
+  fr: À l'invocation : vous pouvez poser 1 monstre Glaneur depuis votre deck.
+Action.SetFromDeck.3.monster
+  en: Set 1 Gleaner monster from your deck.
+  fr: Posez 1 monstre Glaneur depuis votre deck.
+Action.DestroyCards.1
+  en: destroy 1 card the opponent controls.
+  fr: détruisez 1 carte contrôlée par l'adversaire.
+Action.DestroyCards.1.can
+  en: On summon: you can destroy 1 card the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 carte contrôlée par l'adversaire.
+Action.DestroyCards.1.monster
+  en: Destroy 1 card the opponent controls.
+  fr: Détruisez 1 carte contrôlée par l'adversaire.
+Action.DestroyCards.2
+  en: destroy 1 monster the opponent controls.
+  fr: détruisez 1 monstre contrôlé par l'adversaire.
+Action.DestroyCards.2.can
+  en: On summon: you can destroy 1 monster the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 monstre contrôlé par l'adversaire.
+Action.DestroyCards.2.monster
+  en: Destroy 1 monster the opponent controls.
+  fr: Détruisez 1 monstre contrôlé par l'adversaire.
+Action.DestroyCards.3
+  en: destroy 1 spell or trap the opponent controls.
+  fr: détruisez 1 magie ou piège contrôlé par l'adversaire.
+Action.DestroyCards.3.can
+  en: On summon: you can destroy 1 spell or trap the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 magie ou piège contrôlé par l'adversaire.
+Action.DestroyCards.3.monster
+  en: Destroy 1 spell or trap the opponent controls.
+  fr: Détruisez 1 magie ou piège contrôlé par l'adversaire.
+Action.DestroyCards.4
+  en: destroy 1 face-down card the opponent controls.
+  fr: détruisez 1 carte face cachée contrôlée par l'adversaire.
+Action.DestroyCards.4.can
+  en: On summon: you can destroy 1 face-down card the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 carte face cachée contrôlée par l'adversaire.
+Action.DestroyCards.4.monster
+  en: Destroy 1 face-down card the opponent controls.
+  fr: Détruisez 1 carte face cachée contrôlée par l'adversaire.
+Action.DestroyCards.5
+  en: destroy 1 card the opponent controls.
+  fr: détruisez 1 carte contrôlée par l'adversaire.
+Action.DestroyCards.5.can
+  en: On summon: you can destroy 1 card the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 carte contrôlée par l'adversaire.
+Action.DestroyCards.5.monster
+  en: Destroy 1 card the opponent controls.
+  fr: Détruisez 1 carte contrôlée par l'adversaire.
+Action.DestroyCards.6
+  en: destroy 1 monster the opponent controls.
+  fr: détruisez 1 monstre contrôlé par l'adversaire.
+Action.DestroyCards.6.can
+  en: On summon: you can destroy 1 monster the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 monstre contrôlé par l'adversaire.
+Action.DestroyCards.6.monster
+  en: Destroy 1 monster the opponent controls.
+  fr: Détruisez 1 monstre contrôlé par l'adversaire.
+Action.DestroyCards.7
+  en: destroy 1 spell or trap the opponent controls.
+  fr: détruisez 1 magie ou piège contrôlé par l'adversaire.
+Action.DestroyCards.7.can
+  en: On summon: you can destroy 1 spell or trap the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 magie ou piège contrôlé par l'adversaire.
+Action.DestroyCards.7.monster
+  en: Destroy 1 spell or trap the opponent controls.
+  fr: Détruisez 1 magie ou piège contrôlé par l'adversaire.
+Action.DestroyCards.8
+  en: destroy 1 face-down card the opponent controls.
+  fr: détruisez 1 carte face cachée contrôlée par l'adversaire.
+Action.DestroyCards.8.can
+  en: On summon: you can destroy 1 face-down card the opponent controls.
+  fr: À l'invocation : vous pouvez détruire 1 carte face cachée contrôlée par l'adversaire.
+Action.DestroyCards.8.monster
+  en: Destroy 1 face-down card the opponent controls.
+  fr: Détruisez 1 carte face cachée contrôlée par l'adversaire.
+Action.DestroyCards.9
+  en: destroy up to 2 cards the opponent controls.
+  fr: détruisez jusqu'à 2 cartes contrôlées par l'adversaire.
+Action.DestroyCards.9.can
+  en: On summon: you can destroy up to 2 cards the opponent controls.
+  fr: À l'invocation : vous pouvez détruire jusqu'à 2 cartes contrôlées par l'adversaire.
+Action.DestroyCards.9.monster
+  en: Destroy up to 2 cards the opponent controls.
+  fr: Détruisez jusqu'à 2 cartes contrôlées par l'adversaire.
+Action.DestroyCards.10
+  en: destroy up to 2 monsters the opponent controls.
+  fr: détruisez jusqu'à 2 monstres contrôlés par l'adversaire.
+Action.DestroyCards.10.can
+  en: On summon: you can destroy up to 2 monsters the opponent controls.
+  fr: À l'invocation : vous pouvez détruire jusqu'à 2 monstres contrôlés par l'adversaire.
+Action.DestroyCards.10.monster
+  en: Destroy up to 2 monsters the opponent controls.
+  fr: Détruisez jusqu'à 2 monstres contrôlés par l'adversaire.
+Action.DestroyCards.11
+  en: destroy up to 2 spells or traps the opponent controls.
+  fr: détruisez jusqu'à 2 magies ou pièges contrôlés par l'adversaire.
+Action.DestroyCards.11.can
+  en: On summon: you can destroy up to 2 spells or traps the opponent controls.
+  fr: À l'invocation : vous pouvez détruire jusqu'à 2 magies ou pièges contrôlés par l'adversaire.
+Action.DestroyCards.11.monster
+  en: Destroy up to 2 spells or traps the opponent controls.
+  fr: Détruisez jusqu'à 2 magies ou pièges contrôlés par l'adversaire.
+Action.DestroyCards.12
+  en: destroy up to 2 face-down cards the opponent controls.
+  fr: détruisez jusqu'à 2 cartes face cachée contrôlées par l'adversaire.
+Action.DestroyCards.12.can
+  en: On summon: you can destroy up to 2 face-down cards the opponent controls.
+  fr: À l'invocation : vous pouvez détruire jusqu'à 2 cartes face cachée contrôlées par l'adversaire.
+Action.DestroyCards.12.monster
+  en: Destroy up to 2 face-down cards the opponent controls.
+  fr: Détruisez jusqu'à 2 cartes face cachée contrôlées par l'adversaire.
+Action.DestroyAll.1
+  en: destroy all cards the opponent controls.
+  fr: détruisez l'ensemble des cartes contrôlées par l'adversaire.
+Action.DestroyAll.1.can
+  en: On summon: you can destroy all cards the opponent controls.
+  fr: À l'invocation : vous pouvez détruire l'ensemble des cartes contrôlées par l'adversaire.
+Action.DestroyAll.1.monster
+  en: Destroy all cards the opponent controls.
+  fr: Détruisez l'ensemble des cartes contrôlées par l'adversaire.
+Action.DestroyAll.2
+  en: destroy all monsters the opponent controls.
+  fr: détruisez l'ensemble des monstres contrôlés par l'adversaire.
+Action.DestroyAll.2.can
+  en: On summon: you can destroy all monsters the opponent controls.
+  fr: À l'invocation : vous pouvez détruire l'ensemble des monstres contrôlés par l'adversaire.
+Action.DestroyAll.2.monster
+  en: Destroy all monsters the opponent controls.
+  fr: Détruisez l'ensemble des monstres contrôlés par l'adversaire.
+Action.DestroyAll.3
+  en: destroy all spells or traps the opponent controls.
+  fr: détruisez l'ensemble des magies ou pièges contrôlés par l'adversaire.
+Action.DestroyAll.3.can
+  en: On summon: you can destroy all spells or traps the opponent controls.
+  fr: À l'invocation : vous pouvez détruire l'ensemble des magies ou pièges contrôlés par l'adversaire.
+Action.DestroyAll.3.monster
+  en: Destroy all spells or traps the opponent controls.
+  fr: Détruisez l'ensemble des magies ou pièges contrôlés par l'adversaire.
+Action.DestroyAll.4
+  en: destroy all face-down cards the opponent controls.
+  fr: détruisez l'ensemble des cartes face cachée contrôlées par l'adversaire.
+Action.DestroyAll.4.can
+  en: On summon: you can destroy all face-down cards the opponent controls.
+  fr: À l'invocation : vous pouvez détruire l'ensemble des cartes face cachée contrôlées par l'adversaire.
+Action.DestroyAll.4.monster
+  en: Destroy all face-down cards the opponent controls.
+  fr: Détruisez l'ensemble des cartes face cachée contrôlées par l'adversaire.
+Action.BanishCards.1
+  en: banish 1 card the opponent controls.
+  fr: bannissez 1 carte contrôlée par l'adversaire.
+Action.BanishCards.1.can
+  en: On summon: you can banish 1 card the opponent controls.
+  fr: À l'invocation : vous pouvez bannir 1 carte contrôlée par l'adversaire.
+Action.BanishCards.1.monster
+  en: Banish 1 card the opponent controls.
+  fr: Bannissez 1 carte contrôlée par l'adversaire.
+Action.BanishCards.2
+  en: banish 1 monster the opponent controls.
+  fr: bannissez 1 monstre contrôlé par l'adversaire.
+Action.BanishCards.2.can
+  en: On summon: you can banish 1 monster the opponent controls.
+  fr: À l'invocation : vous pouvez bannir 1 monstre contrôlé par l'adversaire.
+Action.BanishCards.2.monster
+  en: Banish 1 monster the opponent controls.
+  fr: Bannissez 1 monstre contrôlé par l'adversaire.
+Action.BanishCards.3
+  en: banish 1 spell or trap the opponent controls.
+  fr: bannissez 1 magie ou piège contrôlé par l'adversaire.
+Action.BanishCards.3.can
+  en: On summon: you can banish 1 spell or trap the opponent controls.
+  fr: À l'invocation : vous pouvez bannir 1 magie ou piège contrôlé par l'adversaire.
+Action.BanishCards.3.monster
+  en: Banish 1 spell or trap the opponent controls.
+  fr: Bannissez 1 magie ou piège contrôlé par l'adversaire.
+Action.BanishCards.4
+  en: banish 1 face-down card the opponent controls.
+  fr: bannissez 1 carte face cachée contrôlée par l'adversaire.
+Action.BanishCards.4.can
+  en: On summon: you can banish 1 face-down card the opponent controls.
+  fr: À l'invocation : vous pouvez bannir 1 carte face cachée contrôlée par l'adversaire.
+Action.BanishCards.4.monster
+  en: Banish 1 face-down card the opponent controls.
+  fr: Bannissez 1 carte face cachée contrôlée par l'adversaire.
+Action.AttachBanished.1
+  en: attach 1 of your banished cards to it as material.
+  fr: attachez à ce monstre, comme matériau, 1 carte parmi vos cartes bannies.
+Action.AttachBanished.1.can
+  en: On summon: you can attach 1 of your banished cards to it as material.
+  fr: À l'invocation : vous pouvez attacher à ce monstre, comme matériau, 1 carte parmi vos cartes bannies.
+Action.AttachBanished.1.monster
+  en: Attach 1 of your banished cards to it as material.
+  fr: Attachez à ce monstre, comme matériau, 1 carte parmi vos cartes bannies.
+Action.AttachBanished.2
+  en: attach 1 of your banished Dirgewrought to it as material.
+  fr: attachez à ce monstre, comme matériau, 1 carte Forgeglas parmi vos cartes bannies.
+Action.AttachBanished.2.can
+  en: On summon: you can attach 1 of your banished Dirgewrought to it as material.
+  fr: À l'invocation : vous pouvez attacher à ce monstre, comme matériau, 1 carte Forgeglas parmi vos cartes bannies.
+Action.AttachBanished.2.monster
+  en: Attach 1 of your banished Dirgewrought to it as material.
+  fr: Attachez à ce monstre, comme matériau, 1 carte Forgeglas parmi vos cartes bannies.
+Action.AttachBanished.3
+  en: attach 1 of your banished Gleaner monsters to it as material.
+  fr: attachez à ce monstre, comme matériau, 1 monstre Glaneur parmi vos cartes bannies.
+Action.AttachBanished.3.can
+  en: On summon: you can attach 1 of your banished Gleaner monsters to it as material.
+  fr: À l'invocation : vous pouvez attacher à ce monstre, comme matériau, 1 monstre Glaneur parmi vos cartes bannies.
+Action.AttachBanished.3.monster
+  en: Attach 1 of your banished Gleaner monsters to it as material.
+  fr: Attachez à ce monstre, comme matériau, 1 monstre Glaneur parmi vos cartes bannies.
+Action.OneOf.1
+  en: banish 1 card the opponent controls, or attach 1 of your banished Machines to it as material, or draw 2.
+  fr: bannissez 1 carte contrôlée par l'adversaire, ou attachez à ce monstre, comme matériau, 1 monstre Machine parmi vos cartes bannies, ou piochez 2 cartes.
+Action.OneOf.1.can
+  en: On summon: you can banish 1 card the opponent controls, or attach 1 of your banished Machines to it as material, or draw 2.
+  fr: À l'invocation : vous pouvez bannir 1 carte contrôlée par l'adversaire, ou attacher à ce monstre, comme matériau, 1 monstre Machine parmi vos cartes bannies, ou piocher 2 cartes.
+Action.OneOf.1.monster
+  en: Banish 1 card the opponent controls, or attach 1 of your banished Machines to it as material, or draw 2.
+  fr: Bannissez 1 carte contrôlée par l'adversaire, ou attachez à ce monstre, comme matériau, 1 monstre Machine parmi vos cartes bannies, ou piochez 2 cartes.
+Action.OpponentChooses.1
+  en: the opponent chooses: deal 800 damage, or special summon 1 Machine from your graveyard.
+  fr: l'adversaire choisit : infliger 800 dégâts, ou invoquer spécialement 1 monstre Machine depuis votre cimetière.
+Action.OpponentChooses.1.can
+  en: On summon: you can have the opponent choose: deal 800 damage, or special summon 1 Machine from your graveyard.
+  fr: À l'invocation : vous pouvez laisser l'adversaire choisir : infliger 800 dégâts, ou invoquer spécialement 1 monstre Machine depuis votre cimetière.
+Action.OpponentChooses.1.monster
+  en: The opponent chooses: deal 800 damage, or special summon 1 Machine from your graveyard.
+  fr: L'adversaire choisit : infliger 800 dégâts, ou invoquer spécialement 1 monstre Machine depuis votre cimetière.
+Action.DetachInstead.1
+  en: detach 1 material instead.
+  fr: détachez 1 matériau à la place.
+Action.DetachInstead.1.can
+  en: On summon: you can detach 1 material instead.
+  fr: À l'invocation : vous pouvez détacher 1 matériau à la place.
+Action.DetachInstead.1.monster
+  en: Detach 1 material instead.
+  fr: Détachez 1 matériau à la place.
+Action.UnequipInstead.1
+  en: send the equip spell that gives it the least ATK to the graveyard instead.
+  fr: envoyez au cimetière à la place la magie d'équipement qui lui donne le moins d'ATK.
+Action.UnequipInstead.1.can
+  en: On summon: you can send the equip spell that gives it the least ATK to the graveyard instead.
+  fr: À l'invocation : vous pouvez envoyer au cimetière à la place la magie d'équipement qui lui donne le moins d'ATK.
+Action.UnequipInstead.1.monster
+  en: Send the equip spell that gives it the least ATK to the graveyard instead.
+  fr: Envoyez au cimetière à la place la magie d'équipement qui lui donne le moins d'ATK.
+Action.CortegeSummonFromGraveyard.1
+  en: Cortege summon using monsters in your graveyard as material (they are banished).
+  fr: effectuez une invocation Cortège avec des monstres de votre cimetière comme matériaux (ils sont bannis).
+Action.CortegeSummonFromGraveyard.1.can
+  en: On summon: you can Cortege summon using monsters in your graveyard as material (they are banished).
+  fr: À l'invocation : vous pouvez effectuer une invocation Cortège avec des monstres de votre cimetière comme matériaux (ils sont bannis).
+Action.CortegeSummonFromGraveyard.1.monster
+  en: Cortege summon using monsters in your graveyard as material (they are banished).
+  fr: Effectuez une invocation Cortège avec des monstres de votre cimetière comme matériaux (ils sont bannis).
+Action.BanishFromOpponentGraveyard.1
+  en: banish 1 card from the opponent's graveyard (the last monster sent there).
+  fr: bannissez 1 carte du cimetière de l'adversaire (le dernier monstre qui y est arrivé).
+Action.BanishFromOpponentGraveyard.1.can
+  en: On summon: you can banish 1 card from the opponent's graveyard (the last monster sent there).
+  fr: À l'invocation : vous pouvez bannir 1 carte du cimetière de l'adversaire (le dernier monstre qui y est arrivé).
+Action.BanishFromOpponentGraveyard.1.monster
+  en: Banish 1 card from the opponent's graveyard (the last monster sent there).
+  fr: Bannissez 1 carte du cimetière de l'adversaire (le dernier monstre qui y est arrivé).
+Action.BanishTopOfDeck.1
+  en: banish 2 from the top of the opponent's deck.
+  fr: bannissez 2 cartes du dessus du deck de l'adversaire.
+Action.BanishTopOfDeck.1.can
+  en: On summon: you can banish 2 from the top of the opponent's deck.
+  fr: À l'invocation : vous pouvez bannir 2 cartes du dessus du deck de l'adversaire.
+Action.BanishTopOfDeck.1.monster
+  en: Banish 2 from the top of the opponent's deck.
+  fr: Bannissez 2 cartes du dessus du deck de l'adversaire.
+Action.MillTopOfDeck.1
+  en: send 2 from the top of the opponent's deck to their graveyard.
+  fr: envoyez 2 cartes du dessus du deck de l'adversaire à son cimetière.
+Action.MillTopOfDeck.1.can
+  en: On summon: you can send 2 from the top of the opponent's deck to their graveyard.
+  fr: À l'invocation : vous pouvez envoyer 2 cartes du dessus du deck de l'adversaire à son cimetière.
+Action.MillTopOfDeck.1.monster
+  en: Send 2 from the top of the opponent's deck to their graveyard.
+  fr: Envoyez 2 cartes du dessus du deck de l'adversaire à son cimetière.
+Action.MillSelf.1
+  en: mill 2 from your pool.
+  fr: broyez 2 cartes de votre réserve.
+Action.MillSelf.1.can
+  en: On summon: you can mill 2 from your pool.
+  fr: À l'invocation : vous pouvez broyer 2 cartes de votre réserve.
+Action.MillSelf.1.monster
+  en: Mill 2 from your pool.
+  fr: Broyez 2 cartes de votre réserve.
+Action.AmalgamFromGraveyard.1
+  en: amalgam summon a monster from your vestiges, banishing its materials from your graveyard.
+  fr: effectuez l'invocation Amalgame d'un monstre de vos vestiges, en bannissant ses matériaux de votre cimetière.
+Action.AmalgamFromGraveyard.1.can
+  en: On summon: you can amalgam summon a monster from your vestiges, banishing its materials from your graveyard.
+  fr: À l'invocation : vous pouvez effectuer l'invocation Amalgame d'un monstre de vos vestiges, en bannissant ses matériaux de votre cimetière.
+Action.AmalgamFromGraveyard.1.monster
+  en: Amalgam summon a monster from your vestiges, banishing its materials from your graveyard.
+  fr: Effectuez l'invocation Amalgame d'un monstre de vos vestiges, en bannissant ses matériaux de votre cimetière.
+Action.Burn.1
+  en: deal 500 damage.
+  fr: infligez 500 dégâts.
+Action.Burn.1.can
+  en: On summon: you can deal 500 damage.
+  fr: À l'invocation : vous pouvez infliger 500 dégâts.
+Action.Burn.1.monster
+  en: Deal 500 damage.
+  fr: Infligez 500 dégâts.
+Action.BurnIfOpponentNoMonsters.1
+  en: deal 1000 damage if the opponent controls no monsters.
+  fr: infligez 1000 dégâts si l'adversaire ne contrôle aucun monstre.
+Action.BurnIfOpponentNoMonsters.1.can
+  en: On summon: you can deal 1000 damage if the opponent controls no monsters.
+  fr: À l'invocation : vous pouvez infliger 1000 dégâts si l'adversaire ne contrôle aucun monstre.
+Action.BurnIfOpponentNoMonsters.1.monster
+  en: Deal 1000 damage if the opponent controls no monsters.
+  fr: Infligez 1000 dégâts si l'adversaire ne contrôle aucun monstre.
+Action.BurnHalfDestroyedAtk.1
+  en: deal damage equal to half that monster's ATK.
+  fr: infligez des dégâts égaux à la moitié de l'ATK du monstre détruit.
+Action.BurnHalfDestroyedAtk.1.can
+  en: On summon: you can deal damage equal to half that monster's ATK.
+  fr: À l'invocation : vous pouvez infliger des dégâts égaux à la moitié de l'ATK du monstre détruit.
+Action.BurnHalfDestroyedAtk.1.monster
+  en: Deal damage equal to half that monster's ATK.
+  fr: Infligez des dégâts égaux à la moitié de l'ATK du monstre détruit.
+Action.Piercing.1
+  en: the equipped monster deals piercing damage when it attacks a monster in defense position.
+  fr: le monstre équipé inflige des dégâts perforants quand il attaque un monstre en défense.
+Action.Piercing.1.can
+  en: On summon: you can apply this effect: the equipped monster deals piercing damage when it attacks a monster in defense position.
+  fr: À l'invocation : vous pouvez appliquer cet effet : le monstre équipé inflige des dégâts perforants quand il attaque un monstre en défense.
+Action.Piercing.1.monster
+  en: It deals piercing damage when it attacks a monster in defense position.
+  fr: Il inflige des dégâts perforants quand il attaque un monstre en défense.
+Action.TurnBoostAtk.1
+  en: monsters you control gain 300 ATK until the end of this turn.
+  fr: les monstres que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.1.can
+  en: On summon: you can give 300 ATK to monsters you control until the end of this turn.
+  fr: À l'invocation : vous pouvez donner 300 ATK aux monstres que vous contrôlez jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.1.monster
+  en: Monsters you control gain 300 ATK until the end of this turn.
+  fr: Les monstres que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.2
+  en: Dirgewrought you control gain 300 ATK until the end of this turn.
+  fr: les monstres Forgeglas que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.2.can
+  en: On summon: you can give 300 ATK to Dirgewrought you control until the end of this turn.
+  fr: À l'invocation : vous pouvez donner 300 ATK aux monstres Forgeglas que vous contrôlez jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.2.monster
+  en: Dirgewrought you control gain 300 ATK until the end of this turn.
+  fr: Les monstres Forgeglas que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.3
+  en: Gleaner monsters you control gain 300 ATK until the end of this turn.
+  fr: les monstres Glaneurs que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.3.can
+  en: On summon: you can give 300 ATK to Gleaner monsters you control until the end of this turn.
+  fr: À l'invocation : vous pouvez donner 300 ATK aux monstres Glaneurs que vous contrôlez jusqu'à la fin de ce tour.
+Action.TurnBoostAtk.3.monster
+  en: Gleaner monsters you control gain 300 ATK until the end of this turn.
+  fr: Les monstres Glaneurs que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour.
+Action.ExtraAttack.1
+  en: it can attack twice per turn.
+  fr: il peut attaquer deux fois par tour.
+Action.ExtraAttack.1.can
+  en: On summon: you can apply this effect: it can attack twice per turn.
+  fr: À l'invocation : vous pouvez appliquer cet effet : il peut attaquer deux fois par tour.
+Action.ExtraAttack.1.monster
+  en: It can attack twice per turn.
+  fr: Il peut attaquer deux fois par tour.
+Action.OneAttacker.1
+  en: each player can attack with only 1 monster per turn.
+  fr: chaque joueur ne peut attaquer qu'avec 1 monstre par tour.
+Action.OneAttacker.1.can
+  en: On summon: you can apply this effect: each player can attack with only 1 monster per turn.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque joueur ne peut attaquer qu'avec 1 monstre par tour.
+Action.OneAttacker.1.monster
+  en: Each player can attack with only 1 monster per turn.
+  fr: Chaque joueur ne peut attaquer qu'avec 1 monstre par tour.
+Action.CannotAttackThisTurn.1
+  en: that monster can't attack this turn.
+  fr: le monstre invoqué ne peut pas attaquer pendant ce tour.
+Action.CannotAttackThisTurn.1.can
+  en: On summon: you can apply this effect: that monster can't attack this turn.
+  fr: À l'invocation : vous pouvez appliquer cet effet : le monstre invoqué ne peut pas attaquer pendant ce tour.
+Action.CannotAttackThisTurn.1.monster
+  en: That monster can't attack this turn.
+  fr: Le monstre invoqué ne peut pas attaquer pendant ce tour.
+Action.HoldSummoned.1
+  en: that monster can't attack this turn, nor during the opponent's next turn.
+  fr: le monstre invoqué ne peut pas attaquer pendant ce tour, ni pendant le prochain tour de l'adversaire.
+Action.HoldSummoned.1.can
+  en: On summon: you can apply this effect: that monster can't attack this turn, nor during the opponent's next turn.
+  fr: À l'invocation : vous pouvez appliquer cet effet : le monstre invoqué ne peut pas attaquer pendant ce tour, ni pendant le prochain tour de l'adversaire.
+Action.HoldSummoned.1.monster
+  en: That monster can't attack this turn, nor during the opponent's next turn.
+  fr: Le monstre invoqué ne peut pas attaquer pendant ce tour, ni pendant le prochain tour de l'adversaire.
+Action.DestroyNegated.1
+  en: destroy the monster whose effect is negated.
+  fr: détruisez le monstre dont l'effet est annulé.
+Action.DestroyNegated.1.can
+  en: On summon: you can destroy the monster whose effect is negated.
+  fr: À l'invocation : vous pouvez détruire le monstre dont l'effet est annulé.
+Action.DestroyNegated.1.monster
+  en: Destroy the monster whose effect is negated.
+  fr: Détruisez le monstre dont l'effet est annulé.
+Action.NegateSpellTrap.1
+  en: negate the activation of an opponent's spell or trap.
+  fr: annulez l'activation d'une magie ou d'un piège de l'adversaire.
+Action.NegateSpellTrap.1.can
+  en: On summon: you can negate the activation of an opponent's spell or trap.
+  fr: À l'invocation : vous pouvez annuler l'activation d'une magie ou d'un piège de l'adversaire.
+Action.NegateSpellTrap.1.monster
+  en: Negate the activation of an opponent's spell or trap.
+  fr: Annulez l'activation d'une magie ou d'un piège de l'adversaire.
+Action.BlockAttack.1
+  en: negate the first attack declared against you, once per turn.
+  fr: annulez la première attaque déclarée contre vous, une fois par tour.
+Action.BlockAttack.1.can
+  en: On summon: you can negate the first attack declared against you, once per turn.
+  fr: À l'invocation : vous pouvez annuler la première attaque déclarée contre vous, une fois par tour.
+Action.BlockAttack.1.monster
+  en: Negate the first attack declared against you, once per turn.
+  fr: Annulez la première attaque déclarée contre vous, une fois par tour.
+Action.SummonFromPool.1
+  en: if you control another monster, special summon 1 more from your pool.
+  fr: si vous contrôlez 1 autre monstre, invoquez-en spécialement 1 de plus depuis votre réserve.
+Action.SummonFromPool.1.can
+  en: On summon: you can special summon 1 more monster from your pool if you control another one.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre depuis votre réserve si vous contrôlez 1 autre monstre.
+Action.SummonFromPool.1.monster
+  en: If you control another monster, special summon 1 more from your pool.
+  fr: Si vous contrôlez 1 autre monstre, invoquez-en spécialement 1 de plus depuis votre réserve.
+Action.SummonFromPool.2
+  en: if you control another Dirgewrought, special summon 1 more from your pool.
+  fr: si vous contrôlez 1 autre monstre Forgeglas, invoquez-en spécialement 1 de plus depuis votre réserve.
+Action.SummonFromPool.2.can
+  en: On summon: you can special summon 1 more Dirgewrought from your pool if you control another one.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre depuis votre réserve si vous contrôlez 1 autre monstre Forgeglas.
+Action.SummonFromPool.2.monster
+  en: If you control another Dirgewrought, special summon 1 more from your pool.
+  fr: Si vous contrôlez 1 autre monstre Forgeglas, invoquez-en spécialement 1 de plus depuis votre réserve.
+Action.SummonFromPool.3
+  en: if you control another Gleaner monster, special summon 1 more from your pool.
+  fr: si vous contrôlez 1 autre monstre Glaneur, invoquez-en spécialement 1 de plus depuis votre réserve.
+Action.SummonFromPool.3.can
+  en: On summon: you can special summon 1 more Gleaner monster from your pool if you control another one.
+  fr: À l'invocation : vous pouvez invoquer spécialement 1 monstre depuis votre réserve si vous contrôlez 1 autre monstre Glaneur.
+Action.SummonFromPool.3.monster
+  en: If you control another Gleaner monster, special summon 1 more from your pool.
+  fr: Si vous contrôlez 1 autre monstre Glaneur, invoquez-en spécialement 1 de plus depuis votre réserve.
+Action.AmalgamSummon.1
+  en: amalgam summon a monster from your vestiges: 1 material already on your field before this turn, the rest from your field or, failing that, your pool.
+  fr: effectuez l'invocation Amalgame d'un monstre de vos vestiges : 1 matériau déjà sur votre terrain avant ce tour, le reste depuis votre terrain ou, à défaut, votre réserve.
+Action.AmalgamSummon.1.can
+  en: On summon: you can amalgam summon a monster from your vestiges: 1 material already on your field before this turn, the rest from your field or, failing that, your pool.
+  fr: À l'invocation : vous pouvez effectuer l'invocation Amalgame d'un monstre de vos vestiges : 1 matériau déjà sur votre terrain avant ce tour, le reste depuis votre terrain ou, à défaut, votre réserve.
+Action.AmalgamSummon.1.monster
+  en: Amalgam summon a monster from your vestiges: 1 material already on your field before this turn, the rest from your field or, failing that, your pool.
+  fr: Effectuez l'invocation Amalgame d'un monstre de vos vestiges : 1 matériau déjà sur votre terrain avant ce tour, le reste depuis votre terrain ou, à défaut, votre réserve.
+Action.HalveOpponentAtk.1
+  en: halve the ATK of the opponent's monster with the highest ATK.
+  fr: divisez par deux l'ATK du monstre de l'adversaire qui a la plus haute ATK.
+Action.HalveOpponentAtk.1.can
+  en: On summon: you can halve the ATK of the opponent's monster with the highest ATK.
+  fr: À l'invocation : vous pouvez diviser par deux l'ATK du monstre de l'adversaire qui a la plus haute ATK.
+Action.HalveOpponentAtk.1.monster
+  en: Halve the ATK of the opponent's monster with the highest ATK.
+  fr: Divisez par deux l'ATK du monstre de l'adversaire qui a la plus haute ATK.
+Action.HalveAttackerAtk.1
+  en: halve the ATK of the attacking monster.
+  fr: divisez par deux l'ATK du monstre attaquant.
+Action.HalveAttackerAtk.1.can
+  en: On summon: you can halve the ATK of the attacking monster.
+  fr: À l'invocation : vous pouvez diviser par deux l'ATK du monstre attaquant.
+Action.HalveAttackerAtk.1.monster
+  en: Halve the ATK of the attacking monster.
+  fr: Divisez par deux l'ATK du monstre attaquant.
+Action.ReturnAttackerOrHalve.1
+  en: return the attacking monster to its owner's hand if its level is 4 or less, otherwise halve its ATK.
+  fr: renvoyez le monstre attaquant dans la main de son propriétaire si son niveau est de 4 ou moins, sinon divisez son ATK par deux.
+Action.ReturnAttackerOrHalve.1.can
+  en: On summon: you can return the attacking monster to its owner's hand if its level is 4 or less, otherwise halve its ATK.
+  fr: À l'invocation : vous pouvez renvoyer le monstre attaquant dans la main de son propriétaire si son niveau est de 4 ou moins, sinon diviser son ATK par deux.
+Action.ReturnAttackerOrHalve.1.monster
+  en: Return the attacking monster to its owner's hand if its level is 4 or less, otherwise halve its ATK.
+  fr: Renvoyez le monstre attaquant dans la main de son propriétaire si son niveau est de 4 ou moins, sinon divisez son ATK par deux.
+Action.BurnEachTurn.1
+  en: at the start of each of your turns, deal 200 damage.
+  fr: au début de chacun de vos tours, infligez 200 dégâts.
+Action.BurnEachTurn.1.can
+  en: On summon: you can apply this effect: at the start of each of your turns, deal 200 damage.
+  fr: À l'invocation : vous pouvez appliquer cet effet : au début de chacun de vos tours, infligez 200 dégâts.
+Action.BurnEachTurn.1.monster
+  en: At the start of each of your turns, deal 200 damage.
+  fr: Au début de chacun de vos tours, infligez 200 dégâts.
+Action.AttackToll.1
+  en: each attack declared against you costs the attacker's controller 300 Life Points.
+  fr: chaque attaque déclarée contre vous coûte 300 PV au contrôleur de l'attaquant.
+Action.AttackToll.1.can
+  en: On summon: you can apply this effect: each attack declared against you costs the attacker's controller 300 Life Points.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque attaque déclarée contre vous coûte 300 PV au contrôleur de l'attaquant.
+Action.AttackToll.1.monster
+  en: Each attack declared against you costs the attacker's controller 300 Life Points.
+  fr: Chaque attaque déclarée contre vous coûte 300 PV au contrôleur de l'attaquant.
+Action.ReflectAttack.1
+  en: negate the attack, then deal damage equal to the attacker's ATK to its controller.
+  fr: annulez l'attaque, puis infligez au contrôleur de l'attaquant des dégâts égaux à l'ATK de l'attaquant.
+Action.ReflectAttack.1.can
+  en: On summon: you can negate the attack, then deal damage equal to the attacker's ATK to its controller.
+  fr: À l'invocation : vous pouvez annuler l'attaque, puis infliger au contrôleur de l'attaquant des dégâts égaux à l'ATK de l'attaquant.
+Action.ReflectAttack.1.monster
+  en: Negate the attack, then deal damage equal to the attacker's ATK to its controller.
+  fr: Annulez l'attaque, puis infligez au contrôleur de l'attaquant des dégâts égaux à l'ATK de l'attaquant.
+Action.MustNormalSummon.1
+  en: you must normal summon this card.
+  fr: vous devez invoquer normalement cette carte.
+Action.MustNormalSummon.1.can
+  en: On summon: you can normal summon this card.
+  fr: À l'invocation : vous pouvez invoquer normalement cette carte.
+Action.MustNormalSummon.1.monster
+  en: You must normal summon this card.
+  fr: Vous devez invoquer normalement cette carte.
+Action.DestroySelf.1
+  en: destroy this card.
+  fr: détruisez cette carte.
+Action.DestroySelf.1.can
+  en: On summon: you can destroy this card.
+  fr: À l'invocation : vous pouvez détruire cette carte.
+Action.DestroySelf.1.monster
+  en: Destroy this card.
+  fr: Détruisez cette carte.
+Action.Unearth.1
+  en: 1 of your face-down monsters emerges.
+  fr: 1 de vos monstres face cachée émerge.
+Action.Unearth.1.can
+  en: On summon: you can make 1 of your face-down monsters emerge.
+  fr: À l'invocation : vous pouvez faire émerger 1 de vos monstres face cachée.
+Action.Unearth.1.monster
+  en: 1 of your face-down monsters emerges.
+  fr: 1 de vos monstres face cachée émerge.
+Action.Unearth.2
+  en: 2 of your face-down monsters emerge.
+  fr: 2 de vos monstres face cachée émergent.
+Action.Unearth.2.can
+  en: On summon: you can make 2 of your face-down monsters emerge.
+  fr: À l'invocation : vous pouvez faire émerger 2 de vos monstres face cachée.
+Action.Unearth.2.monster
+  en: 2 of your face-down monsters emerge.
+  fr: 2 de vos monstres face cachée émergent.
+Action.BoostPerAlly.1
+  en: monsters you control gain 300 ATK for each other one.
+  fr: les monstres que vous contrôlez gagnent 300 ATK pour chaque autre monstre que vous contrôlez.
+Action.BoostPerAlly.1.can
+  en: On summon: you can apply this effect: monsters you control gain 300 ATK for each other one.
+  fr: À l'invocation : vous pouvez appliquer cet effet : les monstres que vous contrôlez gagnent 300 ATK pour chaque autre monstre que vous contrôlez.
+Action.BoostPerAlly.1.monster
+  en: It gains 300 ATK for each other monster you control.
+  fr: Il gagne 300 ATK pour chaque autre monstre que vous contrôlez.
+Action.BoostPerAlly.2
+  en: Dirgewrought you control gain 300 ATK for each other one.
+  fr: les monstres Forgeglas que vous contrôlez gagnent 300 ATK pour chaque autre monstre Forgeglas que vous contrôlez.
+Action.BoostPerAlly.2.can
+  en: On summon: you can apply this effect: Dirgewrought you control gain 300 ATK for each other one.
+  fr: À l'invocation : vous pouvez appliquer cet effet : les monstres Forgeglas que vous contrôlez gagnent 300 ATK pour chaque autre monstre Forgeglas que vous contrôlez.
+Action.BoostPerAlly.2.monster
+  en: It gains 300 ATK for each other Dirgewrought you control.
+  fr: Il gagne 300 ATK pour chaque autre monstre Forgeglas que vous contrôlez.
+Action.BoostPerAlly.3
+  en: Gleaner monsters you control gain 300 ATK for each other one.
+  fr: les monstres Glaneurs que vous contrôlez gagnent 300 ATK pour chaque autre monstre Glaneur que vous contrôlez.
+Action.BoostPerAlly.3.can
+  en: On summon: you can apply this effect: Gleaner monsters you control gain 300 ATK for each other one.
+  fr: À l'invocation : vous pouvez appliquer cet effet : les monstres Glaneurs que vous contrôlez gagnent 300 ATK pour chaque autre monstre Glaneur que vous contrôlez.
+Action.BoostPerAlly.3.monster
+  en: It gains 300 ATK for each other Gleaner monster you control.
+  fr: Il gagne 300 ATK pour chaque autre monstre Glaneur que vous contrôlez.
+Action.ProtectAllies.1
+  en: once per turn, another monster you control isn't destroyed.
+  fr: une fois par tour, empêchez la destruction d'un autre monstre que vous contrôlez.
+Action.ProtectAllies.1.can
+  en: On summon: you can apply this effect: once per turn, another monster you control isn't destroyed.
+  fr: À l'invocation : vous pouvez appliquer cet effet : une fois par tour, empêchez la destruction d'un autre monstre que vous contrôlez.
+Action.ProtectAllies.1.monster
+  en: Once per turn, another monster you control isn't destroyed.
+  fr: Une fois par tour, empêchez la destruction d'un autre monstre que vous contrôlez.
+Action.ProtectAllies.2
+  en: once per turn, another Dirgewrought you control isn't destroyed.
+  fr: une fois par tour, empêchez la destruction d'un autre monstre Forgeglas que vous contrôlez.
+Action.ProtectAllies.2.can
+  en: On summon: you can apply this effect: once per turn, another Dirgewrought you control isn't destroyed.
+  fr: À l'invocation : vous pouvez appliquer cet effet : une fois par tour, empêchez la destruction d'un autre monstre Forgeglas que vous contrôlez.
+Action.ProtectAllies.2.monster
+  en: Once per turn, another Dirgewrought you control isn't destroyed.
+  fr: Une fois par tour, empêchez la destruction d'un autre monstre Forgeglas que vous contrôlez.
+Action.ProtectAllies.3
+  en: once per turn, another Gleaner monster you control isn't destroyed.
+  fr: une fois par tour, empêchez la destruction d'un autre monstre Glaneur que vous contrôlez.
+Action.ProtectAllies.3.can
+  en: On summon: you can apply this effect: once per turn, another Gleaner monster you control isn't destroyed.
+  fr: À l'invocation : vous pouvez appliquer cet effet : une fois par tour, empêchez la destruction d'un autre monstre Glaneur que vous contrôlez.
+Action.ProtectAllies.3.monster
+  en: Once per turn, another Gleaner monster you control isn't destroyed.
+  fr: Une fois par tour, empêchez la destruction d'un autre monstre Glaneur que vous contrôlez.
+Action.GainLife.1
+  en: recover 500 Life Points.
+  fr: récupérez 500 PV.
+Action.GainLife.1.can
+  en: On summon: you can recover 500 Life Points.
+  fr: À l'invocation : vous pouvez récupérer 500 PV.
+Action.GainLife.1.monster
+  en: Recover 500 Life Points.
+  fr: Récupérez 500 PV.
+Action.ReturnToHand.1
+  en: return 1 card the opponent controls to the hand.
+  fr: renvoyez 1 carte contrôlée par l'adversaire dans la main.
+Action.ReturnToHand.1.can
+  en: On summon: you can return 1 card the opponent controls to the hand.
+  fr: À l'invocation : vous pouvez renvoyer 1 carte contrôlée par l'adversaire dans la main.
+Action.ReturnToHand.1.monster
+  en: Return 1 card the opponent controls to the hand.
+  fr: Renvoyez 1 carte contrôlée par l'adversaire dans la main.
+Action.ReturnToHand.2
+  en: return 1 monster the opponent controls to the hand.
+  fr: renvoyez 1 monstre contrôlé par l'adversaire dans la main.
+Action.ReturnToHand.2.can
+  en: On summon: you can return 1 monster the opponent controls to the hand.
+  fr: À l'invocation : vous pouvez renvoyer 1 monstre contrôlé par l'adversaire dans la main.
+Action.ReturnToHand.2.monster
+  en: Return 1 monster the opponent controls to the hand.
+  fr: Renvoyez 1 monstre contrôlé par l'adversaire dans la main.
+Action.ReturnToHand.3
+  en: return 1 spell or trap the opponent controls to the hand.
+  fr: renvoyez 1 magie ou piège contrôlé par l'adversaire dans la main.
+Action.ReturnToHand.3.can
+  en: On summon: you can return 1 spell or trap the opponent controls to the hand.
+  fr: À l'invocation : vous pouvez renvoyer 1 magie ou piège contrôlé par l'adversaire dans la main.
+Action.ReturnToHand.3.monster
+  en: Return 1 spell or trap the opponent controls to the hand.
+  fr: Renvoyez 1 magie ou piège contrôlé par l'adversaire dans la main.
+Action.ReturnToHand.4
+  en: return 1 face-down card the opponent controls to the hand.
+  fr: renvoyez 1 carte face cachée contrôlée par l'adversaire dans la main.
+Action.ReturnToHand.4.can
+  en: On summon: you can return 1 face-down card the opponent controls to the hand.
+  fr: À l'invocation : vous pouvez renvoyer 1 carte face cachée contrôlée par l'adversaire dans la main.
+Action.ReturnToHand.4.monster
+  en: Return 1 face-down card the opponent controls to the hand.
+  fr: Renvoyez 1 carte face cachée contrôlée par l'adversaire dans la main.
+Action.CannotAttackNextTurn.1
+  en: the opponent's monster with the highest ATK can't attack during the opponent's next turn.
+  fr: le monstre de l'adversaire qui a la plus haute ATK ne peut pas attaquer pendant le prochain tour de l'adversaire.
+Action.CannotAttackNextTurn.1.can
+  en: On summon: you can apply this effect: the opponent's monster with the highest ATK can't attack during the opponent's next turn.
+  fr: À l'invocation : vous pouvez appliquer cet effet : le monstre de l'adversaire qui a la plus haute ATK ne peut pas attaquer pendant le prochain tour de l'adversaire.
+Action.CannotAttackNextTurn.1.monster
+  en: The opponent's monster with the highest ATK can't attack during the opponent's next turn.
+  fr: Le monstre de l'adversaire qui a la plus haute ATK ne peut pas attaquer pendant le prochain tour de l'adversaire.
+Action.ReturnBanished.1
+  en: special summon this card.
+  fr: invoquez spécialement cette carte.
+Action.ReturnBanished.1.can
+  en: On summon: you can special summon this card.
+  fr: À l'invocation : vous pouvez invoquer spécialement cette carte.
+Action.ReturnBanished.1.monster
+  en: Special summon this card.
+  fr: Invoquez spécialement cette carte.
+Action.Accord.1
+  en: accord summon from your vestiges if the levels are on your field.
+  fr: invoquez un Accord de vos vestiges si les niveaux sont sur votre terrain.
+Action.Accord.1.can
+  en: On summon: you can accord summon from your vestiges if the levels are on your field.
+  fr: À l'invocation : vous pouvez invoquer un Accord de vos vestiges si les niveaux sont sur votre terrain.
+Action.Accord.1.monster
+  en: Accord summon from your vestiges if the levels are on your field.
+  fr: Invoquez un Accord de vos vestiges si les niveaux sont sur votre terrain.
+Action.BanishFromDeck.1
+  en: banish 1 monster from your deck.
+  fr: bannissez 1 monstre de votre deck.
+Action.BanishFromDeck.1.can
+  en: On summon: you can banish 1 monster from your deck.
+  fr: À l'invocation : vous pouvez bannir 1 monstre de votre deck.
+Action.BanishFromDeck.1.monster
+  en: Banish 1 monster from your deck.
+  fr: Bannissez 1 monstre de votre deck.
+Action.BanishFromDeck.2
+  en: banish 1 Dirgewrought from your deck.
+  fr: bannissez 1 monstre Forgeglas de votre deck.
+Action.BanishFromDeck.2.can
+  en: On summon: you can banish 1 Dirgewrought from your deck.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Forgeglas de votre deck.
+Action.BanishFromDeck.2.monster
+  en: Banish 1 Dirgewrought from your deck.
+  fr: Bannissez 1 monstre Forgeglas de votre deck.
+Action.BanishFromDeck.3
+  en: banish 1 Gleaner monster from your deck.
+  fr: bannissez 1 monstre Glaneur de votre deck.
+Action.BanishFromDeck.3.can
+  en: On summon: you can banish 1 Gleaner monster from your deck.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Glaneur de votre deck.
+Action.BanishFromDeck.3.monster
+  en: Banish 1 Gleaner monster from your deck.
+  fr: Bannissez 1 monstre Glaneur de votre deck.
+Action.BanishFromOwnGraveyard.1
+  en: banish 1 monster from your graveyard.
+  fr: bannissez 1 monstre de votre cimetière.
+Action.BanishFromOwnGraveyard.1.can
+  en: On summon: you can banish 1 monster from your graveyard.
+  fr: À l'invocation : vous pouvez bannir 1 monstre de votre cimetière.
+Action.BanishFromOwnGraveyard.1.monster
+  en: Banish 1 monster from your graveyard.
+  fr: Bannissez 1 monstre de votre cimetière.
+Action.BanishFromOwnGraveyard.2
+  en: banish 1 Dirgewrought from your graveyard.
+  fr: bannissez 1 monstre Forgeglas de votre cimetière.
+Action.BanishFromOwnGraveyard.2.can
+  en: On summon: you can banish 1 Dirgewrought from your graveyard.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Forgeglas de votre cimetière.
+Action.BanishFromOwnGraveyard.2.monster
+  en: Banish 1 Dirgewrought from your graveyard.
+  fr: Bannissez 1 monstre Forgeglas de votre cimetière.
+Action.BanishFromOwnGraveyard.3
+  en: banish 1 Gleaner monster from your graveyard.
+  fr: bannissez 1 monstre Glaneur de votre cimetière.
+Action.BanishFromOwnGraveyard.3.can
+  en: On summon: you can banish 1 Gleaner monster from your graveyard.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Glaneur de votre cimetière.
+Action.BanishFromOwnGraveyard.3.monster
+  en: Banish 1 Gleaner monster from your graveyard.
+  fr: Bannissez 1 monstre Glaneur de votre cimetière.
+Action.BanishDestroyed.1
+  en: your monsters that are destroyed are banished instead of going to the graveyard.
+  fr: vos monstres détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.1.can
+  en: On summon: you can apply this effect: your monsters that are destroyed are banished instead of going to the graveyard.
+  fr: À l'invocation : vous pouvez appliquer cet effet : vos monstres détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.1.monster
+  en: Your monsters that are destroyed are banished instead of going to the graveyard.
+  fr: Vos monstres détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.2
+  en: your Dirgewrought that are destroyed are banished instead of going to the graveyard.
+  fr: vos monstres Forgeglas détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.2.can
+  en: On summon: you can apply this effect: your Dirgewrought that are destroyed are banished instead of going to the graveyard.
+  fr: À l'invocation : vous pouvez appliquer cet effet : vos monstres Forgeglas détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.2.monster
+  en: Your Dirgewrought that are destroyed are banished instead of going to the graveyard.
+  fr: Vos monstres Forgeglas détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.3
+  en: your Gleaner monsters that are destroyed are banished instead of going to the graveyard.
+  fr: vos monstres Glaneurs détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.3.can
+  en: On summon: you can apply this effect: your Gleaner monsters that are destroyed are banished instead of going to the graveyard.
+  fr: À l'invocation : vous pouvez appliquer cet effet : vos monstres Glaneurs détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishDestroyed.3.monster
+  en: Your Gleaner monsters that are destroyed are banished instead of going to the graveyard.
+  fr: Vos monstres Glaneurs détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.1
+  en: the opponent's monsters that are destroyed are banished instead of going to the graveyard.
+  fr: les monstres adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.1.can
+  en: On summon: you can apply this effect: the opponent's monsters that are destroyed are banished instead of going to the graveyard.
+  fr: À l'invocation : vous pouvez appliquer cet effet : les monstres adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.1.monster
+  en: The opponent's monsters that are destroyed are banished instead of going to the graveyard.
+  fr: Les monstres adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.2
+  en: the opponent's Dirgewrought that are destroyed are banished instead of going to the graveyard.
+  fr: les monstres Forgeglas adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.2.can
+  en: On summon: you can apply this effect: the opponent's Dirgewrought that are destroyed are banished instead of going to the graveyard.
+  fr: À l'invocation : vous pouvez appliquer cet effet : les monstres Forgeglas adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.2.monster
+  en: The opponent's Dirgewrought that are destroyed are banished instead of going to the graveyard.
+  fr: Les monstres Forgeglas adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.3
+  en: the opponent's Gleaner monsters that are destroyed are banished instead of going to the graveyard.
+  fr: les monstres Glaneurs adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.3.can
+  en: On summon: you can apply this effect: the opponent's Gleaner monsters that are destroyed are banished instead of going to the graveyard.
+  fr: À l'invocation : vous pouvez appliquer cet effet : les monstres Glaneurs adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BanishOpponentDestroyed.3.monster
+  en: The opponent's Gleaner monsters that are destroyed are banished instead of going to the graveyard.
+  fr: Les monstres Glaneurs adverses détruits sont bannis au lieu d'aller au cimetière.
+Action.BoostOnReturn.1
+  en: each time one of your monsters returns from the banished cards, it gains 500 ATK until the end of the turn.
+  fr: chaque fois que l'un de vos monstres revient des cartes bannies, il gagne 500 ATK jusqu'à la fin du tour.
+Action.BoostOnReturn.1.can
+  en: On summon: you can apply this effect: each time one of your monsters returns from the banished cards, it gains 500 ATK until the end of the turn.
+  fr: À l'invocation : vous pouvez appliquer cet effet : chaque fois que l'un de vos monstres revient des cartes bannies, il gagne 500 ATK jusqu'à la fin du tour.
+Action.BoostOnReturn.1.monster
+  en: Each time one of your monsters returns from the banished cards, it gains 500 ATK until the end of the turn.
+  fr: Chaque fois que l'un de vos monstres revient des cartes bannies, il gagne 500 ATK jusqu'à la fin du tour.
+Action.SelfAtk.1
+  en: this monster gains 500 ATK.
+  fr: ce monstre gagne 500 ATK.
+Action.SelfAtk.1.can
+  en: On summon: you can this monster gains 500 ATK until the end of the turn.
+  fr: À l'invocation : vous pouvez ce monstre gagne 500 ATK jusqu'à la fin du tour.
+Action.SelfAtk.1.monster
+  en: This monster gains 500 ATK.
+  fr: Ce monstre gagne 500 ATK.
+Action.AddCounter.1
+  en: this card gains 1 counter (max 3).
+  fr: cette carte gagne 1 compteur (max. 3).
+Action.AddCounter.1.can
+  en: On summon: you can this card gains 1 counter (max 3).
+  fr: À l'invocation : vous pouvez cette carte gagne 1 compteur (max. 3).
+Action.AddCounter.1.monster
+  en: This card gains 1 counter (max 3).
+  fr: Cette carte gagne 1 compteur (max. 3).
+Action.BurnCounters.1
+  en: remove its counters and deal 300 damage for each.
+  fr: retirez ses compteurs et infligez 300 dégâts pour chacun.
+Action.BurnCounters.1.can
+  en: On summon: you can remove its counters and deal 300 damage for each.
+  fr: À l'invocation : vous pouvez retirer ses compteurs et infliger 300 dégâts pour chacun.
+Action.BurnCounters.1.monster
+  en: Remove its counters and deal 300 damage for each.
+  fr: Retirez ses compteurs et infligez 300 dégâts pour chacun.
+Action.DestroyAttacker.1
+  en: destroy the attacking monster.
+  fr: détruisez le monstre attaquant.
+Action.DestroyAttacker.1.can
+  en: On summon: you can destroy the attacking monster.
+  fr: À l'invocation : vous pouvez détruire le monstre attaquant.
+Action.DestroyAttacker.1.monster
+  en: Destroy the attacking monster.
+  fr: Détruisez le monstre attaquant.
+Cost.Banish.1
+  en: banish 1 card from your graveyard
+  fr: bannir 1 carte de votre cimetière
+Cost.Banish.1.can
+  en: On summon: you can banish 1 card from your graveyard; draw 1.
+  fr: À l'invocation : vous pouvez bannir 1 carte de votre cimetière ; piocher 1 carte.
+Cost.Banish.1.do
+  en: On summon: banish 1 card from your graveyard; draw 1.
+  fr: À l'invocation : bannissez 1 carte de votre cimetière ; piochez 1 carte.
+Cost.ShuffleBanished.1
+  en: shuffle 1 banished card into your deck
+  fr: mélanger dans votre deck 1 carte parmi vos cartes bannies
+Cost.ShuffleBanished.1.can
+  en: On summon: you can shuffle 1 banished card into your deck; draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck 1 carte parmi vos cartes bannies ; piocher 1 carte.
+Cost.ShuffleBanished.1.do
+  en: On summon: shuffle 1 banished card into your deck; draw 1.
+  fr: À l'invocation : mélangez dans votre deck 1 carte parmi vos cartes bannies ; piochez 1 carte.
+Cost.Discard.1
+  en: discard 1 card
+  fr: défausser 1 carte
+Cost.Discard.1.can
+  en: On summon: you can discard 1 card; draw 1.
+  fr: À l'invocation : vous pouvez défausser 1 carte ; piocher 1 carte.
+Cost.Discard.1.do
+  en: On summon: discard 1 card; draw 1.
+  fr: À l'invocation : défaussez 1 carte ; piochez 1 carte.
+Cost.Tribute.1
+  en: tribute 1 monster
+  fr: sacrifier 1 monstre
+Cost.Tribute.1.can
+  en: On summon: you can tribute 1 monster; draw 1.
+  fr: À l'invocation : vous pouvez sacrifier 1 monstre ; piocher 1 carte.
+Cost.Tribute.1.do
+  en: On summon: tribute 1 monster; draw 1.
+  fr: À l'invocation : sacrifiez 1 monstre ; piochez 1 carte.
+Cost.Mill.1
+  en: erode 1
+  fr: éroder 1
+Cost.Mill.1.can
+  en: On summon: you can erode 1; draw 1.
+  fr: À l'invocation : vous pouvez éroder 1 ; piocher 1 carte.
+Cost.Mill.1.do
+  en: On summon: erode 1; draw 1.
+  fr: À l'invocation : érodez 1 ; piochez 1 carte.
+Cost.Detach.1
+  en: detach 1 material
+  fr: détacher 1 matériau
+Cost.Detach.1.can
+  en: On summon: you can detach 1 material; draw 1.
+  fr: À l'invocation : vous pouvez détacher 1 matériau ; piocher 1 carte.
+Cost.Detach.1.do
+  en: On summon: detach 1 material; draw 1.
+  fr: À l'invocation : détachez 1 matériau ; piochez 1 carte.
+Cost.Life.1
+  en: pay 500 Life Points
+  fr: payer 500 PV
+Cost.Life.1.can
+  en: On summon: you can pay 500 Life Points; draw 1.
+  fr: À l'invocation : vous pouvez payer 500 PV ; piocher 1 carte.
+Cost.Life.1.do
+  en: On summon: pay 500 Life Points; draw 1.
+  fr: À l'invocation : payez 500 PV ; piochez 1 carte.
+Cost.BanishField.1
+  en: banish 1 monster you control
+  fr: bannir 1 monstre que vous contrôlez
+Cost.BanishField.1.can
+  en: On summon: you can banish 1 monster you control; draw 1.
+  fr: À l'invocation : vous pouvez bannir 1 monstre que vous contrôlez ; piocher 1 carte.
+Cost.BanishField.1.do
+  en: On summon: banish 1 monster you control; draw 1.
+  fr: À l'invocation : bannissez 1 monstre que vous contrôlez ; piochez 1 carte.
+Cost.Banish.2
+  en: banish 1 Dirgewrought card from your graveyard
+  fr: bannir 1 carte Forgeglas de votre cimetière
+Cost.Banish.2.can
+  en: On summon: you can banish 1 Dirgewrought card from your graveyard; draw 1.
+  fr: À l'invocation : vous pouvez bannir 1 carte Forgeglas de votre cimetière ; piocher 1 carte.
+Cost.Banish.2.do
+  en: On summon: banish 1 Dirgewrought card from your graveyard; draw 1.
+  fr: À l'invocation : bannissez 1 carte Forgeglas de votre cimetière ; piochez 1 carte.
+Cost.ShuffleBanished.2
+  en: shuffle 1 banished Dirgewrought card into your deck
+  fr: mélanger dans votre deck 1 carte Forgeglas parmi vos cartes bannies
+Cost.ShuffleBanished.2.can
+  en: On summon: you can shuffle 1 banished Dirgewrought card into your deck; draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck 1 carte Forgeglas parmi vos cartes bannies ; piocher 1 carte.
+Cost.ShuffleBanished.2.do
+  en: On summon: shuffle 1 banished Dirgewrought card into your deck; draw 1.
+  fr: À l'invocation : mélangez dans votre deck 1 carte Forgeglas parmi vos cartes bannies ; piochez 1 carte.
+Cost.Discard.2
+  en: discard 1 Dirgewrought card
+  fr: défausser 1 carte Forgeglas
+Cost.Discard.2.can
+  en: On summon: you can discard 1 Dirgewrought card; draw 1.
+  fr: À l'invocation : vous pouvez défausser 1 carte Forgeglas ; piocher 1 carte.
+Cost.Discard.2.do
+  en: On summon: discard 1 Dirgewrought card; draw 1.
+  fr: À l'invocation : défaussez 1 carte Forgeglas ; piochez 1 carte.
+Cost.Tribute.2
+  en: tribute 1 Dirgewrought
+  fr: sacrifier 1 monstre Forgeglas
+Cost.Tribute.2.can
+  en: On summon: you can tribute 1 Dirgewrought; draw 1.
+  fr: À l'invocation : vous pouvez sacrifier 1 monstre Forgeglas ; piocher 1 carte.
+Cost.Tribute.2.do
+  en: On summon: tribute 1 Dirgewrought; draw 1.
+  fr: À l'invocation : sacrifiez 1 monstre Forgeglas ; piochez 1 carte.
+Cost.Mill.2
+  en: erode 1
+  fr: éroder 1
+Cost.Mill.2.can
+  en: On summon: you can erode 1; draw 1.
+  fr: À l'invocation : vous pouvez éroder 1 ; piocher 1 carte.
+Cost.Mill.2.do
+  en: On summon: erode 1; draw 1.
+  fr: À l'invocation : érodez 1 ; piochez 1 carte.
+Cost.Detach.2
+  en: detach 1 material
+  fr: détacher 1 matériau
+Cost.Detach.2.can
+  en: On summon: you can detach 1 material; draw 1.
+  fr: À l'invocation : vous pouvez détacher 1 matériau ; piocher 1 carte.
+Cost.Detach.2.do
+  en: On summon: detach 1 material; draw 1.
+  fr: À l'invocation : détachez 1 matériau ; piochez 1 carte.
+Cost.Life.2
+  en: pay 500 Life Points
+  fr: payer 500 PV
+Cost.Life.2.can
+  en: On summon: you can pay 500 Life Points; draw 1.
+  fr: À l'invocation : vous pouvez payer 500 PV ; piocher 1 carte.
+Cost.Life.2.do
+  en: On summon: pay 500 Life Points; draw 1.
+  fr: À l'invocation : payez 500 PV ; piochez 1 carte.
+Cost.BanishField.2
+  en: banish 1 Dirgewrought you control
+  fr: bannir 1 monstre Forgeglas que vous contrôlez
+Cost.BanishField.2.can
+  en: On summon: you can banish 1 Dirgewrought you control; draw 1.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Forgeglas que vous contrôlez ; piocher 1 carte.
+Cost.BanishField.2.do
+  en: On summon: banish 1 Dirgewrought you control; draw 1.
+  fr: À l'invocation : bannissez 1 monstre Forgeglas que vous contrôlez ; piochez 1 carte.
+Cost.Banish.3
+  en: banish 1 Gleaner monster from your graveyard
+  fr: bannir 1 monstre Glaneur de votre cimetière
+Cost.Banish.3.can
+  en: On summon: you can banish 1 Gleaner monster from your graveyard; draw 1.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Glaneur de votre cimetière ; piocher 1 carte.
+Cost.Banish.3.do
+  en: On summon: banish 1 Gleaner monster from your graveyard; draw 1.
+  fr: À l'invocation : bannissez 1 monstre Glaneur de votre cimetière ; piochez 1 carte.
+Cost.ShuffleBanished.3
+  en: shuffle 1 banished Gleaner monster into your deck
+  fr: mélanger dans votre deck 1 monstre Glaneur parmi vos cartes bannies
+Cost.ShuffleBanished.3.can
+  en: On summon: you can shuffle 1 banished Gleaner monster into your deck; draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck 1 monstre Glaneur parmi vos cartes bannies ; piocher 1 carte.
+Cost.ShuffleBanished.3.do
+  en: On summon: shuffle 1 banished Gleaner monster into your deck; draw 1.
+  fr: À l'invocation : mélangez dans votre deck 1 monstre Glaneur parmi vos cartes bannies ; piochez 1 carte.
+Cost.Discard.3
+  en: discard 1 Gleaner monster
+  fr: défausser 1 monstre Glaneur
+Cost.Discard.3.can
+  en: On summon: you can discard 1 Gleaner monster; draw 1.
+  fr: À l'invocation : vous pouvez défausser 1 monstre Glaneur ; piocher 1 carte.
+Cost.Discard.3.do
+  en: On summon: discard 1 Gleaner monster; draw 1.
+  fr: À l'invocation : défaussez 1 monstre Glaneur ; piochez 1 carte.
+Cost.Tribute.3
+  en: tribute 1 Gleaner monster
+  fr: sacrifier 1 monstre Glaneur
+Cost.Tribute.3.can
+  en: On summon: you can tribute 1 Gleaner monster; draw 1.
+  fr: À l'invocation : vous pouvez sacrifier 1 monstre Glaneur ; piocher 1 carte.
+Cost.Tribute.3.do
+  en: On summon: tribute 1 Gleaner monster; draw 1.
+  fr: À l'invocation : sacrifiez 1 monstre Glaneur ; piochez 1 carte.
+Cost.Mill.3
+  en: erode 1
+  fr: éroder 1
+Cost.Mill.3.can
+  en: On summon: you can erode 1; draw 1.
+  fr: À l'invocation : vous pouvez éroder 1 ; piocher 1 carte.
+Cost.Mill.3.do
+  en: On summon: erode 1; draw 1.
+  fr: À l'invocation : érodez 1 ; piochez 1 carte.
+Cost.Detach.3
+  en: detach 1 material
+  fr: détacher 1 matériau
+Cost.Detach.3.can
+  en: On summon: you can detach 1 material; draw 1.
+  fr: À l'invocation : vous pouvez détacher 1 matériau ; piocher 1 carte.
+Cost.Detach.3.do
+  en: On summon: detach 1 material; draw 1.
+  fr: À l'invocation : détachez 1 matériau ; piochez 1 carte.
+Cost.Life.3
+  en: pay 500 Life Points
+  fr: payer 500 PV
+Cost.Life.3.can
+  en: On summon: you can pay 500 Life Points; draw 1.
+  fr: À l'invocation : vous pouvez payer 500 PV ; piocher 1 carte.
+Cost.Life.3.do
+  en: On summon: pay 500 Life Points; draw 1.
+  fr: À l'invocation : payez 500 PV ; piochez 1 carte.
+Cost.BanishField.3
+  en: banish 1 Gleaner monster you control
+  fr: bannir 1 monstre Glaneur que vous contrôlez
+Cost.BanishField.3.can
+  en: On summon: you can banish 1 Gleaner monster you control; draw 1.
+  fr: À l'invocation : vous pouvez bannir 1 monstre Glaneur que vous contrôlez ; piocher 1 carte.
+Cost.BanishField.3.do
+  en: On summon: banish 1 Gleaner monster you control; draw 1.
+  fr: À l'invocation : bannissez 1 monstre Glaneur que vous contrôlez ; piochez 1 carte.
+Cost.Banish.4
+  en: banish 2 cards from your graveyard
+  fr: bannir 2 cartes de votre cimetière
+Cost.Banish.4.can
+  en: On summon: you can banish 2 cards from your graveyard; draw 1.
+  fr: À l'invocation : vous pouvez bannir 2 cartes de votre cimetière ; piocher 1 carte.
+Cost.Banish.4.do
+  en: On summon: banish 2 cards from your graveyard; draw 1.
+  fr: À l'invocation : bannissez 2 cartes de votre cimetière ; piochez 1 carte.
+Cost.ShuffleBanished.4
+  en: shuffle 2 banished cards into your deck
+  fr: mélanger dans votre deck 2 cartes parmi vos cartes bannies
+Cost.ShuffleBanished.4.can
+  en: On summon: you can shuffle 2 banished cards into your deck; draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck 2 cartes parmi vos cartes bannies ; piocher 1 carte.
+Cost.ShuffleBanished.4.do
+  en: On summon: shuffle 2 banished cards into your deck; draw 1.
+  fr: À l'invocation : mélangez dans votre deck 2 cartes parmi vos cartes bannies ; piochez 1 carte.
+Cost.Discard.4
+  en: discard 2 cards
+  fr: défausser 2 cartes
+Cost.Discard.4.can
+  en: On summon: you can discard 2 cards; draw 1.
+  fr: À l'invocation : vous pouvez défausser 2 cartes ; piocher 1 carte.
+Cost.Discard.4.do
+  en: On summon: discard 2 cards; draw 1.
+  fr: À l'invocation : défaussez 2 cartes ; piochez 1 carte.
+Cost.Tribute.4
+  en: tribute 2 monsters
+  fr: sacrifier 2 monstres
+Cost.Tribute.4.can
+  en: On summon: you can tribute 2 monsters; draw 1.
+  fr: À l'invocation : vous pouvez sacrifier 2 monstres ; piocher 1 carte.
+Cost.Tribute.4.do
+  en: On summon: tribute 2 monsters; draw 1.
+  fr: À l'invocation : sacrifiez 2 monstres ; piochez 1 carte.
+Cost.Mill.4
+  en: erode 2
+  fr: éroder 2
+Cost.Mill.4.can
+  en: On summon: you can erode 2; draw 1.
+  fr: À l'invocation : vous pouvez éroder 2 ; piocher 1 carte.
+Cost.Mill.4.do
+  en: On summon: erode 2; draw 1.
+  fr: À l'invocation : érodez 2 ; piochez 1 carte.
+Cost.Detach.4
+  en: detach 2 material
+  fr: détacher 2 matériau
+Cost.Detach.4.can
+  en: On summon: you can detach 2 material; draw 1.
+  fr: À l'invocation : vous pouvez détacher 2 matériau ; piocher 1 carte.
+Cost.Detach.4.do
+  en: On summon: detach 2 material; draw 1.
+  fr: À l'invocation : détachez 2 matériau ; piochez 1 carte.
+Cost.Life.4
+  en: pay 500 Life Points
+  fr: payer 500 PV
+Cost.Life.4.can
+  en: On summon: you can pay 500 Life Points; draw 1.
+  fr: À l'invocation : vous pouvez payer 500 PV ; piocher 1 carte.
+Cost.Life.4.do
+  en: On summon: pay 500 Life Points; draw 1.
+  fr: À l'invocation : payez 500 PV ; piochez 1 carte.
+Cost.BanishField.4
+  en: banish 2 monsters you control
+  fr: bannir 2 monstres que vous contrôlez
+Cost.BanishField.4.can
+  en: On summon: you can banish 2 monsters you control; draw 1.
+  fr: À l'invocation : vous pouvez bannir 2 monstres que vous contrôlez ; piocher 1 carte.
+Cost.BanishField.4.do
+  en: On summon: banish 2 monsters you control; draw 1.
+  fr: À l'invocation : bannissez 2 monstres que vous contrôlez ; piochez 1 carte.
+Cost.Banish.5
+  en: banish 2 Dirgewrought from your graveyard
+  fr: bannir 2 cartes Forgeglas de votre cimetière
+Cost.Banish.5.can
+  en: On summon: you can banish 2 Dirgewrought from your graveyard; draw 1.
+  fr: À l'invocation : vous pouvez bannir 2 cartes Forgeglas de votre cimetière ; piocher 1 carte.
+Cost.Banish.5.do
+  en: On summon: banish 2 Dirgewrought from your graveyard; draw 1.
+  fr: À l'invocation : bannissez 2 cartes Forgeglas de votre cimetière ; piochez 1 carte.
+Cost.ShuffleBanished.5
+  en: shuffle 2 banished Dirgewrought into your deck
+  fr: mélanger dans votre deck 2 cartes Forgeglas parmi vos cartes bannies
+Cost.ShuffleBanished.5.can
+  en: On summon: you can shuffle 2 banished Dirgewrought into your deck; draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck 2 cartes Forgeglas parmi vos cartes bannies ; piocher 1 carte.
+Cost.ShuffleBanished.5.do
+  en: On summon: shuffle 2 banished Dirgewrought into your deck; draw 1.
+  fr: À l'invocation : mélangez dans votre deck 2 cartes Forgeglas parmi vos cartes bannies ; piochez 1 carte.
+Cost.Discard.5
+  en: discard 2 Dirgewrought
+  fr: défausser 2 cartes Forgeglas
+Cost.Discard.5.can
+  en: On summon: you can discard 2 Dirgewrought; draw 1.
+  fr: À l'invocation : vous pouvez défausser 2 cartes Forgeglas ; piocher 1 carte.
+Cost.Discard.5.do
+  en: On summon: discard 2 Dirgewrought; draw 1.
+  fr: À l'invocation : défaussez 2 cartes Forgeglas ; piochez 1 carte.
+Cost.Tribute.5
+  en: tribute 2 Dirgewrought
+  fr: sacrifier 2 monstres Forgeglas
+Cost.Tribute.5.can
+  en: On summon: you can tribute 2 Dirgewrought; draw 1.
+  fr: À l'invocation : vous pouvez sacrifier 2 monstres Forgeglas ; piocher 1 carte.
+Cost.Tribute.5.do
+  en: On summon: tribute 2 Dirgewrought; draw 1.
+  fr: À l'invocation : sacrifiez 2 monstres Forgeglas ; piochez 1 carte.
+Cost.Mill.5
+  en: erode 2
+  fr: éroder 2
+Cost.Mill.5.can
+  en: On summon: you can erode 2; draw 1.
+  fr: À l'invocation : vous pouvez éroder 2 ; piocher 1 carte.
+Cost.Mill.5.do
+  en: On summon: erode 2; draw 1.
+  fr: À l'invocation : érodez 2 ; piochez 1 carte.
+Cost.Detach.5
+  en: detach 2 material
+  fr: détacher 2 matériau
+Cost.Detach.5.can
+  en: On summon: you can detach 2 material; draw 1.
+  fr: À l'invocation : vous pouvez détacher 2 matériau ; piocher 1 carte.
+Cost.Detach.5.do
+  en: On summon: detach 2 material; draw 1.
+  fr: À l'invocation : détachez 2 matériau ; piochez 1 carte.
+Cost.Life.5
+  en: pay 500 Life Points
+  fr: payer 500 PV
+Cost.Life.5.can
+  en: On summon: you can pay 500 Life Points; draw 1.
+  fr: À l'invocation : vous pouvez payer 500 PV ; piocher 1 carte.
+Cost.Life.5.do
+  en: On summon: pay 500 Life Points; draw 1.
+  fr: À l'invocation : payez 500 PV ; piochez 1 carte.
+Cost.BanishField.5
+  en: banish 2 Dirgewrought you control
+  fr: bannir 2 monstres Forgeglas que vous contrôlez
+Cost.BanishField.5.can
+  en: On summon: you can banish 2 Dirgewrought you control; draw 1.
+  fr: À l'invocation : vous pouvez bannir 2 monstres Forgeglas que vous contrôlez ; piocher 1 carte.
+Cost.BanishField.5.do
+  en: On summon: banish 2 Dirgewrought you control; draw 1.
+  fr: À l'invocation : bannissez 2 monstres Forgeglas que vous contrôlez ; piochez 1 carte.
+Cost.Banish.6
+  en: banish 2 Gleaner monsters from your graveyard
+  fr: bannir 2 monstres Glaneurs de votre cimetière
+Cost.Banish.6.can
+  en: On summon: you can banish 2 Gleaner monsters from your graveyard; draw 1.
+  fr: À l'invocation : vous pouvez bannir 2 monstres Glaneurs de votre cimetière ; piocher 1 carte.
+Cost.Banish.6.do
+  en: On summon: banish 2 Gleaner monsters from your graveyard; draw 1.
+  fr: À l'invocation : bannissez 2 monstres Glaneurs de votre cimetière ; piochez 1 carte.
+Cost.ShuffleBanished.6
+  en: shuffle 2 banished Gleaner monsters into your deck
+  fr: mélanger dans votre deck 2 monstres Glaneurs parmi vos cartes bannies
+Cost.ShuffleBanished.6.can
+  en: On summon: you can shuffle 2 banished Gleaner monsters into your deck; draw 1.
+  fr: À l'invocation : vous pouvez mélanger dans votre deck 2 monstres Glaneurs parmi vos cartes bannies ; piocher 1 carte.
+Cost.ShuffleBanished.6.do
+  en: On summon: shuffle 2 banished Gleaner monsters into your deck; draw 1.
+  fr: À l'invocation : mélangez dans votre deck 2 monstres Glaneurs parmi vos cartes bannies ; piochez 1 carte.
+Cost.Discard.6
+  en: discard 2 Gleaner monsters
+  fr: défausser 2 monstres Glaneurs
+Cost.Discard.6.can
+  en: On summon: you can discard 2 Gleaner monsters; draw 1.
+  fr: À l'invocation : vous pouvez défausser 2 monstres Glaneurs ; piocher 1 carte.
+Cost.Discard.6.do
+  en: On summon: discard 2 Gleaner monsters; draw 1.
+  fr: À l'invocation : défaussez 2 monstres Glaneurs ; piochez 1 carte.
+Cost.Tribute.6
+  en: tribute 2 Gleaner monsters
+  fr: sacrifier 2 monstres Glaneurs
+Cost.Tribute.6.can
+  en: On summon: you can tribute 2 Gleaner monsters; draw 1.
+  fr: À l'invocation : vous pouvez sacrifier 2 monstres Glaneurs ; piocher 1 carte.
+Cost.Tribute.6.do
+  en: On summon: tribute 2 Gleaner monsters; draw 1.
+  fr: À l'invocation : sacrifiez 2 monstres Glaneurs ; piochez 1 carte.
+Cost.Mill.6
+  en: erode 2
+  fr: éroder 2
+Cost.Mill.6.can
+  en: On summon: you can erode 2; draw 1.
+  fr: À l'invocation : vous pouvez éroder 2 ; piocher 1 carte.
+Cost.Mill.6.do
+  en: On summon: erode 2; draw 1.
+  fr: À l'invocation : érodez 2 ; piochez 1 carte.
+Cost.Detach.6
+  en: detach 2 material
+  fr: détacher 2 matériau
+Cost.Detach.6.can
+  en: On summon: you can detach 2 material; draw 1.
+  fr: À l'invocation : vous pouvez détacher 2 matériau ; piocher 1 carte.
+Cost.Detach.6.do
+  en: On summon: detach 2 material; draw 1.
+  fr: À l'invocation : détachez 2 matériau ; piochez 1 carte.
+Cost.Life.6
+  en: pay 500 Life Points
+  fr: payer 500 PV
+Cost.Life.6.can
+  en: On summon: you can pay 500 Life Points; draw 1.
+  fr: À l'invocation : vous pouvez payer 500 PV ; piocher 1 carte.
+Cost.Life.6.do
+  en: On summon: pay 500 Life Points; draw 1.
+  fr: À l'invocation : payez 500 PV ; piochez 1 carte.
+Cost.BanishField.6
+  en: banish 2 Gleaner monsters you control
+  fr: bannir 2 monstres Glaneurs que vous contrôlez
+Cost.BanishField.6.can
+  en: On summon: you can banish 2 Gleaner monsters you control; draw 1.
+  fr: À l'invocation : vous pouvez bannir 2 monstres Glaneurs que vous contrôlez ; piocher 1 carte.
+Cost.BanishField.6.do
+  en: On summon: banish 2 Gleaner monsters you control; draw 1.
+  fr: À l'invocation : bannissez 2 monstres Glaneurs que vous contrôlez ; piochez 1 carte.
+Trigger.OnSummon.1.can
+  en: On summon: you can draw 1.
+  fr: À l'invocation : vous pouvez piocher 1 carte.
+Trigger.OnSummon.1.do
+  en: On summon: draw 1.
+  fr: À l'invocation : piochez 1 carte.
+Trigger.TagIn.1.can
+  en: Tag-in: draw 1.
+  fr: Relais : piochez 1 carte.
+Trigger.TagIn.1.do
+  en: Tag-in: draw 1.
+  fr: Relais : piochez 1 carte.
+Trigger.BanishFromGraveyard.1.can
+  en: Graveyard: banish this card; draw 1.
+  fr: Cimetière : bannissez cette carte ; piochez 1 carte.
+Trigger.BanishFromGraveyard.1.do
+  en: Graveyard: banish this card; draw 1.
+  fr: Cimetière : bannissez cette carte ; piochez 1 carte.
+Trigger.OnActivate.1.can
+  en: Draw 1.
+  fr: Piochez 1 carte.
+Trigger.OnActivate.1.do
+  en: Draw 1.
+  fr: Piochez 1 carte.
+Trigger.WhenEnemyAttacks.1.can
+  en: When the opponent attacks: draw 1.
+  fr: Quand l'adversaire attaque : piochez 1 carte.
+Trigger.WhenEnemyAttacks.1.do
+  en: When the opponent attacks: draw 1.
+  fr: Quand l'adversaire attaque : piochez 1 carte.
+Trigger.WhenEnemyMonsterEffect.1.can
+  en: When the opponent activates a monster effect: draw 1.
+  fr: Quand l'adversaire active un effet de monstre : piochez 1 carte.
+Trigger.WhenEnemyMonsterEffect.1.do
+  en: When the opponent activates a monster effect: draw 1.
+  fr: Quand l'adversaire active un effet de monstre : piochez 1 carte.
+Trigger.WhenEnemySpell.1.can
+  en: When the opponent activates a spell: draw 1.
+  fr: Quand l'adversaire active une carte magie : piochez 1 carte.
+Trigger.WhenEnemySpell.1.do
+  en: When the opponent activates a spell: draw 1.
+  fr: Quand l'adversaire active une carte magie : piochez 1 carte.
+Trigger.Continuous.1.can
+  en: Draw 1.
+  fr: Piochez 1 carte.
+Trigger.Continuous.1.do
+  en: Draw 1.
+  fr: Piochez 1 carte.
+Trigger.Ignition.1.can
+  en: Main phase: draw 1.
+  fr: Phase principale : piochez 1 carte.
+Trigger.Ignition.1.do
+  en: Main phase: draw 1.
+  fr: Phase principale : piochez 1 carte.
+Trigger.Quick.1.can
+  en: Quick: draw 1.
+  fr: Rapide : piochez 1 carte.
+Trigger.Quick.1.do
+  en: Quick: draw 1.
+  fr: Rapide : piochez 1 carte.
+Trigger.OnEmerge.1.can
+  en: On emergence: draw 1.
+  fr: À l'émergence : piochez 1 carte.
+Trigger.OnEmerge.1.do
+  en: On emergence: draw 1.
+  fr: À l'émergence : piochez 1 carte.
+Trigger.OnAllySummoned.1.can
+  en: When you summon another monster: draw 1.
+  fr: Quand vous invoquez un autre monstre : piochez 1 carte.
+Trigger.OnAllySummoned.1.do
+  en: When you summon another monster: draw 1.
+  fr: Quand vous invoquez un autre monstre : piochez 1 carte.
+Trigger.OnAllyDestroyed.1.can
+  en: When another of your monsters is destroyed: draw 1.
+  fr: Quand un autre de vos monstres est détruit : piochez 1 carte.
+Trigger.OnAllyDestroyed.1.do
+  en: When another of your monsters is destroyed: draw 1.
+  fr: Quand un autre de vos monstres est détruit : piochez 1 carte.
+Trigger.OnBanished.1.can
+  en: When this card is banished: draw 1.
+  fr: Quand cette carte est bannie : piochez 1 carte.
+Trigger.OnBanished.1.do
+  en: When this card is banished: draw 1.
+  fr: Quand cette carte est bannie : piochez 1 carte.
+Trigger.BanishedIgnition.1.can
+  en: Main phase, while this card is banished (not on the turn it was banished): draw 1.
+  fr: Phase principale, tant que cette carte est bannie (pas le tour où elle a été bannie) : piochez 1 carte.
+Trigger.BanishedIgnition.1.do
+  en: Main phase, while this card is banished (not on the turn it was banished): draw 1.
+  fr: Phase principale, tant que cette carte est bannie (pas le tour où elle a été bannie) : piochez 1 carte.
+Trigger.BanishedQuick.1.can
+  en: Quick, while this card is banished (not on the turn it was banished): draw 1.
+  fr: Rapide, tant que cette carte est bannie (pas le tour où elle a été bannie) : piochez 1 carte.
+Trigger.BanishedQuick.1.do
+  en: Quick, while this card is banished (not on the turn it was banished): draw 1.
+  fr: Rapide, tant que cette carte est bannie (pas le tour où elle a été bannie) : piochez 1 carte.
+Trigger.WhenMilled.1.can
+  en: When this card is milled: draw 1.
+  fr: Quand cette carte est broyée : piochez 1 carte.
+Trigger.WhenMilled.1.do
+  en: When this card is milled: draw 1.
+  fr: Quand cette carte est broyée : piochez 1 carte.
+Trigger.WhenOpponentMilled.1.can
+  en: When a card of the opponent's is milled (once a turn): draw 1.
+  fr: Quand une carte de l'adversaire est broyée (une fois par tour) : piochez 1 carte.
+Trigger.WhenOpponentMilled.1.do
+  en: When a card of the opponent's is milled (once a turn): draw 1.
+  fr: Quand une carte de l'adversaire est broyée (une fois par tour) : piochez 1 carte.
+Trigger.AtTurnStart.1.can
+  en: At the start of its turn: draw 1.
+  fr: Au début de son tour : piochez 1 carte.
+Trigger.AtTurnStart.1.do
+  en: At the start of its turn: draw 1.
+  fr: Au début de son tour : piochez 1 carte.
+Trigger.WouldBeDestroyed.1.can
+  en: If it would be destroyed: draw 1.
+  fr: Si cette carte devait être détruite : piochez 1 carte.
+Trigger.WouldBeDestroyed.1.do
+  en: If it would be destroyed: draw 1.
+  fr: Si cette carte devait être détruite : piochez 1 carte.
+Trigger.WhenOwnMonsterDestroyed.1.can
+  en: When one of your monsters is destroyed: draw 1.
+  fr: Quand l'un de vos monstres est détruit : piochez 1 carte.
+Trigger.WhenOwnMonsterDestroyed.1.do
+  en: When one of your monsters is destroyed: draw 1.
+  fr: Quand l'un de vos monstres est détruit : piochez 1 carte.
+Trigger.WhenOpponentSpecialSummons.1.can
+  en: When the opponent special summons a monster: draw 1.
+  fr: Quand l'adversaire invoque spécialement un monstre : piochez 1 carte.
+Trigger.WhenOpponentSpecialSummons.1.do
+  en: When the opponent special summons a monster: draw 1.
+  fr: Quand l'adversaire invoque spécialement un monstre : piochez 1 carte.
+Trigger.WhenOwnMonsterDestroysByBattle.1.can
+  en: When one of your monsters destroys a monster by battle: draw 1.
+  fr: Quand l'un de vos monstres détruit un monstre en bataille : piochez 1 carte.
+Trigger.WhenOwnMonsterDestroysByBattle.1.do
+  en: When one of your monsters destroys a monster by battle: draw 1.
+  fr: Quand l'un de vos monstres détruit un monstre en bataille : piochez 1 carte.
+Trigger.OnLifePaid.1.can
+  en: When you pay Life Points: draw 1.
+  fr: Quand vous payez des PV : piochez 1 carte.
+Trigger.OnLifePaid.1.do
+  en: When you pay Life Points: draw 1.
+  fr: Quand vous payez des PV : piochez 1 carte.
+Trigger.OnLifeRegained.1.can
+  en: When you recover Life Points: draw 1.
+  fr: Quand vous récupérez des PV : piochez 1 carte.
+Trigger.OnLifeRegained.1.do
+  en: When you recover Life Points: draw 1.
+  fr: Quand vous récupérez des PV : piochez 1 carte.
+Trigger.WhenDrawn.1.can
+  en: When drawn: draw 1.
+  fr: Quand elle est piochée : piochez 1 carte.
+Trigger.WhenDrawn.1.do
+  en: When drawn: draw 1.
+  fr: Quand elle est piochée : piochez 1 carte.
+Trigger.WhenAttacked.1.can
+  en: When this monster is attacked, once while face-up: draw 1.
+  fr: Quand ce monstre est attaqué, une fois tant qu'il est face visible : piochez 1 carte.
+Trigger.WhenAttacked.1.do
+  en: When this monster is attacked, once while face-up: draw 1.
+  fr: Quand ce monstre est attaqué, une fois tant qu'il est face visible : piochez 1 carte.
+Trigger.evade
+  en: When one of your monsters is attacked: you take no battle damage from that battle and it isn't destroyed by it, then it tags out.
+  fr: Quand l'un de vos monstres est attaqué : vous ne subissez aucun dégât de cette bataille et il n'est pas détruit par celle-ci, puis il passe le relais.
+Trigger.battle
+  en: When it destroys a monster by battle, deal 500 damage.
+  fr: Quand il détruit un monstre en bataille, infligez 500 dégâts.
+Once.draw.turn
+  en: Draw 1. Once per turn.
+  fr: Piochez 1 carte. Une fois par tour.
+Once.draw.fight
+  en: Draw 1. Once per fight.
+  fr: Piochez 1 carte. Une fois par combat.
+Once.draw.both
+  en: Draw 1. Once per turn. Once per fight.
+  fr: Piochez 1 carte. Une fois par tour. Une fois par combat.
+Once.block.turn
+  en: Negate the first attack declared against you, once per turn.
+  fr: Annulez la première attaque déclarée contre vous, une fois par tour.
+Once.block.fight
+  en: Negate the first attack declared against you, once per turn. Once per fight.
+  fr: Annulez la première attaque déclarée contre vous, une fois par tour. Une fois par combat.
+Once.block.both
+  en: Negate the first attack declared against you, once per turn. Once per fight.
+  fr: Annulez la première attaque déclarée contre vous, une fois par tour. Une fois par combat.
+Once.protect.turn
+  en: Once per turn, another Gleaner you control isn't destroyed.
+  fr: Une fois par tour, empêchez la destruction d'un autre monstre Glaneur que vous contrôlez.
+Once.protect.fight
+  en: Once per turn, another Gleaner you control isn't destroyed. Once per fight.
+  fr: Une fois par tour, empêchez la destruction d'un autre monstre Glaneur que vous contrôlez. Une fois par combat.
+Once.protect.both
+  en: Once per turn, another Gleaner you control isn't destroyed. Once per fight.
+  fr: Une fois par tour, empêchez la destruction d'un autre monstre Glaneur que vous contrôlez. Une fois par combat.
+Materials.one
+  en: 1 Dirgewrought
+  fr: 1 monstre Forgeglas
+Materials.many
+  en: 2 Gleaners
+  fr: 2 monstres Glaneurs
+Materials.same_level
+  en: 2 Machines of the same level
+  fr: 2 monstres Machine de même niveau
+Materials.with_one
+  en: 3 monsters including a Dirgewrought Cortege monster
+  fr: 3 monstres dont 1 monstre Cortège Forgeglas
+Materials.or
+  en: 2 Machines of the same level, or 1 Dirgewrought Cortege monster
+  fr: 2 monstres Machine de même niveau, ou 1 monstre Cortège Forgeglas
+Accord.any.1
+  en: 1 herald and 1 or more non-herald monsters, levels adding up to exactly 8.
+  fr: 1 héraut et au moins 1 monstre non héraut, pour un total d'exactement 8 niveaux.
+Accord.tag.1
+  en: 1 herald and 1 or more non-herald Gleaners, levels adding up to exactly 8.
+  fr: 1 héraut et au moins 1 monstre Glaneur non héraut, pour un total d'exactement 8 niveaux.
+Accord.any.2
+  en: 1 herald and 1 or more non-herald monsters, levels adding up to exactly 8.
+  fr: 1 héraut et au moins 1 monstre non héraut, pour un total d'exactement 8 niveaux.
+Accord.tag.2
+  en: 1 herald and 1 or more non-herald Gleaners, levels adding up to exactly 8.
+  fr: 1 héraut et au moins 1 monstre Glaneur non héraut, pour un total d'exactement 8 niveaux.
+Accord.any.3
+  en: 1 herald and 2 or more non-herald monsters, levels adding up to exactly 8.
+  fr: 1 héraut et au moins 2 monstres non hérauts, pour un total d'exactement 8 niveaux.
+Accord.tag.3
+  en: 1 herald and 2 or more non-herald Gleaners, levels adding up to exactly 8.
+  fr: 1 héraut et au moins 2 monstres Glaneurs non hérauts, pour un total d'exactement 8 niveaux.
+Kind.Monster.1
+  en: Monster
+  fr: Monstre
+Kind.Spell.1
+  en: Spell
+  fr: Magie
+Kind.ContinuousSpell.1
+  en: Continuous spell
+  fr: Magie continue
+Kind.FieldSpell.1
+  en: Field spell
+  fr: Magie de terrain
+Kind.EquipSpell.1
+  en: Equip spell
+  fr: Magie d'équipement
+Kind.Trap.1
+  en: Trap
+  fr: Piège
+Kind.Cortege.1
+  en: Cortege-2
+  fr: Cortège-2
+Kind.Effigy.1
+  en: Effigy
+  fr: Effigie
+Kind.Accord.1
+  en: Accord
+  fr: Accord
+Kind.Amalgam.1
+  en: Amalgam
+  fr: Amalgame
+Kind.herald
+  en: Herald monster
+  fr: Monstre héraut
+Card.no_effect
+  en: No effect.
+  fr: Aucun effet.
+Card.no_effigy_material
+  en: Can't be used as Effigy material.
+  fr: Ne peut pas servir de matériau Effigie.
+Card.in_defense
+  en: Can't be used as Effigy material. Enters in defense position: it guards, and does not attack.
+  fr: Ne peut pas servir de matériau Effigie. Arrive en position de défense : il protège, mais n'attaque pas.
+Burrow.Attacked.1
+  en: Set face-down. Emerges when it is attacked.
+  fr: Se pose face cachée. Émerge quand il est attaqué.
+Burrow.AllyDestroyed.1
+  en: Set face-down. Emerges when another of your monsters is destroyed.
+  fr: Se pose face cachée. Émerge quand un autre de vos monstres est détruit.
+Burrow.TurnStart.1
+  en: Set face-down. Emerges at the start of your turn.
+  fr: Se pose face cachée. Émerge au début de votre tour.
+Hint.Emerges.1
+  en: Emerges if attacked
+  fr: Émerge en cas d'attaque
+Hint.Attacks.1
+  en: Reacts to attacks
+  fr: Réagit aux attaques
+Hint.Effects.1
+  en: Reacts to effects
+  fr: Réagit aux effets
+Hint.Destruction.1
+  en: Reacts to destruction
+  fr: Réagit aux destructions
+Hint.Summons.1
+  en: Reacts to summons
+  fr: Réagit aux invocations
+Hint.Emerges.2
+  en: Emerges after a destruction
+  fr: Émerge après une destruction
+Hint.Emerges.3
+  en: Emerges next turn
+  fr: Émerge au prochain tour
+Relic.StartInGraveyard.1
+  en: At the start of each fight, send 1 random Gleaner card from your deck to the graveyard.
+  fr: Au début de chaque combat, envoyez au cimetière 1 carte Glaneur de votre deck, au hasard.
+Relic.StartInGraveyard.2
+  en: At the start of each fight, send 2 random Gleaners from your deck to the graveyard.
+  fr: Au début de chaque combat, envoyez au cimetière 2 cartes Glaneurs de votre deck, au hasard.
+Relic.StartInGraveyard.3
+  en: At the start of each fight, send 1 random card from your deck to the graveyard.
+  fr: Au début de chaque combat, envoyez au cimetière 1 carte de votre deck, au hasard.
+Relic.EnergyOnCortegeSummon.1
+  en: The first time each turn you Cortege summon, gain 1 power energy.
+  fr: Une fois par tour, quand vous effectuez une invocation Cortège, gagnez 1 énergie de pouvoir.
+Relic.LowerMillCost.1
+  en: Your erosion costs are reduced by 1 (minimum 0).
+  fr: Vos coûts d'érosion sont réduits de 1 (minimum 0).
+Relic.HealAtStart.1
+  en: At the start of each fight, recover 300 Life Points.
+  fr: Au début de chaque combat, récupérez 300 PV.
+Relic.ReduceFirstBattleDamage.1
+  en: The first time you would take battle damage each fight, reduce that damage by 300.
+  fr: Une fois par combat, les premiers dégâts de bataille que vous subissez (une seule attaque) sont réduits de 300.
+Relic.BoostFirstSummon.1
+  en: Your first monster summoned each turn gains 300 ATK until the end of the turn.
+  fr: Une fois par tour, votre premier monstre invoqué gagne 300 ATK jusqu'à la fin du tour.
+Relic.DrawOnFirstTurn.1
+  en: Draw 1 additional card at the start of your first turn each fight.
+  fr: À chaque combat, piochez 1 carte de plus au début de votre premier tour.
+Relic.DrawOnFirstTurn.2
+  en: Draw 2 additional cards at the start of your first turn each fight.
+  fr: À chaque combat, piochez 2 cartes de plus au début de votre premier tour.
+Relic.HealOnFirstLoss.1
+  en: The first time one of your monsters is destroyed each fight, recover 300 Life Points.
+  fr: Une fois par combat, quand l'un de vos monstres est détruit, récupérez 300 PV.
+Relic.WeakenEnemies.1
+  en: At the start of each fight, all enemy monsters lose 300 ATK until the end of their first turn.
+  fr: Au début de chaque combat, tous les monstres ennemis perdent 300 ATK jusqu'à la fin de leur premier tour.
+Relic.LowerLifeCost.1
+  en: Your Life Point costs are reduced by 100 (minimum 0).
+  fr: Vos coûts en PV sont réduits de 100 (minimum 0).
+Relic.HealAfterWin.1
+  en: After each won fight, recover 300 Life Points (up to the maximum).
+  fr: Après chaque combat gagné, récupérez 300 Points de Vie (jusqu'au maximum).
+Relic.DrawOnFirstGraveyardBanish.1
+  en: The first time each fight you banish a card from your graveyard, draw 1 card.
+  fr: La première fois de chaque combat que vous bannissez une carte de votre cimetière, piochez 1 carte.
+Relic.StartBanished.1
+  en: At the start of each fight, banish 1 random Gleaner card from your deck (their effects don't happen).
+  fr: Au début de chaque combat, bannissez 1 carte Glaneur de votre deck, au hasard (leurs effets ne s'appliquent pas).
+Relic.StartBanished.2
+  en: At the start of each fight, banish 2 random Gleaners from your deck (their effects don't happen).
+  fr: Au début de chaque combat, bannissez 2 cartes Glaneurs de votre deck, au hasard (leurs effets ne s'appliquent pas).
+Keyword.Erode.1
+  en: (Erode N: send the top N cards of your deck to the graveyard.)
+  fr: (Éroder N : envoyer les N premières cartes de votre deck au cimetière.)
+Keyword.TagOut.1
+  en: (Tag out: the monster returns to the pool and another one is summoned in its place. Tag-in: when summoned that way.)
+  fr: (Passer le relais : le monstre retourne dans la réserve et un autre est invoqué à sa place. Relais : quand il est invoqué ainsi.)
+Keyword.Emerge.1
+  en: (Emerge: turn face-up in attack position.)
+  fr: (Émerger : passer face visible en position d'attaque.)
+Keyword.Quick.1
+  en: (Quick: in your main phase, or in the enemy's turn when they attack or activate an effect.)
+  fr: (Rapide : pendant votre phase principale, ou pendant le tour de l'ennemi quand il attaque ou active un effet.)
+Keyword.EnemyQuick.1
+  en: (Quick, enemy card: in its main phase, or in your turn when you attack, activate an effect or special summon.)
+  fr: (Rapide, carte ennemie : pendant sa phase principale, ou pendant votre tour quand vous attaquez, activez un effet ou invoquez spécialement.)
+Keyword.Piercing.1
+  en: (Piercing damage: the difference between the attacker's ATK and the attacked monster's DEF.)
+  fr: (Dégâts perforants : la différence entre l'ATK de l'attaquant et la DEF du monstre attaqué.)
+Keyword.Herald.1
+  en: (Herald: an Accord summon needs exactly 1 among its materials.)
+  fr: (Héraut : une invocation Accord en demande exactement 1 parmi ses matériaux.)
+Keyword.Vestiges.1
+  en: (Vestiges: monsters kept apart from the deck, never drawn.)
+  fr: (Vestiges : des monstres gardés à part du deck, jamais piochés.)
+Keyword.Pool.1
+  en: (Pool: where the enemy takes its cards from each turn.)
+  fr: (Réserve : là où l'ennemi prend ses cartes à chaque tour.)
+Outcome.Life.1
+  en: Recover 500 Life Points.
+  fr: Récupérez 500 PV.
+Outcome.Life.2
+  en: Lose 600 Life Points.
+  fr: Perdez 600 PV.
+Outcome.RemoveCard.1
+  en: Remove 1 card from your deck.
+  fr: Retirez 1 carte de votre deck.
+Outcome.Card.1
+  en: Add {card} to your deck.
+  fr: Ajoutez {card} à votre deck.
+Outcome.Card.2
+  en: Add unknown to your deck.
+  fr: Ajoutez unknown à votre deck.
+Outcome.PickStaple.1
+  en: Choose 1 of 3 generic staples to add to your deck.
+  fr: Choisissez 1 carte générique parmi 3, à ajouter à votre deck.
+Outcome.UnlockPower.1
+  en: Gain a random power you have unlocked and don't own yet; if there is none, a card reward.
+  fr: Recevez au hasard un pouvoir débloqué que vous n'avez pas encore ; à défaut, une récompense de cartes.
+Outcome.GenericRelic.1
+  en: Gain a random generic relic.
+  fr: Gagnez une relique générique au hasard.
+Outcome.SwapCard.1
+  en: Swap 1 card of your deck for 1 of 3 cards of the same rarity and kind.
+  fr: Échangez 1 carte de votre deck contre 1 carte parmi 3, de même rareté et de même type.
+Outcome.PickRare.1
+  en: Choose 1 of 3 Rare cards of your class to add to your deck.
+  fr: Choisissez 1 carte Rare de votre classe parmi 3, à ajouter à votre deck.
+Outcome.GainCurse.1
+  en: A curse joins your deck.
+  fr: Une malédiction rejoint votre deck.
+Outcome.Shards.1
+  en: Gain 5 to 9 memory shards.
+  fr: Gagnez de 5 à 9 éclats de mémoire.
+Outcome.Nothing.1
+  en: Nothing happens.
+  fr: Il ne se passe rien.
+Outcome.two
+  en: Lose 600 Life Points. Remove 1 card from your deck.
+  fr: Perdez 600 PV. Retirez 1 carte de votre deck.
+Outcome.none
+  en: 
+  fr: 
+Gain.Life.1
+  en: You are at full life: nothing to recover.
+  fr: Vous avez toute votre vie : rien à récupérer.
+Gain.Life.2
+  en: You recover 500 Life Points.
+  fr: Vous récupérez 500 PV.
+Gain.Life.3
+  en: You lose 600 Life Points.
+  fr: Vous perdez 600 PV.
+Gain.Removed.1
+  en: {card} leaves your deck.
+  fr: {card} quitte votre deck.
+Gain.Swapped.1
+  en: {card} is swapped for {card}.
+  fr: {card} est échangée contre {card}.
+Gain.Card.1
+  en: {card} joins your deck.
+  fr: {card} rejoint votre deck.
+Gain.CardReward.1
+  en: You own every power you have unlocked: a card reward instead.
+  fr: Vous possédez déjà tous les pouvoirs débloqués : une récompense de cartes à la place.
+Gain.Power.1
+  en: You unlock the power {power}: Draw 2.
+  fr: Vous débloquez le pouvoir {power} : Piochez 2 cartes.
+Gain.Power.2
+  en: You unlock the power unknown.
+  fr: Vous débloquez le pouvoir unknown.
+Gain.Relic.1
+  en: You own every generic relic already.
+  fr: Vous avez déjà toutes les reliques génériques.
+Gain.Relic.2
+  en: You find {relic}: At the start of each fight, recover 300 Life Points.
+  fr: Vous trouvez {relic} : Au début de chaque combat, récupérez 300 PV.
+Gain.Relic.3
+  en: You find unknown.
+  fr: Vous trouvez unknown.
+Gain.Shards.1
+  en: You gain 5 memory shards.
+  fr: Vous gagnez 5 éclats de mémoire.
+Gain.Nothing.1
+  en: Nothing here is meant for you.
+  fr: Rien ici ne vous est destiné.
+Window.Attack.1
+  en: Enemy's {card} attacks you directly
+  fr: Ennemi : {card} vous attaque directement
+Window.Attack.2
+  en: Enemy's {card} attacks {card}
+  fr: Ennemi : {card} attaque {card}
+Window.MonsterEffect.1
+  en: Enemy's {card} activates its effect
+  fr: Ennemi : {card} active son effet
+Window.OwnDestroyed.1
+  en: Your {card} is destroyed
+  fr: Votre monstre « {card} » est détruit
+Window.OpponentSpecialSummoned.1
+  en: Enemy special summons {card}
+  fr: Ennemi : invocation spéciale de {card}
+Prompt.Trigger.1
+  en: {card}'s effect: choose its target.
+  fr: Effet de « {card} » : choisissez sa cible.
+Prompt.Trigger.2
+  en: {card} was summoned: use its effect?
+  fr: {card} arrive sur le terrain : utiliser son effet ?
+Prompt.Trigger.3
+  en: {card} was summoned: use its effect (discard 1 card)?
+  fr: {card} arrive sur le terrain : utiliser son effet (défausser 1 carte) ?
+Prompt.Pick.1
+  en: {card}: pick a card from your deck to add to the hand.
+  fr: {card} : choisissez une carte de votre deck à ajouter à la main.
+Prompt.Pick.2
+  en: {card}: pick a card from your deck to send to the graveyard.
+  fr: {card} : choisissez une carte de votre deck à envoyer au cimetière.
+Prompt.Pick.3
+  en: {card}: pick a card from your deck to special summon.
+  fr: {card} : choisissez une carte de votre deck à invoquer spécialement.
+Prompt.Pick.4
+  en: {card}: pick a card from your deck to set.
+  fr: {card} : choisissez une carte de votre deck à poser.
+Prompt.Pick.5
+  en: {card}: pick a card from your deck to take.
+  fr: {card} : choisissez une carte de votre deck à prendre.
+Prompt.Pick.6
+  en: {power}: pick a card from your deck to add to the hand.
+  fr: {power} : choisissez une carte de votre deck à ajouter à la main.
+Prompt.DiscardCost.1
+  en: {card}'s cost: discard 1 from your hand.
+  fr: Coût de « {card} » : défaussez 1 carte de votre main.
+Prompt.DiscardCost.2
+  en: {card}'s cost: discard 2 from your hand.
+  fr: Coût de « {card} » : défaussez 2 cartes de votre main.
+Prompt.Choice.1
+  en: {card}: choose what it does.
+  fr: {card} : choisissez son effet.
+Prompt.Cost.1
+  en: {card}'s cost: pick 1 in your graveyard to banish.
+  fr: Coût de « {card} » : choisissez 1 carte de votre cimetière à bannir.
+Prompt.Cost.2
+  en: {card}'s cost: pick 2 in your graveyard to banish.
+  fr: Coût de « {card} » : choisissez 2 cartes de votre cimetière à bannir.
+Prompt.Cost.3
+  en: {card}'s cost: pick 1 in your graveyard to banish.
+  fr: Coût de « {card} » : choisissez 1 carte de votre cimetière à bannir.
+Prompt.Cost.4
+  en: {card}'s cost: pick 1 of your banished cards to shuffle into your deck.
+  fr: Coût de « {card} » : choisissez 1 carte bannie à mélanger dans votre deck.
+Prompt.Cost.5
+  en: {card}'s cost: pick 2 of your monsters to tribute.
+  fr: Coût de « {card} » : choisissez 2 monstres à sacrifier.
+Prompt.Cost.6
+  en: {card}'s cost: pick 1 of your monsters to banish.
+  fr: Coût de « {card} » : choisissez 1 monstre à bannir.
+Prompt.Recycle.1
+  en: {card}: pick up to 3 banished cards to shuffle into your deck, or stop.
+  fr: {card} : choisissez jusqu'à 3 cartes bannies à mélanger dans votre deck, ou arrêtez.
+Prompt.Recycle.2
+  en: {card}: pick up to 1 banished card to shuffle into your deck, or stop.
+  fr: {card} : choisissez jusqu'à 1 carte bannie à mélanger dans votre deck, ou arrêtez.
+Prompt.Recycle.3
+  en: {power}: pick up to 2 banished cards to shuffle into your deck, or stop.
+  fr: {power} : choisissez jusqu'à 2 cartes bannies à mélanger dans votre deck, ou arrêtez.
+Prompt.no_power
+  en: Power: pick a card from your deck to add to the hand.
+  fr: Pouvoir : choisissez une carte de votre deck à ajouter à la main.

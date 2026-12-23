@@ -1,0 +1,19 @@
+// Thornledger Ember, the only card of the enemy's pool, recovers 500 (its log says 200 here), but never above the life
+// the enemy started with: the Thornledger start at 8000, so from 7800 they go back to 8000, not 8300.
+#![enable(implicit_some)]
+(
+    rule: "An enemy recovers life up to what it started with, never above",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "thornledger",
+    first: Player,
+    board: (
+        enemy: (life: 7800),
+    ),
+    enemy_turn: (monsters: [], spells: ["tl_ember"], traps: []),
+    steps: [
+        Expect((enemy: (life: 7800))),
+        // The enemy's turn: it plays Ember.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 8000))),
+    ],
+)

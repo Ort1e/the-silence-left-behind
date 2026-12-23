@@ -1,0 +1,17 @@
+// A field spell is always face-up: your power Cadenza destroys a face-down card, so it can't touch the enemy's
+// Overgrown Ring, even with 3 energy, and with no other card there it can't be used at all.
+#![enable(implicit_some)]
+(
+    rule: "Removal of face-down cards can't hit a field spell",
+    doc: "docs/design/game-design.md#hand--draw",
+    powers: ["cadenza"],
+    board: (
+        player: (energy: 3),
+        enemy: (field: "rb_overgrown_ring"),
+    ),
+    steps: [
+        Expect((power: "cadenza", player: (energy: 3), enemy: (spell_traps: ["rb_overgrown_ring"]))),
+        Cannot(Power(target: EnemyField)),
+        Cannot(Power()),
+    ],
+)

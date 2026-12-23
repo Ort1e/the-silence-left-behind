@@ -1,0 +1,13 @@
+// A test relic with DrawOnFirstTurn: you draw 2 more cards at the start of your first turn.
+#![enable(implicit_some)]
+(
+    rule: "A relic can draw extra cards on your first turn",
+    doc: "docs/design/class-lychgate.md#relics",
+    against: "lychgate",
+    opening: true,
+    relics: ["test_draw"],
+    test_relics: [(id: "test_draw", effect: Some(DrawOnFirstTurn(count: 2)))],
+    steps: [
+        Expect((player: (hand_size: 5))),
+    ],
+)

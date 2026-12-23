@@ -1,0 +1,24 @@
+// Ringborn Toothbearer (1100 ATK) attacks Dirgewrought Maestro of Dust (2500 ATK, in defense). In the window, Maestro's
+// quick effect (banish 3 Machine monsters from your graveyard: Knight, Sexton and Clangbone; destroy 1 card the opponent controls)
+// destroys the attacker: the attack doesn't happen, Maestro stays and you keep your 8000 life points.
+#![enable(implicit_some)]
+(
+    rule: "An answer that removes the attacker stops the attack",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (defense: ["maestro_of_dust"], graveyard: ["knight", "sexton", "clangbone"]),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, enemy: (monsters: ["rb_toothbearer"]))),
+        // Maestro's quick effect, aimed at the attacker; Knight, Sexton and Clangbone pay its cost.
+        Do(Effect(card: "maestro_of_dust", target: Enemy("rb_toothbearer"))),
+        Expect((
+            window: false,
+            turn: 2,
+            player: (monsters: ["maestro_of_dust"], banished: ["knight", "sexton", "clangbone"], graveyard: [], life: 8000),
+            enemy: (monsters: []),
+        )),
+    ],
+)

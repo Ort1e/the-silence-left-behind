@@ -1,0 +1,22 @@
+// The enemy's set traps answer at once when their trigger happens, with no window: Ringborn Sandlash burns 500 when
+// one of its monsters is destroyed. Knight, at 2300 ATK with Keen Blade (+1300), destroys Ringborn Toothbearer
+// (1100 ATK) in battle: Sandlash fires, 8000 -> 7500, and goes to the graveyard with Toothbearer.
+#![enable(implicit_some)]
+(
+    rule: "An enemy trap answers the destruction of its own monster",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"], equips: [("keen_blade", "knight")]),
+        enemy: (monsters: ["rb_toothbearer"], set: ["rb_sandlash"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("knight", 2300)]), enemy: (spell_traps: ["rb_sandlash"]))),
+        Do(Attack(attacker: "knight", target: "rb_toothbearer")),
+        Expect((
+            window: false,
+            player: (life: 7500),
+            enemy: (monsters: [], spell_traps: [], graveyard: ["rb_toothbearer", "rb_sandlash"]),
+        )),
+    ],
+)

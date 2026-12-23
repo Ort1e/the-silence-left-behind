@@ -1,0 +1,17 @@
+// At 4100 life, Dawn of the Watch only recovers 600: it takes no target and Ringborn Tollhound stays.
+#![enable(implicit_some)]
+(
+    rule: "Above its life limit, an effect for low life does not happen",
+    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    board: (
+        player: (hand: ["watch_dawn"], life: 4100),
+        enemy: (monsters: ["rb_tollhound"]),
+    ),
+    steps: [
+        // Only the move without a target is offered.
+        Legal([Spell(card: "watch_dawn"), EndTurn]),
+        Expect((player: (life: 4100), enemy: (monsters: ["rb_tollhound"]))),
+        Do(Spell(card: "watch_dawn")),
+        Expect((player: (life: 4700), enemy: (monsters: ["rb_tollhound"]))),
+    ],
+)

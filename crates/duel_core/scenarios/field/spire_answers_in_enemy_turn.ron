@@ -1,0 +1,25 @@
+// Unfinished Spire: during the enemy's turn, you can use the graveyard effect of 1 Dirgewrought monster when they
+// attack or activate an effect. The enemy's Toothbearer attacks; Clangbone, banished from the graveyard, brings
+// Knight back (1000 ATK, 1300 with the Spire's 300 for Machines).
+#![enable(implicit_some)]
+(
+    rule: "With Unfinished Spire, a Dirgewrought graveyard effect answers in the enemy's turn",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (field: "unfinished_spire", graveyard: ["clangbone", "knight"]),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Expect((player: (spell_traps: ["unfinished_spire"]))),
+        // The enemy's turn: Toothbearer's attack opens a response window.
+        Do(EndTurn),
+        Expect((window: true)),
+        Do(Graveyard(card: "clangbone", target: Card("knight"))),
+        Expect((player: (
+            spell_traps: ["unfinished_spire"],
+            monsters: ["knight"],
+            atk: [("knight", 1300)],
+            banished: ["clangbone"],
+        ))),
+    ],
+)

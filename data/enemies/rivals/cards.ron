@@ -1,0 +1,107 @@
+// The Rivals cards: fighters with a Quick answer to your attack (one answer a turn across them all), finishers, the
+// duel itself. Card text is generated from `effects`.
+[
+    // ---------- Fighters ----------
+    (
+        id: "rv_lead",
+        kind: Monster,
+        archetypes: ["rival"],
+        race: Some("warrior"),
+        level: 4,
+        atk: 1700,
+        def: 1200,
+        effects: [(trigger: Quick, action: HalveAttackerAtk, once_per_turn: true, shared_answer: true)],
+    ),
+    (
+        id: "rv_understudy",
+        kind: Monster,
+        archetypes: ["rival"],
+        race: Some("warrior"),
+        level: 5,
+        atk: 1900,
+        def: 1300,
+        effects: [(trigger: Quick, action: ReturnAttackerOrHalve(4), once_per_turn: true, shared_answer: true)],
+    ),
+    (
+        id: "rv_glove",
+        kind: Monster,
+        archetypes: ["rival"],
+        race: Some("warrior"),
+        level: 3,
+        atk: 1200,
+        def: 800,
+        effects: [],
+    ),
+    // ---------- Finishers ----------
+    (
+        id: "rv_riposte",
+        kind: Monster,
+        archetypes: ["rival"],
+        race: Some("warrior"),
+        level: 6,
+        atk: 2200,
+        def: 1400,
+        effects: [(trigger: Quick, action: ReturnAttackerOrHalve(5), once_per_turn: true, shared_answer: true)],
+    ),
+    (
+        id: "rv_encore",
+        kind: Monster,
+        archetypes: ["rival"],
+        race: Some("warrior"),
+        level: 7,
+        atk: 2500,
+        def: 1600,
+        effects: [(trigger: Quick, action: HalveAttackerAtk, once_per_turn: true, shared_answer: true)],
+    ),
+    // ---------- Spells ----------
+    (
+        // Both sides attack with one monster a turn: the duel.
+        id: "rv_duel",
+        kind: ContinuousSpell,
+        archetypes: ["rival"],
+        effects: [(trigger: Continuous, action: OneAttacker)],
+    ),
+    (
+        id: "rv_cue_card",
+        kind: Spell,
+        archetypes: ["rival"],
+        effects: [(trigger: OnActivate, action: SpecialSummonFromGraveyard((archetype: Some("rival"), monster: true)))],
+    ),
+    (
+        id: "rv_feint",
+        kind: Spell,
+        archetypes: ["rival"],
+        effects: [(trigger: OnActivate, action: Burn(500))],
+    ),
+    // ---------- Traps ----------
+    (
+        id: "rv_ovation",
+        kind: Trap,
+        archetypes: ["rival"],
+        effects: [(trigger: WhenEnemyAttacks, action: NegateAttack, once_per_fight: true)],
+    ),
+    (
+        id: "rv_challenge",
+        kind: Trap,
+        archetypes: ["rival"],
+        effects: [(trigger: WhenEnemyAttacks, action: HalveAttackerAtk, once_per_fight: true)],
+    ),
+    (
+        id: "rv_curtain_call",
+        kind: Trap,
+        archetypes: ["rival"],
+        effects: [(trigger: WhenEnemyAttacks, action: CannotAttackNextTurn, once_per_fight: true)],
+    ),
+    (
+        id: "rv_bad_review",
+        kind: Trap,
+        archetypes: ["rival"],
+        effects: [(trigger: WhenEnemyAttacks, action: Burn(800), once_per_fight: true)],
+    ),
+    (
+        id: "rv_rehearsal",
+        kind: Spell,
+        archetypes: ["rival"],
+        effects: [(trigger: OnActivate, action: GainLife(500))],
+    ),
+]

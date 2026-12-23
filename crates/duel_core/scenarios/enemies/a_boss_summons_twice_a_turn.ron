@@ -1,0 +1,20 @@
+// The Tragedy (summons_per_turn: 2) summons two monsters from its pool in one turn, a normal enemy one.
+#![enable(implicit_some)]
+(
+    rule: "A boss with summons_per_turn 2 summons two monsters from its pool each turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "tragedy",
+    board: (
+        player: (deck: [], life: 100000),
+        enemy: (life: 12000),
+    ),
+    enemy_pools: (
+        (monsters: ["rb_toothbearer", "rb_sandwarden"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["rb_toothbearer", "rb_sandwarden"]))),
+    ],
+)

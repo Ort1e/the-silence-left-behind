@@ -1,0 +1,17 @@
+// Copy this folder to data/lang/en/archetypes/<your_archetype_id>/: the words of its cards, by id.
+// A French one: the same files in data/lang/fr/archetypes/<your_archetype_id>/.
+{
+    "my_monster": (
+        name: "My Monster",
+        flavor: "One line that hints and never explains.", // docs/lore/narrative.md, "Flavor text" (`check` warns without it)
+    ),
+    "my_spell": (
+        name: "My Spell",
+        flavor: "One line that hints and never explains.",
+    ),
+    "my_boss": (
+        name: "My Boss",
+        flavor: "One line that hints and never explains.",
+        text: "3 monsters. Once per turn: destroy 1 enemy card.", // drafts only (a draft trap also has a `hint`)
+    ),
+}

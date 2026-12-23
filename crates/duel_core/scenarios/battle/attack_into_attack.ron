@@ -1,0 +1,21 @@
+// Sexton (600 ATK) attacks a Knight (1000 ATK) in attack position: the weaker monster is destroyed and its side
+// takes the difference (8000 -> 7600); the Knight and the enemy's 6000 life are untouched. Going second, so the first
+// turn has a battle phase.
+#![enable(implicit_some)]
+(
+    rule: "Attacking a monster in attack position: the lower ATK is destroyed, its side takes the difference",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton"]),
+        enemy: (monsters: ["knight"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("sexton", 600)]), enemy: (atk: [("knight", 1000)]))),
+        Do(Attack(attacker: "sexton", target: "knight")),
+        Expect((
+            player: (monsters: [], graveyard: ["sexton"], life: 7600),
+            enemy: (monsters: ["knight"], life: 6000),
+        )),
+    ],
+)

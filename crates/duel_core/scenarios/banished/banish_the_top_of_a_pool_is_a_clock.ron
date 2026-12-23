@@ -1,0 +1,19 @@
+// An enemy has no deck: the cards come from its current pool, at random, and are banished (its pool has one monster
+// here, so it is Collector Label twice). Each card taken counts against the turn number times 1.5
+// (`pool_clock_percent`): 2 cards on turn 1 is past 1.5, so the enemy takes a fatigue counter (500 damage, from its
+// 10000 life). Here you play the Collector's Haul against it.
+#![enable(implicit_some)]
+(
+    rule: "Banish from a side with no deck: a pool card, and a fatigue counter once the cards taken pass the clock",
+    doc: "docs/design/enemies.md#the-collector",
+    against: "collector",
+    first: Player,
+    board: (
+        player: (hand: ["co_haul"]),
+    ),
+    enemy_turn: (monsters: ["co_label"], spells: [], traps: []),
+    steps: [
+        Do(Spell(card: "co_haul")),
+        Expect((enemy: (banished: ["co_label", "co_label"], fatigue: 1, life: 9500))),
+    ],
+)

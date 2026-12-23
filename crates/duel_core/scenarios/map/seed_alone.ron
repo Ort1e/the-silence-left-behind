@@ -1,0 +1,15 @@
+// The map is drawn from the run's seed alone (scrambled first, so neighboring seeds give unrelated maps): what
+// happens in the run never changes it, and the same seed always replays the same run. Checked on 10 seeds, at the
+// start and again after climbing to the rest site.
+#![enable(implicit_some)]
+Run(
+    rule: "The map comes from the run's seed alone",
+    doc: "docs/design/game-design.md#run-structure",
+    seeds: 10,
+    steps: [
+        Map((seed_alone: true)),
+        // Fights, events and the chest played on the way don't change the map.
+        ClimbTo(Rest),
+        Map((seed_alone: true)),
+    ],
+)

@@ -1,0 +1,26 @@
+// The same fight as no_pool_3_before_chest, above the chest floor (or the boss): pool 3, which holds only a Ringborn
+// Toothbearer (pools 1 and 2 are empty), plays from the enemy's 7th turn, and Toothbearer is summoned.
+// (Empty deck and a lot of life: seven turns of fatigue and no hand to discard.)
+#![enable(implicit_some)]
+(
+    rule: "From the chest floor on, the enemy plays its pool 3 from its 7th turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    // Gleaners: their monsters stay after attacking (Ringborn ones tag out).
+    against: "gleaners",
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    ),
+    steps: [
+        // Six enemy turns, from the empty pools 1 and 2.
+        Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn),
+        Expect((turn: 7, enemy: (monsters: []))),
+        // The enemy's 7th turn: pool 3.
+        Do(EndTurn),
+        Expect((turn: 8, enemy: (monsters: ["rb_toothbearer"]))),
+    ],
+)

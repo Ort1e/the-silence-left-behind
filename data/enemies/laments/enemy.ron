@@ -1,0 +1,24 @@
+// The Laments: hired mourners who weep over their own dead. Their deck is milled, and what is milled acts; the
+// graveyard is their hand. Banish it, and break the Hall. Design: docs/design/enemies.md
+(
+    life_points: 10000,
+    design_doc: Some("docs/design/enemies.md"),
+    pools: (
+        (
+            monsters: ["la_tear", "la_sob", "la_urn", "la_salt"],
+            spells: ["la_weep", "la_hall"],
+            traps: ["la_requiem"],
+        ),
+        (
+            monsters: ["la_sob", "la_bell", "la_willow", "la_salt"],
+            spells: ["la_weep", "la_hall"],
+            traps: ["la_requiem", "la_mourning"],
+        ),
+        (
+            monsters: ["la_bell", "la_vigil", "la_willow", "la_salt"],
+            spells: ["la_weep", "la_hall", "la_wake"],
+            traps: ["la_requiem", "la_mourning"],
+            vestiges: ["la_choir"],
+        ),
+    ),
+)

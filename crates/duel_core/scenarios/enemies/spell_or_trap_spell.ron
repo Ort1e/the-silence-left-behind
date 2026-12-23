@@ -1,0 +1,15 @@
+// The same pool as spell_or_trap_trap (Ringborn Overgrown Ring, a field spell, and Ringborn Yield, a trap; no
+// monster), with seed 1: the enemy plays the field spell, and sets no trap.
+#![enable(implicit_some)]
+(
+    rule: "Each turn the enemy plays 1 monster and 1 spell or trap, not both",
+    doc: "docs/design/game-design.md#enemy-design",
+    seed: 1,
+    enemy_turn: (monsters: [], spells: ["rb_overgrown_ring"], traps: ["rb_yield"]),
+    steps: [
+        Expect((enemy: (spell_traps: []))),
+        // The enemy's turn.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (spell_traps: ["rb_overgrown_ring"], graveyard: []))),
+    ],
+)

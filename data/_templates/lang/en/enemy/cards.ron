@@ -1,0 +1,7 @@
+// Copy this folder to data/lang/en/enemies/<your_enemy_id>/: the words of its cards, by id.
+{
+    "my_enemy_monster": (
+        name: "My Enemy Monster",
+        flavor: "One line that hints and never explains.", // docs/lore/narrative.md, "Flavor text" (`check` warns without it)
+    ),
+}

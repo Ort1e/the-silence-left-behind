@@ -1,0 +1,16 @@
+// English words of data/enemies/rivals/cards.ron, by id.
+{
+    "rv_lead": (name: "Rival Lead", flavor: "He swore the first blow would be his."),
+    "rv_understudy": (name: "Rival Understudy", flavor: "She knows every line. Yours too."),
+    "rv_glove": (name: "Rival Glove", flavor: "Thrown down, and never picked up."),
+    "rv_riposte": (name: "Rival Riposte", flavor: "The answer was written before the question."),
+    "rv_encore": (name: "Rival Encore", flavor: "Again, until one of you is gone."),
+    "rv_duel": (name: "Rival Duel", flavor: "One against one. The house holds its breath."),
+    "rv_cue_card": (name: "Rival Cue Card", flavor: "Back on your mark. The scene is not over."),
+    "rv_feint": (name: "Rival Feint", flavor: "The blade never touched you. It still stung."),
+    "rv_ovation": (name: "Rival Ovation", flavor: "The house rises, and your blow is lost in the noise."),
+    "rv_challenge": (name: "Rival Challenge", flavor: "Name your weapon. It will be a lighter one."),
+    "rv_curtain_call": (name: "Rival Curtain Call", flavor: "The show ends early, and so does your turn."),
+    "rv_bad_review": (name: "Rival Bad Review", flavor: "Every blow gets written up, and it hurts to read."),
+    "rv_rehearsal": (name: "Rival Rehearsal", flavor: "Run the scene again until the wound looks like a bow."),
+}

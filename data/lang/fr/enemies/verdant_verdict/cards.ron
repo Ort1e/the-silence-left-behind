@@ -1,0 +1,67 @@
+// French words of data/enemies/verdant_verdict/cards.ron, by id.
+{
+    "vv_the_verdict": (
+        name: "Le Verdict",
+        flavor: "Il a été lu à voix haute, un jour, à quelqu'un. La forêt a gardé l'écho.",
+    ),
+    "vv_rootwall": (
+        name: "Muraille de racines Sylvestre",
+        flavor: "Il y avait une porte ici. On lui a demandé de rester fermée.",
+    ),
+    "vv_buttress": (
+        name: "Contrefort Sylvestre",
+        flavor: "Il soutient un toit tombé depuis longtemps.",
+    ),
+    "vv_rootling": (
+        name: "Radicelle Sylvestre",
+        flavor: "Elle a été plantée à son poste. Elle y a grandi.",
+    ),
+    "vv_subpoena": (
+        name: "Citation Sylvestre",
+        flavor: "On attendait quelqu'un. Peut-être pas vous.",
+    ),
+    "vv_decree": (
+        name: "Décret Sylvestre",
+        flavor: "Que rien ne soit gardé ici qui n'y était pas auparavant.",
+    ),
+    "vv_session": (
+        name: "Audience Sylvestre",
+        flavor: "Personne n'a dit à la cour qu'elle pouvait rentrer.",
+    ),
+    "vv_stay_of_roots": (
+        name: "Sursis des racines Sylvestre",
+        flavor: "Pas encore, a dit le sol.",
+    ),
+    "vv_contempt": (
+        name: "Outrage Sylvestre",
+        flavor: "Vous avez élevé la voix. Les feuilles se sont tournées pour regarder.",
+    ),
+    "vv_entangling_writ": (
+        name: "Mandat d'entrave Sylvestre",
+        flavor: "Aucune main ne l'a signé, et pourtant il lie.",
+    ),
+    "vv_raven_witness": (
+        name: "Corbeau témoin Sylvestre",
+        flavor: "Il a vu ce qui s'est passé. On ne le lui a demandé qu'une fois.",
+    ),
+    "vv_raven_crier": (
+        name: "Corbeau crieur Sylvestre",
+        flavor: "Il appelle un nom chaque matin. Personne ne s'est levé.",
+    ),
+    "vv_mounting_sentence": (
+        name: "Peine croissante Sylvestre",
+        flavor: "Un an de plus pour chaque année où personne n'est venu.",
+    ),
+    "vv_gavel": (
+        name: "Maillet Sylvestre",
+        flavor: "Il est tombé une fois, et depuis, les oiseaux ne se posent plus.",
+    ),
+    "vv_guardian": (
+        name: "Sentinelle Sylvestre",
+        flavor: "Demandez ce qu'elle garde, et elle se rapproche un peu de l'endroit.",
+    ),
+    "vv_final_sentence": (
+        name: "Dernière peine Sylvestre",
+        flavor: "Exécutée si souvent qu'il n'en reste que le silence.",
+    ),
+}

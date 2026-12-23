@@ -1,0 +1,20 @@
+// Lyre Wraith's graveyard effect: banish this card (its cost); special summon 1 Dirgewrought monster from your deck
+// (Sexton, the only card there). The enemy's set Ringborn Ironwheel negates monster effects: it fires, Lyre Wraith is
+// banished all the same, nothing is summoned and Sexton stays in the deck; Ironwheel goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A graveyard effect negated by an enemy trap still banishes its card",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (graveyard: ["lyre_wraith"], deck: ["sexton"]),
+        enemy: (set: ["rb_ironwheel"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_ironwheel"]))),
+        Do(Graveyard(card: "lyre_wraith")),
+        Expect((
+            player: (banished: ["lyre_wraith"], monsters: [], deck_size: 1),
+            enemy: (spell_traps: [], graveyard: ["rb_ironwheel"]),
+        )),
+    ],
+)

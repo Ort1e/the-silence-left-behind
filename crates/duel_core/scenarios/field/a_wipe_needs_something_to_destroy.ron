@@ -1,0 +1,14 @@
+// With no monster on the other side, only a set card (Lychgate Barred Way), Felling Season can't be activated: the Knight you
+// would discard stays.
+#![enable(implicit_some)]
+(
+    rule: "A wipe with nothing to destroy can't be activated",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (
+        player: (hand: ["felling_season", "knight"]),
+        enemy: (set: ["barred_way"]),
+    ),
+    steps: [
+        Cannot(Spell(card: "felling_season")),
+    ],
+)

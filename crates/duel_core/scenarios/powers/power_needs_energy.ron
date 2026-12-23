@@ -1,0 +1,18 @@
+// A power costs 3 energy. With 2, Overture (special summon 1 Dirgewrought monster from your graveyard) can't bring
+// Sexton back: ending the turn is the only move.
+#![enable(implicit_some)]
+(
+    rule: "A power can't be used with less than 3 energy",
+    doc: "docs/design/game-design.md#rewards--powers",
+    powers: ["overture", "cadenza"],
+    board: (
+        player: (graveyard: ["sexton"], energy: 2),
+    ),
+    steps: [
+        Expect((power: "overture", player: (energy: 2))),
+        Cannot(Power(target: Card("sexton"))),
+        Legal([EndTurn]),
+        // Nothing moved: Sexton is still in the graveyard and the energy was not spent.
+        Expect((player: (monsters: [], graveyard: ["sexton"], energy: 2, life: 8000))),
+    ],
+)

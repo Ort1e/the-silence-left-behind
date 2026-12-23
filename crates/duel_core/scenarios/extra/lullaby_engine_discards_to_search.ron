@@ -1,0 +1,19 @@
+// Lullaby Engine: when Cortege summoned (from Sexton), discard 1 card (you choose it: Knight, not Clangbone) to add a
+// Dirgewrought field spell or a Reliquary monster from your deck to your hand (you choose it: Hollow Plate, not
+// Dirgewrought Unfinished Spire, which stays in the deck).
+#![enable(implicit_some)]
+(
+    rule: "A summon effect with a discard cost asks which card pays, then what it finds",
+    doc: "docs/design/class-dirgewrought.md#identity",
+    board: (
+        player: (monsters: ["sexton"], hand: ["knight", "clangbone"], deck: ["unfinished_spire", "hollow_plate"]),
+    ),
+    steps: [
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        // Take the on-summon effect, discard Knight, pick Hollow Plate.
+        Do(Use()),
+        Do(Pay("knight")),
+        Do(Pick("hollow_plate")),
+        Expect((player: (hand: ["clangbone", "hollow_plate"], graveyard: ["sexton", "knight"], deck_size: 1))),
+    ],
+)

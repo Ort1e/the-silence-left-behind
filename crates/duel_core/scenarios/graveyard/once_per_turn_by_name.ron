@@ -1,0 +1,16 @@
+// Clangbone: graveyard, banish this card; special summon 1 Dirgewrought monster from your graveyard. Once per turn.
+// The limit is on the card's name: one Clangbone brings back Sexton, and the second copy can't bring back Knight
+// this turn.
+#![enable(implicit_some)]
+(
+    rule: "A once-per-turn effect is used once per turn by all copies of the card",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (graveyard: ["clangbone", "clangbone", "sexton", "knight"]),
+    ),
+    steps: [
+        Do(Graveyard(card: "clangbone", target: Card("sexton"))),
+        Expect((player: (monsters: ["sexton"], banished: ["clangbone"], graveyard: ["clangbone", "knight"]))),
+        Cannot(Graveyard(card: "clangbone", target: Card("knight"))),
+    ],
+)

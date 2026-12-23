@@ -1,0 +1,15 @@
+// Drowned Cantor counts as Cortege-2, but a Cortege-2 or higher always needs at least 2 materials: Cantor alone can't
+// summon Wound Lullaby (Cortege-2: 2 Machine monsters).
+#![enable(implicit_some)]
+(
+    rule: "A Cortege-2 or higher summon always needs at least 2 materials",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (monsters: ["drowned_cantor"], extra: ["wound_lullaby"]),
+    ),
+    steps: [
+        Cannot(Cortege(card: "wound_lullaby", materials: ["drowned_cantor"])),
+        // Cantor stays on the field and nothing went to the graveyard.
+        Expect((player: (monsters: ["drowned_cantor"], graveyard: []))),
+    ],
+)

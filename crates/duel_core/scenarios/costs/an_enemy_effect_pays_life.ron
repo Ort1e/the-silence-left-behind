@@ -1,0 +1,13 @@
+// An enemy monster's effect can cost life: Lychgate Latch, summoned, pays 300 (8000 -> 7700) to deal 400, then
+// attacks you directly with 1600 ATK: 8000 - 400 - 1600 = 6000.
+#![enable(implicit_some)]
+(
+    rule: "An enemy monster pays the life cost of its effect",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    enemy_turn: (monsters: ["latch"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 7700), player: (life: 6000))),
+    ],
+)

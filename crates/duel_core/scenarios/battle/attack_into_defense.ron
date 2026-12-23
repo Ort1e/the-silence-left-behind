@@ -1,0 +1,22 @@
+// Sexton (600 ATK) attacks a Knight in defense position (1200 DEF): nothing is destroyed, and the attacker's
+// side takes the difference (8000 -> 7400); the enemy's 6000 life is untouched. Going second, so the first turn has
+// a battle phase.
+#![enable(implicit_some)]
+(
+    rule: "Attacking a higher DEF: nothing is destroyed, the attacker takes the difference",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton"]),
+        enemy: (defense: ["knight"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("sexton", 600)]), enemy: (def: [("knight", 1200)]))),
+        Do(Attack(attacker: "sexton", target: "knight")),
+        Expect((
+            phase: Battle,
+            player: (monsters: ["sexton"], life: 7400),
+            enemy: (monsters: ["knight"], defense: ["knight"], life: 6000),
+        )),
+    ],
+)

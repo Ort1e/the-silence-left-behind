@@ -1,0 +1,139 @@
+// Verdant Verdict (boss) cards. Card text is generated from `effects`; how its numbers are tuned: docs/BALANCE.md.
+// Readable overview: docs/generated/en/enemies/verdant_verdict.md
+[
+    // ---------- In play from the start, and in the spells of pools 2 and 3 ----------
+    (
+        // Destroying it only buys time.
+        id: "vv_the_verdict",
+        kind: FieldSpell,
+        archetypes: ["verdant"],
+        effects: [(trigger: Continuous, action: AttackToll(300))],
+    ),
+
+    // ---------- Pool 1 (turns 1–3): roots ----------
+    (
+        id: "vv_rootwall",
+        kind: Monster,
+        archetypes: ["verdant"],
+        race: Some("plant"),
+        level: 4,
+        atk: 1000,
+        def: 1400,
+        defense_position: true,
+    ),
+    (
+        // The negated attack still pays the toll.
+        id: "vv_buttress",
+        kind: Monster,
+        archetypes: ["verdant"],
+        race: Some("plant"),
+        level: 4,
+        atk: 800,
+        def: 1400,
+        defense_position: true,
+        effects: [(trigger: Continuous, action: BlockAttack, once_per_turn: true)],
+    ),
+    (
+        id: "vv_rootling",
+        kind: Monster,
+        archetypes: ["verdant"],
+        race: Some("plant"),
+        level: 4,
+        atk: 1400,
+        def: 1200,
+    ),
+    (
+        id: "vv_subpoena",
+        kind: Spell,
+        archetypes: ["verdant"],
+        effects: [(trigger: OnActivate, action: Burn(300))],
+    ),
+    (
+        id: "vv_decree",
+        kind: Spell,
+        archetypes: ["verdant"],
+        effects: [(trigger: OnActivate, action: DestroyCards(zones: SpellTrap))],
+    ),
+    (
+        id: "vv_session",
+        kind: Spell,
+        archetypes: ["verdant"],
+        effects: [(trigger: OnActivate, action: TurnBoostAtk(filter: (archetype: Some("verdant"), monster: true), amount: 300))],
+    ),
+    (
+        id: "vv_stay_of_roots",
+        kind: Trap,
+        archetypes: ["verdant"],
+        effects: [(trigger: WhenEnemyAttacks, action: NegateAttack, once_per_fight: true)],
+    ),
+    (
+        id: "vv_contempt",
+        kind: Trap,
+        archetypes: ["verdant"],
+        effects: [(trigger: WhenOwnMonsterDestroyed, action: Burn(400))],
+    ),
+    (
+        id: "vv_entangling_writ",
+        kind: Trap,
+        archetypes: ["verdant"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: CannotAttackThisTurn)],
+    ),
+
+    // ---------- Pool 2 (turns 4–6): ravens ----------
+    (
+        id: "vv_raven_witness",
+        kind: Monster,
+        archetypes: ["verdant"],
+        race: Some("winged_beast"),
+        level: 4,
+        atk: 1700,
+        def: 900,
+        effects: [(trigger: Continuous, action: BurnEachTurn(200))],
+    ),
+    (
+        id: "vv_raven_crier",
+        kind: Monster,
+        archetypes: ["verdant"],
+        race: Some("winged_beast"),
+        level: 4,
+        atk: 1800,
+        def: 1000,
+        effects: [(trigger: OnSummon, action: Burn(300))],
+    ),
+    (
+        // Grows at the start of each of its turns.
+        id: "vv_mounting_sentence",
+        kind: ContinuousSpell,
+        archetypes: ["verdant"],
+        effects: [
+            (
+                trigger: Continuous,
+                action: CounterBoost(filter: (archetype: Some("verdant"), monster: true), per_counter: 100, max_counters: Some(5), on: OwnTurnStart),
+            ),
+        ],
+    ),
+    (
+        id: "vv_gavel",
+        kind: Trap,
+        archetypes: ["verdant"],
+        effects: [(trigger: WhenEnemyAttacks, action: DestroyCards(zones: Monster), once_per_fight: true)],
+    ),
+
+    // ---------- Pool 3 (turn 7+): the guardian ----------
+    (
+        id: "vv_guardian",
+        kind: Monster,
+        archetypes: ["verdant"],
+        race: Some("rock"),
+        level: 8,
+        atk: 3000,
+        def: 2500,
+        effects: [(trigger: OnSummon, action: DestroyCards(zones: Monster))],
+    ),
+    (
+        id: "vv_final_sentence",
+        kind: Spell,
+        archetypes: ["verdant"],
+        effects: [(trigger: OnActivate, action: Burn(900))],
+    ),
+]

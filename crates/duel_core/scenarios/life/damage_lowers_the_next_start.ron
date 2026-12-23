@@ -1,0 +1,20 @@
+// Life carries over between fights, softened: after a won fight, the next one starts lower by 25% of the damage
+// taken (`life.loss_percent`). No minimum. From 8000: a fight won at 6000 (2000 taken) starts the next at 7500;
+// a fight then won at 1 (7499 taken, a quarter is 1874, rounded down) starts the next at 5626.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "After a won fight, the next fight starts lower by a quarter of the damage taken",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        Expect((start_life: 8000)),
+        Go(Fight),
+        WinWith(6000),
+        Expect((start_life: 7500)),
+        // No reward card taken: only life matters here.
+        Take([]),
+        Go(Fight),
+        WinWith(1),
+        Expect((start_life: 5626)),
+    ],
+)

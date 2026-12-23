@@ -1,0 +1,166 @@
+//! Event nodes (docs/design/biome-deep-forest.md, "Events"): no fight, no card reward, one choice of two.
+
+mod outcome;
+
+pub use crate::content::Gain;
+
+use super::{NodeKind, NodeRef, Run, RunState};
+use crate::card::CardId;
+use crate::content::{Content, EventDef};
+
+/// The event being played.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EventState {
+    /// `Content::event`.
+    pub event: String,
+    pub step: EventStep,
+    /// What it gave so far.
+    pub gains: Vec<Gain>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum EventStep {
+    /// Pick a choice: `Run::choose_event`.
+    Choose,
+    /// Pick a card of the deck to remove (`Run::removable`): `Run::event_card`, or `Run::event_back`.
+    Remove,
+    /// Pick one of these staples: `Run::event_card`.
+    Staple(Vec<CardId>),
+    /// Pick a card of the deck to swap (`Run::swappable`): `Run::event_card`, or `Run::event_back`.
+    Swap,
+    /// The cards offered in place of `out`: `Run::event_card` takes one, or `Run::event_back`.
+    SwapOffer { out: CardId, cards: Vec<CardId> },
+    /// Pick one of these Rare cards: `Run::event_card`.
+    Rare(Vec<CardId>),
+    /// Over: `Run::leave_event`.
+    Done,
+}
+
+impl Run {
+    /// Goes to the event `node`. Then `choose_event`.
+    pub fn open_event(&mut self, node: NodeRef) -> Result<(), String> {
+        if !self.choices().contains(&node) {
+            return Err(format!("node {node:?} can't be reached from here"));
+        }
+        let event = match self.map.node(node) {
+            Some(n) if n.kind == NodeKind::Event => n.event.clone(),
+            _ => return Err(format!("node {node:?} isn't an event")),
+        };
+        self.scope(node);
+        self.go_to(node);
+        self.state = RunState::Event(EventState {
+            event,
+            step: EventStep::Choose,
+            gains: Vec::new(),
+        });
+        Ok(())
+    }
+
+    /// The event being played, as defined in `data/events.ron`.
+    pub fn event<'a>(&self, c: &'a Content) -> Option<&'a EventDef> {
+        self.event_state().ok().and_then(|e| c.event(&e.event))
+    }
+
+    /// Takes the choice `i`. A card or power question may follow, or the end of the run.
+    pub fn choose_event(&mut self, c: &Content, i: usize) -> Result<(), String> {
+        if self.event_state()?.step != EventStep::Choose {
+            return Err("the choice is made already".to_owned());
+        }
+        let choice = self.event(c).and_then(|e| e.choices.get(i));
+        let choice = choice.ok_or(format!("no choice {i}"))?;
+        for o in &choice.outcomes {
+            self.apply_outcome(c, o)?;
+            if self.state == RunState::Lost {
+                return Ok(());
+            }
+        }
+        let e = self.event_state_mut()?;
+        if e.step == EventStep::Choose {
+            e.step = EventStep::Done;
+        }
+        Ok(())
+    }
+
+    /// Answers the card question: the card to remove, to swap, or to take.
+    pub fn event_card(&mut self, c: &Content, card: CardId) -> Result<(), String> {
+        let gain = match self.event_state()?.step.clone() {
+            EventStep::Remove => {
+                self.remove_card(c, card)?;
+                Gain::Removed(card)
+            }
+            EventStep::Staple(offer) | EventStep::Rare(offer) if offer.contains(&card) => {
+                self.cards.push(c.cards.get(card).id.clone());
+                Gain::Card(card)
+            }
+            EventStep::Swap if self.swappable(c).contains(&card) => {
+                let cards = self.swap_offer(c, card);
+                self.event_state_mut()?.step = EventStep::SwapOffer { out: card, cards };
+                return Ok(());
+            }
+            EventStep::SwapOffer { out, cards } if cards.contains(&card) => {
+                self.remove_card(c, out)?;
+                self.cards.push(c.cards.get(card).id.clone());
+                Gain::Swapped {
+                    from: out,
+                    to: card,
+                }
+            }
+            _ => return Err(format!("card {card} can't be picked")),
+        };
+        let e = self.event_state_mut()?;
+        e.gains.push(gain);
+        e.step = EventStep::Done;
+        Ok(())
+    }
+
+    /// True if a card removal or swap can still be backed out of: to the choices if nothing was given yet, from the
+    /// swap's offer to the deck.
+    pub fn event_can_go_back(&self) -> bool {
+        self.event_state().is_ok_and(|e| match e.step {
+            EventStep::Remove | EventStep::Swap => e.gains.is_empty(),
+            EventStep::SwapOffer { .. } => true,
+            _ => false,
+        })
+    }
+
+    /// Back from the card removal or swap to the choices, or from the swap's offer to the deck.
+    pub(crate) fn event_back(&mut self) -> Result<(), String> {
+        if !self.event_can_go_back() {
+            return Err("the event can't be taken back".to_owned());
+        }
+        let e = self.event_state_mut()?;
+        e.step = match e.step {
+            EventStep::SwapOffer { .. } => EventStep::Swap,
+            _ => EventStep::Choose,
+        };
+        Ok(())
+    }
+
+    /// Closes the event screen: back to the map, or to the card reward it gave (`Run::take`).
+    pub fn leave_event(&mut self, c: &Content) -> Result<(), String> {
+        let e = self.event_state()?;
+        if e.step != EventStep::Done {
+            return Err("the event isn't over".to_owned());
+        }
+        self.state = if e.gains.contains(&Gain::CardReward) {
+            self.reward_state(c)?
+        } else {
+            RunState::Map
+        };
+        Ok(())
+    }
+
+    fn event_state(&self) -> Result<&EventState, String> {
+        match &self.state {
+            RunState::Event(e) => Ok(e),
+            _ => Err("no event open".to_owned()),
+        }
+    }
+
+    fn event_state_mut(&mut self) -> Result<&mut EventState, String> {
+        match &mut self.state {
+            RunState::Event(e) => Ok(e),
+            _ => Err("no event open".to_owned()),
+        }
+    }
+}

@@ -1,0 +1,21 @@
+// "Can't attack next turn" waits: held during your turn, Knight still attacks now; it is your next turn it sits out,
+// and the turn after it attacks again.
+#![enable(implicit_some)]
+(
+    rule: "A monster held for its next turn attacks now, sits out that turn, then attacks again",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"], held: ["knight"]),
+    ),
+    steps: [
+        // This turn: the hold doesn't count yet.
+        Can(Attack(attacker: "knight")),
+        // Your next turn: held.
+        Do(EndTurn),
+        Cannot(Attack(attacker: "knight")),
+        // The turn after: free.
+        Do(EndTurn),
+        Can(Attack(attacker: "knight")),
+    ],
+)

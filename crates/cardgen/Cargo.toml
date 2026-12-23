@@ -1,0 +1,21 @@
+[package]
+name = "cardgen"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Builds a card's picture from its data, its art and its frame; no UI library, shared by the client and devtools"
+
+[dependencies]
+duel_core = { version = "0.1.0", path = "../duel_core" }
+# The views a card is drawn from, and their icons.
+presenter = { version = "0.1.0", path = "../presenter" }
+# The icon: SVG to pixels (the client's version).
+resvg = { version = "0.45", default-features = false }
+# The frame and the pictures: PNG to pixels. The name: a font to pixels.
+png = "0.17"
+ab_glyph = "0.2"
+
+[lints]
+workspace = true

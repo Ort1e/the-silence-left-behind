@@ -1,0 +1,17 @@
+// A test relic with HealOnFirstLoss: Ringborn Tollhound (1400 ATK) destroys Masque - Hollow Lead (1000 ATK), 400 battle
+// damage. At 6000 LP the relic heals 500 as the monster is destroyed, then the damage lands: 6000 -> 6500 -> 6100.
+#![enable(implicit_some)]
+(
+    rule: "A relic can heal you the first time one of your monsters is destroyed",
+    doc: "docs/design/class-lychgate.md#relics",
+    relics: ["test_heal"],
+    test_relics: [(id: "test_heal", effect: Some(HealOnFirstLoss(amount: 500)))],
+    board: (
+        player: (monsters: ["masque_hollow_lead"], life: 6000),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (monsters: [], graveyard: ["masque_hollow_lead"], life: 6100))),
+    ],
+)

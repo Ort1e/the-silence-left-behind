@@ -1,0 +1,22 @@
+// Three monsters (Knight, Sexton, Clangbone) fill the zones. A test spell draws Rotting Burden: nothing can be summoned, so nothing is owed (the
+// engine would otherwise offer no move at all). The card stays in hand, and still owes nothing next turn.
+#![enable(implicit_some)]
+(
+    rule: "A drawn card that must be summoned is dropped when no monster zone is free",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(1))]),
+    ],
+    board: (
+        player: (hand: ["tc_draw"], monsters: ["knight", "sexton", "clangbone"], deck: ["knight", "rotting_burden"]),
+    ),
+    steps: [
+        Do(Spell(card: "tc_draw")),
+        Expect((player: (hand: ["rotting_burden"]))),
+        Can(EndTurn),
+        Do(EndTurn),
+        Expect((turn: 2, player: (hand: ["rotting_burden", "knight"]))),
+        Can(EndTurn),
+    ],
+)

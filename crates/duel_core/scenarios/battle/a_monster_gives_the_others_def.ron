@@ -1,0 +1,29 @@
+// The enemy's test monster gives its other monsters 600 DEF: its Knight in defense has 1800, the giver keeps its own
+// 1000. Your Sexton (600 ATK) attacks the Knight and takes the difference (8000 -> 6800).
+#![enable(implicit_some)]
+(
+    rule: "A monster's continuous DEF boost counts in battle, for the other monsters you control and not itself",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_bulwark",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            role: Some(Wall),
+            level: 4,
+            atk: 500,
+            def: 1000,
+            effects: [(trigger: Continuous, action: BoostDef(filter: (monster: true), amount: 600))],
+        ),
+    ],
+    board: (
+        player: (monsters: ["sexton"]),
+        enemy: (defense: ["knight", "test_bulwark"]),
+    ),
+    steps: [
+        Expect((enemy: (def: [("knight", 1800), ("test_bulwark", 1000)]))),
+        Do(Attack(attacker: "sexton", target: "knight")),
+        Expect((player: (life: 6800), enemy: (monsters: ["knight", "test_bulwark"]))),
+    ],
+)

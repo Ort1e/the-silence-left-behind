@@ -1,0 +1,15 @@
+// English words of data/enemies/prompters/cards.ron, by id.
+{
+    "pr_whisper": (name: "Prompter Whisper", flavor: "You hear it a beat before you need it. Then a beat after."),
+    "pr_line": (name: "Prompter Line", flavor: "The next one is already written. It is not yours."),
+    "pr_margin": (name: "Prompter Margin", flavor: "The notes there are in your hand, and you do not remember writing them."),
+    "pr_page": (name: "Prompter Page", flavor: "Turned before you finished reading it."),
+    "pr_lantern": (name: "Prompter Lantern", flavor: "It lights the script, never the stage."),
+    "pr_cue": (name: "Prompter Cue", flavor: "A word, and two of yours are spoken."),
+    "pr_prompt": (name: "Prompter Prompt", flavor: "It feeds you the line, and strikes it from the record."),
+    "pr_book": (name: "Prompter Book", flavor: "Every line you forget is written in it."),
+    "pr_erasure": (name: "Prompter Erasure", flavor: "Step forward, and your last line is struck out."),
+    "pr_echo": (name: "Prompter Echo", flavor: "It repeats what you lost, a little louder."),
+    "pr_hush": (name: "Prompter Hush", flavor: "A finger to the lips, and one more line is gone."),
+    "pr_cut": (name: "Prompter Cut", flavor: "Say it, and two of your lines are cut."),
+}

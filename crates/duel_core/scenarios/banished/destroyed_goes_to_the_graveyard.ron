@@ -1,0 +1,18 @@
+// Without the Threshold, a Lychgate monster destroyed in battle goes to the graveyard like any other: Hollow Plate
+// (2100 ATK) destroys Wick (1500 ATK) for 600 damage (8000 -> 7400); Wick isn't banished, so it doesn't return.
+#![enable(implicit_some)]
+(
+    rule: "Without its field spell, a destroyed Lychgate monster goes to the graveyard",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["wick"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: [], atk: [("wick", 1500)]))),
+        Do(Attack(attacker: "hollow_plate", target: "wick")),
+        Expect((enemy: (monsters: [], graveyard: ["wick"], banished: [], life: 7400))),
+    ],
+)

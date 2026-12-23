@@ -1,0 +1,35 @@
+// The biomes a run goes through, in order (docs/design/game-design.md, "Run structure"). Each one is a map of
+// `map` in rules.ron, drawn from the run's seed, with its own enemies, boss and events; beating its boss leads
+// to the next biome (full life on arrival: `life.biome_heal_percent`), and the last boss wins the run.
+// The life point ranges (checked) apply to the enemies first listed there.
+// An enemy or an event can be in several biomes (the Old Passage, which gives a power, is in every one).
+[
+    (
+        id: "deep_forest",
+        enemies: ["burrowers", "gleaners", "lychgate", "mire", "old_stag", "ringborn", "symbiotes", "thornledger"],
+        bosses: ["verdant_verdict"],
+        events: ["forgotten_blade", "forgotten_offering", "hollow_well", "last_campsite", "old_passage", "root_bargain", "verdant_spring"],
+        enemy_life_points: (4000, 8000),
+        boss_life_points: (8000, 12000),
+        // Enemy life by floor of the map (percent): a gentler start, full life from the chest floor.
+        enemy_life_curve: [(from_floor: 0, percent: 80), (from_floor: 5, percent: 100)],
+        // The backdrop's light by screen (sRGB, 0 to 1): night blue, moss, campfire, dawn green.
+        lights: Some((fight: (0.125, 0.14, 0.215), map: (0.10, 0.165, 0.185), site: (0.19, 0.15, 0.10), end: (0.11, 0.18, 0.145))),
+    ),
+    // Its own enemies are The Veiled and the Dirgewrought mirror; the other places are Deep Forest fillers, swapped
+    // out as its enemies and events arrive (docs/plans/old-theater.md).
+    (
+        id: "old_theater",
+        enemies: ["dirgewrought", "veiled", "headliners", "pit", "rivals", "collector", "laments", "prompters"],
+        bosses: ["tragedy"],
+        events: ["dressing_room", "ghost_light", "old_passage", "orchestra_stand", "prompt_box", "ticket_booth"],
+        enemy_life_points: (6000, 10000),
+        boss_life_points: (10000, 14000),
+        enemy_life_curve: [(from_floor: 0, percent: 80), (from_floor: 5, percent: 100)],
+        // One era up: its enemies change pool every 2 of their turns (turns 1-2, 3-4, 5 on), not 3, so a fight
+        // reaches what each enemy is about (docs/plans/balance.md).
+        pool_turns: 2,
+        // Curtain red and footlight amber.
+        lights: Some((fight: (0.215, 0.10, 0.125), map: (0.20, 0.095, 0.15), site: (0.22, 0.14, 0.075), end: (0.20, 0.135, 0.11), boss: Some((0.17, 0.05, 0.075)))),
+    ),
+]

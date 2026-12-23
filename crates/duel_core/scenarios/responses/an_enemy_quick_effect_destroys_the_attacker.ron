@@ -1,0 +1,40 @@
+// A test enemy monster, Warden (800 ATK), has "Quick, banish 1 Lychgate monster from your graveyard: destroy 1
+// monster, once per turn". Your Knight (1000 ATK) attacks it: the Warden banishes Lychgate Sill and destroys the
+// attacker, not your stronger Lychgate Lock (2300 ATK). The attack doesn't happen: the Warden stays, no damage.
+#![enable(implicit_some)]
+(
+    rule: "An enemy Quick effect answers your attack, aimed at the attacker: the attack doesn't happen",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (
+                    trigger: Quick,
+                    cost: Some(Banish(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+                    action: DestroyCards(zones: Monster),
+                    once_per_turn: true,
+                ),
+            ],
+        ),
+    ],
+    board: (
+        player: (monsters: ["knight", "lock"]),
+        enemy: (monsters: ["test_warden"], graveyard: ["sill"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight", target: "test_warden")),
+        Expect((
+            player: (monsters: ["lock"], graveyard: ["knight"], life: 8000),
+            enemy: (monsters: ["test_warden"], graveyard: [], banished: ["sill"], life: 8000),
+        )),
+    ],
+)

@@ -1,0 +1,15 @@
+// The same attack with no set trap: no window opens, the attack goes on. Toothbearer (1100 ATK; its 1400 is
+// for when it tags in, not when it is summoned) destroys Sexton (600): 500 damage.
+#![enable(implicit_some)]
+(
+    rule: "With no legal answer, the game passes for you: no window opens",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["sexton"]),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: false, turn: 2, player: (monsters: [], graveyard: ["sexton"], life: 7500))),
+    ],
+)

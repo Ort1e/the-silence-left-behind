@@ -1,0 +1,72 @@
+// Dirgewrought: DARK Machine graveyard engine with Cortege summoning.
+// Design: docs/design/class-dirgewrought.md
+(
+    design_doc: Some("docs/design/class-dirgewrought.md"),
+    // The class's subsets: their cards have this tag and not "dirgewrought", so Dirgewrought searches skip them.
+    subsets: ["reliquary", "masque"],
+    // Starter deck rules: 12 main deck cards, at most 4 different monsters, Vestiges max 5.
+    starter: (
+        main: [
+            ("sexton", 3),               // Starter: fills the graveyard
+            ("clangbone", 2),     // Extender: revives from the graveyard
+            ("hollow_plate", 1),         // Beater: 1 tribute, 2100 ATK, piercing
+            ("knell_golem", 1),          // Removal: banished from the graveyard, destroys a spell/trap
+            ("reprise", 3),  // Recycling: banished cards back into the deck
+            ("unfinished_spire", 1),   // Enabler (Unique): +300 ATK to every Machine
+            ("downbeat", 1), // Protection
+        ],
+        extra: [
+            ("lullaby_engine", 1),
+        ],
+    ),
+    // The 5 archetype powers (docs/design/class-dirgewrought.md). Energy numbers: data/rules.ron.
+    // A run starts with the basic one; a fight uses at most 3 of the owned ones. A new save has those of
+    // `unlocked_at_start` unlocked, and each win unlocks the next of `unlocks`; an event gives one of them during a run.
+    unlocked_at_start: ["cadenza"],
+    unlocks: ["requiem", "interlude", "finale"],
+    powers: [
+        (
+            id: "overture",
+            basic: true,
+            action: SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true)),
+        ),
+        (
+            id: "requiem",
+            action: ShuffleBanishedIntoDeck(max: 99, filter: (), draw: 0),
+        ),
+        (id: "cadenza", action: DestroyCards(zones: FaceDown)),
+        (
+            id: "interlude",
+            action: SetFromDeck((archetype: Some("dirgewrought"), trap: true)),
+        ),
+        (id: "finale", action: CortegeSummonFromGraveyard),
+    ],
+
+    // Class relics (docs/design/class-dirgewrought.md): passive, one found in the run's chest.
+    // `draft: true` relics are designed, not implemented: they never drop.
+    relics: [
+        // The starter relic: owned from the first fight, never in a chest.
+        (id: "mourners_bell", effect: Some(DrawOnFirstGraveyardBanish(count: 1))),
+        (
+            id: "rusted_music_box",
+            effect: Some(StartInGraveyard(count: 1, filter: (archetype: Some("dirgewrought"), monster: true))),
+        ),
+        (
+            id: "broken_metronome",
+            effect: Some(EnergyOnCortegeSummon(amount: 1)),
+        ),
+        (
+            id: "silent_score",
+            draft: true,
+        ),
+        (
+            id: "tuning_fork",
+            effect: Some(LowerMillCost(amount: 1)),
+        ),
+        (
+            id: "spare_gears",
+            draft: true,
+        ),
+    ],
+    starter_relic: "mourners_bell",
+)

@@ -1,0 +1,19 @@
+// The enemy's Sinkhole destroys 1 spell or trap: facing your face-up field spell Unfinished Spire and your set trap
+// Downbeat, the enemy aims at the field spell first; Downbeat stays.
+#![enable(implicit_some)]
+(
+    rule: "What hits a spell or trap hits a field spell, and the enemy aims at it first",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "burrowers",
+    first: Player,
+    board: (
+        player: (field: "unfinished_spire", set: ["downbeat"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["bu_sinkhole"], traps: []),
+    steps: [
+        Expect((player: (spell_traps: ["unfinished_spire", "downbeat"]))),
+        // The enemy's turn: it plays Sinkhole.
+        Do(EndTurn),
+        Expect((turn: 2, player: (spell_traps: ["downbeat"], graveyard: ["unfinished_spire"]))),
+    ],
+)

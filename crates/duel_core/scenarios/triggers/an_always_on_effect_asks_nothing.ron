@@ -1,0 +1,22 @@
+// Scepter of Silence's burn is always on: summoning it (two Sextons tributed) asks nothing, and its battle burns:
+// 2500 against Toothbearer's 1100 is 1400 damage, then 500 for the monster it destroyed (6000 -> 4100).
+#![enable(implicit_some)]
+(
+    rule: "A monster whose effect is always on asks nothing when summoned",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (hand: ["scepter_of_silence"], monsters: ["sexton", "sexton"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Summon(card: "scepter_of_silence", tributes: ["sexton", "sexton"])),
+        Expect((
+            prompt: false,
+            player: (monsters: ["scepter_of_silence"], graveyard: ["sexton", "sexton"]),
+            enemy: (atk: [("rb_toothbearer", 1100)], life: 6000),
+        )),
+        Do(Attack(attacker: "scepter_of_silence", target: "rb_toothbearer")),
+        Expect((enemy: (monsters: [], life: 4100))),
+    ],
+)

@@ -1,0 +1,19 @@
+// Unfinished Spire raises every Machine on the field by 300 ATK, the enemy's too (user, 2026-11-29): the Reliquary
+// and the Masque, which are Machines, gain from it, and so does an enemy that plays Machines (Dirgewrought in the Old
+// Theater). Your Sexton (600 -> 900) and Hollow Plate (2100 -> 2400) and the enemy's Understudy (1000 -> 1300)
+// gain; the enemy's Toothbearer, a Beast-Warrior, keeps its 1100.
+#![enable(implicit_some)]
+(
+    rule: "Unfinished Spire gives 300 ATK to every Machine on the field, on both sides",
+    doc: "docs/design/class-dirgewrought.md#identity",
+    board: (
+        player: (field: "unfinished_spire", monsters: ["sexton", "hollow_plate"]),
+        enemy: (monsters: ["masque_understudy", "rb_toothbearer"]),
+    ),
+    steps: [
+        Expect((
+            player: (spell_traps: ["unfinished_spire"], atk: [("sexton", 900), ("hollow_plate", 2400)]),
+            enemy: (atk: [("masque_understudy", 1300), ("rb_toothbearer", 1100)]),
+        )),
+    ],
+)

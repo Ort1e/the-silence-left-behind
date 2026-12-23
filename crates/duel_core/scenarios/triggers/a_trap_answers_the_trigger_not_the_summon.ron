@@ -1,0 +1,22 @@
+// The enemy's set trap Ironwheel negates a monster effect: it answers Sexton's summon effect when you use it, not the
+// summon itself. Sexton stays on the field; its effect, negated, sends nothing: Dirgewrought Lyre Wraith, the monster
+// it would have sent, stays in the deck. Ironwheel goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "An enemy trap that negates effects answers your trigger when you use it, not the summon",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["sexton"], deck: ["lyre_wraith"]),
+        enemy: (set: ["rb_ironwheel"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Expect((prompt: true, player: (monsters: ["sexton"]), enemy: (spell_traps: ["rb_ironwheel"]))),
+        Do(Use()),
+        Expect((
+            prompt: false,
+            player: (monsters: ["sexton"], graveyard: [], deck_size: 1),
+            enemy: (spell_traps: [], graveyard: ["rb_ironwheel"]),
+        )),
+    ],
+)

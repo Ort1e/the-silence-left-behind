@@ -1,0 +1,25 @@
+// An enemy field spell with an "on activate" effect acts once as it comes into play: The Tragedy's act 3 opens with
+// Tragedy Catharsis, which special summons its Hero, Tragedy Protagonist (level 8), from its pool without tributes,
+// on an empty field. Pool 3 alone holds them (pools 1 and 2 are empty); The Tragedy at 3000 of 12000 life plays its
+// acts by life: pool 2 on its first turn, pool 3 on its second.
+#![enable(implicit_some)]
+(
+    rule: "An enemy field spell can act once as it comes into play",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "tragedy",
+    board: (
+        player: (deck: [], life: 100000),
+        enemy: (life: 3000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["tr_protagonist"], spells: [], traps: [], opening: "tr_catharsis"),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: []))),
+        Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: ["tr_protagonist"]))),
+    ],
+)

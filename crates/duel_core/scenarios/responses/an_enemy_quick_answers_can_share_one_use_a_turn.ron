@@ -1,0 +1,49 @@
+// Two test enemy monsters, Lead and Understudy (800 ATK each), have a Quick answer marked `shared_answer`: once per
+// turn across both. Your Knight (1000 ATK) attacks Lead: Lead halves it (500) and wins (8000 -> 7700). Your Knell
+// Golem (1400 ATK) then attacks Understudy: no answer is left this turn, so it destroys it (8000 -> 7400).
+#![enable(implicit_some)]
+(
+    rule: "Quick answers marked shared are used once a turn across all the enemy's monsters that have one",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_lead",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (trigger: Quick, action: HalveAttackerAtk, once_per_turn: true, shared_answer: true),
+            ],
+        ),
+        (
+            id: "test_understudy",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (trigger: Quick, action: ReturnAttackerOrHalve(4), once_per_turn: true, shared_answer: true),
+            ],
+        ),
+    ],
+    board: (
+        player: (monsters: ["knight", "knell_golem"]),
+        enemy: (monsters: ["test_lead", "test_understudy"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight", target: "test_lead")),
+        Expect((player: (monsters: ["knell_golem"], graveyard: ["knight"], life: 7700), enemy: (monsters: ["test_lead", "test_understudy"]))),
+        Do(Attack(attacker: "knell_golem", target: "test_understudy")),
+        Expect((
+            player: (monsters: ["knell_golem"], life: 7700),
+            enemy: (monsters: ["test_lead"], graveyard: ["test_understudy"], life: 7400),
+        )),
+    ],
+)

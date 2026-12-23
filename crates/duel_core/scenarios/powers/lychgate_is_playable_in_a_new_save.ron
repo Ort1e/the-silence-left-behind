@@ -1,0 +1,7 @@
+// Lychgate is a Doctrine of `doctrines_at_start` (data/rules.ron): a new save plays it at once.
+Run(
+    rule: "A new save can play every Doctrine of the starting list",
+    doc: "docs/design/game-design.md#saved-progress",
+    class: "lychgate",
+    steps: [],
+)

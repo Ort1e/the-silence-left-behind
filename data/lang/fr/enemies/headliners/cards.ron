@@ -1,0 +1,17 @@
+// French words of data/enemies/headliners/cards.ron, by id.
+{
+    "hl_handbill": (name: "Prospectus de Vedette", flavor: "Son nom, en lettres plus hautes que vous."),
+    "hl_usher": (name: "Ouvreur de Vedette", flavor: "Personne ne vous mène à une place. On vous mène à la sortie."),
+    "hl_lamplighter": (name: "Allumeuse de Vedette", flavor: "Elle garde la lumière sur les étoiles. Jamais sur vous."),
+    "hl_billing": (name: "Affiche de Vedette", flavor: "En haut de l'affiche, et seule sur la ligne."),
+    "hl_spotlight": (name: "Projecteur de Vedette", flavor: "Tout ce qui est hors du cercle est balayé."),
+    "hl_marquee": (name: "Fronton de Vedette", flavor: "Chaque ampoule brûle encore pour un seul nom."),
+    "hl_throne": (name: "Trône de Vedette", flavor: "Le dernier fauteuil de la salle, et il est pris."),
+    "hl_ovation": (name: "Ovation de Vedette", flavor: "La salle acclame, et les noms grandissent."),
+    "hl_curtain_call": (name: "Rappel de Vedette", flavor: "Un seul salut. La salle est toujours pleine."),
+    "hl_footlights": (name: "Rampe de Vedette", flavor: "Trop près du bord, et elles brûlent."),
+    "hl_velvet_rope": (name: "Cordon de Vedette", flavor: "Pas ce soir. Pas vous."),
+    "hl_standing_room": (name: "Places debout de Vedette", flavor: "Il ne reste aucune place pour vous."),
+    "hl_stage_door": (name: "Entrée des artistes de Vedette", flavor: "Elle ne s'ouvre que de l'autre côté."),
+    "hl_encore": (name: "Bis de Vedette", flavor: "On ne vous a pas redemandé."),
+}

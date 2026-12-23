@@ -1,0 +1,17 @@
+// The enemy pays when it activates, before you answer: Lychgate Latch's summon effect (pay 300 life points; deal 400
+// damage) costs it 300 (8000 -> 7700) as the window opens. Your Swell negates the effect: no 400 damage, but the 300
+// stay paid. Swell also destroys Latch, so there is no attack: you keep 8000.
+#![enable(implicit_some)]
+(
+    rule: "An enemy's life cost is paid before your answer, and stays paid when you negate it",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (player: (set: ["swell"])),
+    enemy_turn: (monsters: ["latch"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, player: (spell_traps: ["swell"], life: 8000), enemy: (life: 7700))),
+        Do(Trap("swell")),
+        Expect((turn: 2, enemy: (life: 7700), player: (life: 8000, graveyard: ["swell"]))),
+    ],
+)

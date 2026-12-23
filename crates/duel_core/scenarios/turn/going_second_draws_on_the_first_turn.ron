@@ -1,0 +1,13 @@
+// The player going second draws on their first turn, and the enemy's first turn has no battle phase: it can summon,
+// not attack. The fight as dealt (no board placed), so the opening hand is the one the shuffle gave.
+#![enable(implicit_some)]
+(
+    rule: "Going second, you draw on your first turn; the enemy going first can't attack on its first turn",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    opening: true,
+    steps: [
+        // The opening hand of 3, then the first turn's draw; the enemy's first turn took no life.
+        Expect((turn: 1, phase: Main, player: (hand_size: 4, life: 8000))),
+    ],
+)

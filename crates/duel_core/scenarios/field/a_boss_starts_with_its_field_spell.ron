@@ -1,0 +1,18 @@
+// An enemy can start the fight with its field spell already in play (`start_field` in its `enemy.ron`): Verdant
+// Verdict's The Verdict is there before anyone plays. It costs no card of the opening hand.
+#![enable(implicit_some)]
+(
+    rule: "An enemy that starts with its field spell has it in play before the first turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "verdant_verdict",
+    first: Player,
+    opening: true,
+    steps: [
+        Expect((
+            turn: 1,
+            phase: Main,
+            enemy: (spell_traps: ["vv_the_verdict"], monsters: [], hand: []),
+            player: (hand_size: 3),
+        )),
+    ],
+)

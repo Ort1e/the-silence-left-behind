@@ -1,0 +1,19 @@
+// Vigil banishes a Lychgate monster from the graveyard as its cost (then heals 400): the enemy picks the one that
+// acts when banished, Wick, which pays 600 and returns to the field, rather than Hinge, which does nothing and stays
+// in the graveyard. Life: 5000 - 600 + 400 = 4800.
+#![enable(implicit_some)]
+(
+    rule: "An enemy banish cost takes the card that acts when banished",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (
+        enemy: (graveyard: ["wick", "hinge"], life: 5000),
+    ),
+    enemy_turn: (monsters: [], spells: ["vigil"], traps: []),
+    steps: [
+        Expect((enemy: (monsters: [], graveyard: ["wick", "hinge"], life: 5000))),
+        // The enemy's turn: it plays Vigil.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["wick"], graveyard: ["hinge"], life: 4800))),
+    ],
+)

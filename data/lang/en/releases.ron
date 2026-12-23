@@ -1,0 +1,8 @@
+// The name of each numbered release (`CHANGELOG.md` has it too: `devtools check` wants the same). Read in game.
+{
+    "1.5.0": "The Curtain Rises",
+    "1.6.0": "Oui, UI !",
+    "1.7.0": "The Second Act",
+    "1.8.0": "From the Wings",
+    "1.9.0": "Intermission",
+}

@@ -1,0 +1,71 @@
+// English words of data/enemies/verdant_verdict/cards.ron, by id.
+{
+    // ---------- In play from the start, and in the spells of pools 2 and 3 ----------
+    "vv_the_verdict": (
+        name: "The Verdict",
+        flavor: "It was read aloud once, to someone. The forest kept the echo.",
+    ),
+    // ---------- Pool 1 (turns 1–3): roots ----------
+    "vv_rootwall": (
+        name: "Verdant Rootwall",
+        flavor: "There was a door here. It was asked to stay shut.",
+    ),
+    "vv_buttress": (
+        name: "Verdant Buttress",
+        flavor: "It holds up a roof that fell long ago.",
+    ),
+    "vv_rootling": (
+        name: "Verdant Rootling",
+        flavor: "It was planted at its post. It grew there.",
+    ),
+    "vv_subpoena": (
+        name: "Verdant Subpoena",
+        flavor: "Someone was expected. Perhaps not you.",
+    ),
+    "vv_decree": (
+        name: "Verdant Decree",
+        flavor: "Let nothing be kept here that was not here before.",
+    ),
+    "vv_session": (
+        name: "Verdant Session",
+        flavor: "No one has told the court it may go home.",
+    ),
+    "vv_stay_of_roots": (
+        name: "Verdant Stay of Roots",
+        flavor: "Not yet, said the ground.",
+    ),
+    "vv_contempt": (
+        name: "Verdant Contempt",
+        flavor: "You raised your voice. The leaves turned to look.",
+    ),
+    "vv_entangling_writ": (
+        name: "Verdant Entangling Writ",
+        flavor: "Signed by no hand, and still it binds.",
+    ),
+    // ---------- Pool 2 (turns 4–6): ravens ----------
+    "vv_raven_witness": (
+        name: "Verdant Raven Witness",
+        flavor: "It saw what happened. It was only asked once.",
+    ),
+    "vv_raven_crier": (
+        name: "Verdant Raven Crier",
+        flavor: "It calls a name each morning. No one has stood up.",
+    ),
+    "vv_mounting_sentence": (
+        name: "Verdant Mounting Sentence",
+        flavor: "One more year for each year no one came.",
+    ),
+    "vv_gavel": (
+        name: "Verdant Gavel",
+        flavor: "It fell once, and the birds have not settled since.",
+    ),
+    // ---------- Pool 3 (turn 7+): the guardian ----------
+    "vv_guardian": (
+        name: "Verdant Guardian",
+        flavor: "Ask what it guards, and it steps a little closer to the place.",
+    ),
+    "vv_final_sentence": (
+        name: "Verdant Final Sentence",
+        flavor: "Carried out so often that only the silence is left.",
+    ),
+}

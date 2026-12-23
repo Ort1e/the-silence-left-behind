@@ -1,0 +1,26 @@
+// Each discard at the end of the turn is one card: two over the limit, two discards, and the turn ends with the last.
+// The hand holds 7 cards (two Knights, two Sextons, Clangbone, Reprise, Viol Shade): Reprise is discarded, the turn
+// is still on; Viol Shade is discarded, the hand is at 5 and turn 2 draws Lyre Wraith, the deck's one card.
+#![enable(implicit_some)]
+(
+    rule: "Over the hand limit by two, you discard two cards before the turn ends",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Player,
+    board: (
+        player: (hand: ["knight", "knight", "sexton", "sexton", "clangbone", "reprise", "viol_shade"], deck: ["lyre_wraith"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(Discard("reprise")),
+        // 6 cards left: still over the limit, still turn 1.
+        Expect((turn: 1, player: (graveyard: ["reprise"]))),
+        Do(Discard("viol_shade")),
+        Expect((
+            turn: 2,
+            player: (
+                graveyard: ["reprise", "viol_shade"],
+                hand: ["knight", "knight", "sexton", "sexton", "clangbone", "lyre_wraith"],
+            ),
+        )),
+    ],
+)

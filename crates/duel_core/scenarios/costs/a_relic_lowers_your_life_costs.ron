@@ -1,0 +1,18 @@
+// A test relic with LowerLifeCost (Coffin Nail's word): your life costs are 100 lower. Lychgate Tithe costs you 400
+// (8000 -> 7600).
+#![enable(implicit_some)]
+(
+    rule: "A relic can lower your life costs",
+    doc: "docs/design/class-lychgate.md#relics",
+    against: "lychgate",
+    relics: ["test_coffin_nail"],
+    test_relics: [(id: "test_coffin_nail", effect: Some(LowerLifeCost(amount: 100)))],
+    board: (
+        player: (hand: ["tithe"]),
+        enemy: (set: ["barred_way"]),
+    ),
+    steps: [
+        Do(Spell(card: "tithe", target: Enemy("barred_way"))),
+        Expect((player: (life: 7600))),
+    ],
+)

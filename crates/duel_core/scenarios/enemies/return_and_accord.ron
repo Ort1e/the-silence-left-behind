@@ -1,0 +1,28 @@
+// The Flooded Pit's herald, Pit Gill, waits in the banished cards when Ebb banishes it as a cost to negate
+// Dirgewrought Sexton's attack: nothing comes back at once. On the Pit's next turn, its quick effect calls Gill
+// back; summoned, its on-summon effect Accords Pit Maestro (level 8) with Pit Fin (4 + 4). Both materials go to
+// the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A banished herald comes back by a quick effect, and its summon Accords at once",
+    doc: "docs/design/game-design.md#accord",
+    against: "pit",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton"]),
+        enemy: (monsters: ["pt_fin", "pt_gill"], set: ["pt_ebb"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: [], vestiges: ["pt_maestro"]),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "pt_fin")),
+        // Ebb banishes Gill, the lowest-ATK fish, as its cost and negates the attack: Gill stays banished.
+        Expect((
+            enemy: (monsters: ["pt_fin"], banished: ["pt_gill"], graveyard: ["pt_ebb"]),
+        )),
+        // The Pit's turn: its quick effect calls Gill back and Accords Maestro with Fin.
+        Do(EndTurn),
+        Expect((
+            enemy: (monsters: ["pt_maestro"], graveyard: ["pt_ebb", "pt_fin", "pt_gill"]),
+        )),
+    ],
+)

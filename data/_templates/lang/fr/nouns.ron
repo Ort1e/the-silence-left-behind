@@ -1,0 +1,5 @@
+// As in _templates/lang/en/nouns.ron, for data/lang/fr/nouns.ron: a tag takes its plural, never a feminine; a race is twice the same word.
+{
+    "my_archetype": (one: "Mon archétype", many: "Mes archétypes"),
+    "my_enemy": (one: "Mon ennemi", many: "Mes ennemis"),
+}

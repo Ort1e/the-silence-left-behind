@@ -1,0 +1,18 @@
+// Ringborn Overgrown Ring, a field spell, is already on the enemy's field: it can't be picked again for its hand. Its
+// pool holds nothing else, so the enemy plays nothing: the one Ring stays, no second copy reaches its graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A card the enemy already has on the field can't be picked again",
+    doc: "docs/design/game-design.md#enemy-design",
+    first: Player,
+    board: (
+        enemy: (field: "rb_overgrown_ring"),
+    ),
+    enemy_turn: (monsters: [], spells: ["rb_overgrown_ring"], traps: []),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_overgrown_ring"]))),
+        // The enemy's turn.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (spell_traps: ["rb_overgrown_ring"], graveyard: []))),
+    ],
+)

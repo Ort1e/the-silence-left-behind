@@ -1,0 +1,25 @@
+// Differs from the usual card games: there is no main phase 2. The first attack enters the battle phase, and from then on
+// nothing can be summoned or played until the turn ends. No battle phase on the fight's first turn either.
+// Sexton (600 ATK) is on the field, Knight in hand: on turn 1 Sexton can't attack; on turn 2 it attacks directly
+// (the Ringborn's 6000 life fall to 5400), and Knight, summonable just before, can no longer be summoned.
+#![enable(implicit_some)]
+(
+    rule: "No battle phase on the first turn, and no main phase after the battle phase",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Player,
+    board: (
+        player: (hand: ["knight"], monsters: ["sexton"]),
+    ),
+    steps: [
+        // Turn 1, going first: no attack.
+        Cannot(Attack(attacker: "sexton")),
+        Do(EndTurn),
+        // The enemy has no pools here, so its turn does nothing. Turn 2: Knight could be summoned...
+        Expect((turn: 2)),
+        Can(Summon(card: "knight")),
+        // ...but not once Sexton has attacked (directly: the enemy has no monster).
+        Do(Attack(attacker: "sexton")),
+        Expect((phase: Battle, enemy: (life: 5400))),
+        Cannot(Summon(card: "knight")),
+    ],
+)

@@ -1,0 +1,30 @@
+// A test Pit fish banishes itself when summoned. Its later BanishedIgnition ability cannot return it on that same
+// enemy turn; the return waits for a later turn.
+#![enable(implicit_some)]
+(
+    rule: "A banished card cannot use its main-phase return on the turn it is banished",
+    doc: "docs/design/enemies.md#the-flooded-pit",
+    against: "pit",
+    test_cards: [
+        (
+            id: "test_pit_fish",
+            kind: Monster,
+            archetypes: ["pit"],
+            level: 3,
+            atk: 1500,
+            def: 1000,
+            effects: [
+                (trigger: Continuous, action: BanishDestroyed((monster: true))),
+                (trigger: OnSummon, action: DestroySelf),
+                (trigger: BanishedIgnition, action: ReturnBanished, once_per_turn: true),
+            ],
+        ),
+    ],
+    enemy_turn: (monsters: ["test_pit_fish"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            enemy: (monsters: [], banished: ["test_pit_fish"]),
+        )),
+    ],
+)

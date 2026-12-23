@@ -1,0 +1,28 @@
+// Under a test field spell with OneAttacker, your Sexton (600 ATK) attacks the enemy's test giant (3000) and is
+// destroyed: your Knight still can't attack this turn.
+#![enable(implicit_some)]
+(
+    rule: "Under a one-attacker rule you attack with one monster a turn, even if it is destroyed",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_duel_ground",
+            kind: FieldSpell,
+            archetypes: ["dirgewrought"],
+            role: Some(Enabler),
+            effects: [(trigger: Continuous, action: OneAttacker)],
+        ),
+        (id: "test_giant", kind: Monster, archetypes: ["dirgewrought"], role: Some(Beater), level: 4, atk: 3000, def: 0),
+    ],
+    board: (
+        player: (monsters: ["sexton", "knight"]),
+        enemy: (monsters: ["test_giant"], field: "test_duel_ground"),
+    ),
+    steps: [
+        Can(Attack(attacker: "knight", target: "test_giant")),
+        Do(Attack(attacker: "sexton", target: "test_giant")),
+        Cannot(Attack(attacker: "knight", target: "test_giant")),
+        Expect((player: (monsters: ["knight"], graveyard: ["sexton"]))),
+    ],
+)

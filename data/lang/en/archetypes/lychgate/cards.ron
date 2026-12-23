@@ -1,0 +1,138 @@
+// English words of data/archetypes/lychgate/cards.ron, by id.
+{
+    "latch": (
+        name: "Lychgate Latch",
+        flavor: "Lifted from the outside, by no one you can see.",
+    ),
+    "wick": (
+        name: "Lychgate Wick",
+        flavor: "It goes out. It has never stayed out.",
+    ),
+    "sill": (
+        name: "Lychgate Sill",
+        flavor: "Worn down in the middle, on both sides.",
+    ),
+    "hinge": (
+        name: "Lychgate Hinge",
+        flavor: "It turns without a sound. Someone oils it.",
+    ),
+    "vigil": (
+        name: "Lychgate Vigil",
+        flavor: "They sat with the dead until the dead got up.",
+    ),
+    "key": (
+        name: "Lychgate Key",
+        flavor: "It fits no lock you own.",
+    ),
+    "tithe": (
+        name: "Lychgate Tithe",
+        flavor: "The gate keeps count. It is always paid.",
+    ),
+    "barred_way": (
+        name: "Lychgate Barred Way",
+        flavor: "Not you. Not yet.",
+    ),
+    "latchfall": (
+        name: "Lychgate Latchfall",
+        flavor: "It drops on whoever hurries.",
+    ),
+    "passing_bell": (
+        name: "Lychgate Passing Bell",
+        flavor: "One stroke for each who goes through.",
+    ),
+    "bearer": (
+        name: "Lychgate Bearer",
+        flavor: "It sets the dead down here, and carries them back by morning.",
+    ),
+    "hasp": (
+        name: "Lychgate Hasp",
+        flavor: "It holds the gate shut. Banished, it remembers who has the key.",
+    ),
+    "lintel": (
+        name: "Lychgate Lintel",
+        flavor: "Every name cut into it has been read aloud once.",
+    ),
+    "watcher": (
+        name: "Lychgate Watcher",
+        flavor: "It faces the wrong way. It is watching the other side.",
+    ),
+    "threshold": (
+        name: "Lychgate Threshold",
+        flavor: "Whatever falls here has already stepped over.",
+    ),
+    "procession": (
+        name: "Lychgate Procession",
+        flavor: "One walks ahead, and is not seen again until the end.",
+    ),
+    "lock": (
+        name: "Lychgate Lock",
+        flavor: "It was made to keep something in.",
+    ),
+    "opening": (
+        name: "Lychgate Opening",
+        flavor: "It costs no strength at all. That isn't the price.",
+    ),
+    "last_key": (
+        name: "Lychgate Last Key",
+        flavor: "Turned once, and the answer never comes.",
+    ),
+    "keeper": (
+        name: "Lychgate Keeper",
+        flavor: "It was never dead. It was only on the other side.",
+    ),
+
+    // ---------- DRAFT flavor (to rewrite): Threshold's two upgrades ----------
+    "worn_threshold": (
+        name: "Lychgate Worn Threshold",
+        flavor: "The stone is hollowed on both sides. Everyone crossed.",
+    ),
+    "lit_threshold": (
+        name: "Lychgate Lit Threshold",
+        flavor: "Someone left a light on, for whoever was coming back.",
+    ),
+    // ---------- DRAFT flavor (to rewrite): Vestiges ----------
+    "usher": (
+        name: "Lychgate Usher",
+        flavor: "It shows each one to the door, and holds it open a moment longer.",
+    ),
+    "ossuary": (
+        name: "Lychgate Ossuary",
+        flavor: "What was set down here is not lost. It is only stacked.",
+    ),
+    "gatewarden": (
+        name: "Lychgate Gatewarden",
+        flavor: "It keeps the gate for the ones inside, and for the ones who left it open.",
+    ),
+    "watch_candle": (
+        name: "Candle of the Watch",
+        flavor: "Burned down a finger for every night it was lit.",
+    ),
+    "watch_vesper": (
+        name: "Vesper of the Watch",
+        flavor: "Sung when someone comes back. Not for them.",
+    ),
+    "watch_sleepless": (
+        name: "Sleepless of the Watch",
+        flavor: "Eyes shut once, long ago. Never again.",
+    ),
+    "watch_elder": (
+        name: "Elder of the Watch",
+        flavor: "Nothing left to give but what stands.",
+    ),
+    "watch_hourglass": (
+        name: "Hourglass of the Watch",
+        flavor: "Turned by hand. The sand is never all there.",
+    ),
+    "watch_dawn": (
+        name: "Dawn of the Watch",
+        flavor: "The night ends for whoever is still up.",
+    ),
+    "watch_lamp": (
+        name: "Lamp of the Watch",
+        flavor: "It drinks first, then it shines.",
+    ),
+    "watch_last_hour": (
+        name: "Last Hour of the Watch",
+        flavor: "The one hour no one may sleep through.",
+    ),
+}

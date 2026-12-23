@@ -1,0 +1,58 @@
+// One entry per card; its name and flavor are in data/lang/en/ (_templates/lang/en/). Copy the block that matches the kind you need.
+// Triggers: monsters: OnSummon, BanishFromGraveyard, Ignition, Quick, Continuous, WouldBeDestroyed (TagIn, OnEmerge, OnAllySummoned, OnAllyDestroyed: enemies only)
+//           spells: OnActivate, Continuous (continuous, field and equip spells)
+//           any card: OnBanished (when it is banished from anywhere; the player is asked, the enemy never acts in the middle of a battle)
+//           traps:  WhenEnemyAttacks, WhenEnemyMonsterEffect, WhenOwnMonsterDestroyed,
+//                   WhenOpponentSpecialSummons, WhenOwnMonsterDestroysByBattle
+// Costs:    Banish(count, filter) (from your graveyard), ShuffleBanished(count, filter), Discard(count, filter), Tribute(count, filter), Mill(count),
+//           Life(amount) (life paid, only while some is left; counts like damage in the run), BanishField(count, filter) (your monsters on the field)
+// Filters:  archetype, race, monster, spell, continuous, field_spell, trap, spell_or_trap, cortege, not_cortege, or: [alternatives]
+// Actions:  see crates/duel_core/src/card/effect/ (enum Action), or copy one from an existing card.
+// Card text is generated from `effects`.
+// A card whose effect isn't supported yet: set `draft: true`, leave `effects` out, write its `text` in data/lang/en/.
+[
+    // ----- Monster -----
+    (
+        id: "my_monster",               // unique, lowercase_with_underscores
+        kind: Monster,
+        role: Some(Resource),           // Beater, Resource, Answer, Wall, Protection, Enabler, Boss
+        rarity: Common,                 // Common, Uncommon, Rare, Unique (sets its power budget)
+        archetypes: ["my_archetype"],   // names used by filters, e.g. (archetype: Some("my_archetype"))
+        race: Some("machine"),
+        // icon: Some("gears"),         // optional: a file of crates/presenter/assets/icons/ (else the role's icon)
+        level: 4,                       // level 4 or lower: max 1900 ATK / 1900 DEF (data/balance/balance_rules.ron)
+        atk: 1000,                      // in a band of its role (role_bands in data/balance/balance_rules.ron)
+        def: 1000,
+        effects: [
+            (
+                trigger: OnSummon,
+                // cost: Some(Mill(count: 1)), // optional, paid when the effect is used: Mill, Discard, Banish, ShuffleBanished, Tribute, Life, BanishField
+                action: SearchDeck((archetype: Some("my_archetype"), spell: true)),
+                once_per_turn: false,
+                once_per_fight: false,  // true: usable only once in the whole fight
+                mandatory: false,       // on-summon only: true = always happens ("must"), false = the player chooses ("you can")
+            ),
+        ],
+    ),
+    // ----- Spell -----
+    (
+        id: "my_spell",
+        kind: Spell,                    // Spell, ContinuousSpell, FieldSpell, EquipSpell
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["my_archetype"],
+        effects: [(trigger: OnActivate, action: Draw(1))],
+    ),
+    // ----- Draft (designed, not implemented) -----
+    (
+        id: "my_boss",
+        kind: Cortege,                  // Cortege, Effigy, Accord, Amalgam
+        role: Some(Boss),
+        rarity: Rare,
+        draft: true,
+        archetypes: ["my_archetype"],
+        atk: 2500,
+        cortege_rating: 3,              // a Boss Cortege is rated 3 (role_bands)
+        materials: Some((count: 3, filter: (monster: true))),
+    ),
+]

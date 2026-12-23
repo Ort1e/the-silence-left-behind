@@ -1,0 +1,35 @@
+// A test enemy monster, Understudy (800 ATK), has "Quick: return the attacking monster to its owner's hand if its
+// level is 4 or less, else halve its ATK, once per turn". Your Knight (level 4) attacks it: Knight goes back to your
+// hand, no damage (the rule for a higher level is in the next scenario).
+#![enable(implicit_some)]
+(
+    rule: "An enemy Quick effect returns an attacker of level 4 or less to your hand",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_understudy",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (trigger: Quick, action: ReturnAttackerOrHalve(4), once_per_turn: true),
+            ],
+        ),
+    ],
+    board: (
+        player: (monsters: ["knight", "lock"]),
+        enemy: (monsters: ["test_understudy"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight", target: "test_understudy")),
+        Expect((
+            player: (hand: ["knight"], monsters: ["lock"], life: 8000),
+            enemy: (monsters: ["test_understudy"], life: 8000),
+        )),
+    ],
+)

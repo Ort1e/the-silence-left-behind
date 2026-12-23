@@ -1,0 +1,17 @@
+// Haul takes 2 cards; your deck has 1. Hinge is banished, the second card finds none: a fatigue counter, 500 damage.
+// Your draw of turn 2 finds the deck empty too: counter 2, 1000 more.
+#![enable(implicit_some)]
+(
+    rule: "A banish from the top of an empty deck adds a fatigue counter, as an empty draw does",
+    doc: "docs/design/enemies.md#the-collector",
+    against: "collector",
+    first: Player,
+    board: (
+        player: (deck: ["hinge"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["co_haul"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (banished: ["hinge"], deck_size: 0, life: 6500, fatigue: 2))),
+    ],
+)

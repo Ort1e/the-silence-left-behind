@@ -1,0 +1,16 @@
+// Ringborn Twinblade (1600 ATK, 1200 DEF) can't beat Hollow Plate (`hollow_plate`, 2100 ATK) and would lose 500 life if it were
+// attacked: on its turn the enemy turns it to defense position, and it stays there (it doesn't attack).
+#![enable(implicit_some)]
+(
+    rule: "The enemy turns a monster that can beat nothing to defense when an opposing monster out-powers it",
+    doc: "docs/design/game-design.md#life-points--fatigue",
+    first: Player,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["rb_twinblade"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 8000), enemy: (monsters: ["rb_twinblade"], defense: ["rb_twinblade"]))),
+    ],
+)

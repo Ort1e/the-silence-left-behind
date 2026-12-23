@@ -1,0 +1,5 @@
+// Add the line of your tag to `tags` of data/lang/en/nouns.ron, and a new race to `races`: one, many. Every language needs it.
+{
+    "my_archetype": (one: "My Archetype", many: "My Archetypes"),
+    "my_enemy": (one: "My Enemy", many: "My Enemies"),
+}

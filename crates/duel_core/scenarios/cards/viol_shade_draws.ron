@@ -1,0 +1,12 @@
+// Viol Shade, banished from the graveyard: draw 1 card. The deck holds Sexton and Knight, Knight on top: Knight is
+// drawn, Sexton stays, the deck goes from 2 cards to 1.
+#![enable(implicit_some)]
+(
+    rule: "A draw effect takes the top card of your deck",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (player: (graveyard: ["viol_shade"], deck: ["sexton", "knight"])),
+    steps: [
+        Do(Graveyard(card: "viol_shade")),
+        Expect((player: (hand: ["knight"], banished: ["viol_shade"], deck_size: 1))),
+    ],
+)

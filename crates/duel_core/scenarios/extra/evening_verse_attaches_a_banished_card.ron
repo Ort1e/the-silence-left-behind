@@ -1,0 +1,15 @@
+// Evening Verse, summoned from Knight and Sexton, can instead of banishing an enemy card attach a banished Machine to
+// itself as a material. The effect costs one material (the last, Sexton, goes to the graveyard): the banished
+// Clangbone then takes its place (it leaves the banished pile).
+#![enable(implicit_some)]
+(
+    rule: "An Effigy can take a banished card as a new material, paying one",
+    doc: "docs/design/game-design.md#effigy",
+    board: (player: (monsters: ["knight", "sexton"], extra: ["evening_verse"], banished: ["clangbone"])),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Its on-summon effect, aimed at the banished Clangbone.
+        Do(Use(target: Card("clangbone"))),
+        Expect((player: (banished: [], graveyard: ["sexton"], monsters: ["evening_verse"]))),
+    ],
+)

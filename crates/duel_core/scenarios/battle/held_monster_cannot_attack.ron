@@ -1,0 +1,19 @@
+// In its turn the enemy plays Silt Grip: your monster with the highest ATK, Knight (1000, your only one), can't attack
+// during your next turn.
+#![enable(implicit_some)]
+(
+    rule: "A monster held by an enemy effect can't attack in your next turn",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "mire",
+    first: Player,
+    board: (
+        player: (monsters: ["knight"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["mi_silt_grip"], traps: []),
+    steps: [
+        // The enemy's turn: it activates Silt Grip.
+        Do(EndTurn),
+        Expect((turn: 2, player: (monsters: ["knight"]))),
+        Cannot(Attack(attacker: "knight")),
+    ],
+)

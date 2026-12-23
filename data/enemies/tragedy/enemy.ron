@@ -1,0 +1,38 @@
+// The Tragedy, the boss of the Old Theater: three acts, each with its field spell, that start again and grow.
+// Design: docs/design/enemies.md, "Boss: The Tragedy".
+(
+    life_points: 12000,
+    design_doc: Some("docs/design/enemies.md"),
+    boss: true,
+    // They stay on the field after battling.
+    tag_out: false,
+    // Act 1, 2, 3, then act 1 again, its monsters stronger each time.
+    rotation: Loop(atk: 300),
+    // Its life calls the next act too: at 66% and 33% of it, its next turn plays one act ahead.
+    acts_at_life: [66, 33],
+    // Two summons a turn: a boss fills the stage.
+    summons_per_turn: 2,
+    pools: (
+        (
+            // Walls.
+            opening: Some("tr_prologue"),
+            monsters: ["tr_chorus", "tr_mourner", "tr_colossus"],
+            spells: ["tr_omen", "tr_interval", "tr_soliloquy"],
+            traps: ["tr_hesitation", "tr_aside", "tr_trapdoor"],
+        ),
+        (
+            // Duels.
+            opening: Some("tr_dagger"),
+            monsters: ["tr_champion", "tr_avenger", "tr_kinslayer"],
+            spells: ["tr_challenge", "tr_omen", "tr_soliloquy"],
+            traps: ["tr_riposte", "tr_hesitation", "tr_aside"],
+        ),
+        (
+            // The finale.
+            opening: Some("tr_catharsis"),
+            monsters: ["tr_protagonist", "tr_avenger", "tr_champion"],
+            spells: ["tr_fate", "tr_exodus", "tr_challenge"],
+            traps: ["tr_denial", "tr_riposte", "tr_trapdoor"],
+        ),
+    ),
+)

@@ -1,0 +1,26 @@
+// Staccato: banish 3 cards from your graveyard; destroy 1 monster the opponent controls. With 4 there (Knight, Sexton,
+// Clangbone, Viol Shade), you choose the 3, before the spell is activated: Knight, Sexton and Viol Shade are banished,
+// Clangbone stays in the graveyard, and Ringborn Toothbearer is destroyed.
+#![enable(implicit_some)]
+(
+    rule: "You choose the cards a cost takes when there is a choice",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    first: Enemy,
+    board: (
+        player: (hand: ["staccato"], graveyard: ["knight", "sexton", "clangbone", "viol_shade"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "staccato", target: Enemy("rb_toothbearer"))),
+        // One question per card of the cost: any of the four.
+        Legal([PayWith("knight"), PayWith("sexton"), PayWith("clangbone"), PayWith("viol_shade")]),
+        Do(PayWith("knight")),
+        Do(PayWith("sexton")),
+        Do(PayWith("viol_shade")),
+        Expect((
+            prompt: false,
+            player: (banished: ["knight", "sexton", "viol_shade"], graveyard: ["clangbone", "staccato"]),
+            enemy: (monsters: [], graveyard: ["rb_toothbearer"]),
+        )),
+    ],
+)

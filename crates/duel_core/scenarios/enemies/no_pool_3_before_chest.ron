@@ -1,0 +1,28 @@
+// The early game was too punishing (beta testers, 2026-11-28): below the chest floor, the enemy keeps its pool 2
+// from turn 4 on and never reaches pool 3 (`pools_before_chest` in data/rules.ron). Here pool 3 holds a Ringborn
+// Toothbearer and the other pools nothing: on its 7th turn the enemy still plays from pool 2, and summons nothing.
+// (Empty deck and a lot of life: seven turns of fatigue and no hand to discard.)
+#![enable(implicit_some)]
+(
+    rule: "Below the chest floor, the enemy never plays from its pool 3",
+    doc: "docs/design/game-design.md#enemy-design",
+    // Gleaners: their monsters stay after attacking (Ringborn ones tag out).
+    against: "gleaners",
+    before_chest: true,
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    ),
+    steps: [
+        // Six enemy turns, from the empty pools 1 and 2.
+        Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn),
+        Expect((turn: 7, enemy: (monsters: []))),
+        // The enemy's 7th turn: still pool 2.
+        Do(EndTurn),
+        Expect((turn: 8, enemy: (monsters: []))),
+    ],
+)

@@ -1,0 +1,23 @@
+// A trap that answers an attack acts on the monster that declared it, with its ATK as it is then: Knight attacks,
+// the enemy's set Thornledger Reckoning negates the attack and reflects Knight's 2300 (1000 and Keen Blade's 1300),
+// not its printed 1000: 8000 -> 5700. Knight stays, Reckoning goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A trap that answers an attack acts on the attacking monster, with its ATK bonuses",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "thornledger",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"], equips: [("keen_blade", "knight")]),
+        enemy: (set: ["tl_reckoning"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("knight", 2300)], spell_traps: ["keen_blade"]), enemy: (spell_traps: ["tl_reckoning"]))),
+        // No enemy monster: a direct attack.
+        Do(Attack(attacker: "knight")),
+        Expect((
+            player: (monsters: ["knight"], life: 5700),
+            enemy: (spell_traps: [], graveyard: ["tl_reckoning"]),
+        )),
+    ],
+)

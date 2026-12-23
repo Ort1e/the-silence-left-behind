@@ -1,0 +1,21 @@
+// The enemy only attacks a monster it beats: its 2000 ATK monster attacks Vesper of the Watch (1700 DEF, in defense),
+// and the wall destroys it at the declaration. Nothing else happens: no battle, no damage.
+#![enable(implicit_some)]
+(
+    rule: "An enemy attack into a wall loses its attacker",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    first: Player,
+    test_cards: [
+        (id: "tc_beater", kind: Monster, level: 4, atk: 2000, def: 0),
+    ],
+    board: (
+        player: (defense: ["watch_vesper"]),
+        enemy: (monsters: ["tc_beater"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (monsters: ["watch_vesper"]), enemy: (monsters: [], graveyard: ["tc_beater"]))),
+    ],
+)

@@ -1,0 +1,25 @@
+// The Mire has 7000 life. Reed Warden (1000 ATK) and Briar Pup (300 ATK) each negate the first attack declared against
+// their side, once per turn. Three Hollow Plates (2100 ATK) attack Reed Warden: the first attack is negated by one
+// blocker, the second by the other, the third goes through and destroys Reed Warden for 1100 damage (7000 -> 5900).
+#![enable(implicit_some)]
+(
+    rule: "A monster that blocks attacks blocks one a turn",
+    doc: "docs/design/enemies.md",
+    against: "mire",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate", "hollow_plate", "hollow_plate"]),
+        enemy: (monsters: ["mi_reed_warden", "tl_briar_pup"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("hollow_plate", 2100)]), enemy: (atk: [("mi_reed_warden", 1000)], life: 7000))),
+        // Negated by one blocker.
+        Do(Attack(attacker: "hollow_plate", target: "mi_reed_warden")),
+        // Negated by the other.
+        Do(Attack(attacker: "hollow_plate", target: "mi_reed_warden")),
+        Expect((enemy: (monsters: ["mi_reed_warden", "tl_briar_pup"], life: 7000))),
+        // Both blockers are spent this turn: this one goes through.
+        Do(Attack(attacker: "hollow_plate", target: "mi_reed_warden")),
+        Expect((enemy: (monsters: ["tl_briar_pup"], graveyard: ["mi_reed_warden"], life: 5900))),
+    ],
+)

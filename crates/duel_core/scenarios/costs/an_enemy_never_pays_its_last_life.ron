@@ -1,0 +1,15 @@
+// Paying never ends a fight: with 300 life points, Lychgate Latch can't pay its 300 (on summon: pay 300; deal 400), so
+// its effect doesn't happen and the enemy keeps 300. The attack still does: 1600 ATK, 8000 -> 6400. (With 301 it pays
+// and keeps 1: an_enemy_pays_down_to_one.)
+#![enable(implicit_some)]
+(
+    rule: "An enemy doesn't use an effect whose life cost would take its last life points",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (enemy: (life: 300)),
+    enemy_turn: (monsters: ["latch"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 300), player: (life: 6400))),
+    ],
+)

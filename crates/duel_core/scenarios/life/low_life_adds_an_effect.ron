@@ -1,0 +1,15 @@
+// At 4000 life or less, Dawn of the Watch also destroys the card you choose: Ringborn Tollhound. Your life is read
+// before its own heal (4000 -> 4600).
+#![enable(implicit_some)]
+(
+    rule: "An effect for low life reads your life as it is used, before it does anything",
+    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    board: (
+        player: (hand: ["watch_dawn"], life: 4000),
+        enemy: (monsters: ["rb_tollhound"]),
+    ),
+    steps: [
+        Do(Spell(card: "watch_dawn", target: Enemy("rb_tollhound"))),
+        Expect((player: (life: 4600), enemy: (monsters: [], graveyard: ["rb_tollhound"]))),
+    ],
+)

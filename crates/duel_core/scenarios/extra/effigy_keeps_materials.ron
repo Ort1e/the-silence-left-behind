@@ -1,0 +1,14 @@
+// Evening Verse: 2 Machine monsters of the same level. Knight and Sexton (both level 4 Machines) become its
+// materials and stay under it: none goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "An Effigy summon attaches its materials; they don't go to the graveyard",
+    doc: "docs/design/game-design.md#effigy",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+    ),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        Expect((player: (monsters: ["evening_verse"], graveyard: []))),
+    ],
+)

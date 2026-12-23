@@ -1,0 +1,168 @@
+// Thornledger enemy cards. Effects are adapted. Card text is generated from `effects`.
+// Readable overview: docs/generated/en/enemies/thornledger.md
+[
+    // ---------- Pool 1 (turns 1–3): walls and small burn ----------
+    (
+        id: "tl_bramblewall",
+        kind: Monster,
+        archetypes: ["thornledger"],
+        race: Some("warrior"),
+        level: 5,
+        atk: 100,
+        def: 1600,
+        defense_position: true,
+    ),
+    (
+        id: "tl_tallyman",
+        kind: Monster,
+        archetypes: ["thornledger"],
+        race: Some("beast"),
+        level: 5,
+        atk: 1000,
+        def: 1400,
+        defense_position: true,
+        effects: [(trigger: OnSummon, action: Burn(400))],
+    ),
+    (
+        id: "tl_snarewing",
+        kind: Monster,
+        archetypes: ["thornledger"],
+        race: Some("winged_beast"),
+        level: 3,
+        atk: 700,
+        def: 1400,
+        defense_position: true,
+        effects: [(trigger: OnSummon, action: Burn(300))],
+    ),
+    (
+        // Removal for the player's field spell (Unfinished Spire, Threshold) or a set trap.
+        id: "tl_bramblestorm",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: DestroyCards(zones: SpellTrap))],
+    ),
+    (
+        id: "tl_ember",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: GainLife(500))],
+    ),
+    (
+        id: "tl_cinder",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: CannotAttackNextTurn)],
+    ),
+    (
+        // A second stall in pool 1 (skipped while the player has no monster).
+        id: "tl_lien",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: CannotAttackNextTurn)],
+    ),
+    (
+        id: "tl_clause",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenEnemyAttacks, action: Burn(500))],
+    ),
+    (
+        id: "tl_summons",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: CannotAttackThisTurn)],
+    ),
+    (
+        // Burn moves to traps: set a turn before, removal answers them.
+        id: "tl_levy",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: Burn(400))],
+    ),
+
+    // ---------- Pool 2 (turns 4–6): the engine ----------
+    (
+        id: "tl_briar_pup",
+        kind: Monster,
+        archetypes: ["thornledger"],
+        race: Some("fairy"),
+        level: 3,
+        atk: 300,
+        def: 500,
+        defense_position: true,
+        effects: [(trigger: Continuous, action: BlockAttack)],
+    ),
+    (
+        id: "tl_cinderblade",
+        kind: Monster,
+        archetypes: ["thornledger"],
+        race: Some("pyro"),
+        level: 4,
+        atk: 1800,
+        def: 1200,
+        effects: [(trigger: OnSummon, action: Burn(500))],
+    ),
+    (
+        // The engine: damage at the start of every enemy turn while it stays.
+        id: "tl_scorched_ledger",
+        kind: FieldSpell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: Continuous, action: BurnEachTurn(400))],
+    ),
+    (
+        // The player chooses: take the burn, or let a destroyed wall come back (only played with one in the graveyard).
+        id: "tl_scorch",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: OpponentChooses([Burn(800), SpecialSummonFromGraveyard((archetype: Some("thornledger"), monster: true))]))],
+    ),
+    (
+        id: "tl_reckoning",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenEnemyAttacks, action: ReflectAttack, once_per_fight: true)],
+    ),
+    (
+        id: "tl_truce_clause",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenOwnMonsterDestroyed, action: Burn(500))],
+    ),
+    (
+        id: "tl_audit",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenEnemyMonsterEffect, action: Burn(500))],
+    ),
+
+    // ---------- Pool 3 (turn 7+): finishers ----------
+    (
+        // Burns every turn while it stays: kill it first.
+        id: "tl_ember_maid",
+        kind: Monster,
+        archetypes: ["thornledger"],
+        race: Some("pyro"),
+        level: 4,
+        atk: 1300,
+        def: 1500,
+        effects: [(trigger: Continuous, action: BurnEachTurn(300))],
+    ),
+    (
+        id: "tl_pyre",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: GainLife(1000))],
+    ),
+    (
+        id: "tl_foreclosure",
+        kind: Spell,
+        archetypes: ["thornledger"],
+        effects: [(trigger: OnActivate, action: CannotAttackNextTurn)],
+    ),
+    (
+        id: "tl_forfeit",
+        kind: Trap,
+        archetypes: ["thornledger"],
+        effects: [(trigger: WhenEnemyAttacks, action: DestroyCards(zones: Monster))],
+    ),
+]

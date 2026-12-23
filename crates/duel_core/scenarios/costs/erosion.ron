@@ -1,0 +1,18 @@
+// Reliquary - Regalia Clash: erode 1; destroy 1 monster the opponent controls. Eroding sends the top card of the deck
+// (the last one listed: Knight) to the graveyard; Sexton stays, 1 card left. Ringborn Toothbearer is destroyed.
+#![enable(implicit_some)]
+(
+    rule: "Erode N sends the top N cards of your deck to the graveyard",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["sexton", "knight"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "regalia_clash", target: Enemy("rb_toothbearer"))),
+        Expect((
+            player: (graveyard: ["knight", "regalia_clash"], deck_size: 1),
+            enemy: (monsters: [], graveyard: ["rb_toothbearer"]),
+        )),
+    ],
+)

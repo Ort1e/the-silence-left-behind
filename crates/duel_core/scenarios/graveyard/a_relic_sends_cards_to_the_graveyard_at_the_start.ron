@@ -1,0 +1,16 @@
+// A test relic with StartInGraveyard (Rusted Music Box's word): the fight starts with 1 random Dirgewrought monster of
+// your deck in the graveyard, before the opening hand.
+#![enable(implicit_some)]
+(
+    rule: "A relic can send cards of your deck to the graveyard as the fight starts",
+    doc: "docs/design/class-lychgate.md#relics",
+    against: "lychgate",
+    opening: true,
+    relics: ["test_box"],
+    test_relics: [
+        (id: "test_box", effect: Some(StartInGraveyard(count: 1, filter: (archetype: Some("dirgewrought"), monster: true)))),
+    ],
+    steps: [
+        Expect((player: (graveyard: ["knell_golem"]))),
+    ],
+)

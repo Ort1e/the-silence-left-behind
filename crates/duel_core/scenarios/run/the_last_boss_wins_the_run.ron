@@ -1,0 +1,25 @@
+// A run goes through the biomes of data/biomes.ron in order. Beating a biome's boss (and taking its upgrade)
+// leads to the next biome's map; beating the last biome's boss wins the run, and only then are the powers unlocked
+// and the flavor texts revealed. Here the Deep Forest's boss is beaten and Soaring Spire taken as the upgrade, then
+// the Old Theater's boss: the run is won.
+#![enable(implicit_some)]
+Run(
+    rule: "Beating the last biome's boss wins the run",
+    seed: 1,
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        Expect((biome: "deep_forest", floor: 0)),
+        // Climbs plainly through every floor until the boss is next.
+        ClimbTo(Boss),
+        Go(Boss),
+        WinWith(3000),
+        // The boss's upgrade must be taken before the run goes on: Soaring Spire.
+        Upgrade("soaring_spire"),
+        Expect((at: Map, biome: "old_theater")),
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        // No Unique card left to upgrade on this climb: no upgrade is asked, the run is over.
+        Expect((at: Won, biome: "old_theater")),
+    ],
+)

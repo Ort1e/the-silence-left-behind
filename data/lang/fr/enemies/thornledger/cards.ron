@@ -1,0 +1,87 @@
+// French words of data/enemies/thornledger/cards.ron, by id.
+{
+    "tl_bramblewall": (
+        name: "Rempart d'épines Roncegreffe",
+        flavor: "Une épine lui a poussé pour chaque promesse non tenue.",
+    ),
+    "tl_tallyman": (
+        name: "Compte-dettes Roncegreffe",
+        flavor: "Il ne demande jamais plus que ce qui était écrit.",
+    ),
+    "tl_snarewing": (
+        name: "Collet ailé Roncegreffe",
+        flavor: "Il ne poursuit pas. Vous alliez forcément passer par ici.",
+    ),
+    "tl_bramblestorm": (
+        name: "Tempête d'épines Roncegreffe",
+        flavor: "La forêt reprend ce qui avait été prêté.",
+    ),
+    "tl_ember": (
+        name: "Braise Roncegreffe",
+        flavor: "Une petite somme. Elle était due hier.",
+    ),
+    "tl_cinder": (
+        name: "Escarbille Roncegreffe",
+        flavor: "Les intérêts d'une dette dont vous ne vous souvenez pas.",
+    ),
+    "tl_lien": (
+        name: "Nantissement Roncegreffe",
+        flavor: "Rien n'est pris. C'est seulement gardé jusqu'à ce que vous payiez.",
+    ),
+    "tl_clause": (
+        name: "Clause Roncegreffe",
+        flavor: "Elle était à la dernière page. Personne n'a tourné la dernière page.",
+    ),
+    "tl_summons": (
+        name: "Assignation Roncegreffe",
+        flavor: "Votre nom est bien orthographié. C'est le pire.",
+    ),
+    "tl_levy": (
+        name: "Prélèvement Roncegreffe",
+        flavor: "Chaque nouveau venu est compté, et paie pour l'être.",
+    ),
+    "tl_briar_pup": (
+        name: "Chiot d'églantier Roncegreffe",
+        flavor: "Il dort sur les papiers. Il s'éveille pour la première main qui se tend.",
+    ),
+    "tl_cinderblade": (
+        name: "Lame d'escarbille Roncegreffe",
+        flavor: "On l'a laissée en gage, autrefois. Elle tranche encore comme si elle l'était.",
+    ),
+    "tl_scorched_ledger": (
+        name: "Registre calciné Roncegreffe",
+        flavor: "Les pages ont brûlé. Pas les sommes.",
+    ),
+    "tl_scorch": (
+        name: "Brûlure Roncegreffe",
+        flavor: "Tout est payé, et la tache reste.",
+    ),
+    "tl_reckoning": (
+        name: "Règlement de comptes Roncegreffe",
+        flavor: "Tout ce que vous avez apporté a été inscrit deux fois.",
+    ),
+    "tl_truce_clause": (
+        name: "Clause de trêve Roncegreffe",
+        flavor: "La paix, jusqu'à ce que quelqu'un tombe. Ce ne pouvait être que vous ou moi.",
+    ),
+    "tl_audit": (
+        name: "Audit Roncegreffe",
+        flavor: "Tout ce que vous faites est noté. Et noter, ça se paie.",
+    ),
+    "tl_ember_maid": (
+        name: "Servante des braises Roncegreffe",
+        flavor: "Elle nourrit le feu de noms jamais signés.",
+    ),
+    "tl_pyre": (
+        name: "Bûcher Roncegreffe",
+        flavor: "Tout ce qui était dû, rassemblé en un seul endroit.",
+    ),
+    "tl_foreclosure": (
+        name: "Saisie Roncegreffe",
+        flavor: "La maison était vide. On a saisi le vide.",
+    ),
+    "tl_forfeit": (
+        name: "Gage perdu Roncegreffe",
+        flavor: "Vous avez laissé quelque chose en promesse. Vous ne savez plus quoi.",
+    ),
+}

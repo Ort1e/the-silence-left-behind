@@ -1,0 +1,26 @@
+// A pool's opening card is played on its first turn, in place of the random spell or trap: pool 1 opens with
+// Gleaners' Roost, pool 2 with The Verdict (which replaces it), and the Roost comes back when the pools loop.
+// (Empty deck and a lot of life: ten turns of fatigue and no hand to discard.)
+#![enable(implicit_some)]
+(
+    rule: "An enemy pool can open with a card, played on its first turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "gleaners",
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: [], opening: "gl_roost"),
+        (monsters: [], spells: [], traps: [], opening: "vv_the_verdict"),
+        (monsters: [], spells: [], traps: []),
+    ),
+    enemy_rotation: Loop(atk: 0),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (spell_traps: ["gl_roost"]))),
+        Do(EndTurn), Do(EndTurn), Do(EndTurn),
+        Expect((turn: 5, enemy: (spell_traps: ["vv_the_verdict"]))),
+        Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn),
+        Expect((turn: 11, enemy: (spell_traps: ["gl_roost"]))),
+    ],
+)

@@ -1,0 +1,10 @@
+// A Doctrine unlocked by a win is playable like one of a new save.
+#![enable(implicit_some)]
+Run(
+    rule: "A run can start with a Doctrine the save has unlocked",
+    doc: "docs/design/game-design.md#saved-progress",
+    class: "lychgate",
+    classes_at_start: ["dirgewrought"],
+    doctrines: ["lychgate"],
+    steps: [],
+)

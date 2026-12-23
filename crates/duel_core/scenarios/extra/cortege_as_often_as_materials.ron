@@ -1,0 +1,15 @@
+// Lullaby Engine (Cortege-1) twice in one turn, once from Knight, once from Sexton: a Cortege summon doesn't use your
+// normal summon, nor a once-per-turn.
+#![enable(implicit_some)]
+(
+    rule: "You can Cortege summon as often as you have materials",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["lullaby_engine", "lullaby_engine"]),
+    ),
+    steps: [
+        Do(Cortege(card: "lullaby_engine", materials: ["knight"])),
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Expect((player: (monsters: ["lullaby_engine", "lullaby_engine"], graveyard: ["knight", "sexton"]))),
+    ],
+)

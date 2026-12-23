@@ -1,0 +1,17 @@
+// A test relic with ReduceFirstBattleDamage: Ringborn Tollhound (1400 ATK) destroys Masque - Hollow Lead (1000 ATK).
+// The 400 battle damage is lowered by 300: 8000 -> 7900.
+#![enable(implicit_some)]
+(
+    rule: "A relic can lower the first battle damage you take",
+    doc: "docs/design/class-lychgate.md#relics",
+    relics: ["test_shield"],
+    test_relics: [(id: "test_shield", effect: Some(ReduceFirstBattleDamage(amount: 300)))],
+    board: (
+        player: (monsters: ["masque_hollow_lead"]),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (monsters: [], life: 7900))),
+    ],
+)

@@ -1,0 +1,18 @@
+// Your removal can aim at the enemy's field spell when it hits spells and traps: Knell Golem, banished from your
+// graveyard, destroys 1 spell or trap; it aims at the enemy's Scorched Ledger, which goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "Removal of spells and traps can aim at the enemy's field spell",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (
+        player: (graveyard: ["knell_golem"]),
+        enemy: (field: "tl_scorched_ledger"),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["tl_scorched_ledger"]))),
+        // The field spell is Knell Golem's only target.
+        Legal([Graveyard(card: "knell_golem", target: EnemyField), EndTurn]),
+        Do(Graveyard(card: "knell_golem", target: EnemyField)),
+        Expect((player: (banished: ["knell_golem"]), enemy: (spell_traps: [], graveyard: ["tl_scorched_ledger"]))),
+    ],
+)

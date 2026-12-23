@@ -1,0 +1,21 @@
+// The enemy's Overgrown Ring counts its counters from the field zone: each Ringborn tag-out adds one, and every
+// Ringborn gets 200 ATK per counter. With no counter, Toothbearer has its 1100; in the enemy's turn it tags out for
+// Sandwarden: one counter, so Sandwarden (1000) has 1200.
+#![enable(implicit_some)]
+(
+    rule: "A field spell's counters build up in the field zone",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (
+        enemy: (field: "rb_overgrown_ring", monsters: ["rb_toothbearer"]),
+    ),
+    enemy_turn: (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_overgrown_ring"], atk: [("rb_toothbearer", 1100)]))),
+        Do(EndTurn),
+        // Toothbearer tagged out for Sandwarden: one counter, so Sandwarden (1000) has 1200.
+        Expect((
+            turn: 2,
+            enemy: (spell_traps: ["rb_overgrown_ring"], monsters: ["rb_sandwarden"], atk: [("rb_sandwarden", 1200)]),
+        )),
+    ],
+)

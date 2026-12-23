@@ -1,0 +1,42 @@
+// The test Warden (800 ATK, "Quick, banish 1 Lychgate monster from your graveyard: destroy 1 monster, once per
+// turn") destroys your first attacker, Knight. Your Knell Golem (1400 ATK) attacks next: the Warden's effect is used for
+// the turn (Lychgate Hinge stays in its graveyard), so the Warden is destroyed (8000 -> 7400).
+#![enable(implicit_some)]
+(
+    rule: "An enemy Quick effect once per turn answers only the first attack",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (
+                    trigger: Quick,
+                    cost: Some(Banish(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+                    action: DestroyCards(zones: Monster),
+                    once_per_turn: true,
+                ),
+            ],
+        ),
+    ],
+    board: (
+        player: (monsters: ["knight", "knell_golem"]),
+        enemy: (monsters: ["test_warden"], graveyard: ["sill", "hinge"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight", target: "test_warden")),
+        Expect((player: (monsters: ["knell_golem"], graveyard: ["knight"]), enemy: (monsters: ["test_warden"]))),
+        Do(Attack(attacker: "knell_golem", target: "test_warden")),
+        Expect((
+            player: (monsters: ["knell_golem"]),
+            enemy: (monsters: [], graveyard: ["hinge", "test_warden"], banished: ["sill"], life: 7400),
+        )),
+    ],
+)

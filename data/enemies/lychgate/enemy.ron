@@ -1,0 +1,32 @@
+// Lychgate: death is a door. It pays its life, and what it banishes comes back.
+// Design: docs/design/enemies.md. Its cards are the class's (data/archetypes/lychgate/): same ids, same numbers.
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // Its flavor texts stay hidden (docs/lore/narrative.md, "Flavor text").
+    doctrine: true,
+    tag_out: false,
+    pools: (
+        (
+            // The gate, still shut.
+            monsters: ["latch", "hinge"],
+            spells: ["key", "tithe", "procession"],
+            traps: ["passing_bell"],
+        ),
+        (
+            // The returns, and the ground that sends its dead through.
+            monsters: ["bearer", "lintel", "watcher", "wick"],
+            spells: ["threshold", "procession", "vigil", "tithe"],
+            traps: ["barred_way", "passing_bell", "latchfall"],
+        ),
+        (
+            // It opens, for what keeps it.
+            monsters: ["bearer", "lintel", "lock", "sill"],
+            spells: ["threshold", "opening", "procession"],
+            traps: ["barred_way", "passing_bell", "last_key"],
+            beyond: ["keeper"],
+            // Its Vestiges: the Cortege summon takes its materials from the field, to the graveyard.
+            vestiges: ["usher", "gatewarden"],
+        ),
+    ),
+)

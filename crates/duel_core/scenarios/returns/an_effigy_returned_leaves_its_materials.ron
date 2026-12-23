@@ -1,0 +1,22 @@
+// a Vestige returned to the hand goes back to the Vestiges, and the materials kept under an Effigy go
+// to the graveyard. Evening Verse is summoned with Knight and Sexton beneath it; the Mire's Slow Sink, on the enemy's
+// turn, returns it: the field is empty, Knight and Sexton are in the graveyard, and the hand holds only Clangbone,
+// the deck's one card, drawn on turn 2.
+#![enable(implicit_some)]
+(
+    rule: "An Effigy returned to the hand goes back to the Vestiges, its materials to the graveyard",
+    doc: "docs/design/game-design.md#effigy",
+    against: "mire",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"], deck: ["clangbone"]),
+    ),
+    // The enemy's turn plays Slow Sink and nothing else.
+    enemy_turn: (monsters: [], spells: ["mi_slow_sink"], traps: []),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // The materials stay beneath it, not in the graveyard.
+        Expect((player: (monsters: ["evening_verse"], graveyard: []))),
+        Do(EndTurn),
+        Expect((turn: 2, player: (monsters: [], hand: ["clangbone"], graveyard: ["knight", "sexton"]))),
+    ],
+)

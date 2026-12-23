@@ -1,0 +1,38 @@
+// Your test field spell has OneAttacker. The enemy's test twin blade (2000 ATK, attacks twice) hits you twice
+// (8000 -> 4000); its other monster doesn't attack.
+#![enable(implicit_some)]
+(
+    rule: "The one attacker of the turn keeps its second attack",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "burrowers",
+    first: Player,
+    test_cards: [
+        (
+            id: "test_duel_ground",
+            kind: FieldSpell,
+            archetypes: ["dirgewrought"],
+            role: Some(Enabler),
+            effects: [(trigger: Continuous, action: OneAttacker)],
+        ),
+        (id: "test_page", kind: Monster, archetypes: ["dirgewrought"], role: Some(Beater), level: 4, atk: 500, def: 0),
+        (
+            id: "test_twin_blade",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            role: Some(Beater),
+            level: 4,
+            atk: 2000,
+            def: 0,
+            effects: [(trigger: Continuous, action: ExtraAttack)],
+        ),
+    ],
+    board: (
+        player: (field: "test_duel_ground"),
+        enemy: (monsters: ["test_page", "test_twin_blade"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 4000))),
+    ],
+)

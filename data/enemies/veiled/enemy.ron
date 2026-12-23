@@ -1,0 +1,30 @@
+// The Veiled: figures under dust sheets, set face-down, that act when uncovered; two of them are stitched into an
+// Amalgam. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // They stay on the field after battling.
+    tag_out: false,
+    pools: (
+        (
+            // Hidden walls and burns.
+            monsters: ["vl_dancer", "vl_drape", "vl_seamstress"],
+            spells: ["vl_loose_thread", "vl_dust", "vl_mending"],
+            traps: ["vl_shroud", "vl_gauze", "vl_still_hands"],
+        ),
+        (
+            // Removal under the sheets, and the first Amalgam.
+            monsters: ["vl_figure", "vl_needle", "vl_seamstress", "vl_drape"],
+            spells: ["vl_stitching", "vl_loose_thread", "vl_dust"],
+            traps: ["vl_shroud", "vl_gauze", "vl_still_hands"],
+            vestiges: ["vl_patchwork"],
+        ),
+        (
+            // The second Amalgam uncovers the others.
+            monsters: ["vl_figure", "vl_needle", "vl_seamstress", "vl_dancer"],
+            spells: ["vl_stitching", "vl_loose_thread", "vl_final_cloth"],
+            traps: ["vl_shroud", "vl_fallen_sheet", "vl_gauze"],
+            vestiges: ["vl_patchwork", "vl_unfinished"],
+        ),
+    ),
+)

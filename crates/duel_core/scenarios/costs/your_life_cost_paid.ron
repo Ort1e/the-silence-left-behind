@@ -1,0 +1,16 @@
+// Lychgate Tithe in your hands: pay 500 Life Points (8000 -> 7500) to destroy 1 spell or trap of the enemy's, here its
+// set Lychgate Barred Way. Life paid is not damage.
+#![enable(implicit_some)]
+(
+    rule: "You pay a life cost when you activate the effect",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (
+        player: (hand: ["tithe"]),
+        enemy: (set: ["barred_way"]),
+    ),
+    steps: [
+        Do(Spell(card: "tithe", target: Enemy("barred_way"))),
+        Expect((player: (life: 7500, graveyard: ["tithe"]), enemy: (spell_traps: [], graveyard: ["barred_way"]))),
+    ],
+)

@@ -1,0 +1,20 @@
+// Twinblade (1600 ATK) attacks twice a turn. Your set trap Black Water negates its first attack, which is used up all
+// the same: the second still comes, directly (8000 -> 6400), and there is no third.
+#![enable(implicit_some)]
+(
+    rule: "A negated attack still counts as the attack of the turn",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (set: ["black_water"]),
+        enemy: (monsters: ["rb_twinblade"]),
+    ),
+    steps: [
+        Expect((player: (spell_traps: ["black_water"]), enemy: (atk: [("rb_twinblade", 1600)]))),
+        // The enemy's turn: Twinblade's first attack opens a response window.
+        Do(EndTurn),
+        Expect((window: true)),
+        Do(Trap("black_water")),
+        // Twinblade tags out at the end of its turn; only your life tells its attacks.
+        Expect((turn: 2, player: (life: 6400, spell_traps: [], graveyard: ["black_water"]))),
+    ],
+)

@@ -1,0 +1,70 @@
+// English words of data/enemies/burrowers/cards.ron, by id.
+{
+    // ---------- Pool 1 (turns 1–3): the underground threat ----------
+    "bu_rootgrub": (
+        name: "Burrower Rootgrub",
+        flavor: "It eats the dead wood. It does not ask whose house it was.",
+    ),
+    "bu_loamjaw": (
+        name: "Burrower Loamjaw",
+        flavor: "The ground was soft there. You noticed too late that it was breathing.",
+    ),
+    "bu_moundback": (
+        name: "Burrower Moundback",
+        flavor: "Grass grows on it. Someone once set a stone there.",
+    ),
+    "bu_tremor": (
+        name: "Burrower Tremor",
+        flavor: "The cups rattled on the shelf, in a house with no one in it.",
+    ),
+    "bu_sinkhole": (
+        name: "Burrower Sinkhole",
+        flavor: "There was a well here, and before that, a road.",
+    ),
+    "bu_hollow_roots": (
+        name: "Burrower Hollow Roots",
+        flavor: "Under the forest there is another, made of the spaces between.",
+    ),
+    "bu_dust_veil": (
+        name: "Burrower Dust Veil",
+        flavor: "When it settles, the tracks are gone. Yours too.",
+    ),
+    "bu_startled_nest": (
+        name: "Burrower Startled Nest",
+        flavor: "They were asleep. You would have done the same.",
+    ),
+    "bu_snag_root": (
+        name: "Burrower Snag Root",
+        flavor: "It holds your ankle the way a child would.",
+    ),
+    // ---------- Pool 2 (turns 4–6): ambushes ----------
+    "bu_gulletworm": (
+        name: "Burrower Gulletworm",
+        flavor: "Deep down, something still wears a buckle.",
+    ),
+    "bu_kinkeeper": (
+        name: "Burrower Kinkeeper",
+        flavor: "It was waiting for the other one. It still is, a little.",
+    ),
+    "bu_spadeclaw": (
+        name: "Burrower Spadeclaw",
+        flavor: "It digs up what was buried, and leaves it on the grass.",
+    ),
+    "bu_groundswell": (
+        name: "Burrower Groundswell",
+        flavor: "Nothing moved above. Below, everything had.",
+    ),
+    "bu_cave_in": (
+        name: "Burrower Cave-In",
+        flavor: "The miners left their lamps. No one came back for them.",
+    ),
+    // ---------- Pool 3 (turn 7+): the apex ----------
+    "bu_deepmaw": (
+        name: "Burrower Deepmaw",
+        flavor: "It was old when the first path was cut. It slept through the last.",
+    ),
+    "bu_upheaval": (
+        name: "Burrower Upheaval",
+        flavor: "All at once, the ground remembered.",
+    ),
+}

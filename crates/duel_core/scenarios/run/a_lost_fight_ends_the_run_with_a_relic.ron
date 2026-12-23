@@ -1,0 +1,12 @@
+// The after-a-win relic gives nothing to a lost fight: the run ends.
+#![enable(implicit_some)]
+Run(
+    rule: "A lost fight ends the run, relic or not",
+    doc: "docs/design/class-lychgate.md#relics",
+    class: "lychgate",
+    steps: [
+        Go(Fight),
+        Lose,
+        Expect((at: Lost)),
+    ],
+)

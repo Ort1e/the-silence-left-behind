@@ -1,0 +1,84 @@
+// The Collector cards: guards that stand where the cabinet is, spells and traps that take cards from the top of your
+// deck. Each card taken counts for the Cabinet, which makes the guards stronger. Card text is generated from `effects`.
+[
+    // ---------- Guards ----------
+    (
+        id: "co_label",
+        kind: Monster,
+        archetypes: ["collector"],
+        race: Some("fairy"),
+        level: 3,
+        atk: 1700,
+        def: 1400,
+        effects: [],
+    ),
+    (
+        id: "co_shelf",
+        kind: Monster,
+        archetypes: ["collector"],
+        race: Some("fairy"),
+        level: 4,
+        atk: 1900,
+        def: 1800,
+        effects: [],
+    ),
+    (
+        id: "co_showcase",
+        kind: Monster,
+        archetypes: ["collector"],
+        race: Some("fairy"),
+        level: 5,
+        atk: 2600,
+        def: 2100,
+        effects: [],
+    ),
+    (
+        id: "co_lot",
+        kind: Monster,
+        archetypes: ["collector"],
+        race: Some("fairy"),
+        level: 7,
+        atk: 3100,
+        def: 2400,
+        effects: [],
+    ),
+    // ---------- Spells ----------
+    (
+        // The collection: each card it takes from you makes its guards stronger. Destroy it and the count starts again.
+        id: "co_cabinet",
+        kind: FieldSpell,
+        archetypes: ["collector"],
+        effects: [(trigger: Continuous, action: CounterBoost(filter: (archetype: Some("collector"), monster: true), per_counter: 300, max_counters: Some(6), on: Banished))],
+    ),
+    (
+        id: "co_curio",
+        kind: Spell,
+        archetypes: ["collector"],
+        effects: [(trigger: OnActivate, action: BanishTopOfDeck(1))],
+    ),
+    (
+        id: "co_haul",
+        kind: Spell,
+        archetypes: ["collector"],
+        effects: [(trigger: OnActivate, action: BanishTopOfDeck(2))],
+    ),
+    // ---------- Traps ----------
+    (
+        id: "co_catalogue",
+        kind: Trap,
+        archetypes: ["collector"],
+        effects: [(trigger: WhenEnemyAttacks, action: BanishTopOfDeck(1), once_per_fight: true)],
+    ),
+    (
+        id: "co_ledger",
+        kind: Trap,
+        archetypes: ["collector"],
+        effects: [(trigger: WhenEnemyAttacks, action: BanishTopOfDeck(2), once_per_fight: true)],
+    ),
+    (
+        id: "co_lock",
+        kind: Trap,
+        archetypes: ["collector"],
+        effects: [(trigger: WhenEnemyAttacks, action: NegateAttack, once_per_fight: true)],
+    ),
+]

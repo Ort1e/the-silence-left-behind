@@ -1,0 +1,24 @@
+// On its turn the enemy summons Lychgate Hinge (1400 ATK) and equips it with Lychgate Key (+300: 1700 ATK); Lychgate's
+// monsters stay, unlike Ringborn's that tag out. Your Reliquary - Regalia Clash (erode 1; destroy 1 monster the
+// opponent controls) destroys Hinge, and Key goes to the graveyard with it. The three Knights in the deck are only
+// there to be drawn and eroded.
+#![enable(implicit_some)]
+(
+    rule: "An equip spell leaves the field with its monster",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    first: Player,
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["knight", "knight", "knight"]),
+    ),
+    enemy_turn: (monsters: ["hinge"], spells: ["key"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["hinge"], spell_traps: ["key"], atk: [("hinge", 1700)]))),
+        Do(Spell(card: "regalia_clash", target: Enemy("hinge"))),
+        Expect((
+            player: (graveyard: ["knight", "regalia_clash"]),
+            enemy: (monsters: [], spell_traps: [], graveyard: ["hinge", "key"]),
+        )),
+    ],
+)

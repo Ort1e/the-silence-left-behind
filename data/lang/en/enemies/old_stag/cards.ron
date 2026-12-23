@@ -1,0 +1,87 @@
+// English words of data/enemies/old_stag/cards.ron, by id.
+{
+    "os_yearling": (
+        name: "Antlered Yearling",
+        flavor: "It has not learned yet to look away first.",
+    ),
+    "os_browser": (
+        name: "Antlered Browser",
+        flavor: "It eats the bark it needs, and leaves the tree standing.",
+    ),
+    "os_hoof": (
+        name: "Antlered Hoof",
+        flavor: "You hear one step. Then the whole forest is quiet.",
+    ),
+    "os_rutting_ground": (
+        name: "Antlered Rutting Ground",
+        flavor: "The grass never grew back. It comes every autumn all the same.",
+    ),
+    "os_velvet": (
+        name: "Antlered Velvet",
+        flavor: "Soft, warm, and already coming off.",
+    ),
+    "os_long_winter": (
+        name: "Antlered Long Winter",
+        flavor: "It has seen worse, and stood through it.",
+    ),
+    "os_startle": (
+        name: "Antlered Startle",
+        flavor: "The blow goes where it was.",
+    ),
+    "os_bellow": (
+        name: "Antlered Bellow",
+        flavor: "Whatever had just arrived thought better of it.",
+    ),
+    "os_shed_tine": (
+        name: "Antlered Shed Tine",
+        flavor: "It lost one every year. They are still sharp.",
+    ),
+    "os_buck": (
+        name: "Antlered Buck",
+        flavor: "It doesn't charge. It walks, and you move.",
+    ),
+    "os_hart": (
+        name: "Antlered Hart",
+        flavor: "Ten winters on its head. It carries them level.",
+    ),
+    "os_rutting_stag": (
+        name: "Antlered Rutting Stag",
+        flavor: "There is no rival left. It calls anyway.",
+    ),
+    "os_crown": (
+        name: "Antlered Crown",
+        flavor: "Nobody gave it. Nobody has asked for it back.",
+    ),
+    "os_rut": (
+        name: "Antlered Rut",
+        flavor: "For a few days it forgets that it is old.",
+    ),
+    "os_trample": (
+        name: "Antlered Trample",
+        flavor: "It did not turn to see.",
+    ),
+    "os_hoar_runner": (
+        name: "Antlered Hoar Runner",
+        flavor: "The frost on its back never has time to settle.",
+    ),
+    "os_hoar_crown": (
+        name: "Antlered Hoar Crown",
+        flavor: "Birds used to nest there. The ice has kept the nests.",
+    ),
+    "os_old_stag": (
+        name: "Antlered Elder",
+        flavor: "The paths go around the places where it sleeps.",
+    ),
+    "os_hoar_tines": (
+        name: "Antlered Hoar Tines",
+        flavor: "Thin as ice, and as slow to let go.",
+    ),
+    "os_hoofbeat": (
+        name: "Antlered Hoofbeat",
+        flavor: "Something set down with care is now in two pieces.",
+    ),
+    "os_stare": (
+        name: "Antlered Stare",
+        flavor: "It looks at you until you forget what you were doing.",
+    ),
+}

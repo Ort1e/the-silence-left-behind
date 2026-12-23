@@ -1,0 +1,28 @@
+// The Mire: control. Little damage; it takes tempo: it returns cards to the hand and keeps monsters from attacking.
+// Design: docs/design/enemies.md
+(
+    life_points: 7000,
+    design_doc: Some("docs/design/enemies.md"),
+    // What sinks in stays.
+    tag_out: false,
+    pools: (
+        (
+            // Wet ground: a first hold, a first pull.
+            monsters: ["mi_sink_leech", "mi_reed_lurker", "mi_peat_sleeper"],
+            spells: ["mi_sunken_field", "mi_silt_grip", "mi_peat_swallow"],
+            traps: ["mi_still_water", "mi_sucking_silt", "mi_leech_bloom"],
+        ),
+        (
+            // It holds what stands on it.
+            monsters: ["mi_silt_strangler", "mi_reed_warden", "mi_peat_maw", "mi_peat_sleeper"],
+            spells: ["mi_sunken_field", "mi_silt_grip", "mi_slow_sink", "mi_peat_swallow"],
+            traps: ["mi_still_water", "mi_sucking_silt", "mi_bog_undertow"],
+        ),
+        (
+            // The ground gives way.
+            monsters: ["mi_drowned_host", "mi_silt_strangler", "mi_reed_warden", "mi_peat_maw"],
+            spells: ["mi_sunken_field", "mi_silt_grip", "mi_slow_sink", "mi_peat_swallow"],
+            traps: ["mi_leech_bloom", "mi_bog_undertow", "mi_quaking_bog"],
+        ),
+    ),
+)

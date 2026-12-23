@@ -1,0 +1,27 @@
+// No discard during the turn: a hand can hold more than 5 cards while you play. Ending your turn with 6 cards
+// (two Knights, two Sextons, Clangbone and Reprise) asks you to discard down to 5 first; only then does the turn end.
+// Reprise, discarded, goes to the graveyard, and turn 2 draws Viol Shade, the deck's one card: an extra draw is
+// never wasted.
+#![enable(implicit_some)]
+(
+    rule: "At the end of your turn you discard down to 5 cards, never during it",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Player,
+    board: (
+        player: (hand: ["knight", "knight", "sexton", "sexton", "clangbone", "reprise"], deck: ["viol_shade"]),
+    ),
+    steps: [
+        // During the turn, 6 cards in hand: no discard offered, and the turn goes on (a summon is still open).
+        Cannot(Discard("reprise")),
+        Can(Summon(card: "knight")),
+        Do(EndTurn),
+        // The turn hasn't ended: only discards are offered, one per different card in hand.
+        Expect((turn: 1)),
+        Legal([Discard("knight"), Discard("sexton"), Discard("clangbone"), Discard("reprise")]),
+        Do(Discard("reprise")),
+        Expect((
+            turn: 2,
+            player: (hand: ["knight", "knight", "sexton", "sexton", "clangbone", "viol_shade"], graveyard: ["reprise"]),
+        )),
+    ],
+)

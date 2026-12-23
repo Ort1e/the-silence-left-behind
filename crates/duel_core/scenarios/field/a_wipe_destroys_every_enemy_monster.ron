@@ -1,0 +1,20 @@
+// Felling Season (discard 1; destroy all the monsters the opponent controls) takes both of the enemy's monsters with no
+// target to pick. Your monster stays.
+#![enable(implicit_some)]
+(
+    rule: "A wipe destroys every card it covers on the other side, and picks no target",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (hand: ["felling_season", "knight"], monsters: ["sexton"]),
+        enemy: (monsters: ["rb_toothbearer", "rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "felling_season")),
+        Expect((
+            prompt: false,
+            player: (monsters: ["sexton"], graveyard: ["knight", "felling_season"]),
+            enemy: (monsters: [], graveyard: ["rb_toothbearer", "rb_toothbearer"]),
+        )),
+    ],
+)

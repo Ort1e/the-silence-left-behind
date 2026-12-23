@@ -1,0 +1,20 @@
+// A cost is paid when the effect is declared. Knight's graveyard effect: banish this card (its cost); send 1 Machine
+// from the deck to the graveyard (Sexton, the only card there). The enemy's set Ringborn Ironwheel negates monster
+// effects, graveyard ones included: Knight is still banished, Sexton stays in the deck, and Ironwheel is spent.
+#![enable(implicit_some)]
+(
+    rule: "A cost is paid when the effect is declared, even if the effect is then negated",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (graveyard: ["knight"], deck: ["sexton"]),
+        enemy: (set: ["rb_ironwheel"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_ironwheel"]))),
+        Do(Graveyard(card: "knight")),
+        Expect((
+            player: (banished: ["knight"], graveyard: [], deck_size: 1),
+            enemy: (spell_traps: [], graveyard: ["rb_ironwheel"]),
+        )),
+    ],
+)

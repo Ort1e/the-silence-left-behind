@@ -1,0 +1,21 @@
+// Losing an equip replaces a destruction, not a banishment: Evening Verse, summoned as an Effigy with Knight and
+// Sexton beneath it, banishes the Old Stag's Yearling on summon, and Velvet, its equip (+200 ATK), left with no
+// monster, goes to the graveyard instead of saving it.
+#![enable(implicit_some)]
+(
+    rule: "A banished monster isn't saved by its equip",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+        enemy: (monsters: ["os_yearling"], equips: [("os_velvet", "os_yearling")]),
+    ),
+    steps: [
+        Expect((enemy: (monsters: ["os_yearling"], spell_traps: ["os_velvet"], atk: [("os_yearling", 1600)]))),
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Evening Verse's on-summon effect asks: banish a card (Yearling, here).
+        Expect((prompt: true)),
+        Do(Use(target: Enemy("os_yearling"))),
+        Expect((enemy: (monsters: [], banished: ["os_yearling"], graveyard: ["os_velvet"], spell_traps: []))),
+    ],
+)

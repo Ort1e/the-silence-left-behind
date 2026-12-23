@@ -1,0 +1,15 @@
+// Lychgate Opening banishes a monster from beyond the pool, here Keeper, which pays 300 to come back. With exactly
+// 300 life points the enemy couldn't pay (paying never ends a fight), so the gate stays shut: the spell isn't played,
+// nothing is banished, life stays at 300.
+#![enable(implicit_some)]
+(
+    rule: "A banishing spell isn't played when the monster couldn't pay to come back",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (enemy: (life: 300)),
+    enemy_turn: (monsters: [], spells: ["opening"], traps: [], beyond: ["keeper"]),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: [], banished: [], life: 300))),
+    ],
+)

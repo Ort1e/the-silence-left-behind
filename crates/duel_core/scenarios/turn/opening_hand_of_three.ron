@@ -1,0 +1,11 @@
+// Hands start at 3 cards instead of Edison's 5 (minimal drawing); the player going first doesn't draw on that turn.
+#![enable(implicit_some)]
+(
+    rule: "You start the fight with 3 cards in hand; going first, you don't draw on your first turn",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Player,
+    opening: true,
+    steps: [
+        Expect((turn: 1, phase: Main, player: (hand_size: 3, life: 8000))),
+    ],
+)

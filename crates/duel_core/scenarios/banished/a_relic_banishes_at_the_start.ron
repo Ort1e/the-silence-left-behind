@@ -1,0 +1,16 @@
+// A test relic with StartBanished (Lych Lantern's word): the fight starts with 1 random Dirgewrought monster of your
+// deck banished, before the opening hand (the seed picks Knell Golem). Banished so, it doesn't act: nothing is asked.
+#![enable(implicit_some)]
+(
+    rule: "A relic can banish cards of your deck as the fight starts, without their effects",
+    doc: "docs/design/class-lychgate.md#relics",
+    against: "lychgate",
+    opening: true,
+    relics: ["test_lych_lantern"],
+    test_relics: [
+        (id: "test_lych_lantern", effect: Some(StartBanished(count: 1, filter: (archetype: Some("dirgewrought"), monster: true)))),
+    ],
+    steps: [
+        Expect((prompt: false, player: (banished: ["knell_golem"]))),
+    ],
+)

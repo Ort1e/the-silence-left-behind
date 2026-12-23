@@ -1,0 +1,21 @@
+// Symbiote Mosscap, on the enemy's field, heals 300 when another Symbiote is summoned beside it: Symbiote Vinelet
+// comes from the pool and the enemy goes from 5000 to 5300. Vinelet gains 200 ATK for each other Symbiote: with Mosscap
+// beside it, 1400 + 200 = 1600.
+#![enable(implicit_some)]
+(
+    rule: "Enemy effects can answer an ally's summon and grow with each ally",
+    doc: "docs/design/enemies.md#the-symbiotes",
+    against: "symbiotes",
+    board: (enemy: (monsters: ["sy_mosscap"], life: 5000)),
+    enemy_turn: (monsters: ["sy_vinelet"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (monsters: ["sy_mosscap"], life: 5000))),
+        // The enemy's turn: it summons Vinelet.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (
+            monsters: ["sy_mosscap", "sy_vinelet"],
+            life: 5300,
+            atk: [("sy_vinelet", 1600)],
+        ))),
+    ],
+)

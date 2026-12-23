@@ -1,0 +1,6 @@
+target/
+result
+.direnv/
+dist/
+.env
+__pycache__/

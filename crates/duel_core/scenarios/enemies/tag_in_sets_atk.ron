@@ -1,0 +1,20 @@
+// A Ringborn monster that tags out after attacking brings in another from its pool, whose tag-in effect changes its
+// stats: Ringborn Sandwarden, on the enemy's field, attacks you directly (1000: 8000 -> 7000) and tags out; Ringborn
+// Toothbearer comes in with 1400 ATK instead of 1100. (Two Mire Peat Sleepers in defense fill the other zones, so
+// Toothbearer can only come by tagging in.)
+#![enable(implicit_some)]
+(
+    rule: "A tag-in effect can set the incoming monster's ATK",
+    doc: "docs/design/enemies.md#ringborn",
+    board: (enemy: (monsters: ["rb_sandwarden"], defense: ["mi_peat_sleeper", "mi_peat_sleeper"])),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        // The enemy's turn: Sandwarden attacks, tags out, Toothbearer tags in.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (life: 7000),
+            enemy: (monsters: ["rb_toothbearer", "mi_peat_sleeper", "mi_peat_sleeper"], atk: [("rb_toothbearer", 1400)]),
+        )),
+    ],
+)

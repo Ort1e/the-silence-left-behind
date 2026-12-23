@@ -1,0 +1,23 @@
+// Procession banishes a Lychgate monster the enemy controls as its cost, then destroys 1 card: it takes Bearer, which
+// pays 500 and returns (8000 -> 7500), rather than Hinge, which does nothing; your Hollow Plate is destroyed.
+#![enable(implicit_some)]
+(
+    rule: "An enemy cost that banishes from the field takes the monster that returns",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["hinge", "bearer"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["procession"], traps: []),
+    steps: [
+        Expect((enemy: (monsters: ["hinge", "bearer"], life: 8000))),
+        // The enemy's turn: it plays Procession.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (monsters: [], graveyard: ["hollow_plate"]),
+            enemy: (monsters: ["hinge", "bearer"], banished: [], life: 7500),
+        )),
+    ],
+)

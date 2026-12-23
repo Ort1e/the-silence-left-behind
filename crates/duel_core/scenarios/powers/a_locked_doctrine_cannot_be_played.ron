@@ -1,0 +1,10 @@
+// A Doctrine that a save can't play yet: no run starts with it.
+#![enable(implicit_some)]
+Run(
+    rule: "A run can't start with a Doctrine the save has not unlocked",
+    doc: "docs/design/game-design.md#saved-progress",
+    class: "lychgate",
+    classes_at_start: ["dirgewrought"],
+    refused: true,
+    steps: [],
+)

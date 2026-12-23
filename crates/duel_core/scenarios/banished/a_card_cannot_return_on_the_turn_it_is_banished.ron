@@ -1,0 +1,27 @@
+// The Flooded Pit's herald Gill is banished by your Evening Verse. Its quick return cannot answer your next attack
+// on that same turn: Gill stays in the banished cards until a later turn.
+#![enable(implicit_some)]
+(
+    rule: "A banished card cannot use its return effect on the turn it is banished",
+    doc: "docs/design/enemies.md#the-flooded-pit",
+    against: "pit",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+        enemy: (monsters: ["pt_gill"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Evening Verse's on-summon effect: banish Gill.
+        Do(Use(target: Enemy("pt_gill"))),
+        Expect((
+            enemy: (monsters: [], banished: ["pt_gill"]),
+        )),
+        // Gill's BanishedQuick return is locked for the rest of this turn.
+        Do(Attack(attacker: "evening_verse")),
+        Expect((
+            enemy: (monsters: [], banished: ["pt_gill"]),
+        )),
+    ],
+)

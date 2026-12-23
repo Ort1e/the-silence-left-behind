@@ -1,0 +1,117 @@
+//! The Reminder's screen: pick something on the shelves and buy it, pay to remove a card, leave.
+//! A shelf is a slot: the cards first, then the relic.
+
+use super::super::{Screen, Session};
+use duel_core::CardId;
+use duel_core::mirror::{Choice, TrailStep};
+use duel_core::run::{Refusal, RunState, ShopStock};
+
+impl Session {
+    fn shop(&self) -> Option<&ShopStock> {
+        match &self.flow.run()?.state {
+            RunState::Shop(stock) => Some(stock),
+            _ => None,
+        }
+    }
+
+    /// Picks or unpicks what is on this slot.
+    pub fn pick_shelf(&mut self, slot: usize) {
+        match self.flow.picked().first() == Some(&slot) {
+            true => self.flow.clear_picked(),
+            false => self.flow.pick_upgrade(slot),
+        }
+    }
+
+    /// Why the slot can't be bought; `None` if it can, or if nothing is on it.
+    pub fn shelf_refusal(&self, slot: usize) -> Option<Refusal> {
+        let (run, stock) = (self.flow.run()?, self.shop()?);
+        match stock.cards.get(slot) {
+            Some(shelf) => run.shelf_refusal(&self.content, shelf),
+            None => {
+                let price = stock.relic.as_ref()?.1;
+                (run.shards < price).then_some(Refusal::Shards)
+            }
+        }
+    }
+
+    /// Is something picked that can be bought?
+    pub fn can_buy(&self) -> bool {
+        let Some(&slot) = self.flow.picked().first() else {
+            return false;
+        };
+        self.shop().is_some() && self.shelf_refusal(slot).is_none()
+    }
+
+    /// Buys what is picked.
+    pub fn buy(&mut self) {
+        let Some(&slot) = self.flow.picked().first() else {
+            return;
+        };
+        match self.shop().is_some_and(|s| slot < s.cards.len()) {
+            true => self.buy_slot(slot),
+            false => self.buy_relic(),
+        }
+    }
+
+    pub(in crate::session) fn buy_slot(&mut self, slot: usize) {
+        self.purchase(Choice::BuyCard(slot));
+    }
+
+    pub(in crate::session) fn buy_relic(&mut self) {
+        self.purchase(Choice::BuyRelic);
+    }
+
+    fn purchase(&mut self, choice: Choice) {
+        let Some(run) = self.flow.run_in_progress() else {
+            return;
+        };
+        match choice.apply(&self.content, run) {
+            Ok(_) => {
+                self.flow.clear_picked();
+                self.trace(TrailStep::Do(choice));
+                self.see_run();
+            }
+            Err(e) => self.error = Some(e),
+        }
+    }
+
+    /// Can the card removal be paid, with a card to remove?
+    pub fn can_open_removal(&self) -> bool {
+        let Some(run) = self.flow.run() else {
+            return false;
+        };
+        self.shop().is_some()
+            && !self.flow.removing()
+            && run.shards >= run.removal_price(&self.content)
+            && run.removable(&self.content).into_iter().next().is_some()
+    }
+
+    pub(in crate::session) fn can_remove_for_shards(&self, card: CardId) -> bool {
+        self.flow
+            .run()
+            .is_some_and(|r| r.removable(&self.content).into_iter().any(|c| c == card))
+    }
+
+    /// Shows the deck, to pick the card to remove.
+    pub fn open_removal(&mut self) {
+        if self.can_open_removal() {
+            self.flow.forget_picks();
+            self.flow.set_removing(true);
+        }
+    }
+
+    pub fn leave_shop(&mut self) {
+        let Some(run) = self.flow.run_in_progress() else {
+            return;
+        };
+        match run.leave_reminder() {
+            Ok(()) => {
+                self.flow.forget_picks();
+                self.trace(TrailStep::Do(Choice::LeaveReminder));
+                self.screen = Screen::Map;
+                self.keep_run();
+            }
+            Err(e) => self.error = Some(e),
+        }
+    }
+}

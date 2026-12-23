@@ -1,0 +1,19 @@
+[package]
+name = "duel_core_macros"
+version = "0.1.0"
+edition = "2024"
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "duel_core's derive macros: the catalogue of the card language's words"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = "2"
+
+[lints]
+workspace = true

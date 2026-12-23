@@ -1,0 +1,19 @@
+// "Banish from your deck" takes the player's deck: Lychgate Opening lets you pick which Lychgate monster of your deck
+// is banished (Hinge or Wick, not Dirgewrought Knell Golem). You pick Wick; it asks, pays 600 and returns. The enemy,
+// which has no deck, banishes from its pool (`banished/from_beyond_the_pool`).
+#![enable(implicit_some)]
+(
+    rule: "Banish from your deck: you pick the card, and its effect when banished happens",
+    doc: "docs/design/class-lychgate.md#card-list",
+    against: "lychgate",
+    board: (
+        player: (hand: ["opening"], deck: ["hinge", "wick", "knell_golem"]),
+    ),
+    steps: [
+        Do(Spell(card: "opening")),
+        Legal([Pick("hinge"), Pick("wick")]),
+        Do(Pick("wick")),
+        Do(Use()),
+        Expect((player: (monsters: ["wick"], banished: [], deck_size: 2, life: 7400))),
+    ],
+)

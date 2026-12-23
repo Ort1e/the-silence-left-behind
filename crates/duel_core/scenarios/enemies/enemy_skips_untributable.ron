@@ -1,0 +1,16 @@
+// Gleaner Chinook is level 5: it needs 1 monster to tribute, and the enemy's field is empty. With no monster to
+// tribute, the enemy draws only among the monsters it can summon: Gleaner Foehn (level 3), never Chinook.
+#![enable(implicit_some)]
+(
+    rule: "An enemy never draws a monster it lacks the tributes for",
+    doc: "docs/design/game-design.md#vestiges--summoning",
+    against: "gleaners",
+    seed: 1,
+    enemy_turn: (monsters: ["gl_chinook", "gl_foehn"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (monsters: []))),
+        // The enemy's turn: it picks its monster.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["gl_foehn"], graveyard: []))),
+    ],
+)

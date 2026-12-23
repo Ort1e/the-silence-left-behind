@@ -1,0 +1,23 @@
+// The Prompters: they feed you your lines, and the lines run out. They mill and banish your cards, so fatigue
+// comes early: spend what you have. Design: docs/design/enemies.md
+(
+    life_points: 9000,
+    design_doc: Some("docs/design/enemies.md"),
+    pools: (
+        (
+            monsters: ["pr_whisper", "pr_line", "pr_margin"],
+            spells: ["pr_cue", "pr_book", "pr_prompt"],
+            traps: ["pr_cut"],
+        ),
+        (
+            monsters: ["pr_line", "pr_margin", "pr_page", "pr_echo"],
+            spells: ["pr_cue", "pr_book", "pr_prompt"],
+            traps: ["pr_cut"],
+        ),
+        (
+            monsters: ["pr_margin", "pr_echo", "pr_hush", "pr_lantern"],
+            spells: ["pr_cue", "pr_book", "pr_prompt"],
+            traps: ["pr_erasure", "pr_cut"],
+        ),
+    ),
+)

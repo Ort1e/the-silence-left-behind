@@ -1,0 +1,13 @@
+// The control of `cortege_needs_two_materials`: Sexton and Lyre Wraith, two Machine monsters, can summon Wound Lullaby
+// (Cortege-2: 2 Machine monsters).
+#![enable(implicit_some)]
+(
+    rule: "A Cortege-2 summon is offered with 2 materials that match",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (monsters: ["sexton", "lyre_wraith"], extra: ["wound_lullaby"]),
+    ),
+    steps: [
+        Can(Cortege(card: "wound_lullaby", materials: ["sexton", "lyre_wraith"])),
+    ],
+)

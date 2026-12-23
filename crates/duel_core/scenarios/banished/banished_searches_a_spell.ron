@@ -1,0 +1,16 @@
+// Lychgate Hasp, banished from the deck by Opening, searches a Lychgate spell (not Hinge, not a Dirgewrought card).
+#![enable(implicit_some)]
+(
+    rule: "A card whose effect when banished searches the deck finds its card",
+    doc: "docs/design/class-lychgate.md#card-list",
+    against: "lychgate",
+    board: (
+        player: (hand: ["opening"], deck: ["hasp", "threshold", "hinge"]),
+    ),
+    steps: [
+        Do(Spell(card: "opening")),
+        Do(Pick("hasp")),
+        Do(Use()),
+        Expect((player: (hand: ["threshold"], banished: ["hasp"]))),
+    ],
+)

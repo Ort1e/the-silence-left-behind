@@ -1,0 +1,70 @@
+// English words of data/enemies/symbiotes/cards.ron, by id.
+{
+    // ---------- Pool 1 (turns 1–3): small creatures, the first ties ----------
+    "sy_mosscap": (
+        name: "Symbiote Mosscap",
+        flavor: "It grows where someone lay down to rest.",
+    ),
+    "sy_vinelet": (
+        name: "Symbiote Vinelet",
+        flavor: "It leans on whatever stands beside it.",
+    ),
+    "sy_barkbrother": (
+        name: "Symbiote Barkbrother",
+        flavor: "The scar on it belongs to another tree.",
+    ),
+    "sy_shared_canopy": (
+        name: "Symbiote Shared Canopy",
+        flavor: "No leaf up there knows which branch it came from.",
+    ),
+    "sy_pollen_drift": (
+        name: "Symbiote Pollen Drift",
+        flavor: "It settles the same on everything, stone or skin.",
+    ),
+    "sy_rising_sap": (
+        name: "Symbiote Rising Sap",
+        flavor: "Something below is giving. Something above doesn't ask.",
+    ),
+    "sy_thorn_pact": (
+        name: "Symbiote Thorn Pact",
+        flavor: "They agreed on it before there were words.",
+    ),
+    "sy_woven_roots": (
+        name: "Symbiote Woven Roots",
+        flavor: "The dead one is still holding up the others.",
+    ),
+    "sy_clinging_ivy": (
+        name: "Symbiote Clinging Ivy",
+        flavor: "It held the wall so long that the wall is gone.",
+    ),
+    // ---------- Pool 2 (turns 4–6): stronger support ----------
+    "sy_nectar_stag": (
+        name: "Symbiote Nectar Stag",
+        flavor: "The bees live in its antlers. It walks slowly, for them.",
+    ),
+    "sy_sporemother": (
+        name: "Symbiote Sporemother",
+        flavor: "She has never been alone. She would not know the word.",
+    ),
+    "sy_burrfang": (
+        name: "Symbiote Burrfang",
+        flavor: "On its own, it is only hungry.",
+    ),
+    "sy_strangling_root": (
+        name: "Symbiote Strangling Root",
+        flavor: "An embrace, seen from far enough away.",
+    ),
+    "sy_old_grudge": (
+        name: "Symbiote Old Grudge",
+        flavor: "One fell years ago. The others grew toward the place.",
+    ),
+    // ---------- Pool 3 (turn 7+): the heart of the colony ----------
+    "sy_colony_heart": (
+        name: "Symbiote Colony Heart",
+        flavor: "Listen long enough, and it beats a little out of time with itself.",
+    ),
+    "sy_full_bloom": (
+        name: "Symbiote Full Bloom",
+        flavor: "For one day, all of it at once. Nobody came to see.",
+    ),
+}

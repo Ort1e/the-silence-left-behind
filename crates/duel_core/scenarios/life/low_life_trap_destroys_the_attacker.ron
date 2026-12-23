@@ -1,0 +1,16 @@
+// At 4000 life, Last Hour of the Watch negates Ringborn Tollhound's attack and destroys it too.
+#![enable(implicit_some)]
+(
+    rule: "A trap for low life can also destroy the monster whose attack it negates",
+    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    board: (
+        player: (set: ["watch_last_hour"], life: 4000),
+        enemy: (monsters: ["rb_tollhound"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, enemy: (monsters: ["rb_tollhound"]))),
+        Do(Trap("watch_last_hour")),
+        Expect((player: (life: 4000), enemy: (monsters: [], graveyard: ["rb_tollhound"]))),
+    ],
+)

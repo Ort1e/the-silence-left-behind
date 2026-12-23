@@ -1,0 +1,12 @@
+// Enemy cards use the same format as player cards. `role` is optional here.
+// Their names and flavor are in data/lang/en/ (_templates/lang/en/); the text is generated from `effects`.
+[
+    (
+        id: "my_enemy_monster",
+        kind: Monster,
+        archetypes: ["my_enemy"],
+        level: 4,
+        atk: 1800,
+        def: 1000,
+    ),
+]

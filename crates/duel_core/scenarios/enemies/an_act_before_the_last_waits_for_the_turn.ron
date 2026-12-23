@@ -1,0 +1,26 @@
+// The same boss, 8500 life points (71%): the player's Knight takes it to 7500 (62%), past act 2's 66%. That act is not
+// the last, so it waits for the boss's next turn: nothing is summoned in the player's turn.
+#![enable(implicit_some)]
+(
+    rule: "Only a boss's last act starts at once; an earlier act waits for its next turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "tragedy",
+    enemy_last_act_at_once: true,
+    board: (
+        player: (hand: ["knight"], deck: [], life: 100000),
+        enemy: (life: 8500),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+        (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(Summon(card: "knight")),
+        Do(Attack(attacker: "knight")),
+        Expect((enemy: (life: 7500, monsters: []))),
+        Do(EndTurn),
+        Expect((enemy: (monsters: ["rb_toothbearer"]))),
+    ],
+)

@@ -1,0 +1,26 @@
+// A test field spell with BanishOpponentDestroyed (the Worn Threshold's word): the enemy's monsters you destroy are
+// banished, not sent to its graveyard. Your Hollow Plate (2100 ATK) destroys Lychgate Hinge (1400): it is banished.
+#![enable(implicit_some)]
+(
+    rule: "Under a card that banishes the opponent's destroyed monsters, the enemy's go to the banished cards",
+    doc: "docs/design/class-lychgate.md#boss-reward",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_worn_threshold",
+            kind: FieldSpell,
+            archetypes: ["lychgate"],
+            role: Some(Enabler),
+            effects: [(trigger: Continuous, action: BanishOpponentDestroyed((monster: true)))],
+        ),
+    ],
+    board: (
+        player: (monsters: ["hollow_plate"], field: "test_worn_threshold"),
+        enemy: (monsters: ["hinge"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "hollow_plate", target: "hinge")),
+        Expect((enemy: (monsters: [], graveyard: [], banished: ["hinge"]))),
+    ],
+)

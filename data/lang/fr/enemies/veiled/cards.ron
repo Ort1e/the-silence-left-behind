@@ -1,0 +1,70 @@
+// French words of data/enemies/veiled/cards.ron, by id.
+{
+    // ---------- Sous les draps ----------
+    "vl_dancer": (
+        name: "Danseuse de gaze Voilée",
+        flavor: "Le drap a bougé. Il n'y a pas de courant d'air ici.",
+    ),
+    "vl_drape": (
+        name: "Tenture Voilée",
+        flavor: "Plus lourde qu'une étoffe ne devrait l'être.",
+    ),
+    "vl_seamstress": (
+        name: "Couturière Voilée",
+        flavor: "Elle se cousait à l'intérieur quand les lumières se sont éteintes.",
+    ),
+    "vl_loose_thread": (
+        name: "Fil Voilé",
+        flavor: "Tirez-le. Vous en aurez envie.",
+    ),
+    "vl_dust": (
+        name: "Poussière Voilée",
+        flavor: "Des années, secouées d'un seul coup.",
+    ),
+    "vl_mending": (
+        name: "Reprise Voilée",
+        flavor: "Chaque accroc est refermé avant qu'on le voie.",
+    ),
+    "vl_shroud": (
+        name: "Linceul Voilé",
+        flavor: "Votre lame n'a trouvé que du tissu.",
+    ),
+    "vl_gauze": (
+        name: "Gaze Voilée",
+        flavor: "Elle retient le bras, doucement.",
+    ),
+    "vl_still_hands": (
+        name: "Mains immobiles Voilées",
+        flavor: "Quelqu'un, sous le drap, vous demande de ne pas le faire.",
+    ),
+    // ---------- Les premières coutures ----------
+    "vl_figure": (
+        name: "Silhouette Voilée",
+        flavor: "Elle est restée si longtemps debout qu'on la prenait pour un accessoire.",
+    ),
+    "vl_needle": (
+        name: "Aiguille Voilée",
+        flavor: "Elle traverse tout ce qu'on lui oppose.",
+    ),
+    "vl_stitching": (
+        name: "Couture Voilée",
+        flavor: "Deux formes sous un seul drap.",
+    ),
+    "vl_patchwork": (
+        name: "Assemblage Voilé",
+        flavor: "Fait de ceux qu'on n'a jamais découverts.",
+    ),
+    // ---------- Le dévoilement ----------
+    "vl_unfinished": (
+        name: "Figure inachevée Voilée",
+        flavor: "Nul n'a vu le visage qu'elle devait avoir.",
+    ),
+    "vl_final_cloth": (
+        name: "Dernier drap Voilé",
+        flavor: "On l'étend sur vous avec le plus grand soin.",
+    ),
+    "vl_fallen_sheet": (
+        name: "Drap tombé Voilé",
+        flavor: "Ce qu'il cachait aurait dû y rester.",
+    ),
+}

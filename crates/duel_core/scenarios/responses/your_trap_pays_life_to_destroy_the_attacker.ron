@@ -1,0 +1,18 @@
+// Your Latchfall pays 500 life and destroys the attacking Hinge: the attack ends and Sill stays.
+#![enable(implicit_some)]
+(
+    rule: "A trap that destroys the attacker can cost life",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["sill"], set: ["latchfall"]),
+    ),
+    enemy_turn: (monsters: ["hinge"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Do(Trap("latchfall")),
+        Expect((
+            player: (monsters: ["sill"], spell_traps: [], graveyard: ["latchfall"], life: 7500),
+            enemy: (monsters: []),
+        )),
+    ],
+)

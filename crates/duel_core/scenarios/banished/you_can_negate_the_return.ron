@@ -1,0 +1,25 @@
+// The return is a monster effect: your Evening Verse, summoned from Knight and Sexton, banishes Bearer; Bearer pays
+// 500 (8000 -> 7500) to return, your set trap Swell negates it, and Bearer stays banished, its 500 paid all the same.
+#![enable(implicit_some)]
+(
+    rule: "You can negate a banished monster's return; its cost stays paid",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"], set: ["swell"]),
+        enemy: (monsters: ["bearer"]),
+    ),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Evening Verse's on-summon effect: banish 1 card the opponent controls, Bearer.
+        Do(Use(target: Enemy("bearer"))),
+        // Bearer's return is activated, its 500 paid: a response window opens.
+        Expect((window: true, player: (spell_traps: ["swell"]), enemy: (life: 7500))),
+        Do(Trap("swell")),
+        Expect((
+            window: false,
+            player: (spell_traps: [], graveyard: ["sexton", "swell"]),
+            enemy: (monsters: [], banished: ["bearer"], life: 7500),
+        )),
+    ],
+)

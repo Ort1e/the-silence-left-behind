@@ -1,0 +1,17 @@
+// The level 8 monster has no tributes, so only the spell can summon it, from the pool.
+#![enable(implicit_some)]
+(
+    rule: "An enemy special summons a monster of its pool, as from a deck",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    test_cards: [
+        (id: "tc_big", kind: Monster, level: 8, atk: 100, def: 100, archetypes: ["dirgewrought"]),
+        (id: "tc_call", kind: Spell, effects: [(trigger: OnActivate, action: SpecialSummonFromDeck((archetype: Some("dirgewrought"), monster: true)))]),
+    ],
+    enemy_turn: (monsters: ["tc_big"], spells: ["tc_call"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (monsters: ["tc_big"]))),
+    ],
+)

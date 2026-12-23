@@ -1,0 +1,19 @@
+// A life cost must leave you some life: with 500 Life Points you can't play Lychgate Tithe (pay 500); with 501 you can.
+#![enable(implicit_some)]
+(
+    rule: "You can't pay a life cost with all the life you have left",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (
+        player: (hand: ["tithe"], life: 500),
+        enemy: (set: ["barred_way"]),
+    ),
+    steps: [
+        Cannot(Spell(card: "tithe", target: Enemy("barred_way"))),
+        // Tithe stays in the hand and the 500 life is not paid; the enemy's set card is untouched.
+        Expect((
+            player: (hand: ["tithe"], graveyard: [], life: 500),
+            enemy: (spell_traps: ["barred_way"], graveyard: []),
+        )),
+    ],
+)

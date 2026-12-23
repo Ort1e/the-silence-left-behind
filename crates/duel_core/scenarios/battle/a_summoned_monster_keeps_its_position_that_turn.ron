@@ -1,0 +1,20 @@
+// Knight is normal summoned: it can't change position that turn (a special summon could). The battle phase has begun
+// once a monster attacks, and then no monster changes position (there is no main phase 2).
+#![enable(implicit_some)]
+(
+    rule: "A normal summoned monster can't change battle position that turn, nor can any after the first attack",
+    doc: "docs/design/game-design.md#life-points--fatigue",
+    first: Enemy,
+    board: (
+        player: (hand: ["knight"], monsters: ["sexton"]),
+        enemy: (monsters: ["gl_levanter"]),
+    ),
+    steps: [
+        Do(Summon(card: "knight")),
+        Cannot(Position("knight")),
+        Can(Position("sexton")),
+        Do(Attack(attacker: "sexton", target: "gl_levanter")),
+        Cannot(Position("sexton")),
+        Cannot(Position("knight")),
+    ],
+)

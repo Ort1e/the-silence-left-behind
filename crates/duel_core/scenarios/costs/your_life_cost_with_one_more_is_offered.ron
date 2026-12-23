@@ -1,0 +1,14 @@
+// The control of `your_life_cost_leaves_life`: with 501 Life Points you can play Lychgate Tithe (pay 500), and 1 is left.
+#![enable(implicit_some)]
+(
+    rule: "You can pay a life cost that leaves you at least 1 life point",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (
+        player: (hand: ["tithe"], life: 501),
+        enemy: (set: ["barred_way"]),
+    ),
+    steps: [
+        Can(Spell(card: "tithe", target: Enemy("barred_way"))),
+    ],
+)

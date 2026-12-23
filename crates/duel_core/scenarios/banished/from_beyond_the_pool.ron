@@ -1,0 +1,14 @@
+// Lychgate Opening banishes a monster from beyond the pool (one never drawn): Keeper (2500 ATK) pays 300 to return and 300 to destroy
+// (8000 -> 7400) and comes through to the field.
+#![enable(implicit_some)]
+(
+    rule: "A monster beyond the pool comes only through a banishing spell",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    enemy_turn: (monsters: [], spells: ["opening"], traps: [], beyond: ["keeper"]),
+    steps: [
+        // The enemy's turn: it plays Lychgate Opening.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["keeper"], atk: [("keeper", 2400)], banished: [], life: 7500))),
+    ],
+)

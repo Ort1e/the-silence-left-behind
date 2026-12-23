@@ -1,0 +1,20 @@
+// The Verdict, the enemy's field spell, makes each attack declared against it cost the attacker 300 life points.
+// You have 300 left: declaring Dirgewrought Knight's direct attack (1000, enough to finish the enemy's 100) takes your
+// last 300, and the fight is lost on declaring: the attack never deals its damage, the enemy keeps its 100.
+#![enable(implicit_some)]
+(
+    rule: "An attack toll that takes your last life points loses the fight before any damage",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "verdant_verdict",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"], life: 300),
+        enemy: (field: "vv_the_verdict", life: 100),
+    ),
+    steps: [
+        Expect((player: (life: 300), enemy: (spell_traps: ["vv_the_verdict"], life: 100))),
+        // No target: a direct attack.
+        Do(Attack(attacker: "knight")),
+        Expect((outcome: Lost, player: (life: 0), enemy: (life: 100))),
+    ],
+)

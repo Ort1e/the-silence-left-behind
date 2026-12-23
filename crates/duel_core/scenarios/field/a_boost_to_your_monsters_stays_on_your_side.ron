@@ -1,0 +1,19 @@
+// A continuous spell that boosts "monsters you control" leaves the enemy's alone, even when they match: your Masque -
+// Empty Stage gives Masque monsters 300 ATK, so your Understudy has 1300 (1000 + 300), but the enemy's Hollow Lead,
+// a Masque too, keeps its 1000. Only a spell that boosts "every monster on the field" (Unfinished Spire) reaches both
+// sides.
+#![enable(implicit_some)]
+(
+    rule: "A spell that boosts your monsters doesn't boost the enemy's",
+    doc: "docs/design/game-design.md#enemy-design",
+    board: (
+        player: (spells: ["masque_empty_stage"], monsters: ["masque_understudy"]),
+        enemy: (monsters: ["masque_hollow_lead"]),
+    ),
+    steps: [
+        Expect((
+            player: (spell_traps: ["masque_empty_stage"], atk: [("masque_understudy", 1300)]),
+            enemy: (atk: [("masque_hollow_lead", 1000)]),
+        )),
+    ],
+)

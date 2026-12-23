@@ -1,0 +1,23 @@
+// Spells are normal speed: in a response window only quick answers are offered, never a spell from the hand.
+// Ringborn Toothbearer attacks Sexton. The set Downbeat can answer (its cost, a Dirgewrought monster to banish, is
+// Lyre Wraith in the graveyard), but Reliquary - Regalia Clash in the hand can't, though it could be paid (erode 1:
+// the two Knights in the deck are only there for that).
+#![enable(implicit_some)]
+(
+    rule: "A normal-speed card can't be played in response",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["regalia_clash"], monsters: ["sexton"], set: ["downbeat"], graveyard: ["lyre_wraith"], deck: ["knight", "knight"]),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            window: true,
+            player: (hand: ["regalia_clash"], monsters: ["sexton"], graveyard: ["lyre_wraith"]),
+            enemy: (monsters: ["rb_toothbearer"]),
+        )),
+        // Downbeat or Pass: no Spell("regalia_clash").
+        Legal([Trap("downbeat"), Pass]),
+    ],
+)

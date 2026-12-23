@@ -1,0 +1,16 @@
+// French words of data/enemies/rivals/cards.ron, by id.
+{
+    "rv_lead": (name: "Rival Premier Rôle", flavor: "Il avait juré que le premier coup serait le sien."),
+    "rv_understudy": (name: "Rival Doublure", flavor: "Elle sait chaque réplique. Les vôtres aussi."),
+    "rv_glove": (name: "Rival Gant", flavor: "Jeté à terre, jamais ramassé."),
+    "rv_riposte": (name: "Rival Parade", flavor: "La réponse était écrite avant la question."),
+    "rv_encore": (name: "Rival Rappel", flavor: "Encore, jusqu'à ce que l'un de vous ne soit plus."),
+    "rv_duel": (name: "Rival Joute", flavor: "Un contre un. La salle retient son souffle."),
+    "rv_cue_card": (name: "Rival Pense-bête", flavor: "À votre marque. La scène n'est pas finie."),
+    "rv_feint": (name: "Rival Leurre", flavor: "La lame ne vous a pas touché. Elle a piqué quand même."),
+    "rv_ovation": (name: "Rival Acclamation", flavor: "La salle se lève, et votre coup se perd dans le bruit."),
+    "rv_challenge": (name: "Rival Défi", flavor: "Choisissez votre arme. Ce sera une plus légère."),
+    "rv_curtain_call": (name: "Rival Rappel", flavor: "Le spectacle finit trop tôt, et votre tour avec lui."),
+    "rv_bad_review": (name: "Rival Mauvaise critique", flavor: "Chaque coup est commenté, et c'est douloureux à lire."),
+    "rv_rehearsal": (name: "Rival Répétition", flavor: "On reprend la scène jusqu'à ce que la blessure ressemble à une révérence."),
+}

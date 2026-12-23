@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = ["crates/duel_core", "crates/duel_core_macros", "crates/presenter", "crates/client", "crates/cardgen"]
+
+# The code's license; game content (data/, docs/lore/) and illustrations have their own (README, "License").
+[workspace.package]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Ort1e/the-silence-left-behind"
+
+# Limits with their thresholds in `clippy.toml`. An exception is `#[expect(.., reason = "..")]`, never `#[allow]`.
+[workspace.lints.clippy]
+too_many_lines = "warn"
+too_many_arguments = "warn"
+type_complexity = "warn"
+wildcard_imports = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+
+# Debug info is most of target/'s size (Bevy's above all): line numbers for our crates (backtraces), none for
+# the dependencies.
+[profile.dev]
+debug = "line-tables-only"
+
+# The Bevy client binary contains a lot of monomorphized dependency code. Keeping even line tables on it
+# makes every stale client generation very large; the rules and presenter crates retain line numbers.
+[profile.dev.package.client]
+debug = false
+
+# Bevy is too slow unoptimized; our own crates stay quick to build.
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+# `cardgen` blends pixels in loops, and the client builds every card with it at start: unoptimized, that takes minutes.
+[profile.dev.package.cardgen]
+opt-level = 3
+
+# Release binaries: 61 MB (Linux) and 51 MB (Windows) instead of over 80 (spike, 2026-11-23).
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# The workshop run from WSL (packaging/workshop.sh): the window's own code and the rules engine optimized
+# too, or its egui screens crawl; a separate profile, so the other builds keep their quick dev compile.
+[profile.workshop]
+inherits = "dev"
+opt-level = 3
+debug = false
+incremental = true
+
+# The web build: the smallest download.
+[profile.web]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+# wasm-bindgen and wasm-opt read which wasm features are on from a section `strip` removes; wasm-opt strips the rest.
+strip = false

@@ -1,0 +1,37 @@
+// Empty Stage, your continuous spell, does for the Masque what Unfinished Spire does for Dirgewrought: once per turn,
+// a Masque graveyard effect in the enemy's turn, when a window opens (it also gives the Masque +300 ATK). The enemy's
+// Tollhound (1400 ATK) attacks Understudy (1000 + 300 = 1300); Gilded Visor, banished from your graveyard then, gives
+// the Masque +500 for the turn: Understudy at 1800 destroys Tollhound and you take no damage.
+#![enable(implicit_some)]
+(
+    rule: "Empty Stage lets a Masque card's graveyard effect answer in the enemy turn",
+    doc: "docs/design/class-dirgewrought.md#the-masque",
+    board: (
+        player: (monsters: ["masque_understudy"], spells: ["masque_empty_stage"], graveyard: ["masque_gilded_visor"]),
+    ),
+    // The enemy's turn summons Tollhound, which attacks Understudy.
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Expect((player: (
+            atk: [("masque_understudy", 1300)],
+            spell_traps: ["masque_empty_stage"],
+            graveyard: ["masque_gilded_visor"],
+        ))),
+        Do(EndTurn),
+        // Tollhound's attack opens a response window in the enemy's turn.
+        Expect((window: true, enemy: (atk: [("rb_tollhound", 1400)]))),
+        Do(Graveyard(card: "masque_gilded_visor")),
+        // The defender, 1800 for this turn, beats the attacker (1400); the boost ends with the enemy's turn.
+        Expect((
+            turn: 2,
+            player: (
+                banished: ["masque_gilded_visor"],
+                monsters: ["masque_understudy"],
+                spell_traps: ["masque_empty_stage"],
+                life: 8000,
+            ),
+            enemy: (monsters: [], graveyard: ["rb_tollhound"]),
+        )),
+        Expect((player: (atk: [("masque_understudy", 1300)]))),
+    ],
+)

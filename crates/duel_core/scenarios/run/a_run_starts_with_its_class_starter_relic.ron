@@ -1,0 +1,18 @@
+// Every Doctrine starts a run owning one relic of its own, the starter relic (`starter_relic` in its `archetype.ron`).
+// It is never found in a chest: the chest gives another one, never the same twice, and a save made before the starter
+// relic existed still never finds it there. Played on both Doctrines (the first seeds of each).
+#![enable(implicit_some)]
+Run(
+    rule: "A run starts with its class's starter relic, which the chest never gives",
+    doc: "docs/design/game-design.md#run-structure",
+    seeds: 5,
+    steps: [
+        Expect((relics: 1)),
+        ClimbTo(Chest),
+        Expect((relics: 1)),
+        Go(Chest),
+        Expect((at: Chest, relics: 1)),
+        TakeRelic,
+        Expect((at: Map, relics: 2)),
+    ],
+)

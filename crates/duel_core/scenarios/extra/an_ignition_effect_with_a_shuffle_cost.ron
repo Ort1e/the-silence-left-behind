@@ -1,0 +1,16 @@
+// Wound Lullaby's effect is used when you choose, in your main phase (an ignition effect): it shuffles two banished
+// Machines (Knight, Sexton) back into the deck as its cost, then sets the Dirgewrought trap Downbeat from the deck. The
+// deck then holds 2 cards: Knight and Sexton, in place of Downbeat.
+#![enable(implicit_some)]
+(
+    rule: "An ignition effect is used from the field when you choose; its cost can shuffle a banished card back",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (monsters: ["wound_lullaby"], banished: ["knight", "sexton"], deck: ["downbeat"]),
+    ),
+    steps: [
+        Expect((player: (banished: ["knight", "sexton"], spell_traps: [], deck_size: 1))),
+        Do(Effect(card: "wound_lullaby")),
+        Expect((player: (banished: [], spell_traps: ["downbeat"], deck_size: 2))),
+    ],
+)

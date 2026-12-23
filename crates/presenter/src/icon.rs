@@ -1,0 +1,168 @@
+//! The icons (game-icons.net, CC BY 3.0, see `assets/CREDITS.md`), embedded in the binary so a
+//! release build needs only `data/` next to it. A front end draws `svg()` tinted to any color.
+
+use duel_core::Zone;
+use duel_core::card::{CardDef, Kind, Role};
+use duel_core::run::NodeKind;
+
+macro_rules! icons {
+    ($($variant:ident => $file:literal),* $(,)?) => {
+        /// One SVG of `assets/icons/`.
+        #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+        pub enum Icon {
+            #[default]
+            $($variant),*
+        }
+
+        impl Icon {
+            pub const ALL: &[Icon] = &[$(Icon::$variant),*];
+
+            /// File name without `.svg`, as cards name it in their `icon` field.
+            pub fn name(self) -> &'static str {
+                match self {
+                    $(Icon::$variant => $file),*
+                }
+            }
+
+            /// The white SVG file.
+            pub fn svg(self) -> &'static [u8] {
+                match self {
+                    $(Icon::$variant => include_bytes!(concat!("../assets/icons/", $file, ".svg"))),*
+                }
+            }
+        }
+    };
+}
+
+icons! {
+    Uncertainty => "uncertainty",
+    // Card families and races.
+    Fist => "fist",
+    MagicSwirl => "magic-swirl",
+    WolfTrap => "wolf-trap",
+    Portal => "portal",
+    Gears => "gears",
+    SpartanHelmet => "spartan-helmet",
+    // Roles, and spare ones a card can name in its `icon` field.
+    Sprout => "sprout",
+    TwoShadows => "two-shadows",
+    MagnifyingGlass => "magnifying-glass",
+    Interdiction => "interdiction",
+    ShieldReflect => "shield-reflect",
+    Cycle => "cycle",
+    Key => "key",
+    BurningEmbers => "burning-embers",
+    Cog => "cog",
+    Crown => "crown",
+    Punch => "punch",
+    BrokenSkull => "broken-skull",
+    FireRay => "fire-ray",
+    // Stats and badges.
+    Broadsword => "broadsword",
+    Shield => "shield",
+    FlatStar => "flat-star",
+    LinkedRings => "linked-rings",
+    Sun => "sun",
+    CrossedChains => "crossed-chains",
+    // Bars, piles and the map.
+    Hearts => "hearts",
+    PowerLightning => "power-lightning",
+    Stack => "stack",
+    CardJoker => "card-joker",
+    Tombstone => "tombstone",
+    Vortex => "vortex",
+    CrossedSwords => "crossed-swords",
+    CrownedSkull => "crowned-skull",
+    // The parts of every screen (`docs/design/ui/system.md` section 5).
+    ReturnArrow => "return-arrow",
+    CheckMark => "check-mark",
+    HamburgerMenu => "hamburger-menu",
+    CardPick => "card-pick",
+    ScrollUnfurled => "scroll-unfurled",
+    HazardSign => "hazard-sign",
+    HeartPlus => "heart-plus",
+    Stairs => "stairs",
+    Help => "help",
+    Gems => "gems",
+    StarSwirl => "star-swirl",
+    CheckedShield => "checked-shield",
+}
+
+impl Icon {
+    pub fn from_name(name: &str) -> Option<Icon> {
+        Icon::ALL.iter().copied().find(|i| i.name() == name)
+    }
+
+    /// The card's own `icon`, else one for its role, else for its race or family.
+    pub fn for_card(d: &CardDef) -> Icon {
+        if let Some(i) = d.icon.as_deref().and_then(Icon::from_name) {
+            return i;
+        }
+        if let Some(role) = d.role {
+            return Icon::for_role(role);
+        }
+        match (d.kind, d.race.as_deref()) {
+            (_, Some("machine")) => Icon::Gears,
+            (_, Some("beast_warrior")) => Icon::SpartanHelmet,
+            (Kind::Monster, _) => Icon::Fist,
+            (Kind::FieldSpell, _) => Icon::for_zone(Zone::Field),
+            (Kind::Spell | Kind::ContinuousSpell | Kind::EquipSpell, _) => Icon::MagicSwirl,
+            (Kind::Trap, _) => Icon::WolfTrap,
+            (Kind::Cortege | Kind::Effigy | Kind::Accord | Kind::Amalgam, _) => Icon::Portal,
+        }
+    }
+
+    pub fn for_role(r: Role) -> Icon {
+        match r {
+            Role::Beater => Icon::Punch,
+            Role::Resource => Icon::Cycle,
+            Role::Answer => Icon::BrokenSkull,
+            Role::Wall => Icon::Shield,
+            Role::Protection => Icon::ShieldReflect,
+            Role::Enabler => Icon::Key,
+            Role::Boss => Icon::Crown,
+        }
+    }
+
+    /// Faint mark of an empty zone.
+    pub fn for_zone(z: Zone) -> Icon {
+        match z {
+            Zone::Monster(_) => Icon::Fist,
+            Zone::SpellTrap(_) => Icon::MagicSwirl,
+            Zone::Field => Icon::Sun,
+        }
+    }
+
+    pub fn for_node(k: NodeKind) -> Icon {
+        match k {
+            NodeKind::Fight => Icon::CrossedSwords,
+            NodeKind::Chest => Icon::Key,
+            NodeKind::Event => Icon::Uncertainty,
+            NodeKind::Rest => Icon::Hearts,
+            NodeKind::Reminder => Icon::Gems,
+            NodeKind::Boss => Icon::CrownedSkull,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Icon;
+
+    #[test]
+    fn every_icon_file_is_in_the_enum() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/icons");
+        for f in std::fs::read_dir(&dir).expect("assets/icons") {
+            let name = f
+                .expect("dir entry")
+                .file_name()
+                .to_string_lossy()
+                .into_owned();
+            let stem = name.strip_suffix(".svg").expect("only .svg files");
+            assert!(
+                Icon::from_name(stem).is_some(),
+                "{name} is not in the Icon enum"
+            );
+        }
+    }
+}

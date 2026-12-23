@@ -1,0 +1,17 @@
+// Sexton's summon effect sends 1 Dirgewrought monster from the deck to the graveyard: Knight is the only one (Reprise
+// is a spell), so once you use the effect Knight is taken without a pick, and Reprise stays (1 card).
+#![enable(implicit_some)]
+(
+    rule: "With only one matching card in the deck, it is taken without asking",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["sexton"], deck: ["knight", "reprise"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        // Sexton's effect is asked (it is optional); Use() takes it.
+        Expect((prompt: true)),
+        Do(Use()),
+        Expect((prompt: false, player: (graveyard: ["knight"], deck_size: 1))),
+    ],
+)

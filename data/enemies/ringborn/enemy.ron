@@ -1,0 +1,28 @@
+// Ringborn: wins through combat damage, tags out after battling.
+// Design: docs/design/enemies.md
+(
+    life_points: 6000,
+    design_doc: Some("docs/design/enemies.md"),
+    // Its flavor texts stay hidden (docs/lore/narrative.md, "Flavor text").
+    doctrine: true,
+    pools: (
+        (
+            monsters: ["rb_toothbearer", "rb_sandwarden", "rb_tollhound", "rb_houndmaster"],
+            spells: ["rb_toothblade", "rb_oath_trial", "rb_sparring"],
+            traps: ["rb_yield", "rb_sandlash", "rb_oathbind"],
+        ),
+        (
+            // Tag-in removal: each tag-out now costs the player a card.
+            monsters: ["rb_tollhammer", "rb_houndmaster", "rb_netcaster"],
+            spells: ["rb_overgrown_ring", "rb_sandspur", "rb_crowds_toll"],
+            traps: ["rb_ironwheel", "rb_yield", "rb_sandlash"],
+        ),
+        (
+            // Amalgam bosses (Shared Oath) and finishers, timed with the player's fatigue.
+            monsters: ["rb_twinblade", "rb_toothbearer", "rb_tollhound"],
+            spells: ["rb_shared_oath", "rb_overgrown_ring", "rb_toothblade", "rb_last_toll"],
+            traps: ["rb_ironwheel", "rb_yield", "rb_spilled_oath"],
+            vestiges: ["rb_champion_of_sand", "rb_sovereign_of_the_ring"],
+        ),
+    ),
+)

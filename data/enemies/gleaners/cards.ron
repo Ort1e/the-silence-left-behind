@@ -1,0 +1,210 @@
+// Gleaner enemy cards. Effects are adapted. Card text is generated from `effects`.
+// Readable overview: docs/generated/en/enemies/gleaners.md
+[
+    // ---------- Pool 1 (turns 1–3): small bodies that stay ----------
+    (
+        id: "gl_foehn",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 3,
+        herald: true,
+        atk: 1000,
+        def: 400,
+        effects: [(trigger: OnSummon, action: HalveOpponentAtk)],
+    ),
+    (
+        id: "gl_bise",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 4,
+        atk: 1400,
+        def: 800,
+        effects: [(trigger: Continuous, action: Piercing)],
+    ),
+    (
+        id: "gl_levanter",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 4,
+        atk: 1000,
+        def: 1400,
+        defense_position: true,
+        effects: [
+            (
+                trigger: OnSummon,
+                action: TurnBoostAtk(filter: (archetype: Some("gleaner"), monster: true), amount: 300),
+            ),
+        ],
+    ),
+    (
+        id: "gl_zonda",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 1,
+        atk: 800,
+        def: 600,
+        effects: [(trigger: OnSummon, action: SummonFromPool((archetype: Some("gleaner"), monster: true)))],
+    ),
+    (
+        // The engine: a counter at the start of every enemy turn.
+        id: "gl_wind_tally",
+        kind: ContinuousSpell,
+        archetypes: ["gleaner"],
+        effects: [
+            (
+                trigger: Continuous,
+                action: CounterBoost(
+                    filter: (archetype: Some("gleaner"), monster: true),
+                    per_counter: 100,
+                    max_counters: Some(5),
+                    on: OwnTurnStart,
+                ),
+            ),
+        ],
+    ),
+    (
+        // Pool 1's light spell: nothing on the enemy's first turn (no battle), a small push after.
+        id: "gl_gust",
+        kind: Spell,
+        archetypes: ["gleaner"],
+        effects: [
+            (
+                trigger: OnActivate,
+                action: TurnBoostAtk(filter: (archetype: Some("gleaner"), monster: true), amount: 200),
+            ),
+        ],
+    ),
+    (
+        id: "gl_tailwind",
+        kind: Spell,
+        archetypes: ["gleaner"],
+        effects: [
+            (
+                trigger: OnActivate,
+                action: TurnBoostAtk(filter: (archetype: Some("gleaner"), monster: true), amount: 300),
+            ),
+        ],
+    ),
+    (
+        id: "gl_murder_of_crows",
+        kind: Trap,
+        archetypes: ["gleaner"],
+        effects: [(trigger: WhenEnemyMonsterEffect, action: NegateEffect)],
+    ),
+    (
+        id: "gl_barrier_of_feathers",
+        kind: Trap,
+        archetypes: ["gleaner"],
+        effects: [
+            (
+                trigger: WhenEnemyAttacks,
+                cost: Some(Banish(count: 1, filter: (archetype: Some("gleaner"), monster: true))),
+                action: NegateAttack,
+            ),
+        ],
+    ),
+    (
+        id: "gl_parting_wind",
+        kind: Trap,
+        archetypes: ["gleaner"],
+        effects: [(trigger: WhenOwnMonsterDestroyed, action: Burn(400))],
+    ),
+
+    // ---------- Pool 2 (turns 4–6): the swarm ----------
+    (
+        id: "gl_khamsin",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 4,
+        atk: 1800,
+        def: 1200,
+        effects: [(trigger: OnSummon, action: SummonFromPool((archetype: Some("gleaner"), monster: true)))],
+    ),
+    (
+        id: "gl_chinook",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 5,
+        atk: 2000,
+        def: 900,
+    ),
+    (
+        id: "gl_harmattan",
+        kind: Monster,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 2,
+        herald: true,
+        atk: 1300,
+        def: 0,
+        effects: [(trigger: OnSummon, action: SummonFromPool((archetype: Some("gleaner"), monster: true)))],
+    ),
+    (
+        // A second build-up: a counter for every Gleaner summoned.
+        id: "gl_roost",
+        kind: FieldSpell,
+        archetypes: ["gleaner"],
+        effects: [
+            (
+                trigger: Continuous,
+                action: CounterBoost(
+                    filter: (archetype: Some("gleaner"), monster: true),
+                    per_counter: 100,
+                    max_counters: Some(4),
+                    on: OwnSummon,
+                ),
+            ),
+        ],
+    ),
+    (
+        id: "gl_falling_wing",
+        kind: Trap,
+        archetypes: ["gleaner"],
+        effects: [
+            (
+                trigger: WhenEnemyAttacks,
+                action: DestroyCards(zones: Any, count: 2),
+                cost: Some(Tribute(count: 1, filter: (archetype: Some("gleaner"), monster: true))),
+                // Too strong coming back every turn (beta testers, 2026-11-28).
+                once_per_fight: true,
+            ),
+        ],
+    ),
+
+    // ---------- Pool 3 (turn 7+): Accord bosses and a finisher ----------
+    (
+        // Accord: a herald (Foehn, Harmattan) and other Gleaners on the field, levels adding up to its own.
+        id: "gl_carrion_sovereign",
+        kind: Accord,
+        archetypes: ["gleaner"],
+        race: Some("dragon"),
+        level: 8,
+        atk: 2800,
+        def: 1600,
+        materials: Some((count: 2, filter: (archetype: Some("gleaner"), monster: true))),
+        effects: [(trigger: OnSummon, action: HalveOpponentAtk)],
+    ),
+    (
+        id: "gl_ironquill",
+        kind: Accord,
+        archetypes: ["gleaner"],
+        race: Some("winged_beast"),
+        level: 7,
+        atk: 2500,
+        def: 1500,
+        materials: Some((count: 2, filter: (archetype: Some("gleaner"), monster: true))),
+        effects: [(trigger: Continuous, action: BlockAttack)],
+    ),
+    (
+        id: "gl_last_gust",
+        kind: Spell,
+        archetypes: ["gleaner"],
+        effects: [(trigger: OnActivate, action: BurnIfOpponentNoMonsters(1200))],
+    ),
+]

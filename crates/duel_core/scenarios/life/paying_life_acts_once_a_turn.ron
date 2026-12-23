@@ -1,0 +1,21 @@
+// Hourglass of the Watch pays 800 (8000 -> 7200): at once, Candle of the Watch (1500 ATK) gains 500 until the end of
+// the turn, and Lamp of the Watch gains a counter. The second Hourglass (7200 -> 6400) does neither: Candle stays at
+// 2000, and Dawn of the Watch (recover 600) finds only one counter on the Lamp: 300 damage, so 8000 -> 7700.
+#![enable(implicit_some)]
+(
+    rule: "Paying life makes your cards that wait for it act, each once per turn",
+    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    board: (
+        player: (hand: ["watch_hourglass", "watch_hourglass", "watch_dawn"], monsters: ["watch_candle"], spells: ["watch_lamp"]),
+        enemy: (life: 8000),
+    ),
+    steps: [
+        Expect((player: (atk: [("watch_candle", 1500)], life: 8000))),
+        Do(Spell(card: "watch_hourglass")),
+        Expect((player: (atk: [("watch_candle", 2000)], life: 7200))),
+        Do(Spell(card: "watch_hourglass")),
+        Expect((player: (atk: [("watch_candle", 2000)], life: 6400))),
+        Do(Spell(card: "watch_dawn")),
+        Expect((player: (life: 7000), enemy: (life: 7700))),
+    ],
+)

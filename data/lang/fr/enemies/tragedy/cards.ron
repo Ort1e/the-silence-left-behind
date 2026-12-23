@@ -1,0 +1,90 @@
+// French words of data/enemies/tragedy/cards.ron, by id.
+{
+    // ---------- Les murs ----------
+    "tr_prologue": (
+        name: "Prologue de la Tragédie",
+        flavor: "Tout le monde connaît la fin. On vous prie tout de même de vous asseoir.",
+    ),
+    "tr_chorus": (
+        name: "Chœur de la Tragédie",
+        flavor: "Il annonce ce qui va arriver, et espère se tromper.",
+    ),
+    "tr_mourner": (
+        name: "Pleureur de la Tragédie",
+        flavor: "Vêtu pour une mort qu'on remet toujours.",
+    ),
+    "tr_colossus": (
+        name: "Colosse de la Tragédie",
+        flavor: "Un mur peint, dont personne n'a jamais trouvé l'envers.",
+    ),
+    "tr_omen": (
+        name: "Présage de la Tragédie",
+        flavor: "Un oiseau a traversé la scène. Personne n'en avait apporté.",
+    ),
+    "tr_interval": (
+        name: "Entracte de la Tragédie",
+        flavor: "La salle se rallume. Personne ne sort.",
+    ),
+    "tr_soliloquy": (
+        name: "Monologue de la Tragédie",
+        flavor: "Dit à personne. Vous ne deviez pas l'entendre.",
+    ),
+    "tr_hesitation": (
+        name: "Hésitation de la Tragédie",
+        flavor: "La lame s'arrête. Elle s'arrête toujours ici.",
+    ),
+    "tr_aside": (
+        name: "Aparté de la Tragédie",
+        flavor: "Un mot au public, et votre réplique est perdue.",
+    ),
+    "tr_trapdoor": (
+        name: "Trappe de la Tragédie",
+        flavor: "Entrez par le dessous. Attendez-y.",
+    ),
+    // ---------- Les duels ----------
+    "tr_dagger": (
+        name: "Poignard de la Tragédie",
+        flavor: "Il n'y en a qu'un en scène. Chacun son tour.",
+    ),
+    "tr_champion": (
+        name: "Champion de la Tragédie",
+        flavor: "Il a répété le combat, jamais la fin.",
+    ),
+    "tr_avenger": (
+        name: "Vengeur de la Tragédie",
+        flavor: "Quelqu'un fut lésé. Le texte ne dit plus qui.",
+    ),
+    "tr_kinslayer": (
+        name: "Parricide de la Tragédie",
+        flavor: "Il reconnut le visage un instant trop tard.",
+    ),
+    "tr_challenge": (
+        name: "Défi de la Tragédie",
+        flavor: "Le gant tombe. Il tombe chaque soir.",
+    ),
+    "tr_riposte": (
+        name: "Riposte de la Tragédie",
+        flavor: "La parade fut écrite avant votre coup.",
+    ),
+    // ---------- Le dénouement ----------
+    "tr_catharsis": (
+        name: "Catharsis de la Tragédie",
+        flavor: "Tout est ressenti d'un coup, des deux côtés de la rampe.",
+    ),
+    "tr_protagonist": (
+        name: "Héros de la Tragédie",
+        flavor: "Celui qui doit mourir, et qui a d'autres projets.",
+    ),
+    "tr_fate": (
+        name: "Destin de la Tragédie",
+        flavor: "C'était dans le premier vers, si vous aviez écouté.",
+    ),
+    "tr_exodus": (
+        name: "Exode de la Tragédie",
+        flavor: "Videz la scène. Un seul doit rester.",
+    ),
+    "tr_denial": (
+        name: "Refus de la Tragédie",
+        flavor: "Non, dit l'acteur. Pas ce soir.",
+    ),
+}

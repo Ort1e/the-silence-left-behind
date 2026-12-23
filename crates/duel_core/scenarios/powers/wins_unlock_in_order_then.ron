@@ -1,0 +1,10 @@
+// After Requiem and Interlude comes Finale; after the last power, the next Doctrine not playable yet (none: Lychgate is playable from the start).
+#![enable(implicit_some)]
+Run(
+    rule: "Each won run unlocks the next power of the class, in order",
+    doc: "docs/design/game-design.md#saved-progress",
+    unlocked: ["requiem", "interlude"],
+    steps: [
+        Expect((unlocks: "finale")),
+    ],
+)

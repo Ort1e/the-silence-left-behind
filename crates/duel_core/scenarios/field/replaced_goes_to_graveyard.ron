@@ -1,0 +1,18 @@
+// A field spell sits in its own zone: a full row of spells and traps (three set Downbeats) doesn't stop it. Playing
+// Buried Spire from the hand sends the old one, Unfinished Spire, to the graveyard (it isn't destroyed).
+#![enable(implicit_some)]
+(
+    rule: "A field spell has its own zone; a new one sends the old one to the graveyard",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (
+        player: (hand: ["buried_spire"], field: "unfinished_spire", set: ["downbeat", "downbeat", "downbeat"]),
+    ),
+    steps: [
+        Expect((player: (spell_traps: ["unfinished_spire", "downbeat", "downbeat", "downbeat"]))),
+        Do(Spell(card: "buried_spire")),
+        Expect((player: (
+            spell_traps: ["buried_spire", "downbeat", "downbeat", "downbeat"],
+            graveyard: ["unfinished_spire"],
+        ))),
+    ],
+)

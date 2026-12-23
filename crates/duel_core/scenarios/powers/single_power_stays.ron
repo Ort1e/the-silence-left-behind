@@ -1,0 +1,17 @@
+// A loadout of one power: nothing to choose, it stays. Overture (3 energy) brings Sexton back from the graveyard and
+// is still the current power; the next question is Sexton's own summon effect.
+#![enable(implicit_some)]
+(
+    rule: "With a single power in the loadout, it stays the current one, without asking",
+    doc: "docs/design/game-design.md#rewards--powers",
+    powers: ["overture"],
+    board: (
+        player: (graveyard: ["sexton"], energy: 3),
+    ),
+    steps: [
+        Do(Power(target: Card("sexton"))),
+        Expect((power: "overture", player: (monsters: ["sexton"], energy: 0))),
+        // Sexton's optional summon effect, not a power choice.
+        Legal([Use(), Decline]),
+    ],
+)

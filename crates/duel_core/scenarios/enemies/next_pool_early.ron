@@ -1,0 +1,21 @@
+// Ringborn Oath Trial makes the enemy's next monster come from its next pool. Pool 1 holds only Oath Trial, pool 2 only
+// Ringborn Tollhound: the enemy plays Oath Trial on its first turn, and on its second turn plays from pool 2 (normally
+// turns 4 to 6): Tollhound attacks you directly for 1400 (8000 -> 6600), then tags out.
+#![enable(implicit_some)]
+(
+    rule: "An enemy spell can bring its next pool one turn early",
+    doc: "docs/design/game-design.md#enemy-design",
+    enemy_pools: (
+        (monsters: [], spells: ["rb_oath_trial"], traps: []),
+        (monsters: ["rb_tollhound"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        // The enemy's first turn: Oath Trial, no monster.
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 8000), enemy: (monsters: []))),
+        Do(EndTurn),
+        // Tollhound, from pool 2, attacked directly on the enemy's second turn (then tagged out).
+        Expect((turn: 3, player: (life: 6600))),
+    ],
+)

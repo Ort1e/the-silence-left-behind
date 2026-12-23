@@ -1,0 +1,20 @@
+// Differs from the usual card games: drawing from an empty deck doesn't lose the fight. Each failed draw adds a fatigue
+// counter, and deals 500 damage per counter (fatigue_damage in data/rules.ron): 500, then 1000, then 1500...
+// With no deck, your 8000 life fall to 7500 on turn 2 (1 counter), then to 6500 on turn 3 (2 counters).
+#![enable(implicit_some)]
+(
+    rule: "A draw from an empty deck adds a fatigue counter and deals 500 damage per counter",
+    doc: "docs/design/game-design.md#life-points--fatigue",
+    first: Player,
+    board: (
+        player: (deck: []),
+    ),
+    steps: [
+        // Going first: no draw on turn 1.
+        Expect((player: (life: 8000, fatigue: 0))),
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 7500, fatigue: 1, hand: []))),
+        Do(EndTurn),
+        Expect((turn: 3, player: (life: 6500, fatigue: 2))),
+    ],
+)

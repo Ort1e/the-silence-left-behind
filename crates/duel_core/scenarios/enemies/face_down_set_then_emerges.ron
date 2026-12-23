@@ -1,0 +1,18 @@
+// A Burrower from the pool, Burrower Rootgrub, is set face-down in defense, hidden: nothing happens on that turn. At
+// the start of its next turn it emerges: face-up in attack position, its effect burns you 300, then it attacks you
+// directly for 1400 (8000 -> 6300).
+#![enable(implicit_some)]
+(
+    rule: "A face-down enemy monster emerges on its trigger: its effect, then it attacks",
+    doc: "docs/design/enemies.md#the-burrowers",
+    against: "burrowers",
+    enemy_turn: (monsters: ["bu_rootgrub"], spells: [], traps: []),
+    steps: [
+        // The enemy's first turn: Rootgrub is set.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["bu_rootgrub"], defense: ["bu_rootgrub"]), player: (life: 8000))),
+        // The enemy's second turn: Rootgrub emerges at its start.
+        Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: ["bu_rootgrub"], defense: []), player: (life: 6300))),
+    ],
+)

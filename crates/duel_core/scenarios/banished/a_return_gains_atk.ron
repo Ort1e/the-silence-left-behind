@@ -1,0 +1,31 @@
+// A test field spell with BanishDestroyed and BoostOnReturn(500) (the Lit Threshold's words): your Lychgate Wick
+// (1500 ATK) is destroyed by Lychgate Lock (2300), banished, and returns paying 600 (8000 -> 7200 -> 6600): it gains
+// 500 ATK until the end of the turn (2000).
+#![enable(implicit_some)]
+(
+    rule: "Under a card that boosts returns, your monster that comes back from the banished cards gains ATK this turn",
+    doc: "docs/design/class-lychgate.md#boss-reward",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_lit_threshold",
+            kind: FieldSpell,
+            archetypes: ["lychgate"],
+            role: Some(Enabler),
+            effects: [
+                (trigger: Continuous, action: BanishDestroyed((archetype: Some("lychgate"), monster: true))),
+                (trigger: Continuous, action: BoostOnReturn(500)),
+            ],
+        ),
+    ],
+    board: (
+        player: (monsters: ["wick"], field: "test_lit_threshold"),
+        enemy: (monsters: ["lock"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "wick", target: "lock")),
+        Do(Use()),
+        Expect((player: (monsters: ["wick"], atk: [("wick", 2000)], life: 6600))),
+    ],
+)

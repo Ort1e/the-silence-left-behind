@@ -1,0 +1,23 @@
+// Beta testers (2026-11-28): you can normal summon a monster in defense position, face-up. Knight has 1200 DEF: the enemy's Toothbearer
+// (1100 ATK), summoned on its turn, can't beat it, so it doesn't attack and your life stays at 8000.
+#![enable(implicit_some)]
+(
+    rule: "You can normal summon a monster in attack or in defense position",
+    doc: "docs/design/game-design.md#vestiges--summoning",
+    board: (
+        player: (hand: ["knight"]),
+    ),
+    // The enemy's turn summons Toothbearer and nothing else.
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Can(Summon(card: "knight")),
+        Do(Summon(card: "knight", defense: true)),
+        Expect((player: (monsters: ["knight"], defense: ["knight"], def: [("knight", 1200)]))),
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (monsters: ["knight"], life: 8000),
+            enemy: (monsters: ["rb_toothbearer"], atk: [("rb_toothbearer", 1100)]),
+        )),
+    ],
+)

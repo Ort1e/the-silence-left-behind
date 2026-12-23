@@ -1,0 +1,17 @@
+// Heirs of Ash special summons a Machine from your graveyard: with none there, it can't be played. Sexton's
+// on-summon effect has no Dirgewrought monster in the deck to send (only Reprise, a spell): it isn't asked.
+#![enable(implicit_some)]
+(
+    rule: "An effect with no candidate at all can't be activated",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["heirs_of_ash", "sexton"], deck: ["reprise"]),
+    ),
+    steps: [
+        Cannot(Spell(card: "heirs_of_ash")),
+        // Heirs of Ash stays in the hand, with Sexton; the deck and the graveyard are as they were.
+        Expect((player: (hand: ["heirs_of_ash", "sexton"], graveyard: [], deck_size: 1, monsters: []))),
+        Do(Summon(card: "sexton")),
+        Expect((prompt: false, player: (monsters: ["sexton"], graveyard: [], deck_size: 1))),
+    ],
+)

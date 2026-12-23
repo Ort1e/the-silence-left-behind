@@ -1,0 +1,23 @@
+// Ringborn Toothbearer, on the enemy's field, attacks you directly (1100: 8000 -> 6900) and tags out for Ringborn
+// Netcaster from its pool (two Mire Peat Sleepers in defense fill its other zones, so Netcaster can only come by tagging
+// in). Netcaster's tag-in banishes a card of your graveyard: Dirgewrought Knight, the last monster sent there.
+#![enable(implicit_some)]
+(
+    rule: "A tag-in effect can banish a card from your graveyard",
+    doc: "docs/design/enemies.md#ringborn",
+    board: (
+        player: (graveyard: ["knight"]),
+        enemy: (monsters: ["rb_toothbearer"], defense: ["mi_peat_sleeper", "mi_peat_sleeper"]),
+    ),
+    enemy_turn: (monsters: ["rb_netcaster"], spells: [], traps: []),
+    steps: [
+        Expect((player: (graveyard: ["knight"]))),
+        // The enemy's turn: Toothbearer attacks, tags out, Netcaster tags in.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (graveyard: [], banished: ["knight"], life: 6900),
+            enemy: (monsters: ["rb_netcaster", "mi_peat_sleeper", "mi_peat_sleeper"]),
+        )),
+    ],
+)

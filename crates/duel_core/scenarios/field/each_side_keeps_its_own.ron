@@ -1,0 +1,23 @@
+// Each side has its own field zone: in its turn the enemy plays Scorched Ledger, which replaces its Overgrown Ring
+// (to its graveyard) and leaves your Unfinished Spire alone.
+#![enable(implicit_some)]
+(
+    rule: "Each side has one field spell; a new one replaces only its own side's",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "thornledger",
+    board: (
+        player: (field: "unfinished_spire"),
+        enemy: (field: "rb_overgrown_ring"),
+    ),
+    enemy_turn: (monsters: [], spells: ["tl_scorched_ledger"], traps: []),
+    steps: [
+        Expect((player: (spell_traps: ["unfinished_spire"]), enemy: (spell_traps: ["rb_overgrown_ring"]))),
+        // The enemy's turn: it plays Scorched Ledger.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (spell_traps: ["unfinished_spire"]),
+            enemy: (spell_traps: ["tl_scorched_ledger"], graveyard: ["rb_overgrown_ring"]),
+        )),
+    ],
+)

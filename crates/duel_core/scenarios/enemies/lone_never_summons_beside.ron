@@ -1,0 +1,20 @@
+// The Old Stag walks alone: while its stag lives (Antlered Yearling, level 4, on its field), it summons nothing of the
+// same level beside it, turn after turn: Antlered Hoof, the level 4 monster of its pool, never comes, and Yearling is
+// not tributed for it.
+#![enable(implicit_some)]
+(
+    rule: "A lone enemy summons nothing beside its living monster",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    board: (
+        enemy: (monsters: ["os_yearling"]),
+    ),
+    enemy_turn: (monsters: ["os_hoof"], spells: [], traps: []),
+    steps: [
+        // Two enemy turns.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["os_yearling"], graveyard: []))),
+        Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: ["os_yearling"], graveyard: []))),
+    ],
+)

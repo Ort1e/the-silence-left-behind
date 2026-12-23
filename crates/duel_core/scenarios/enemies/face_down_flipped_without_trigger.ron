@@ -1,0 +1,22 @@
+// Burrower Rootgrub emerges only at the start of its turn. Attacked before, it only turns face-up in defense: no effect
+// (no 300 burn), and the battle uses its DEF: 1200 against Dirgewrought Knight's 1000, nothing is destroyed and you
+// take the difference (8000 -> 7800).
+#![enable(implicit_some)]
+(
+    rule: "A face-down enemy monster attacked without its trigger turns face-up in defense, with no effect",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "burrowers",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (face_down: ["bu_rootgrub"], life: 5000),
+    ),
+    steps: [
+        Expect((enemy: (monsters: ["bu_rootgrub"], defense: ["bu_rootgrub"]))),
+        Do(Attack(attacker: "knight", target: "bu_rootgrub")),
+        Expect((
+            player: (life: 7800, monsters: ["knight"]),
+            enemy: (monsters: ["bu_rootgrub"], defense: ["bu_rootgrub"], life: 5000),
+        )),
+    ],
+)

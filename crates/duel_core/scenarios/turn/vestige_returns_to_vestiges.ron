@@ -1,0 +1,23 @@
+// The Mire's Slow Sink returns your strongest monster to the hand: Drowned Cantor (1500 ATK, a Cortege from the
+// Vestiges, stronger than Knight and Sexton at 1000) goes back to the Vestiges instead of the hand, and can be
+// summoned again with Knight and Sexton as its materials. Viol Shade is the deck's one card, drawn on turn 2.
+#![enable(implicit_some)]
+(
+    rule: "a Vestige returned to the hand goes back to the Vestiges",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "mire",
+    first: Player,
+    board: (
+        player: (monsters: ["drowned_cantor", "knight", "sexton"], extra: [], deck: ["viol_shade"]),
+    ),
+    // The enemy's turn plays Slow Sink and nothing else.
+    enemy_turn: (monsters: [], spells: ["mi_slow_sink"], traps: []),
+    steps: [
+        Expect((turn: 1, player: (monsters: ["drowned_cantor", "knight", "sexton"], atk: [("drowned_cantor", 1500)]))),
+        Do(EndTurn),
+        // Drowned Cantor is neither in the hand (only the drawn Viol Shade) nor in the graveyard.
+        Expect((turn: 2, player: (monsters: ["knight", "sexton"], hand: ["viol_shade"], graveyard: []))),
+        // Back in the Vestiges (empty before): it can be summoned again.
+        Can(Cortege(card: "drowned_cantor", materials: ["knight", "sexton"])),
+    ],
+)

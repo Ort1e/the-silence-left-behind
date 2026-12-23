@@ -1,0 +1,18 @@
+// The Cabinet (co_cabinet) counts the cards its owner takes: you play Curio (a Collector card) with it and a
+// Shelf (2000 ATK) in play; it takes Collector Label from the enemy's pool, and the Shelf has 300 more ATK.
+#![enable(implicit_some)]
+(
+    rule: "A card taken from the opponent's deck counts for the taker's Banished counters",
+    doc: "docs/design/enemies.md#the-collector",
+    against: "collector",
+    first: Player,
+    board: (
+        player: (hand: ["co_curio"], field: "co_cabinet", monsters: ["co_shelf"]),
+    ),
+    enemy_turn: (monsters: ["co_label"], spells: [], traps: []),
+    steps: [
+        Expect((player: (atk: [("co_shelf", 1900)]))),
+        Do(Spell(card: "co_curio")),
+        Expect((player: (atk: [("co_shelf", 2200)]), enemy: (banished: ["co_label"], fatigue: 0))),
+    ],
+)

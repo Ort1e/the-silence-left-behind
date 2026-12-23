@@ -1,0 +1,15 @@
+// Mirror Water negates an attack and deals the attacker's ATK to its owner: Ringborn Tollhound attacks with 1400 ATK,
+// the attack is negated (you keep 8000) and the Ringborn take 1400 (6000 -> 4600); Mirror Water goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A reflecting trap stops the attack and sends its damage back",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (player: (set: ["mirror_water"])),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, player: (spell_traps: ["mirror_water"]), enemy: (monsters: ["rb_tollhound"], life: 6000))),
+        Do(Trap("mirror_water")),
+        Expect((turn: 2, player: (life: 8000, graveyard: ["mirror_water"]), enemy: (life: 4600))),
+    ],
+)

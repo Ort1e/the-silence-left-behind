@@ -1,0 +1,166 @@
+// What no class owns. Design: docs/design/biome-deep-forest.md (Generic staples, Relics).
+// How the numbers are tuned: docs/BALANCE.md (open balance questions: docs/ROADMAP.md, "Balance and playtests").
+(
+    // Cards; a class's card rewards never hold them. The pool of "choose 1 of 3 generic staples" is every
+    // one but the Unique cards, each given by one event only, and their upgrades (`upgrade_of`, the boss reward).
+    staples: [
+        (
+            id: "cold_embers",
+            kind: Spell,
+            role: Some(Resource),
+            rarity: Uncommon,
+            effects: [
+                (trigger: OnActivate, cost: Some(Discard(count: 1, filter: ())), action: Draw(2)),
+            ],
+        ),
+        (
+            id: "fallen_trunk",
+            kind: Spell,
+            role: Some(Answer),
+            rarity: Common,
+            effects: [
+                (
+                    trigger: OnActivate,
+                    cost: Some(Discard(count: 1, filter: ())),
+                    action: DestroyCards(zones: Monster),
+                ),
+            ],
+        ),
+        (
+            id: "root_pry",
+            kind: Spell,
+            role: Some(Answer),
+            rarity: Common,
+            effects: [
+                (trigger: OnActivate, cost: Some(Discard(count: 1, filter: ())), action: DestroyCards(zones: SpellTrap)),
+            ],
+        ),
+        (
+            id: "second_breath",
+            kind: Spell,
+            role: Some(Resource),
+            rarity: Common,
+            effects: [
+                (trigger: OnActivate, action: SpecialSummonFromGraveyard((monster: true))),
+            ],
+        ),
+        (
+            id: "felling_season",
+            kind: Spell,
+            role: Some(Answer),
+            rarity: Rare,
+            effects: [
+                (trigger: OnActivate, cost: Some(Discard(count: 1, filter: ())), action: DestroyAll(zones: Monster)),
+            ],
+        ),
+        (
+            id: "hard_frost",
+            kind: Spell,
+            role: Some(Answer),
+            rarity: Rare,
+            effects: [
+                (trigger: OnActivate, cost: Some(Discard(count: 1, filter: ())), action: DestroyAll(zones: SpellTrap)),
+            ],
+        ),
+        (
+            id: "uprooting",
+            kind: Spell,
+            role: Some(Answer),
+            rarity: Rare,
+            effects: [
+                (trigger: OnActivate, cost: Some(Discard(count: 1, filter: ())), action: DestroyCards(zones: Any)),
+            ],
+        ),
+        // Event card: A Forgotten Blade.
+        (
+            id: "rust_eaten_blade",
+            kind: EquipSpell,
+            role: Some(Enabler),
+            rarity: Unique,
+            icon: Some("broadsword"),
+            effects: [
+                (trigger: Continuous, action: EquipAtk(700)),
+                (trigger: Continuous, action: Piercing),
+            ],
+        ),
+        (
+            id: "keen_blade",
+            kind: EquipSpell,
+            role: Some(Enabler),
+            rarity: Unique,
+            upgrade_of: Some("rust_eaten_blade"),
+            icon: Some("broadsword"),
+            effects: [
+                (trigger: Continuous, action: EquipAtk(1300)),
+                (trigger: Continuous, action: Piercing),
+            ],
+        ),
+        (
+            id: "living_blade",
+            kind: EquipSpell,
+            role: Some(Enabler),
+            rarity: Unique,
+            upgrade_of: Some("rust_eaten_blade"),
+            icon: Some("broadsword"),
+            effects: [
+                (trigger: Continuous, action: EquipAtk(700)),
+                (trigger: Continuous, action: Piercing),
+                (trigger: BanishFromGraveyard, action: DestroyCards(count: 1, zones: Monster)),
+            ],
+        ),
+        // Curse: the Root's Bargain gives it. Never a reward, a shop or a pick; a rest site or an event removes it.
+        (
+            id: "rotting_burden",
+            kind: Monster,
+            role: Some(Beater),
+            rarity: Unique,
+            curse: true,
+            level: 1,
+            effects: [
+                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: OnSummon, action: DestroySelf, mandatory: true),
+            ],
+        ),
+        // Event card: The Hollow Well.
+        (
+            id: "black_water",
+            kind: Trap,
+            role: Some(Protection),
+            rarity: Unique,
+            effects: [
+                (trigger: WhenEnemyAttacks, action: NegateAttack),
+            ],
+        ),
+        (
+            id: "mirror_water",
+            kind: Trap,
+            role: Some(Protection),
+            rarity: Unique,
+            upgrade_of: Some("black_water"),
+            effects: [
+                (trigger: WhenEnemyAttacks, action: ReflectAttack),
+            ],
+        ),
+        (
+            id: "deep_water",
+            kind: Trap,
+            role: Some(Protection),
+            rarity: Unique,
+            upgrade_of: Some("black_water"),
+            effects: [
+                (trigger: WhenEnemyAttacks, action: NegateAttack),
+                (trigger: BanishFromGraveyard, action: Draw(1)),
+            ],
+        ),
+    ],
+
+    // Passive for the whole run; from events only.
+    relics: [
+        (id: "travelers_flask", effect: Some(HealAtStart(amount: 500))),
+        (id: "iron_thorn", effect: Some(ReduceFirstBattleDamage(amount: 500))),
+        (id: "hunters_charm", effect: Some(BoostFirstSummon(amount: 300))),
+        (id: "worn_compass", effect: Some(DrawOnFirstTurn(count: 1))),
+        (id: "ashen_coin", effect: Some(HealOnFirstLoss(amount: 400))),
+        (id: "quiet_bell", effect: Some(WeakenEnemies(amount: 200))),
+    ],
+)

@@ -1,0 +1,19 @@
+// Reliquary - Regalia Clash: erode 1; destroy 1 monster the opponent controls. With an empty deck the erode can't be
+// paid, so the spell can't be played on Ringborn Toothbearer.
+#![enable(implicit_some)]
+(
+    rule: "Erode N can't be paid with fewer than N cards in the deck",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["regalia_clash"], deck: []),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Cannot(Spell(card: "regalia_clash", target: Enemy("rb_toothbearer"))),
+        // Regalia Clash stays in the hand; the deck, the graveyard and the enemy's monster are as they were.
+        Expect((
+            player: (hand: ["regalia_clash"], deck_size: 0, graveyard: [], life: 8000),
+            enemy: (monsters: ["rb_toothbearer"], graveyard: []),
+        )),
+    ],
+)

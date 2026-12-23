@@ -1,0 +1,16 @@
+// The enemy is down to 1000 life: Knight (1000 ATK) attacks directly, the enemy's life reaches 0 and you win.
+#![enable(implicit_some)]
+(
+    rule: "A side whose life points reach 0 loses the fight",
+    doc: "docs/design/game-design.md#life-points--fatigue",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (life: 1000),
+    ),
+    steps: [
+        Expect((outcome: Going, player: (atk: [("knight", 1000)]))),
+        Do(Attack(attacker: "knight")),
+        Expect((outcome: Won, enemy: (life: 0))),
+    ],
+)

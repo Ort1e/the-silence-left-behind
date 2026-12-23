@@ -1,0 +1,24 @@
+// Tribute summons, level 5–6: one monster you control goes to the graveyard first.
+// Hollow Plate: level 5, 2100 ATK, no summon effect. Knight and Lyre Wraith (level 4) are on the field: no tribute
+// or two tributes are refused, one is enough. Knight is tributed.
+#![enable(implicit_some)]
+(
+    rule: "A normal summon of a level 5–6 monster tributes exactly 1 monster you control",
+    doc: "docs/design/game-design.md#vestiges--summoning",
+    board: (
+        player: (hand: ["hollow_plate"], monsters: ["knight", "lyre_wraith"]),
+    ),
+    steps: [
+        // No tribute or two tributes: not offered. Exactly one, either monster will do.
+        Legal([
+            Summon(card: "hollow_plate", tributes: ["knight"]),
+            Summon(card: "hollow_plate", tributes: ["knight"], defense: true),
+            Summon(card: "hollow_plate", tributes: ["lyre_wraith"]),
+            Summon(card: "hollow_plate", tributes: ["lyre_wraith"], defense: true),
+            Cortege(card: "lullaby_engine", materials: ["knight"]), Cortege(card: "lullaby_engine", materials: ["lyre_wraith"]),
+            EndTurn, Position("knight"), Position("lyre_wraith"),
+        ]),
+        Do(Summon(card: "hollow_plate", tributes: ["knight"])),
+        Expect((player: (monsters: ["hollow_plate", "lyre_wraith"], graveyard: ["knight"]))),
+    ],
+)

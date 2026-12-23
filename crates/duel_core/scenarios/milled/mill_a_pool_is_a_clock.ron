@@ -1,0 +1,18 @@
+// A side with no deck (here, you play the mirror's side against Laments' cousins) has its cards taken from its current
+// pool, as the Collector's banish does: past the clock (turn x 1.5), a fatigue counter.
+#![enable(implicit_some)]
+(
+    rule: "Mill from a side with no deck: a pool card, and a fatigue counter once the cards taken pass the clock",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    test_cards: [(id: "t_mill", kind: Spell, archetypes: [], effects: [(trigger: OnActivate, action: MillTopOfDeck(2))])],
+    board: (
+        player: (hand: ["t_mill"]),
+    ),
+    enemy_turn: (monsters: ["pr_whisper"], spells: [], traps: []),
+    steps: [
+        Do(Spell(card: "t_mill")),
+        Expect((enemy: (graveyard: ["pr_whisper", "pr_whisper"], fatigue: 1, life: 8500))),
+    ],
+)

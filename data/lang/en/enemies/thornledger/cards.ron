@@ -1,0 +1,90 @@
+// English words of data/enemies/thornledger/cards.ron, by id.
+{
+    // ---------- Pool 1 (turns 1–3): walls and small burn ----------
+    "tl_bramblewall": (
+        name: "Thornledger Bramblewall",
+        flavor: "It grew one thorn for every promise not kept.",
+    ),
+    "tl_tallyman": (
+        name: "Thornledger Tallyman",
+        flavor: "It never asks for more than what was written.",
+    ),
+    "tl_snarewing": (
+        name: "Thornledger Snarewing",
+        flavor: "It doesn't chase. You were always going to come this way.",
+    ),
+    "tl_bramblestorm": (
+        name: "Thornledger Bramblestorm",
+        flavor: "The forest takes back what was lent.",
+    ),
+    "tl_ember": (
+        name: "Thornledger Ember",
+        flavor: "A small amount. It was due yesterday.",
+    ),
+    "tl_cinder": (
+        name: "Thornledger Cinder",
+        flavor: "The interest on a thing you don't remember owing.",
+    ),
+    "tl_lien": (
+        name: "Thornledger Lien",
+        flavor: "Nothing is taken. It is only held until you pay.",
+    ),
+    "tl_clause": (
+        name: "Thornledger Clause",
+        flavor: "It was on the last page. Nobody turned the last page.",
+    ),
+    "tl_summons": (
+        name: "Thornledger Summons",
+        flavor: "Your name is spelled correctly. That is the worst of it.",
+    ),
+    "tl_levy": (
+        name: "Thornledger Levy",
+        flavor: "Every newcomer is counted, and charged for the counting.",
+    ),
+    // ---------- Pool 2 (turns 4–6): the engine ----------
+    "tl_briar_pup": (
+        name: "Thornledger Briar Pup",
+        flavor: "It sleeps on the papers. It wakes for the first one who reaches.",
+    ),
+    "tl_cinderblade": (
+        name: "Thornledger Cinderblade",
+        flavor: "It was left as surety once. It still cuts like it.",
+    ),
+    "tl_scorched_ledger": (
+        name: "Thornledger Scorched Ledger",
+        flavor: "The pages burned. The sums did not.",
+    ),
+    "tl_scorch": (
+        name: "Thornledger Scorch",
+        flavor: "Paid in full, and the stain remains.",
+    ),
+    "tl_reckoning": (
+        name: "Thornledger Reckoning",
+        flavor: "Whatever you brought was entered twice.",
+    ),
+    "tl_truce_clause": (
+        name: "Thornledger Truce Clause",
+        flavor: "Peace, until one of us falls. It was always going to be one of us.",
+    ),
+    "tl_audit": (
+        name: "Thornledger Audit",
+        flavor: "Whatever you do is written down. The writing is not free.",
+    ),
+    // ---------- Pool 3 (turn 7+): finishers ----------
+    "tl_ember_maid": (
+        name: "Thornledger Ember Maid",
+        flavor: "She feeds the fire with unsigned names.",
+    ),
+    "tl_pyre": (
+        name: "Thornledger Pyre",
+        flavor: "Everything owed, gathered in one place.",
+    ),
+    "tl_foreclosure": (
+        name: "Thornledger Foreclosure",
+        flavor: "The house was empty. They took the emptiness.",
+    ),
+    "tl_forfeit": (
+        name: "Thornledger Forfeit",
+        flavor: "You left something behind as a promise. You don't recall what.",
+    ),
+}

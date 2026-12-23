@@ -1,0 +1,20 @@
+// Your own Lychgate Threshold works as the enemy's: your Lychgate Wick (1500 ATK) attacks Lychgate Lock (2300) and is
+// destroyed (800 damage: 8000 -> 7200). The Threshold banishes it instead (1 counter: +100 ATK to your Lychgate
+// monsters); once the battle is over, Wick asks, pays 600 (7200 -> 6600) and returns with 1600 ATK.
+#![enable(implicit_some)]
+(
+    rule: "Under your Threshold your destroyed Lychgate monster is banished, counts a counter, and can return",
+    doc: "docs/design/class-lychgate.md#identity",
+    against: "lychgate",
+    first: Enemy,
+    board: (
+        player: (monsters: ["wick"], field: "threshold"),
+        enemy: (monsters: ["lock"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "wick", target: "lock")),
+        Expect((prompt: true, player: (monsters: [], graveyard: [], banished: ["wick"], life: 7200))),
+        Do(Use()),
+        Expect((player: (monsters: ["wick"], banished: [], life: 6600, atk: [("wick", 1600)]))),
+    ],
+)

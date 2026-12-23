@@ -1,0 +1,18 @@
+// The run starts on any node of the bottom floor, then climbs one floor per node, along the links: floor 0 at the
+// start, floor 1 after the first fight, and the chest, in the middle, is next from floor 5.
+#![enable(implicit_some)]
+Run(
+    rule: "You start on the bottom floor and climb one floor per node",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        Expect((at: Map, floor: 0)),
+        Go(Fight),
+        Win,
+        // No reward card taken: only the floor matters here.
+        Take([]),
+        Expect((at: Map, floor: 1)),
+        // Climbs plainly, one node per floor, until the chest is among the next nodes.
+        ClimbTo(Chest),
+        Expect((floor: 5, next: [Chest])),
+    ],
+)

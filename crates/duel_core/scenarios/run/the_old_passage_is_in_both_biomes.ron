@@ -1,0 +1,22 @@
+// One event can be in several biomes: the Old Passage is met in the Deep Forest, then again in the Old Theater.
+// (Its second choice is taken, so no power is gained: a card removed instead.)
+#![enable(implicit_some)]
+Run(
+    seed: 4,
+    rule: "The Old Passage is met in every biome",
+    doc: "docs/design/biome-old-theater.md#events",
+    steps: [
+        ClimbTo(Named("old_passage")),
+        Go(Named("old_passage")),
+        Choose(1),
+        Pick("sexton"),
+        Leave,
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Upgrade("soaring_spire"),
+        ClimbTo(Named("old_passage")),
+        Go(Named("old_passage")),
+        Expect((at: Event, biome: "old_theater")),
+    ],
+)

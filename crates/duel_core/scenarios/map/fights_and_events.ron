@@ -1,0 +1,12 @@
+// The 10 floors other than the chest and the rest site mix fights, events and Reminders at random, so paths of one
+// map can differ: 3 events and 1 Reminder leave 6 fights, 4 events and 2 Reminders leave 4 (`events` and `reminders`
+// in data/rules.ron). Checked on 50 maps.
+#![enable(implicit_some)]
+Run(
+    rule: "Every path meets 4 to 6 fights, 3 or 4 events and 1 or 2 Reminders, never the same enemy or the same event twice",
+    doc: "docs/design/game-design.md#run-structure",
+    seeds: 50,
+    steps: [
+        Map((fights: (4, 6), events: (3, 4), reminders: (1, 2), no_enemy_twice: true, no_event_twice: true)),
+    ],
+)

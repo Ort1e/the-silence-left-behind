@@ -1,0 +1,19 @@
+// The same Willow, summoned and not milled (no spell in the pool), does not give its 500 ATK: WhenMilled is not
+// "enters the field". The Willow hits you for its 2200 ATK, not 2700.
+// Your deck (hinge, wick) only gives you cards to draw, or to lose.
+#![enable(implicit_some)]
+(
+    rule: "WhenMilled happens only when the card is milled: not when it is summoned",
+    doc: "docs/design/enemies.md#laments",
+    against: "laments",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick"], life: 8000),
+        enemy: (monsters: ["la_salt"]),
+    ),
+    enemy_turn: (monsters: ["la_willow"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: ["la_salt"]), player: (life: 5800))),
+    ],
+)

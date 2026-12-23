@@ -1,0 +1,17 @@
+// Overture: special summon 1 Dirgewrought monster from your graveyard. A power costs 3 energy: with 3, Overture
+// brings Sexton back to the field and energy falls to 0. (The default seed makes Overture the first power; the first
+// one is random.)
+#![enable(implicit_some)]
+(
+    rule: "A power costs 3 energy",
+    doc: "docs/design/game-design.md#rewards--powers",
+    powers: ["overture", "cadenza"],
+    board: (
+        player: (graveyard: ["sexton"], energy: 3),
+    ),
+    steps: [
+        Expect((power: "overture")),
+        Do(Power(target: Card("sexton"))),
+        Expect((player: (energy: 0, monsters: ["sexton"], graveyard: []))),
+    ],
+)

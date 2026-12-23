@@ -1,0 +1,19 @@
+// The Old Stag keeps one monster at a time. While its stag lives, it may tribute it for a higher-level form
+// (user, 2026-11-28): Antlered Yearling (level 4, on its field) is tributed and becomes Antlered Buck (level 6, from
+// its pool). One tribute, whatever the level: it has one monster.
+#![enable(implicit_some)]
+(
+    rule: "The Old Stag tributes its living stag to summon a higher-level form",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    board: (
+        enemy: (monsters: ["os_yearling"]),
+    ),
+    enemy_turn: (monsters: ["os_buck"], spells: [], traps: []),
+    steps: [
+        Expect((enemy: (monsters: ["os_yearling"]))),
+        // The enemy's turn: Yearling for Buck.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["os_buck"], graveyard: ["os_yearling"]))),
+    ],
+)

@@ -1,0 +1,27 @@
+// Gleaner Falling Wing (the Gleaners' set trap answering an attack: tribute 1 Gleaner monster; destroy up to 2 cards)
+// was too strong when it came back every turn (beta testers, 2026-11-28). Dirgewrought Sexton attacks Gleaner Foehn:
+// Falling Wing tributes Foehn and destroys your Sexton and Dirgewrought Knight, so the attack never lands. Once per
+// fight: its pool still holds it, but the Gleaners never set it again.
+#![enable(implicit_some)]
+(
+    rule: "The Gleaners' Falling Wing works once per fight",
+    doc: "docs/design/enemies.md",
+    against: "gleaners",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton", "knight"]),
+        enemy: (monsters: ["gl_foehn"], set: ["gl_falling_wing"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: ["gl_falling_wing"]),
+    steps: [
+        Expect((player: (monsters: ["sexton", "knight"]), enemy: (spell_traps: ["gl_falling_wing"]))),
+        Do(Attack(attacker: "sexton", target: "gl_foehn")),
+        Expect((
+            player: (monsters: [], graveyard: ["sexton", "knight"]),
+            enemy: (monsters: [], spell_traps: [], graveyard: ["gl_falling_wing", "gl_foehn"]),
+        )),
+        // Its turn would set it again: it doesn't.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (spell_traps: []))),
+    ],
+)

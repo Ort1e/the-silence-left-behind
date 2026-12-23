@@ -1,0 +1,12 @@
+// Ash Remembers adds a banished Machine monster to your hand: Knight, the one banished card, goes back to the hand,
+// and Ash Remembers goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "An effect can add a banished card back to your hand",
+    doc: "docs/design/class-dirgewrought.md#identity",
+    board: (player: (hand: ["ash_remembers"], banished: ["knight"])),
+    steps: [
+        Do(Spell(card: "ash_remembers", target: Card("knight"))),
+        Expect((player: (hand: ["knight"], banished: [], graveyard: ["ash_remembers"]))),
+    ],
+)

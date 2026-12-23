@@ -1,0 +1,17 @@
+// English words of data/enemies/headliners/cards.ron, by id.
+{
+    "hl_handbill": (name: "Headliner Handbill", flavor: "Their name, in letters taller than you."),
+    "hl_usher": (name: "Headliner Usher", flavor: "Nobody shows you to a seat. You are shown out."),
+    "hl_lamplighter": (name: "Headliner Lamplighter", flavor: "She keeps the light on the stars. Never on you."),
+    "hl_billing": (name: "Headliner Billing", flavor: "Top of the bill, and it will not share the line."),
+    "hl_spotlight": (name: "Headliner Spotlight", flavor: "Everything outside the circle is cleared away."),
+    "hl_marquee": (name: "Headliner Marquee", flavor: "Every bulb still burns for one name."),
+    "hl_throne": (name: "Headliner Throne", flavor: "The last seat in the house, and it is taken."),
+    "hl_ovation": (name: "Headliner Ovation", flavor: "The house cheers, and the names grow taller."),
+    "hl_curtain_call": (name: "Headliner Curtain Call", flavor: "Bow once. The house is always full."),
+    "hl_footlights": (name: "Headliner Footlights", flavor: "Too close to the edge, and they burn."),
+    "hl_velvet_rope": (name: "Headliner Velvet Rope", flavor: "Not tonight. Not you."),
+    "hl_standing_room": (name: "Headliner Standing Room", flavor: "There is no seat left for you."),
+    "hl_stage_door": (name: "Headliner Stage Door", flavor: "It opens only from the other side."),
+    "hl_encore": (name: "Headliner Encore", flavor: "You were not asked back."),
+}

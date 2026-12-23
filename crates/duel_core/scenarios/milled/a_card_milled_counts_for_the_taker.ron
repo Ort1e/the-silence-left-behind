@@ -1,0 +1,20 @@
+// The Prompters' book (pr_book) counts the cards its owner mills: the Book mills 1 card of your deck at the start of
+// the turn and Cue mills 2 more: 3 counters, so the Page (2100 ATK) hits you for 2700 (its attack lands in the same turn).
+// Your deck (hinge, wick, knell_golem, hinge) has 4 cards: 3 are milled and you draw the last; the Page is pr_page.
+#![enable(implicit_some)]
+(
+    rule: "A card milled from the opponent's deck counts for the miller's Milled counters",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick", "knell_golem", "hinge"]),
+        enemy: (field: "pr_book", monsters: ["pr_page"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["pr_cue"], traps: []),
+    steps: [
+        Expect((enemy: (atk: [("pr_page", 2100)]))),
+        Do(EndTurn),
+        Expect((player: (life: 5300, fatigue: 0))),
+    ],
+)

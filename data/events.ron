@@ -1,0 +1,93 @@
+// The events of the run (docs/design/biome-deep-forest.md and biome-old-theater.md, "Events"): two choices each, an outcome list per choice.
+// The map picks which event each event node holds. The text of an outcome is generated, the rest is in data/lang/en/.
+// Outcomes: Life(+/-n), RemoveCard, Card("id of a Unique card of generic.ron"), PickStaple(how many are shown),
+// Shards(min, max) (memory shards, drawn from the run's seed), UnlockPower, GenericRelic, SwapCard (a deck card for one of the same rarity and kind, as at a rest site),
+// PickRare(how many of the class's Rare cards are shown), GainCurse (a curse joins the deck), Nothing (a choice that
+// leaves). At most one of RemoveCard / PickStaple / UnlockPower / SwapCard / PickRare per choice, last (GainCurse
+// comes before it); SwapCard and PickRare do nothing if there is no card to swap or to take.
+[
+    (
+        id: "forgotten_offering",
+        choices: [
+            (outcomes: [RemoveCard]),
+            (outcomes: [Shards(15, 25)]),
+        ],
+    ),
+    (
+        id: "last_campsite",
+        choices: [
+            (outcomes: [PickStaple(3)]),
+            (outcomes: [Life(700)]),
+        ],
+    ),
+    (
+        id: "hollow_well",
+        choices: [
+            (outcomes: [Life(-600), Card("black_water")]),
+            (outcomes: [Life(300)]),
+        ],
+    ),
+    (
+        id: "forgotten_blade",
+        choices: [
+            (outcomes: [Card("rust_eaten_blade")]),
+            (outcomes: [RemoveCard]),
+        ],
+    ),
+    (
+        id: "old_passage",
+        choices: [
+            (outcomes: [UnlockPower]),
+            (outcomes: [RemoveCard]),
+        ],
+    ),
+    (
+        id: "verdant_spring",
+        choices: [
+            (outcomes: [Life(1200)]),
+            (outcomes: [GenericRelic]),
+        ],
+    ),
+    (
+        id: "ghost_light",
+        choices: [
+            (outcomes: [Life(-800), GenericRelic]),
+            (outcomes: [Life(800)]),
+        ],
+    ),
+    (
+        id: "dressing_room",
+        choices: [
+            (outcomes: [SwapCard]),
+            (outcomes: [Shards(15, 25)]),
+        ],
+    ),
+    (
+        id: "ticket_booth",
+        choices: [
+            (outcomes: [Life(-1000), PickRare(3)]),
+            (outcomes: [RemoveCard]),
+        ],
+    ),
+    (
+        id: "root_bargain",
+        choices: [
+            (outcomes: [GainCurse, PickRare(3)]),
+            (outcomes: [Nothing]),
+        ],
+    ),
+    (
+        id: "prompt_box",
+        choices: [
+            (outcomes: [PickStaple(3)]),
+            (outcomes: [RemoveCard]),
+        ],
+    ),
+    (
+        id: "orchestra_stand",
+        choices: [
+            (outcomes: [Life(-700), SwapCard]),
+            (outcomes: [Shards(15, 25)]),
+        ],
+    ),
+]

@@ -1,0 +1,16 @@
+// Thornledger Ember, the only card of the enemy's pool, recovers 500: at full life (8000) the enemy doesn't play it.
+// (An enemy's spells leave no card in its graveyard: its pool is not a deck, so the life left is what tells.)
+#![enable(implicit_some)]
+(
+    rule: "An enemy doesn't use a heal at full life",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "thornledger",
+    first: Player,
+    enemy_turn: (monsters: [], spells: ["tl_ember"], traps: []),
+    steps: [
+        Expect((enemy: (life: 8000))),
+        // The enemy's turn.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 8000))),
+    ],
+)

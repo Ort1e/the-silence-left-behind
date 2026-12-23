@@ -1,0 +1,46 @@
+// In its own main phase, before its attacks, the enemy uses a Quick effect that hits a card: the test Warden
+// ("Quick, banish 1 Lychgate monster from your graveyard: destroy 1 monster, once per turn") banishes Lychgate Sill
+// to destroy your Knight. A window opens, as for its other monster effects: your Swell negates it. Knight stays (its
+// 1200 DEF keeps the Warden, 800 ATK, from attacking).
+#![enable(implicit_some)]
+(
+    rule: "The enemy uses its Quick effects in its main phase, and you can answer them",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (
+                    trigger: Quick,
+                    cost: Some(Banish(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+                    action: DestroyCards(zones: Monster),
+                    once_per_turn: true,
+                ),
+            ],
+        ),
+    ],
+    board: (
+        player: (defense: ["knight"], set: ["swell"]),
+        enemy: (monsters: ["test_warden"], graveyard: ["sill"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, enemy: (monsters: ["test_warden"], graveyard: [], banished: ["sill"]))),
+        Legal([Trap("swell"), Pass]),
+        Do(Trap("swell")),
+        Expect((
+            window: false,
+            turn: 2,
+            player: (monsters: ["knight"], spell_traps: [], graveyard: ["swell"], life: 8000),
+            enemy: (monsters: []),
+        )),
+    ],
+)

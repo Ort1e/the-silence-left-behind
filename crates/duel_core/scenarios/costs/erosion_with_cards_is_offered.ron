@@ -1,0 +1,14 @@
+// The control of `erosion_needs_cards`: Reliquary - Regalia Clash (erode 1; destroy 1 monster the opponent controls) with a
+// Knight in the deck can pay the erode, so it is offered on Ringborn Toothbearer.
+#![enable(implicit_some)]
+(
+    rule: "Erode N can be paid with N cards in the deck",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["knight"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Can(Spell(card: "regalia_clash", target: Enemy("rb_toothbearer"))),
+    ],
+)

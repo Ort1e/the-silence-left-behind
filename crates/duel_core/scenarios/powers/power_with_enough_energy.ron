@@ -1,0 +1,14 @@
+// The control of `power_needs_energy`: with 3 energy, Overture (special summon 1 Dirgewrought monster from your graveyard)
+// can bring Sexton back.
+#![enable(implicit_some)]
+(
+    rule: "A power can be used with 3 energy",
+    doc: "docs/design/game-design.md#rewards--powers",
+    powers: ["overture", "cadenza"],
+    board: (
+        player: (graveyard: ["sexton"], energy: 3),
+    ),
+    steps: [
+        Can(Power(target: Card("sexton"))),
+    ],
+)

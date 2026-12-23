@@ -1,0 +1,17 @@
+// The enemy's Cortege summon sends Wick and Hinge to its graveyard; Lychgate Usher's effect then banishes the first
+// matching card there without asking anyone: Wick, which pays 600 and comes back (8000 -> 7400).
+#![enable(implicit_some)]
+(
+    rule: "The enemy banishes from its own graveyard too, the first match, and the banished card acts",
+    doc: "docs/design/class-lychgate.md#card-list",
+    against: "lychgate",
+    first: Player,
+    board: (
+        enemy: (monsters: ["wick", "hinge"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: [], vestiges: ["usher"]),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["usher", "wick"], banished: [], graveyard: ["hinge"], life: 7400))),
+    ],
+)

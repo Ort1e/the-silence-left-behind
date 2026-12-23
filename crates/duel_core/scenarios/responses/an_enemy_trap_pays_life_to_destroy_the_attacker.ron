@@ -1,0 +1,19 @@
+// The enemy's set Latchfall pays 500 of its life and destroys your attacking Knight.
+#![enable(implicit_some)]
+(
+    rule: "An enemy trap that destroys the attacker pays its life cost",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (monsters: ["sill"], set: ["latchfall"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight", target: "sill")),
+        Expect((
+            window: false,
+            player: (monsters: [], graveyard: ["knight"], life: 8000),
+            enemy: (monsters: ["sill"], spell_traps: [], graveyard: ["latchfall"], life: 5500),
+        )),
+    ],
+)

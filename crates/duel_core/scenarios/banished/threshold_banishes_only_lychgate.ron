@@ -1,0 +1,18 @@
+// The enemy's field spell Threshold banishes only Lychgate monsters: Netcaster (1700 ATK), a Ringborn, destroyed
+// under it by Hollow Plate (2100 ATK), goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "The Threshold banishes only destroyed Lychgate monsters",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["rb_netcaster"], field: "threshold"),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["threshold"], atk: [("rb_netcaster", 1700)]))),
+        Do(Attack(attacker: "hollow_plate", target: "rb_netcaster")),
+        Expect((enemy: (spell_traps: ["threshold"], monsters: [], graveyard: ["rb_netcaster"], banished: []))),
+    ],
+)

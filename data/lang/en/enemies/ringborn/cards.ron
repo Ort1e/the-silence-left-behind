@@ -1,0 +1,94 @@
+// English words of data/enemies/ringborn/cards.ron, by id.
+{
+    "rb_toothbearer": (
+        name: "Ringborn Toothbearer",
+        flavor: "The tooth is older than the one who wears it.",
+    ),
+    "rb_sandwarden": (
+        name: "Ringborn Sandwarden",
+        flavor: "It holds the line until someone is there to hold it next.",
+    ),
+    "rb_tollhound": (
+        name: "Ringborn Tollhound",
+        flavor: "It has outlived three names, and answers to all of them.",
+    ),
+    "rb_overgrown_ring": (
+        name: "Ringborn Overgrown Ring",
+        flavor: "The seats are full of roots. The sand is still raked.",
+    ),
+    "rb_toothblade": (
+        name: "Ringborn Toothblade",
+        flavor: "The grip is worn to a hand that isn't this one.",
+    ),
+    "rb_oath_trial": (
+        name: "Ringborn Oath Trial",
+        flavor: "Everyone swears. No one is asked what.",
+    ),
+    "rb_sparring": (
+        name: "Ringborn Sparring",
+        flavor: "Only practice. The sand doesn't know the difference.",
+    ),
+    "rb_yield": (
+        name: "Ringborn Yield",
+        flavor: "A hand goes up. Another steps in to meet the blow.",
+    ),
+    "rb_ironwheel": (
+        name: "Ringborn Ironwheel",
+        flavor: "Nobody built it. It was already turning when they came.",
+    ),
+    // ---------- Pools 1–2: traps (docs/design/enemies.md) ----------
+    "rb_sandlash": (
+        name: "Ringborn Sandlash",
+        flavor: "The sand keeps count. It only speaks when someone falls.",
+    ),
+    "rb_oathbind": (
+        name: "Ringborn Oathbind",
+        flavor: "You came too soon. Wait to be called.",
+    ),
+    // ---------- Pool 2 (turns 4–6): tag-in removal ----------
+    "rb_tollhammer": (
+        name: "Ringborn Tollhammer",
+        flavor: "There is a dent for each one who carried it before.",
+    ),
+    "rb_houndmaster": (
+        name: "Ringborn Houndmaster",
+        flavor: "The hounds still look behind it, for the one before.",
+    ),
+    "rb_netcaster": (
+        name: "Ringborn Netcaster",
+        flavor: "It hauls up what was left to lie.",
+    ),
+    "rb_sandspur": (
+        name: "Ringborn Sandspur",
+        flavor: "Made to be walked in by someone else.",
+    ),
+    "rb_crowds_toll": (
+        name: "Ringborn Crowd's Toll",
+        flavor: "They are long gone. They still cheer.",
+    ),
+    // ---------- Pool 3 (turn 7+): amalgam bosses and finishers ----------
+    "rb_twinblade": (
+        name: "Ringborn Twinblade",
+        flavor: "One for the one who fell, one for the one who didn't.",
+    ),
+    "rb_shared_oath": (
+        name: "Ringborn Shared Oath",
+        flavor: "Both swore. One of them was heard.",
+    ),
+    "rb_champion_of_sand": (
+        name: "Ringborn Champion of Sand",
+        flavor: "Two names were given. Only one was remembered.",
+    ),
+    "rb_sovereign_of_the_ring": (
+        name: "Ringborn Sovereign of the Ring",
+        flavor: "The throne has never been empty long enough to cool.",
+    ),
+    "rb_last_toll": (
+        name: "Ringborn Last Toll",
+        flavor: "Someone has to be last. The ring decided who.",
+    ),
+    "rb_spilled_oath": (
+        name: "Ringborn Spilled Oath",
+        flavor: "What it swore is still wet.",
+    ),
+}

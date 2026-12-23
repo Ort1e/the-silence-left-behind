@@ -1,0 +1,78 @@
+// English words of data/enemies/gleaners/cards.ron, by id.
+{
+    // ---------- Pool 1 (turns 1–3): small bodies that stay ----------
+    "gl_foehn": (
+        name: "Gleaner Foehn",
+        flavor: "It comes warm over the hills, and you forget what you were carrying.",
+    ),
+    "gl_bise": (
+        name: "Gleaner Bise",
+        flavor: "It doesn't knock. It was never going to wait for the door.",
+    ),
+    "gl_levanter": (
+        name: "Gleaner Levanter",
+        flavor: "It hangs in the air until the others rise.",
+    ),
+    "gl_zonda": (
+        name: "Gleaner Zonda",
+        flavor: "Small, and always the first to arrive.",
+    ),
+    "gl_wind_tally": (
+        name: "Gleaner Wind-Tally",
+        flavor: "Someone is counting what leaves. The count only rises.",
+    ),
+    "gl_gust": (
+        name: "Gleaner Gust",
+        flavor: "It doesn't stay. It only moves things along.",
+    ),
+    "gl_tailwind": (
+        name: "Gleaner Tailwind",
+        flavor: "It pushes the way everyone left.",
+    ),
+    "gl_murder_of_crows": (
+        name: "Gleaner Murder of Crows",
+        flavor: "They spoke all at once, and you lost the word you were about to say.",
+    ),
+    "gl_barrier_of_feathers": (
+        name: "Gleaner Barrier of Feathers",
+        flavor: "One was given to the wind so the others could stay a little longer.",
+    ),
+    "gl_parting_wind": (
+        name: "Gleaner Parting Wind",
+        flavor: "It knows the way. It won't take you.",
+    ),
+    // ---------- Pool 2 (turns 4–6): the swarm ----------
+    "gl_khamsin": (
+        name: "Gleaner Khamsin",
+        flavor: "Fifty days, they say. No one has counted the fifty-first.",
+    ),
+    "gl_chinook": (
+        name: "Gleaner Chinook",
+        flavor: "The snow was here this morning. So was the one who crossed it.",
+    ),
+    "gl_harmattan": (
+        name: "Gleaner Harmattan",
+        flavor: "It carries dust from a place no one here has seen.",
+    ),
+    "gl_roost": (
+        name: "Gleaner Roost",
+        flavor: "The branches still bend where they used to sit.",
+    ),
+    "gl_falling_wing": (
+        name: "Gleaner Falling Wing",
+        flavor: "It folded its wings first. It seemed to mean it.",
+    ),
+    // ---------- Pool 3 (turn 7+): Accord bosses and a finisher ----------
+    "gl_carrion_sovereign": (
+        name: "Gleaner Carrion Sovereign",
+        flavor: "It takes only what is no longer held.",
+    ),
+    "gl_ironquill": (
+        name: "Gleaner Ironquill",
+        flavor: "Each feather was a letter. None were delivered.",
+    ),
+    "gl_last_gust": (
+        name: "Gleaner Last Gust",
+        flavor: "Then the air was still, and there was nothing left to hear it.",
+    ),
+}

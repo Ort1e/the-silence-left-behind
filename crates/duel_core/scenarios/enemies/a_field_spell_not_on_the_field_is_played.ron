@@ -1,0 +1,14 @@
+// The control of `no_second_copy_on_field`: with no Overgrown Ring on its field, the enemy plays the one in its pool
+// (a field spell: it stays on its field, nothing goes to the graveyard).
+#![enable(implicit_some)]
+(
+    rule: "A card the enemy doesn't have on the field yet is picked",
+    doc: "docs/design/game-design.md#enemy-design",
+    first: Player,
+    enemy_turn: (monsters: [], spells: ["rb_overgrown_ring"], traps: []),
+    steps: [
+        Expect((enemy: (spell_traps: []))),
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (spell_traps: ["rb_overgrown_ring"], graveyard: []))),
+    ],
+)

@@ -1,0 +1,20 @@
+// The card an effect takes from the deck is chosen when it resolves, among the cards that still match: Sexton's
+// summon effect sends 1 Dirgewrought monster from the deck to the graveyard; Knight and Clangbone are offered, Reprise
+// (a spell) isn't. You pick Clangbone; Knight and Reprise stay (2 cards).
+#![enable(implicit_some)]
+(
+    rule: "A card taken from your deck is chosen at resolution, among the matching ones",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["sexton"], deck: ["knight", "clangbone", "reprise"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        // Take Sexton's summon effect.
+        Do(Use()),
+        // Reprise is a spell: not a Dirgewrought monster, not offered.
+        Legal([Pick("knight"), Pick("clangbone")]),
+        Do(Pick("clangbone")),
+        Expect((prompt: false, player: (graveyard: ["clangbone"], deck_size: 2))),
+    ],
+)

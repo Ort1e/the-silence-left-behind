@@ -1,0 +1,24 @@
+// The enemy plays Lychgate Tithe (pay 500 life points; destroy 1 spell or trap you control). Your set Swell answers
+// a spell before it resolves: the window stops on Swell and Pass. Swell negates Tithe (it destroys nothing: your other
+// set card stays) and touches nothing else: its actions hit the one card they answer. The enemy paid its 500 life points.
+#![enable(implicit_some)]
+(
+    rule: "A set trap can answer an enemy spell before it resolves",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    board: (
+        player: (set: ["swell", "downbeat"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["tithe"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, enemy: (life: 7500))),
+        Legal([Trap("swell"), Pass]),
+        Do(Trap("swell")),
+        Expect((
+            window: false,
+            player: (spell_traps: ["downbeat"], graveyard: ["swell"]),
+            enemy: (life: 7500),
+        )),
+    ],
+)

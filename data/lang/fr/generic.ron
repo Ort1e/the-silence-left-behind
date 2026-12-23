@@ -1,0 +1,69 @@
+// French words of data/generic.ron, by id.
+(
+    staples: {
+        "cold_embers": (
+            name: "Braises froides",
+            flavor: "Ils sont partis en hâte. Le feu les a attendus.",
+        ),
+        "fallen_trunk": (
+            name: "Tronc couché",
+            flavor: "Il est tombé un jour où personne n'écoutait.",
+        ),
+        "root_pry": (
+            name: "Arrache-racine",
+            flavor: "Quelque chose a été mis là pour être trouvé, ou pour être gardé. Vous tirez quand même.",
+        ),
+        "second_breath": (
+            name: "Second souffle",
+            flavor: "Vous aviez cessé de les compter.",
+        ),
+        "felling_season": (
+            name: "Saison des coupes",
+            flavor: "Quelqu'un avait marqué chaque tronc. Quelqu'un d'autre est venu les prendre.",
+        ),
+        "hard_frost": (
+            name: "Grand Gel",
+            flavor: "Au matin, plus rien de ce que cachaient les feuilles ne fonctionnait.",
+        ),
+        "uprooting": (
+            name: "Déracinement",
+            flavor: "Le trou qu'il laisse est plus profond que la chose n'était haute.",
+        ),
+        "rust_eaten_blade": (
+            name: "Lame rongée de rouille",
+            flavor: "L'arbre l'a tenue plus longtemps qu'aucune main.",
+        ),
+        "keen_blade": (
+            name: "Lame affûtée",
+            flavor: "Aiguisée, elle semble avoir appartenu à quelqu'un.",
+        ),
+        "living_blade": (
+            name: "Lame vivante",
+            flavor: "Le bois n'a jamais lâché prise. Il a seulement changé ce qu'il tenait.",
+        ),
+        "rotting_burden": (
+            name: "Fardeau pourri",
+            flavor: "Il a grandi dans votre main pendant que vous ne regardiez pas.",
+        ),
+        "black_water": (
+            name: "Eau noire",
+            flavor: "Vous avez plongé le bras jusqu'au coude. Elle n'était pas froide.",
+        ),
+        "mirror_water": (
+            name: "Eau miroir",
+            flavor: "Elle montre qui frappe, un instant avant.",
+        ),
+        "deep_water": (
+            name: "Eau profonde",
+            flavor: "Ce qui luit là-dessous a cessé de faire semblant d'être proche.",
+        ),
+    },
+    relics: {
+        "travelers_flask": "Gourde du voyageur",
+        "iron_thorn": "Épine de fer",
+        "hunters_charm": "Charme du chasseur",
+        "worn_compass": "Boussole usée",
+        "ashen_coin": "Pièce de cendre",
+        "quiet_bell": "Cloche sourde",
+    },
+)

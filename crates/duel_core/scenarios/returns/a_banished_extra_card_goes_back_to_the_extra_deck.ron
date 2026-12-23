@@ -1,0 +1,17 @@
+// Reprise shuffles banished cards into the deck; Lullaby Engine, a Vestige among them, goes back to the
+// Vestiges instead, so the main deck doesn't grow: it stays at 2 cards (Knight and Sexton, only there to be
+// counted), and with one card recycled Reprise draws nothing (it draws only from 2).
+#![enable(implicit_some)]
+(
+    rule: "a Vestige shuffled back from the banished cards returns to the Vestiges",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["reprise"], banished: ["lullaby_engine"], deck: ["knight", "sexton"]),
+    ),
+    steps: [
+        Do(Spell(card: "reprise")),
+        // Reprise asks which banished cards to shuffle back: Lullaby Engine, the only one.
+        Do(Recycle("lullaby_engine")),
+        Expect((prompt: false, player: (banished: [], deck_size: 2, hand: []))),
+    ],
+)

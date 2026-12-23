@@ -1,0 +1,25 @@
+// Oathbind, the enemy's set trap, holds the monster you special summon: it can't attack this turn. Clangbone is
+// banished from your graveyard to special summon Knight from it; Oathbind answers and goes to the graveyard; Knight
+// can't attack this turn. The hold ends with the turn, and the next turn Knight attacks.
+#![enable(implicit_some)]
+(
+    rule: "A monster that can't attack this turn attacks again the next one",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (graveyard: ["clangbone", "knight"]),
+        enemy: (set: ["rb_oathbind"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_oathbind"]))),
+        // Clangbone's graveyard effect: banish it, special summon Knight.
+        Do(Graveyard(card: "clangbone", target: Card("knight"))),
+        Expect((
+            player: (monsters: ["knight"], banished: ["clangbone"]),
+            enemy: (spell_traps: [], graveyard: ["rb_oathbind"]),
+        )),
+        Cannot(Attack(attacker: "knight")),
+        Do(EndTurn),
+        Can(Attack(attacker: "knight")),
+    ],
+)

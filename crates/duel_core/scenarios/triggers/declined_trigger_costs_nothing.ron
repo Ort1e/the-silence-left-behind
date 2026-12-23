@@ -1,0 +1,17 @@
+// Sexton: on summon, you can send 1 Dirgewrought monster from your deck to the graveyard. It is asked after the
+// summon; declined, nothing happens: Knight and Clangbone stay in the deck (2 cards), the graveyard stays empty.
+#![enable(implicit_some)]
+(
+    rule: "Your on-summon effect is asked for after the summon; declining it does nothing",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["sexton"], deck: ["knight", "clangbone"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Expect((prompt: true, player: (monsters: ["sexton"]))),
+        Legal([Use(), Decline]),
+        Do(Decline),
+        Expect((prompt: false, player: (graveyard: [], deck_size: 2))),
+    ],
+)

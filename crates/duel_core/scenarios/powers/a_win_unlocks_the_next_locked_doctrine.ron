@@ -1,0 +1,12 @@
+// After the last power of a class, a win unlocks the next Doctrine of `rules.doctrines` that a new save can't
+// play. Today every Doctrine is playable from the start, so the scenario sets the classes itself.
+#![enable(implicit_some)]
+Run(
+    rule: "After the last power, a win unlocks the next Doctrine that is not playable yet",
+    doc: "docs/design/game-design.md#saved-progress",
+    unlocked: ["requiem", "interlude", "finale"],
+    classes_at_start: ["dirgewrought"],
+    steps: [
+        Expect((unlocks: "lychgate")),
+    ],
+)

@@ -1,0 +1,18 @@
+// Lullaby Engine (Cortege-1): 1 Dirgewrought monster, not a Cortege. Sexton goes to the graveyard for it. Its
+// on-summon effect needs a discard, so with Knight in hand it asks. A Cortege summon doesn't use the normal summon:
+// Knight can still be summoned.
+#![enable(implicit_some)]
+(
+    rule: "A Cortege-N summon sends N matching monsters you control to the graveyard, and keeps your normal summon",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (hand: ["knight"], monsters: ["sexton"], extra: ["lullaby_engine"]),
+    ),
+    steps: [
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Expect((prompt: true, player: (monsters: ["lullaby_engine"], graveyard: ["sexton"]))),
+        // Lullaby Engine's optional discard-to-search: not taken.
+        Do(Decline),
+        Can(Summon(card: "knight")),
+    ],
+)

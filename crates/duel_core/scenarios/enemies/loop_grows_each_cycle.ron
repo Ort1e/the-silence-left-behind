@@ -1,0 +1,22 @@
+// An enemy whose pools loop goes back to pool 1 after pool 3, and its monsters gain ATK for each cycle completed:
+// Ringborn Toothbearer, summoned on the enemy's first turn, keeps 1100 ATK through turn 9 and has 1400 from turn 10.
+// (Empty deck and a lot of life: ten turns of fatigue and no hand to discard.)
+#![enable(implicit_some)]
+(
+    rule: "An enemy whose pools loop gains ATK at each new cycle",
+    doc: "docs/design/game-design.md#enemy-design",
+    // Gleaners: their monsters stay after attacking.
+    against: "gleaners",
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    enemy_rotation: Loop(atk: 300),
+    steps: [
+        Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn),
+        Do(EndTurn),
+        Expect((turn: 10, enemy: (atk: [("rb_toothbearer", 1100)]))),
+        Do(EndTurn),
+        Expect((turn: 11, enemy: (atk: [("rb_toothbearer", 1400)]))),
+    ],
+)

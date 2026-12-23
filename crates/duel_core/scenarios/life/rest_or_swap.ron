@@ -1,0 +1,33 @@
+// The rest site is a choice: life back, or one card of the deck swapped for another of the same rarity and kind
+// (main deck or Vestiges), picked among up to 3 offered. A Unique card never leaves the deck: Unfinished Spire, the
+// starter's field spell, can't be swapped. Swapping Sexton keeps the deck at 13 cards, and resting is then refused.
+// The offer can be backed out of, and the card list too.
+#![enable(implicit_some)]
+Run(
+    seed: 21,
+    rule: "At a rest site you rest or swap a card for another of its rarity and kind, not both; a Unique card can't be swapped",
+    doc: "docs/design/biome-deep-forest.md#campfire",
+    steps: [
+        // Climbs through the first nodes plainly (no card taken) until a rest site is offered.
+        ClimbTo(Rest),
+        Go(Rest),
+        Expect((not_removable: ["unfinished_spire"], deck_size: 13)),
+        Cannot(Swap("unfinished_spire")),
+        Cannot(SwapSlot(0)),
+        Swap("sexton"),
+        Expect((at: Rest, swap_offer: (like: "sexton", at_most: 3))),
+        // Back to the list, then to the choice; the life is still on offer.
+        Back,
+        Back,
+        Can(Rest),
+        Swap("sexton"),
+        Cannot(SwapSlot(3)),
+        SwapSlot(0),
+        // One choice per rest site: no rest after a swap.
+        Cannot(Rest),
+        Cannot(Back),
+        Expect((at: Rest, deck_size: 13)),
+        Leave,
+        Expect((at: Map, deck_size: 13)),
+    ],
+)

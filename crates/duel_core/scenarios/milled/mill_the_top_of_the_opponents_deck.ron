@@ -1,0 +1,18 @@
+// The Prompters' Cue sends the top 2 cards of your deck to your graveyard, face up. Your deck is Hinge, Wick, Knell
+// Golem, the top being the last: Knell Golem and Wick are milled in the enemy's turn 1, and you draw Hinge at the start
+// of your turn 2.
+#![enable(implicit_some)]
+(
+    rule: "Mill the top of the opponent's deck: the top cards go to the graveyard, not the banished cards",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick", "knell_golem"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["pr_cue"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (graveyard: ["knell_golem", "wick"], banished: [], hand: ["hinge"], deck_size: 0, life: 8000, fatigue: 0))),
+    ],
+)

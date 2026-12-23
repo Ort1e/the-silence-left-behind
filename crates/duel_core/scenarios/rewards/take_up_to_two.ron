@@ -1,0 +1,16 @@
+// After a won fight you take up to 2 of the 5 cards offered, or none: taking 3 is refused, taking none is allowed,
+// and taking the first 2 grows the starter's 13 cards to 15.
+#![enable(implicit_some)]
+Run(
+    rule: "You take up to 2 of the offered cards, none is fine",
+    doc: "docs/design/game-design.md#rewards--powers",
+    steps: [
+        Go(Fight),
+        Win,
+        Cannot(TakeFirst(3)),
+        Can(Take([])),
+        // The first 2 cards of the offer, whatever they are.
+        TakeFirst(2),
+        Expect((at: Map, deck_size: 15)),
+    ],
+)

@@ -1,0 +1,138 @@
+// French words of data/archetypes/lychgate/cards.ron, by id.
+{
+    "latch": (
+        name: "Loquet Mortseuil",
+        flavor: "Soulevé du dehors, par personne que vous puissiez voir.",
+    ),
+    "wick": (
+        name: "Mèche Mortseuil",
+        flavor: "Elle s'éteint. Elle n'est jamais restée éteinte.",
+    ),
+    "sill": (
+        name: "Seuillet Mortseuil",
+        flavor: "Usé en son milieu, des deux côtés.",
+    ),
+    "hinge": (
+        name: "Gond Mortseuil",
+        flavor: "Il tourne sans un bruit. Quelqu'un le graisse.",
+    ),
+    "vigil": (
+        name: "Veillée Mortseuil",
+        flavor: "Ils ont veillé les morts jusqu'à ce que les morts se lèvent.",
+    ),
+    "key": (
+        name: "Clef Mortseuil",
+        flavor: "Elle n'ouvre aucune serrure à vous.",
+    ),
+    "tithe": (
+        name: "Dîme Mortseuil",
+        flavor: "La porte tient le compte. Elle est toujours payée.",
+    ),
+    "barred_way": (
+        name: "Passage barré Mortseuil",
+        flavor: "Pas vous. Pas encore.",
+    ),
+    "latchfall": (
+        name: "Chute du loquet Mortseuil",
+        flavor: "Il tombe sur qui se presse.",
+    ),
+    "passing_bell": (
+        name: "Glas Mortseuil",
+        flavor: "Un coup pour chacun qui passe.",
+    ),
+    "bearer": (
+        name: "Porteur Mortseuil",
+        flavor: "Il dépose les morts ici, et les remporte avant le matin.",
+    ),
+    "hasp": (
+        name: "Moraillon Mortseuil",
+        flavor: "Il tient la porte fermée. Banni, il se souvient de qui a la clé.",
+    ),
+    "lintel": (
+        name: "Linteau Mortseuil",
+        flavor: "Chaque nom gravé dessus a été lu une fois à voix haute.",
+    ),
+    "watcher": (
+        name: "Veilleur Mortseuil",
+        flavor: "Il regarde du mauvais côté. C'est l'autre rive qu'il surveille.",
+    ),
+    "threshold": (
+        name: "Pas de porte Mortseuil",
+        flavor: "Ce qui tombe ici a déjà franchi le pas.",
+    ),
+    "procession": (
+        name: "Convoi Mortseuil",
+        flavor: "L'un marche devant, et on ne le revoit qu'à la fin.",
+    ),
+    "lock": (
+        name: "Serrure Mortseuil",
+        flavor: "Elle a été faite pour retenir quelque chose.",
+    ),
+    "opening": (
+        name: "Ouverture Mortseuil",
+        flavor: "Cela ne demande aucune force. Ce n'est pas le prix.",
+    ),
+    "last_key": (
+        name: "Dernière clef Mortseuil",
+        flavor: "Un seul tour, et la réponse ne vient jamais.",
+    ),
+    "keeper": (
+        name: "Gardien Mortseuil",
+        flavor: "Il n'a jamais été mort. Il était seulement de l'autre côté.",
+    ),
+
+    // ---------- BROUILLON (à réécrire) : les deux améliorations du Pas de porte ----------
+    "worn_threshold": (
+        name: "Pas de porte usé Mortseuil",
+        flavor: "La pierre est creusée des deux côtés. Tout le monde est passé.",
+    ),
+    "lit_threshold": (
+        name: "Pas de porte éclairé Mortseuil",
+        flavor: "Quelqu'un a laissé une lumière, pour qui reviendrait.",
+    ),
+    // ---------- DRAFT flavor (to rewrite): Vestiges ----------
+    "usher": (
+        name: "Huissier Mortseuil",
+        flavor: "Il conduit chacun à la porte, et la tient ouverte un instant de plus.",
+    ),
+    "ossuary": (
+        name: "Ossuaire Mortseuil",
+        flavor: "Ce qu'on a déposé ici n'est pas perdu. C'est seulement empilé.",
+    ),
+    "gatewarden": (
+        name: "Garde-porte Mortseuil",
+        flavor: "Il garde la porte pour ceux du dedans, et pour ceux qui l'ont laissée ouverte.",
+    ),
+    "watch_candle": (
+        name: "Cierge de la Veille",
+        flavor: "Un doigt de cire en moins pour chaque nuit allumée.",
+    ),
+    "watch_vesper": (
+        name: "Vêpres de la Veille",
+        flavor: "Chantées quand quelqu'un revient. Pas pour lui.",
+    ),
+    "watch_sleepless": (
+        name: "Insomniaque de la Veille",
+        flavor: "Ses yeux se sont fermés une fois, il y a longtemps. Plus jamais.",
+    ),
+    "watch_elder": (
+        name: "Doyen de la Veille",
+        flavor: "Plus rien à donner, sinon ce qui tient debout.",
+    ),
+    "watch_hourglass": (
+        name: "Sablier de la Veille",
+        flavor: "Retourné à la main. Le sable n'est jamais au complet.",
+    ),
+    "watch_dawn": (
+        name: "Aube de la Veille",
+        flavor: "La nuit finit pour qui est encore debout.",
+    ),
+    "watch_lamp": (
+        name: "Lampe de la Veille",
+        flavor: "Elle boit d'abord, puis elle éclaire.",
+    ),
+    "watch_last_hour": (
+        name: "Dernière Heure de la Veille",
+        flavor: "La seule heure que personne n'a le droit de dormir.",
+    ),
+}

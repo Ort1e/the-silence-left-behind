@@ -1,0 +1,63 @@
+// English words of data/events.ron, by id; the choices' labels in their order.
+{
+    "forgotten_offering": (
+        name: "The Forgotten Offering",
+        text: "An old stone altar stands beneath the roots of a massive tree. Its offerings have long since rotted away, but something remains.",
+        choices: ["Leave something behind", "Take what remains"],
+    ),
+    "last_campsite": (
+        name: "The Last Campsite",
+        text: "A cold fire pit, a few scattered belongings, and signs of a hurried departure.",
+        choices: ["Search the belongings", "Rest briefly"],
+    ),
+    "hollow_well": (
+        name: "The Hollow Well",
+        text: "A well stands in a clearing. The water is black, and something glimmers far below.",
+        choices: ["Reach into the well", "Leave it alone"],
+    ),
+    "forgotten_blade": (
+        name: "A Forgotten Blade",
+        text: "A rusted weapon is embedded in a tree trunk. The wood has grown around it.",
+        choices: ["Take the blade", "Leave it behind"],
+    ),
+    "old_passage": (
+        name: "The Old Passage",
+        text: "An old passage opens where none should be. Its stones bear symbols that feel strangely familiar.",
+        choices: ["Follow the markings", "Turn away"],
+    ),
+    "root_bargain": (
+        name: "The Root's Bargain",
+        text: "A tree split open from the inside, and in the split, something bright. The roots around it are drawn tight, as if holding a debt.",
+        choices: ["Take what shines", "Leave it to the roots"],
+    ),
+    "verdant_spring": (
+        name: "The Verdant Spring",
+        text: "Clear water flows between the roots. For a moment, the forest seems almost welcoming.",
+        choices: ["Drink from the spring", "Gather what grows nearby"],
+    ),
+    "ghost_light": (
+        name: "The Ghost Light",
+        text: "One lamp is left burning on the empty stage. Nothing else moves, and yet it does not feel unattended.",
+        choices: ["Step into the light", "Sit beside it"],
+    ),
+    "dressing_room": (
+        name: "The Dressing Room",
+        text: "A mirror ringed with dead bulbs, a chair still warm, and a costume laid out for someone who has not arrived.",
+        choices: ["Try on the costume", "Sit for a while"],
+    ),
+    "ticket_booth": (
+        name: "The Ticket Booth",
+        text: "Behind the glass, one ticket is left. It bears a seat number, but no date.",
+        choices: ["Pay for the ticket", "Leave something at the window"],
+    ),
+    "prompt_box": (
+        name: "The Prompt Box",
+        text: "Under the stage, a script worn soft with handling. Every line is annotated in a hand that feels familiar.",
+        choices: ["Read the margins", "Burn the script"],
+    ),
+    "orchestra_stand": (
+        name: "The Orchestra Stand",
+        text: "A score lies open at its last written bar. Whoever wrote it did not stop on purpose.",
+        choices: ["Play the last bar", "Close the score"],
+    ),
+}

@@ -1,0 +1,70 @@
+// English words of data/enemies/veiled/cards.ron, by id.
+{
+    // ---------- Pool 1 (turns 1–3): under the sheets ----------
+    "vl_dancer": (
+        name: "Veiled Gauze Dancer",
+        flavor: "The sheet moved. There is no draught here.",
+    ),
+    "vl_drape": (
+        name: "Veiled Drape",
+        flavor: "Heavier than cloth should be.",
+    ),
+    "vl_seamstress": (
+        name: "Veiled Seamstress",
+        flavor: "She was sewing herself in when the lights went out.",
+    ),
+    "vl_loose_thread": (
+        name: "Veiled Loose Thread",
+        flavor: "Pull it. You will want to.",
+    ),
+    "vl_dust": (
+        name: "Veiled Dust",
+        flavor: "Years of it, shaken out at once.",
+    ),
+    "vl_mending": (
+        name: "Veiled Mending",
+        flavor: "Every tear is closed before it is noticed.",
+    ),
+    "vl_shroud": (
+        name: "Veiled Shroud",
+        flavor: "Your blade found only cloth.",
+    ),
+    "vl_gauze": (
+        name: "Veiled Gauze",
+        flavor: "It catches the arm, softly.",
+    ),
+    "vl_still_hands": (
+        name: "Veiled Still Hands",
+        flavor: "Someone under the sheet asks you not to.",
+    ),
+    // ---------- Pool 2 (turns 4–6): the first seams ----------
+    "vl_figure": (
+        name: "Veiled Figure",
+        flavor: "It stood so long that you took it for a prop.",
+    ),
+    "vl_needle": (
+        name: "Veiled Needle",
+        flavor: "It goes through whatever you put in its way.",
+    ),
+    "vl_stitching": (
+        name: "Veiled Stitching",
+        flavor: "Two shapes under one sheet.",
+    ),
+    "vl_patchwork": (
+        name: "Veiled Patchwork",
+        flavor: "Made of those who were never uncovered.",
+    ),
+    // ---------- Pool 3 (turn 7+): the unveiling ----------
+    "vl_unfinished": (
+        name: "Veiled Unfinished Figure",
+        flavor: "No one ever saw the face it was meant to have.",
+    ),
+    "vl_final_cloth": (
+        name: "Veiled Final Cloth",
+        flavor: "It is laid over you with great care.",
+    ),
+    "vl_fallen_sheet": (
+        name: "Veiled Fallen Sheet",
+        flavor: "What was under it should have stayed there.",
+    ),
+}

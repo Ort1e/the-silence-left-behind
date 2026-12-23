@@ -1,0 +1,18 @@
+// With two powers, the next one can only be the other: Overture (3 energy) special summons Sexton from the graveyard,
+// and Cadenza becomes the current power without asking. The revived Sexton's summon effect is then asked for as usual.
+#![enable(implicit_some)]
+(
+    rule: "After a power, the next power is a different one; with only one to choose from, it is taken without asking",
+    doc: "docs/design/game-design.md#rewards--powers",
+    powers: ["overture", "cadenza"],
+    board: (
+        player: (graveyard: ["sexton"], energy: 3),
+    ),
+    steps: [
+        Expect((power: "overture")),
+        Do(Power(target: Card("sexton"))),
+        Expect((power: "cadenza", player: (monsters: ["sexton"], energy: 0))),
+        // Sexton's optional summon effect.
+        Legal([Use(), Decline]),
+    ],
+)

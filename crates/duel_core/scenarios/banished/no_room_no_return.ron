@@ -1,0 +1,20 @@
+// With its monster zones full (Hinge, Sill and Latch), a banished Wick can't return: Vigil banishes Wick from the
+// graveyard as its cost, Wick pays nothing and stays banished, and Vigil only heals 400 (5000 -> 5400).
+#![enable(implicit_some)]
+(
+    rule: "A banished monster with no free zone doesn't return, and pays nothing",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (
+        enemy: (monsters: ["hinge", "sill", "latch"], graveyard: ["wick"], life: 5000),
+    ),
+    enemy_turn: (monsters: [], spells: ["vigil"], traps: []),
+    steps: [
+        // The enemy's turn: it plays Vigil.
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            enemy: (monsters: ["hinge", "sill", "latch"], banished: ["wick"], life: 5400),
+        )),
+    ],
+)

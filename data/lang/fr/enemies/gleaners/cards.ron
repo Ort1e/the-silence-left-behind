@@ -1,0 +1,75 @@
+// French words of data/enemies/gleaners/cards.ron, by id.
+{
+    "gl_foehn": (
+        name: "Foehn Glaneur",
+        flavor: "Il passe les collines, tiède, et vous oubliez ce que vous portiez.",
+    ),
+    "gl_bise": (
+        name: "Bise Glaneur",
+        flavor: "Elle ne frappe pas à la porte. Elle n'aurait jamais attendu qu'on l'ouvre.",
+    ),
+    "gl_levanter": (
+        name: "Levant Glaneur",
+        flavor: "Il reste suspendu dans l'air jusqu'à ce que les autres se lèvent.",
+    ),
+    "gl_zonda": (
+        name: "Zonda Glaneur",
+        flavor: "Un souffle à peine, et toujours là avant les autres.",
+    ),
+    "gl_wind_tally": (
+        name: "Compte-vent Glaneur",
+        flavor: "Quelqu'un compte ce qui part. Le compte ne fait que monter.",
+    ),
+    "gl_gust": (
+        name: "Bourrasque Glaneur",
+        flavor: "Elle ne reste pas. Elle ne fait que pousser les choses plus loin.",
+    ),
+    "gl_tailwind": (
+        name: "Vent arrière Glaneur",
+        flavor: "Il pousse du côté où tout le monde est parti.",
+    ),
+    "gl_murder_of_crows": (
+        name: "Nuée de corbeaux Glaneur",
+        flavor: "Ils ont parlé tous à la fois, et vous avez perdu le mot que vous alliez dire.",
+    ),
+    "gl_barrier_of_feathers": (
+        name: "Barrière de plumes Glaneur",
+        flavor: "L'une a été donnée au vent pour que les autres restent un peu plus longtemps.",
+    ),
+    "gl_parting_wind": (
+        name: "Vent d'adieu Glaneur",
+        flavor: "Il connaît le chemin. Il ne vous emmènera pas.",
+    ),
+    "gl_khamsin": (
+        name: "Khamsin Glaneur",
+        flavor: "Cinquante jours, dit-on. Personne n'a compté le cinquante et unième.",
+    ),
+    "gl_chinook": (
+        name: "Chinook Glaneur",
+        flavor: "La neige était là ce matin. La personne qui l'a traversée aussi.",
+    ),
+    "gl_harmattan": (
+        name: "Harmattan Glaneur",
+        flavor: "Il porte la poussière d'un lieu que personne ici n'a vu.",
+    ),
+    "gl_roost": (
+        name: "Perchoir Glaneur",
+        flavor: "Les branches plient encore à leur place.",
+    ),
+    "gl_falling_wing": (
+        name: "Aile tombante Glaneur",
+        flavor: "Les ailes se sont repliées d'abord. Cela semblait voulu.",
+    ),
+    "gl_carrion_sovereign": (
+        name: "Monarque des charognes Glaneur",
+        flavor: "Il ne prend que ce qu'on ne retient plus.",
+    ),
+    "gl_ironquill": (
+        name: "Plume de fer Glaneur",
+        flavor: "Chaque plume était une lettre. Aucune n'est arrivée.",
+    ),
+    "gl_last_gust": (
+        name: "Dernière rafale Glaneur",
+        flavor: "Puis l'air s'est tu, et il ne restait plus rien pour l'entendre.",
+    ),
+}

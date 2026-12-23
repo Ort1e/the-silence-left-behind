@@ -1,0 +1,22 @@
+// With three powers (Overture, Cadenza, Requiem), you choose the next one between the two others, and before the
+// summon effect of the monster the power brought back. (Seed 3: Overture first.) Overture (3 energy) special summons
+// Sexton from the graveyard; you choose Requiem; only then is Sexton's summon effect asked for.
+#![enable(implicit_some)]
+(
+    rule: "After a power, you choose the next one before the effects it caused are asked for",
+    doc: "docs/design/game-design.md#rewards--powers",
+    seed: 3,
+    powers: ["overture", "cadenza", "requiem"],
+    board: (
+        player: (graveyard: ["sexton"], energy: 3),
+    ),
+    steps: [
+        Expect((power: "overture")),
+        Do(Power(target: Card("sexton"))),
+        Legal([NextPower("cadenza"), NextPower("requiem")]),
+        Do(NextPower("requiem")),
+        Expect((power: "requiem", player: (monsters: ["sexton"], energy: 0))),
+        // Sexton's optional summon effect (send 1 Dirgewrought monster from the deck to the graveyard).
+        Legal([Use(), Decline]),
+    ],
+)

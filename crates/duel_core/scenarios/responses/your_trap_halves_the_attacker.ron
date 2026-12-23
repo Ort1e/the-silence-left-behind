@@ -1,0 +1,19 @@
+// Your Fermata halves the attacking Hinge (1400 ATK to 700), which then loses to your Knight (1000): the enemy takes
+// the 300 of difference.
+#![enable(implicit_some)]
+(
+    rule: "A trap of yours can halve the attacker's ATK before the battle",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (monsters: ["knight"], set: ["fermata"]),
+    ),
+    enemy_turn: (monsters: ["hinge"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Do(Trap("fermata")),
+        Expect((
+            player: (monsters: ["knight"], spell_traps: [], graveyard: ["fermata"], life: 8000),
+            enemy: (monsters: [], life: 5700),
+        )),
+    ],
+)

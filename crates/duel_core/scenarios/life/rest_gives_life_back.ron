@@ -1,0 +1,19 @@
+// A rest site gives back 30% of the maximum life (`life.rest_percent`), never above it. A fight won at 0 life
+// left (all 8000 taken, a quarter of it lost) starts the next at 6000; resting adds 2400 (30% of 8000), capped at 8000.
+#![enable(implicit_some)]
+Run(
+    rule: "Resting gives back 30% of the maximum life, never above it",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        Go(Fight),
+        WinWith(0),
+        // No reward card taken: only life matters here.
+        Take([]),
+        Expect((start_life: 6000)),
+        // Climbs through the next nodes plainly (no damage) until a rest site is offered.
+        ClimbTo(Rest),
+        Go(Rest),
+        Rest,
+        Expect((start_life: 8000)),
+    ],
+)

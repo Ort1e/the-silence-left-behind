@@ -1,0 +1,159 @@
+// French words of data/archetypes/dirgewrought/cards.ron, by id.
+{
+    // Main deck: monsters
+    "sexton": (
+        name: "Fossoyeur Forgeglas",
+        flavor: "Il creuse la tombe et fredonne en travaillant. Quelqu'un lui a appris l'air.",
+    ),
+    "lyre_wraith": (
+        name: "Lyre spectrale Forgeglas",
+        flavor: "Ses cordes sont faites de ce qu'on a dit trop tard.",
+    ),
+    "clangbone": (
+        name: "Cliquetos Forgeglas",
+        flavor: "Un seul coup, et il se rappelle comment tenir debout.",
+    ),
+    "brass_lament": (
+        name: "Plainte d'airain Forgeglas",
+        flavor: "Si forte que le chagrin doit attendre dehors.",
+    ),
+    "pipewraith": (
+        name: "Spectre d'orgue Forgeglas",
+        flavor: "Il inspire, et toute la chapelle soupire.",
+    ),
+    "knell_golem": (
+        name: "Golem du tocsin Forgeglas",
+        flavor: "Un coup pour chaque absence.",
+    ),
+    "viol_shade": (
+        name: "Ombre à la viole Forgeglas",
+        flavor: "L'archet bouge. La main n'existe pas. La mélodie est la vôtre.",
+    ),
+    "knight": (
+        name: "Chevalier Forgeglas",
+        flavor: "Il garde un chant, pas une porte.",
+    ),
+    "chalice_of_hush": (
+        name: "Reliquaire - Calice de quiétude",
+        flavor: "Versé jusqu'au bout, jamais vidé.",
+    ),
+    "scepter_of_silence": (
+        name: "Reliquaire - Sceptre du silence",
+        flavor: "Une main levée, et le chœur se souvient qu'elle n'a jamais été là.",
+    ),
+    "crown_of_ash": (
+        name: "Reliquaire - Couronne de cendres",
+        flavor: "Elle règne sur un royaume que personne ne se souvient d'avoir perdu.",
+    ),
+    "hollow_plate": (
+        name: "Reliquaire - Armure creuse",
+        flavor: "Personne à l'intérieur. Elle salue encore.",
+    ),
+    "aegis_of_hush": (
+        name: "Reliquaire - Égide de quiétude",
+        flavor: "Elle n'arrête pas les coups. Elle en arrête le bruit.",
+    ),
+    // Main deck: spells and traps
+    "heirs_of_ash": (
+        name: "Reliquaire - Héritiers de cendres",
+        flavor: "Chaque héritier a reçu le même silence.",
+    ),
+    "ash_remembers": (
+        name: "Reliquaire - La cendre se souvient",
+        flavor: "Froide, mais elle garde la forme de votre main.",
+    ),
+    "regalia_clash": (
+        name: "Reliquaire - Choc des insignes",
+        flavor: "De vieux rois se querellent, et le vent les emporte tous deux.",
+    ),
+    "rest": (
+        name: "Soupir Forgeglas",
+        flavor: "La musique s'arrête, et ce qui attendait dans le silence s'en va avec elle.",
+    ),
+    "staccato": (
+        name: "Staccato Forgeglas",
+        flavor: "Une note, coupée net. Autre chose finit avec elle.",
+    ),
+    "reprise": (
+        name: "Reprise Forgeglas",
+        flavor: "Encore, depuis le passage que vous avez tenté d'oublier.",
+    ),
+    "unfinished_spire": (
+        name: "Flèche inachevée Forgeglas",
+        flavor: "Le chant devait atteindre le ciel. Il s'arrête au milieu d'une mesure, et vous aussi.",
+    ),
+    "soaring_spire": (
+        name: "Flèche élancée Forgeglas",
+        flavor: "La mesure est achevée. Le ciel écoute, et ne répond pas.",
+    ),
+    "buried_spire": (
+        name: "Flèche ensevelie Forgeglas",
+        flavor: "Tourné vers le bas, le chant trouve quelqu'un qui l'attendait.",
+    ),
+    "downbeat": (
+        name: "Premier temps Forgeglas",
+        flavor: "Avant la première note, un souffle. Ce souffle est tout ce à quoi vous pouvez vous raccrocher.",
+    ),
+    "fermata": (
+        name: "Point d'orgue Forgeglas",
+        flavor: "Le chef tient la note. Le coup doit l'attendre.",
+    ),
+    "swell": (
+        name: "Montée Forgeglas",
+        flavor: "Elle ne devient plus forte que quand personne n'écoute.",
+    ),
+    // Vestiges
+    "lullaby_engine": (
+        name: "Berceuse mécanique Forgeglas",
+        flavor: "Remontée à la main, chaque soir, pour quelqu'un qui a cessé de venir l'écouter.",
+    ),
+    "drowned_cantor": (
+        name: "Chantre noyée",
+        flavor: "Elle chante d'en dessous. Nous appelons cela une berceuse ; elle n'en dit rien.",
+    ),
+    "wound_lullaby": (
+        name: "Berceuse remontée Forgeglas",
+        flavor: "Jouée jusqu'au bout, pour une fois.",
+    ),
+    "maestro_of_dust": (
+        name: "Maestro de poussière Forgeglas",
+        flavor: "Il dirige les chaises vides.",
+    ),
+    "evening_verse": (
+        name: "Verset du soir Forgeglas",
+        flavor: "Le dernier vers parle toujours de qui est parti en premier.",
+    ),
+    // ---------- Le Masque ----------
+    "masque_hollow_lead": (
+        name: "Masque - Premier rôle creux",
+        flavor: "Il connaît chaque réplique. Il n'a pas de bouche pour les dire.",
+    ),
+    "masque_understudy": (
+        name: "Masque - Doublure",
+        flavor: "Elle attendait en coulisse un rôle qui ne se libérait jamais. Maintenant, ils le sont tous.",
+    ),
+    "masque_gilded_visor": (
+        name: "Masque - Visière dorée",
+        flavor: "L'or est de la peinture. La révérence est vraie.",
+    ),
+    "masque_missed_cue": (
+        name: "Masque - Réplique manquée",
+        flavor: "Quelqu'un devait entrer ici.",
+    ),
+    "masque_fallen_prop": (
+        name: "Masque - Accessoire tombé",
+        flavor: "Une épée de bois, fendue là où une main l'a un jour serrée trop fort.",
+    ),
+    "masque_curtain_call": (
+        name: "Masque - Rappel",
+        flavor: "La salle est vide. Ils saluent quand même.",
+    ),
+    "masque_empty_stage": (
+        name: "Masque - Scène vide",
+        flavor: "Les projecteurs trouvent encore leurs marques.",
+    ),
+    "masque_last_bow": (
+        name: "Masque - Dernière révérence",
+        flavor: "Il ne quittera pas la scène tant que personne n'aura applaudi.",
+    ),
+}

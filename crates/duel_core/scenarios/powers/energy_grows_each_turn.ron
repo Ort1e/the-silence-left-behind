@@ -1,0 +1,15 @@
+// Energy: +1 at the start of each of your turns, up to 3.
+#![enable(implicit_some)]
+(
+    rule: "You gain 1 energy at the start of each of your turns, up to 3",
+    doc: "docs/design/game-design.md#rewards--powers",
+    board: (player: (energy: 1)),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (energy: 2))),
+        Do(EndTurn),
+        Expect((turn: 3, player: (energy: 3))),
+        Do(EndTurn),
+        Expect((turn: 4, player: (energy: 3))),
+    ],
+)

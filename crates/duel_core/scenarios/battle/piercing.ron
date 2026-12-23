@@ -1,0 +1,17 @@
+// Hollow Plate (2100 ATK, piercing) destroys a Knight in defense (1200 DEF) and deals the 900 over its DEF
+// (6000 -> 5100).
+#![enable(implicit_some)]
+(
+    rule: "Piercing: attacking a monster in defense deals the ATK over its DEF as damage",
+    doc: "docs/generated/en/archetypes/dirgewrought.md#hollow_plate",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (defense: ["knight"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("hollow_plate", 2100)]), enemy: (def: [("knight", 1200)], life: 6000))),
+        Do(Attack(attacker: "hollow_plate", target: "knight")),
+        Expect((enemy: (monsters: [], graveyard: ["knight"], life: 5100))),
+    ],
+)

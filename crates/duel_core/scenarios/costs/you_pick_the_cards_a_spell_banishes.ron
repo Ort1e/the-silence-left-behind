@@ -1,0 +1,22 @@
+// The short proof for the help's "Show me" of costs/you_pick_the_cost: Rest banishes 2 cards from your graveyard to
+// destroy the enemy's field spell (Dirgewrought Unfinished Spire). With 3 there (Knight, Sexton, Clangbone), you choose the 2: Knight and Sexton are
+// banished, Clangbone stays in the graveyard, and the field spell is destroyed.
+#![enable(implicit_some)]
+(
+    rule: "A spell that banishes some of your graveyard asks which cards, before it is activated",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["rest"], graveyard: ["knight", "sexton", "clangbone"]),
+        enemy: (field: "unfinished_spire"),
+    ),
+    steps: [
+        Do(Spell(card: "rest", target: EnemyField)),
+        Do(PayWith("knight")),
+        Do(PayWith("sexton")),
+        Expect((
+            prompt: false,
+            player: (banished: ["knight", "sexton"], graveyard: ["clangbone", "rest"]),
+            enemy: (spell_traps: []),
+        )),
+    ],
+)

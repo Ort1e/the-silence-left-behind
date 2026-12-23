@@ -1,0 +1,15 @@
+// The same summon of Maestro of Dust (Cortege-3: 3 monsters including a Cortege monster) with Hollow Plate, Knight and
+// Sexton, none of them a Cortege monster: not offered.
+#![enable(implicit_some)]
+(
+    rule: "A Cortege monster's material requirements must be met: Maestro of Dust needs a Cortege monster among its 3",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (monsters: ["hollow_plate", "knight", "sexton"], extra: ["maestro_of_dust"]),
+    ),
+    steps: [
+        Cannot(Cortege(card: "maestro_of_dust", materials: ["hollow_plate", "knight", "sexton"])),
+        // The three monsters stay on the field and nothing went to the graveyard.
+        Expect((player: (monsters: ["hollow_plate", "knight", "sexton"], graveyard: []))),
+    ],
+)

@@ -1,0 +1,680 @@
+// Dirgewrought class cards. Effects are adapted, not the real card text.
+// Design: docs/design/class-dirgewrought.md
+//
+// Every card needs: id, kind, role, rarity; its name and flavor are in data/lang/en/. Card text is generated from `effects`
+// (see docs/generated/en/archetypes/dirgewrought.md); only `draft: true` cards (designed, not
+// implemented, can't be in a deck) have a written `text`, in data/lang/en/ too.
+[
+    // ---------- Main deck monsters ----------
+    (
+        id: "sexton",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 600,
+        def: 0,
+        effects: [
+            (
+                trigger: OnSummon,
+                action: SendFromDeckToGraveyard((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "lyre_wraith",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Uncommon,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 1000,
+        def: 1200,
+        effects: [
+            (
+                trigger: BanishFromGraveyard,
+                action: SpecialSummonFromDeck((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "clangbone",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 600,
+        def: 600,
+        effects: [
+            (
+                trigger: BanishFromGraveyard,
+                action: SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "brass_lament",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Uncommon,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 800,
+        def: 1200,
+        effects: [
+            (
+                trigger: OnSummon,
+                cost: Some(Mill(count: 2)),
+                action: SearchDeck((archetype: Some("dirgewrought"))),
+            ),
+        ],
+    ),
+    (
+        id: "pipewraith",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 1000,
+        def: 1000,
+        effects: [
+            (
+                trigger: BanishFromGraveyard,
+                action: SetFromDeck((archetype: Some("dirgewrought"), trap: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "knell_golem",
+        kind: Monster,
+        role: Some(Answer),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 1400,
+        def: 800,
+        effects: [
+            (
+                trigger: BanishFromGraveyard,
+                action: DestroyCards(zones: SpellTrap),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "viol_shade",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 3,
+        atk: 1000,
+        def: 1200,
+        effects: [
+            (trigger: BanishFromGraveyard, action: Draw(1), once_per_turn: true),
+        ],
+    ),
+    (
+        id: "knight",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        level: 4,
+        atk: 1000,
+        def: 1200,
+        effects: [
+            (
+                // Bridge: can send a Reliquary.
+                trigger: BanishFromGraveyard,
+                action: SendFromDeckToGraveyard((race: Some("machine"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+
+    // ---------- Reliquary (Machine relics, own tag: Dirgewrought searches skip them, but Spire and Lullaby Engine reach them) ----------
+    // Slow and heavy: tributes, high stats, field effects. No graveyard effects except Scepter of Silence.
+    (
+        id: "chalice_of_hush",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["reliquary"],
+        race: Some("machine"),
+        level: 2,
+        atk: 1000,
+        def: 1000,
+        effects: [
+            (
+                trigger: OnSummon,
+                action: SearchDeck((archetype: Some("reliquary"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "scepter_of_silence",
+        kind: Monster,
+        role: Some(Boss),
+        rarity: Uncommon,
+        archetypes: ["reliquary"],
+        race: Some("machine"),
+        level: 8,                       // 2 tributes (data/rules.ron)
+        atk: 2500,
+        def: 2500,
+        effects: [
+            (
+                trigger: OnSummon,
+                action: BurnOnBattleDestroy(500),
+                mandatory: true,        // always on: no question on summon
+            ),
+            (
+                // Bridge to Dirgewrought: fuel the graveyard (Knight included).
+                trigger: BanishFromGraveyard,
+                action: SendFromDeckToGraveyard((race: Some("machine"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "crown_of_ash",
+        kind: Monster,
+        role: Some(Boss),
+        rarity: Uncommon,
+        archetypes: ["reliquary"],
+        race: Some("machine"),
+        level: 7,                       // 2 tributes
+        atk: 2400,
+        def: 1800,
+        effects: [
+            (trigger: OnSummon, action: DestroyCards(zones: Monster)),
+        ],
+    ),
+    (
+        id: "hollow_plate",
+        kind: Monster,
+        role: Some(Beater),
+        rarity: Common,
+        archetypes: ["reliquary"],
+        race: Some("machine"),
+        level: 5,                       // 1 tribute
+        atk: 2100,
+        def: 2000,
+        effects: [(trigger: Continuous, action: Piercing)],
+    ),
+    (
+        id: "aegis_of_hush",
+        kind: Monster,
+        role: Some(Wall),
+        rarity: Common,
+        archetypes: ["reliquary"],
+        race: Some("machine"),
+        level: 5,                       // 1 tribute
+        atk: 800,
+        def: 2600,
+        defense_position: true,
+        effects: [
+            (trigger: Continuous, action: BlockAttack, once_per_turn: true),
+            (trigger: WhenAttacked, action: DestroyAttacker),
+        ],
+    ),
+    (
+        id: "heirs_of_ash",
+        kind: Spell,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["reliquary"],
+        effects: [
+            (
+                trigger: OnActivate,
+                action: SpecialSummonFromGraveyard((race: Some("machine"), monster: true)),
+            ),
+        ],
+    ),
+
+    (
+        id: "ash_remembers",
+        kind: Spell,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["reliquary"],
+        effects: [
+            (
+                trigger: OnActivate,
+                action: AddBanishedToHand((race: Some("machine"), monster: true)),
+            ),
+        ],
+    ),
+    (
+        id: "regalia_clash",
+        kind: Spell,
+        role: Some(Answer),
+        rarity: Uncommon,
+        archetypes: ["reliquary"],
+        effects: [(trigger: OnActivate, cost: Some(Mill(count: 1)), action: DestroyCards(zones: Monster))],
+    ),
+
+    // ---------- Spells ----------
+    (
+        // Common removal: a set trap or a field spell, paid from the graveyard.
+        id: "rest",
+        kind: Spell,
+        role: Some(Answer),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        effects: [(trigger: OnActivate, cost: Some(Banish(count: 2, filter: ())), action: DestroyCards(zones: SpellTrap))],
+    ),
+    (
+        // Common monster removal: dearer than Regalia Clash (Uncommon, a mill).
+        id: "staccato",
+        kind: Spell,
+        role: Some(Answer),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        effects: [(trigger: OnActivate, cost: Some(Banish(count: 3, filter: ())), action: DestroyCards(zones: Monster))],
+    ),
+    (
+        id: "reprise",
+        kind: Spell,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        effects: [
+            (
+                trigger: OnActivate,
+                action: ShuffleBanishedIntoDeck(
+                    max: 3,
+                    // Machines, and field spells (Unfinished Spire) so the key card comes back, never Reprise itself.
+                    filter: (race: Some("machine"), or: [(archetype: Some("dirgewrought"), field_spell: true)]),
+                    // Draws only when it recycled 2 or more: a plain draw 1 made the starter far too strong.
+                    draw: 1,
+                    draw_min: 2,
+                ),
+            ),
+        ],
+    ),
+    (
+        id: "unfinished_spire",
+        kind: FieldSpell,
+        role: Some(Enabler),
+        rarity: Unique,                 // the deck's key card: starter only, never a reward
+        archetypes: ["dirgewrought"],
+        effects: [
+            (
+                trigger: Continuous,
+                // Every Machine on the field, the enemy's too (user, 2026-11-29).
+                action: BoostAllAtk(filter: (race: Some("machine"), monster: true), amount: 300),
+            ),
+            (
+                trigger: Continuous,
+                action: QuickGraveyardEffects((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+            // Destroyed, it still pays: banished, Reprise shuffles it back. Also the bridge to the Reliquary beaters.
+            (
+                trigger: BanishFromGraveyard,
+                action: SearchDeck((
+                    archetype: Some("dirgewrought"),
+                    monster: true,
+                    or: [(archetype: Some("reliquary"), monster: true)],
+                )),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    // Its two upgrades (boss reward).
+    (
+        id: "soaring_spire",
+        kind: FieldSpell,
+        role: Some(Enabler),
+        rarity: Unique,
+        upgrade_of: Some("unfinished_spire"),
+        archetypes: ["dirgewrought"],
+        effects: [
+            (
+                trigger: Continuous,
+                // Every Machine on the field, the enemy's too (user, 2026-11-29).
+                action: BoostAllAtk(filter: (race: Some("machine"), monster: true), amount: 700),
+            ),
+            (
+                trigger: Continuous,
+                action: QuickGraveyardEffects((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+            (
+                trigger: BanishFromGraveyard,
+                action: SearchDeck((
+                    archetype: Some("dirgewrought"),
+                    monster: true,
+                    or: [(archetype: Some("reliquary"), monster: true)],
+                )),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "buried_spire",
+        kind: FieldSpell,
+        role: Some(Enabler),
+        rarity: Unique,
+        upgrade_of: Some("unfinished_spire"),
+        archetypes: ["dirgewrought"],
+        effects: [
+            (
+                trigger: Continuous,
+                // Every Machine on the field, the enemy's too (user, 2026-11-29).
+                action: BoostAllAtk(filter: (race: Some("machine"), monster: true), amount: 500),
+            ),
+            (
+                trigger: Continuous,
+                action: QuickGraveyardEffects((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+            (
+                trigger: BanishFromGraveyard,
+                action: SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+
+    // ---------- Traps ----------
+    (
+        id: "downbeat",
+        kind: Trap,
+        role: Some(Protection),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        effects: [
+            (trigger: WhenEnemyAttacks, action: DestroyAttacker),
+            (trigger: BanishFromGraveyard, action: Draw(1)),
+        ],
+    ),
+    (
+        id: "fermata",
+        kind: Trap,
+        role: Some(Protection),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        effects: [(trigger: WhenEnemyAttacks, action: HalveAttackerAtk)],
+    ),
+    (
+        id: "swell",
+        kind: Trap,
+        role: Some(Answer),
+        rarity: Uncommon,
+        archetypes: ["dirgewrought"],
+        effects: [
+            (trigger: WhenEnemyMonsterEffect, actions: [NegateEffect, DestroyNegated]),
+            (trigger: WhenEnemySpell, action: NegateEffect),
+            (trigger: BanishFromGraveyard, action: Draw(1)),
+        ],
+    ),
+
+    // ---------- Vestiges ----------
+    (
+        id: "lullaby_engine",
+        kind: Cortege,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        atk: 0,
+        cortege_rating: 1,
+        materials: Some((count: 1, filter: (archetype: Some("dirgewrought"), monster: true, not_cortege: true))),
+        no_effigy_material: true,
+        effects: [
+            (
+                // Bridge: a Dirgewrought field spell (Unfinished Spire) or a Reliquary monster.
+                trigger: OnSummon,
+                cost: Some(Discard(count: 1, filter: ())),
+                action: SearchDeck((
+                    archetype: Some("dirgewrought"),
+                    field_spell: true,
+                    or: [(archetype: Some("reliquary"), monster: true)],
+                )),
+            ),
+        ],
+    ),
+    (
+        id: "drowned_cantor",
+        kind: Cortege,
+        role: Some(Resource),
+        rarity: Uncommon,
+        race: Some("machine"),
+        atk: 1500,
+        cortege_rating: 2,
+        materials: Some((count: 2, filter: (monster: true))),
+        effects: [
+            (
+                trigger: OnSummon,
+                action: SendFromDeckToGraveyard((race: Some("machine"), monster: true)),
+            ),
+        ],
+    ),
+    (
+        id: "wound_lullaby",
+        kind: Cortege,
+        role: Some(Resource),
+        rarity: Rare,
+        win_condition: true,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        atk: 1500,
+        cortege_rating: 2,
+        materials: Some((count: 2, filter: (race: Some("machine"), monster: true))),
+        effects: [
+            (
+                trigger: Ignition,
+                cost: Some(ShuffleBanished(count: 2, filter: (race: Some("machine")))),
+                action: SetFromDeck((archetype: Some("dirgewrought"), trap: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "maestro_of_dust",
+        kind: Cortege,
+        role: Some(Boss),
+        rarity: Rare,
+        win_condition: true,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        atk: 2500,
+        cortege_rating: 3,
+        materials: Some((count: 3, filter: (monster: true), with_one: Some((cortege: true)))),
+        effects: [
+            (
+                trigger: Quick,
+                cost: Some(Banish(count: 3, filter: (race: Some("machine"), monster: true))),
+                action: DestroyCards(zones: Any),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "evening_verse",
+        kind: Effigy,
+        role: Some(Boss),
+        rarity: Rare,
+        win_condition: true,
+        archetypes: ["dirgewrought"],
+        race: Some("machine"),
+        atk: 2100,
+        def: 1800,
+        materials: Some((
+            count: 2,
+            filter: (race: Some("machine"), monster: true),
+            same_level: true,
+            or: Some((count: 1, filter: (archetype: Some("dirgewrought"), cortege: true))),
+        )),
+        effects: [
+            (
+                trigger: OnSummon,
+                cost: Some(Detach(count: 1)),
+                action: OneOf([
+                    BanishCards(zones: Any),
+                    AttachBanished((race: Some("machine"), monster: true)),
+                ]),
+            ),
+            (trigger: WouldBeDestroyed, action: DetachInstead, once_per_turn: true),
+        ],
+    ),
+
+    // ---------- The Masque (Dirgewrought's second subset, since 1.2.0; docs/design/class-dirgewrought.md#the-masque) ----------
+    // Level 3 Machines; its traps work twice: set on the field, then banished from the graveyard (with Unfinished Spire, the
+    // exceptions to the class rule that spells and traps have no graveyard effect).
+    (
+        id: "masque_hollow_lead",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["masque"],
+        race: Some("machine"),
+        level: 3,
+        atk: 1000,
+        def: 700,
+        effects: [
+            (
+                trigger: OnSummon,
+                action: SendFromDeckToGraveyard((archetype: Some("masque"), trap: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_understudy",
+        kind: Monster,
+        role: Some(Resource),
+        rarity: Common,
+        archetypes: ["masque"],
+        race: Some("machine"),
+        level: 3,
+        atk: 1000,
+        def: 1200,
+        effects: [
+            (
+                trigger: BanishFromGraveyard,
+                action: SpecialSummonFromDeck((archetype: Some("masque"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_gilded_visor",
+        kind: Monster,
+        role: Some(Beater),
+        rarity: Common,
+        archetypes: ["masque"],
+        race: Some("machine"),
+        level: 3,
+        atk: 1600,
+        def: 500,
+        effects: [
+            (
+                trigger: BanishFromGraveyard,
+                action: TurnBoostAtk(filter: (archetype: Some("masque"), monster: true), amount: 500),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_missed_cue",
+        kind: Trap,
+        role: Some(Protection),
+        rarity: Common,
+        archetypes: ["masque"],
+        effects: [
+            (trigger: WhenEnemyAttacks, action: NegateAttack),
+            (
+                trigger: BanishFromGraveyard,
+                action: SetFromDeck((archetype: Some("masque"), trap: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_fallen_prop",
+        kind: Trap,
+        role: Some(Answer),
+        rarity: Uncommon,
+        archetypes: ["masque"],
+        effects: [
+            (trigger: WhenEnemyMonsterEffect, action: NegateEffect),
+            (
+                trigger: BanishFromGraveyard,
+                action: SearchDeck((archetype: Some("masque"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_curtain_call",
+        kind: Trap,
+        role: Some(Answer),
+        rarity: Rare,
+        archetypes: ["masque"],
+        effects: [
+            // The window after your monster is destroyed (2026-11-29): you pick the enemy card.
+            (trigger: WhenOwnMonsterDestroyed, action: DestroyCards(zones: Any)),
+            (
+                trigger: BanishFromGraveyard,
+                action: SpecialSummonFromGraveyard((archetype: Some("masque"), monster: true)),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_empty_stage",
+        kind: ContinuousSpell,
+        role: Some(Enabler),
+        rarity: Uncommon,
+        archetypes: ["masque"],
+        effects: [
+            (
+                trigger: Continuous,
+                action: BoostAtk(filter: (archetype: Some("masque"), monster: true), amount: 300),
+            ),
+            (
+                trigger: Continuous,
+                action: QuickGraveyardEffects((archetype: Some("masque"))),
+                once_per_turn: true,
+            ),
+        ],
+    ),
+    (
+        id: "masque_last_bow",
+        kind: Effigy,
+        role: Some(Boss),
+        rarity: Rare,
+        archetypes: ["masque"],
+        race: Some("machine"),
+        atk: 2300,
+        def: 1800,
+        materials: Some((
+            count: 2,
+            filter: (race: Some("machine"), monster: true),
+            same_level: true,
+        )),
+        effects: [
+            (trigger: OnSummon, action: SetFromDeck((archetype: Some("masque"), trap: true))),
+            (trigger: WouldBeDestroyed, action: DetachInstead),
+        ],
+    ),
+]

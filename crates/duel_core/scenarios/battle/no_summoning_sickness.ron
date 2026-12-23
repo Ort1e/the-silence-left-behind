@@ -1,0 +1,21 @@
+// Unlike some card games, a monster can attack the turn it arrives, a Cortege monster included: Sexton and Clangbone
+// become Drowned Cantor (1500 ATK), Knight (1000 ATK) is summoned from the hand, and both attack directly at once
+// (6000 -> 3500). The enemy goes first here, so your first turn has a battle phase.
+#![enable(implicit_some)]
+(
+    rule: "A monster can attack the turn it is summoned, a Cortege monster included",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (hand: ["knight"], monsters: ["sexton", "clangbone"], extra: ["drowned_cantor"]),
+    ),
+    steps: [
+        Do(Cortege(card: "drowned_cantor", materials: ["sexton", "clangbone"])),
+        // Drowned Cantor's optional "send 1 Machine from the deck to the graveyard": not taken.
+        Do(Decline),
+        Do(Summon(card: "knight")),
+        Do(Attack(attacker: "knight")),
+        Do(Attack(attacker: "drowned_cantor")),
+        Expect((enemy: (life: 3500))),
+    ],
+)

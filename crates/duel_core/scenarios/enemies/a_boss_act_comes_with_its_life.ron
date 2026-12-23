@@ -1,0 +1,21 @@
+// A boss's acts follow its life too (`acts_at_life: [66, 33]`, The Tragedy, 12000 life points): at 7000 (58%) its
+// first turn plays pool 2 (a Ringborn Toothbearer) though pool 1 (empty) is the turns' one.
+#![enable(implicit_some)]
+(
+    rule: "A boss whose life fell to an act's percent plays its next pool on its next turn",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "tragedy",
+    board: (
+        player: (deck: [], life: 100000),
+        enemy: (life: 7000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["rb_toothbearer"]))),
+    ],
+)

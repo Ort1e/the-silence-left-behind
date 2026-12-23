@@ -1,0 +1,24 @@
+// Two acts' percents passed at once (The Tragedy at 3000 of 12000, 25%: past 66% and 33%) bring one act a turn: its
+// first turn plays pool 2 (a Ringborn Toothbearer), its second pool 3 (a Ringborn Sandwarden), though the turns alone
+// would still be on pool 1 (2 turns a pool in the Old Theater).
+#![enable(implicit_some)]
+(
+    rule: "A boss passes at most one act a turn, however much life it lost",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "tragedy",
+    board: (
+        player: (deck: [], life: 100000),
+        enemy: (life: 3000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+        (monsters: ["rb_sandwarden"], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["rb_toothbearer"]))),
+        Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: ["rb_toothbearer", "rb_sandwarden"]))),
+    ],
+)

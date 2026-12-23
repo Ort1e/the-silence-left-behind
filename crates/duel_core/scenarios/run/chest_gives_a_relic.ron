@@ -1,0 +1,17 @@
+// Every path meets one chest, in the middle: a random relic of the class not owned yet, with no fight and no card
+// reward. The run starts with its starter relic (1). Opening the chest offers the relic (still 1); keeping it makes 2,
+// back on the map.
+#![enable(implicit_some)]
+Run(
+    rule: "A chest gives a class relic, with no fight and no card reward",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        // Climbs plainly (fights won, no card taken) until the chest is next.
+        ClimbTo(Chest),
+        Expect((relics: 1)),
+        Go(Chest),
+        Expect((at: Chest, relics: 1)),
+        TakeRelic,
+        Expect((at: Map, relics: 2)),
+    ],
+)

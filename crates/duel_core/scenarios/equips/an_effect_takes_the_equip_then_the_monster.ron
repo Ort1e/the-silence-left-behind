@@ -1,0 +1,24 @@
+// Removal by an effect is replaced too: Regalia Clash (cost: send the top card of your deck, a Knight, to the
+// graveyard; destroy a monster) is cast twice on the Old Stag's Yearling. The first destroy takes Velvet instead
+// (Yearling back from 1600 to 1400), the second, with no equip left, destroys Yearling. The deck's three Knights are
+// only there to pay the costs.
+#![enable(implicit_some)]
+(
+    rule: "Each destruction takes one equip; with none left the monster is destroyed",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    board: (
+        player: (hand: ["regalia_clash", "regalia_clash"], deck: ["knight", "knight", "knight"]),
+        enemy: (monsters: ["os_yearling"], equips: [("os_velvet", "os_yearling")]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["os_velvet"], atk: [("os_yearling", 1600)]))),
+        Do(Spell(card: "regalia_clash", target: Enemy("os_yearling"))),
+        Expect((
+            player: (deck_size: 2, graveyard: ["knight", "regalia_clash"]),
+            enemy: (monsters: ["os_yearling"], graveyard: ["os_velvet"], atk: [("os_yearling", 1400)]),
+        )),
+        Do(Spell(card: "regalia_clash", target: Enemy("os_yearling"))),
+        Expect((player: (deck_size: 1), enemy: (monsters: [], graveyard: ["os_velvet", "os_yearling"]))),
+    ],
+)

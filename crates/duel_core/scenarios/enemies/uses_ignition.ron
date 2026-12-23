@@ -1,0 +1,14 @@
+// Dirgewrought Wound Lullaby shuffles two banished Machines (Sexton, Knight) into the deck and sets Downbeat from the pool.
+#![enable(implicit_some)]
+(
+    rule: "An enemy uses the Ignition effect of its monster",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    board: (enemy: (monsters: ["wound_lullaby"], banished: ["sexton", "knight"])),
+    enemy_turn: (traps: ["downbeat"], monsters: [], spells: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (banished: [], spell_traps: ["downbeat"]))),
+    ],
+)

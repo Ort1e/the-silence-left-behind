@@ -1,0 +1,67 @@
+// French words of data/enemies/mire/cards.ron, by id.
+{
+    "mi_sink_leech": (
+        name: "Sangsue des creux Fange",
+        flavor: "Elle prend peu, et attend que cela ne vous gêne plus.",
+    ),
+    "mi_reed_lurker": (
+        name: "Guetteur des roseaux Fange",
+        flavor: "Les roseaux penchent d'un côté. Le vent souffle de l'autre.",
+    ),
+    "mi_peat_sleeper": (
+        name: "Dormeur de tourbe Fange",
+        flavor: "Celui qui s'est couché là n'a pas fini de se reposer.",
+    ),
+    "mi_sunken_field": (
+        name: "Champ englouti Fange",
+        flavor: "Il y avait un champ ici. En dessous, on voit encore les sillons.",
+    ),
+    "mi_silt_grip": (
+        name: "Étreinte de vase Fange",
+        flavor: "Plus vous tirez, plus elle vous tient.",
+    ),
+    "mi_slow_sink": (
+        name: "Lent enlisement Fange",
+        flavor: "Aucune éclaboussure. On remarque seulement que tout a changé de hauteur.",
+    ),
+    "mi_still_water": (
+        name: "Eau dormante Fange",
+        flavor: "Le coup porte. L'eau ne bouge pas.",
+    ),
+    "mi_sucking_silt": (
+        name: "Vase avide Fange",
+        flavor: "Le sol était ferme quand vous l'avez regardé.",
+    ),
+    "mi_leech_bloom": (
+        name: "Nuée de sangsues Fange",
+        flavor: "Depuis la rive, on dirait des feuilles mortes.",
+    ),
+    "mi_silt_strangler": (
+        name: "Étrangleur de vase Fange",
+        flavor: "Il serre encore longtemps après qu'il n'y a plus rien à serrer.",
+    ),
+    "mi_reed_warden": (
+        name: "Gardien des roseaux Fange",
+        flavor: "C'est toujours le premier pas qu'il prend.",
+    ),
+    "mi_peat_maw": (
+        name: "Gueule de tourbe Fange",
+        flavor: "Elle rend les choses. C'est elle qui choisit où.",
+    ),
+    "mi_peat_swallow": (
+        name: "Déglutition de tourbe Fange",
+        flavor: "Les outils partent d'abord. Puis le souvenir de les avoir eus.",
+    ),
+    "mi_bog_undertow": (
+        name: "Ressac du bourbier Fange",
+        flavor: "Sous le vert, quelque chose bouge encore.",
+    ),
+    "mi_drowned_host": (
+        name: "Cohorte noyée Fange",
+        flavor: "Ils se relèvent tous ensemble, et aucun ne se presse.",
+    ),
+    "mi_quaking_bog": (
+        name: "Tourbière tremblante Fange",
+        flavor: "Tout le sol retient son souffle quand arrive du nouveau.",
+    ),
+}

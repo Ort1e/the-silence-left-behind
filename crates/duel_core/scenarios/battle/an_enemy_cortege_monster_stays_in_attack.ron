@@ -1,0 +1,18 @@
+// Lychgate Usher (Cortege, 1500 ATK) faces Hollow Plate (`hollow_plate`, 2100 ATK) and can beat nothing: any other enemy monster
+// would turn to defense (`an_enemy_guards_a_monster_that_cannot_win`), but a Cortege monster is never in defense, so it
+// stays in attack position.
+#![enable(implicit_some)]
+(
+    rule: "The enemy keeps a Cortege monster in attack position, even one that can beat nothing",
+    doc: "docs/design/game-design.md#cortege",
+    against: "lychgate",
+    first: Player,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["usher"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["usher"], defense: []))),
+    ],
+)

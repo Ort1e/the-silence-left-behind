@@ -1,0 +1,14 @@
+// Drowned Cantor is a Cortege-2: as material it can count as 2, so Cantor + Sexton summon Maestro of Dust, a
+// Cortege-3 (3 monsters including a Cortege monster), and both go to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A Cortege monster used as material can count as its Cortege rating",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (monsters: ["drowned_cantor", "sexton"], extra: ["maestro_of_dust"]),
+    ),
+    steps: [
+        Do(Cortege(card: "maestro_of_dust", materials: ["drowned_cantor", "sexton"])),
+        Expect((player: (monsters: ["maestro_of_dust"], graveyard: ["drowned_cantor", "sexton"]))),
+    ],
+)

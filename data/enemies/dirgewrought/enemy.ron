@@ -1,0 +1,32 @@
+// Dirgewrought: the mirror. Its graveyard feeds it, then its Spire keeps the dirge going.
+// Design: docs/design/enemies.md. Its cards are the class's (data/archetypes/dirgewrought/), without the sub-engines.
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // Its flavor texts stay hidden (docs/lore/narrative.md, "Flavor text").
+    doctrine: true,
+    tag_out: false,
+    pools: (
+        (
+            // The graveyard fills.
+            monsters: ["sexton", "clangbone", "viol_shade", "knight"],
+            spells: ["reprise", "staccato"],
+            traps: ["downbeat", "swell", "fermata"],
+            vestiges: [],
+        ),
+        (
+            // The engine turns.
+            monsters: ["sexton", "lyre_wraith", "pipewraith", "brass_lament"],
+            spells: ["unfinished_spire", "reprise", "staccato"],
+            traps: ["downbeat", "swell", "fermata"],
+            vestiges: ["lullaby_engine", "drowned_cantor"],
+        ),
+        (
+            // The full dirge.
+            monsters: ["lyre_wraith", "clangbone", "knell_golem", "knight"],
+            spells: ["unfinished_spire", "reprise", "staccato"],
+            traps: ["downbeat", "swell", "fermata"],
+            vestiges: ["wound_lullaby", "maestro_of_dust", "evening_verse"],
+        ),
+    ),
+)

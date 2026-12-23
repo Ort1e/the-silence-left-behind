@@ -1,0 +1,17 @@
+// The return is yours to choose: banished by your Lychgate Vigil's cost, your Lychgate Wick asks, and you decline. It
+// stays banished and you pay nothing (7000 -> 7400 from Vigil only).
+#![enable(implicit_some)]
+(
+    rule: "You can leave your monster banished instead of paying for its return",
+    doc: "docs/design/class-lychgate.md#identity",
+    against: "lychgate",
+    board: (
+        player: (hand: ["vigil"], graveyard: ["wick"], life: 7000),
+    ),
+    steps: [
+        Do(Spell(card: "vigil")),
+        Legal([Use(), Decline]),
+        Do(Decline),
+        Expect((prompt: false, player: (monsters: [], banished: ["wick"], life: 7400))),
+    ],
+)

@@ -1,0 +1,14 @@
+// Ringborn Last Toll, the only card of the enemy's pool, deals 1000 damage only when you control no monster. Your
+// field is empty: on the enemy's turn it burns you from 8000 to 7000.
+#![enable(implicit_some)]
+(
+    rule: "An enemy burn can need you to have no monster",
+    doc: "docs/design/game-design.md#enemy-design",
+    enemy_turn: (monsters: [], spells: ["rb_last_toll"], traps: []),
+    steps: [
+        Expect((player: (monsters: [], life: 8000))),
+        // The enemy's turn: it plays Last Toll.
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 7000))),
+    ],
+)

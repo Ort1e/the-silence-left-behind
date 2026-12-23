@@ -1,0 +1,15 @@
+// Thornledger Scorch lets you choose: take 800 damage, or the enemy takes a Thornledger monster back from its
+// graveyard. With nothing in the enemy's graveyard the second option would do nothing, so the enemy doesn't play
+// Scorch: no question, and you keep your 8000 life points.
+#![enable(implicit_some)]
+(
+    rule: "An enemy doesn't play a choice effect while one option would do nothing",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "thornledger",
+    first: Player,
+    enemy_turn: (monsters: [], spells: ["tl_scorch"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, prompt: false, player: (life: 8000), enemy: (graveyard: []))),
+    ],
+)

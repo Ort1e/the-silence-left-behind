@@ -1,0 +1,19 @@
+// The Verdict, the enemy's field spell: each attack declared against the enemy costs the attacker 300 life points,
+// paid on declaring. Dirgewrought Knight attacks directly: you pay 300 (8000 -> 7700) and deal 1000 (5000 -> 4000).
+#![enable(implicit_some)]
+(
+    rule: "An attack toll is paid by the attacker when the attack is declared",
+    doc: "docs/design/game-design.md#enemy-design",
+    against: "verdant_verdict",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (field: "vv_the_verdict", life: 5000),
+    ),
+    steps: [
+        Expect((player: (life: 8000), enemy: (spell_traps: ["vv_the_verdict"], life: 5000))),
+        // No target: a direct attack.
+        Do(Attack(attacker: "knight")),
+        Expect((player: (life: 7700), enemy: (life: 4000))),
+    ],
+)

@@ -1,0 +1,18 @@
+// A boss gives no card reward: beating it offers 2 upgrades of the deck's Unique cards, and taking one goes on
+// (to the next biome, or the run is won after the last one). The upgrade replaces its card: Soaring Spire taken,
+// Unfinished Spire leaves the deck.
+#![enable(implicit_some)]
+Run(
+    rule: "Beating a boss offers an upgrade, not a card reward",
+    doc: "docs/design/game-design.md#unique-upgrades",
+    steps: [
+        // Climbs plainly through every floor until the boss is next.
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Expect((at: Upgrade, upgrades: 2)),
+        // Soaring Spire, the upgrade of Unfinished Spire.
+        Upgrade("soaring_spire"),
+        Expect((at: Map, biome: "old_theater", deck_has: ["soaring_spire"], deck_lacks: ["unfinished_spire"])),
+    ],
+)

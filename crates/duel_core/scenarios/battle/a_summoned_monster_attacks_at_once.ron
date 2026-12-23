@@ -1,0 +1,17 @@
+// The shortest proof that there is no summoning sickness, for the help's "Show me": Knight (1000 ATK) is summoned
+// from the hand and attacks directly in the same turn (6000 -> 5000). The enemy goes first, so your first turn has a
+// battle phase.
+#![enable(implicit_some)]
+(
+    rule: "A monster can attack the turn it is summoned",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Enemy,
+    board: (
+        player: (hand: ["knight"]),
+    ),
+    steps: [
+        Do(Summon(card: "knight")),
+        Do(Attack(attacker: "knight")),
+        Expect((enemy: (life: 5000))),
+    ],
+)

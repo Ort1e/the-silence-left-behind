@@ -1,0 +1,78 @@
+// Engine and deck-rule numbers. data/ is the only source of truth:
+// change a number here, run `cargo run -p devtools -- check` and `cargo test`.
+// The rules themselves are in docs/design/game-design.md.
+(
+    // Fight.
+    zones: 3,                 // monster zones per side (and as many spell/trap zones)
+    opening_hand: 3,
+    mulligan: true,           // a hand with no monster to summon without tribute is redrawn once
+    hand_limit: 5,            // discard down to this at end of turn
+    player_life_points: 8000,
+    fatigue_damage: 500,      // per fatigue counter: counter 1 = 500, counter 2 = 1000, ...
+    pool_clock_percent: 150,  // an enemy's pool banished from: fatigue once the cards taken reach turn x 1.5
+    // Normal summon tributes, by level: the enemy pays them too (a lone enemy summons on an empty field without any).
+    tributes: [
+        (min_level: 5, count: 1),
+        (min_level: 7, count: 2),
+    ],
+
+    // Archetype powers: energy starts at 0, +per_turn at the start of each of your turns, capped at max.
+    energy: (max: 3, per_turn: 1, power_cost: 3, loadout: 3),
+
+    // Card reward after a fight: `offered` cards from the archetype (at most `max_copies` of one card),
+    // the player takes up to `picks`. Each slot rolls a rarity with these weights.
+    reward: (
+        offered: 5,
+        picks: 2,
+        max_copies: 2,
+        // A rest site's card swap offers up to this many cards of the swapped card's rarity and kind.
+        swap_offered: 3,
+        rarity_weights: (common: 70, uncommon: 25, rare: 5),
+    ),
+
+    // The playable Doctrines (archetype ids), in the order of the class list; the first is the default class.
+    // The ones of `doctrines_at_start` are playable in a new save; each other is unlocked by a win once the
+    // powers of the one before are all unlocked (none yet: Lychgate is playable from the start).
+    doctrines: ["dirgewrought", "lychgate"],
+    doctrines_at_start: ["dirgewrought", "lychgate"],
+
+    // Flavor texts that beating the boss reveals, among the cards met in the run that belong to no Doctrine.
+    // No Doctrine flavor text is ever revealed for now (outside the starter deck, they stay hidden).
+    flavor: (boss_reveals: 3),
+
+    // Memory shards, the run's currency (spent at the Reminder): won with every fight, more with a boss.
+    // Each is (min, max), both included; the amount is drawn from the run's seed (the same seed, the same amounts).
+    shards: (per_fight: (8, 14), per_boss: (20, 30)),
+
+    // The Reminder (shop): cards on the shelves, prices in shards (card by rarity: common, uncommon, rare;
+    // removal: first price, then the rise after each removal of the run).
+    shop: (class_cards: 3, neutral_cards: 2, card_price: (40, 65, 100), relic_price: 140, removal_price: (50, 25)),
+
+    // Run life: after a won fight, the next fight starts lower by loss_percent of the damage
+    // taken (no minimum). A rest site gives rest_percent of player_life_points, never above it.
+    // Arriving in the next biome (data/biomes.ron), the starting life goes up to biome_heal_percent of
+    // player_life_points (100: full life; never lowered; a difficulty level may lower it).
+    life: (loss_percent: 25, rest_percent: 30, biome_heal_percent: 100),
+
+    // Run map, the same for every biome: `paths` random walks up `floors` floors of `width` columns (each step moves
+    // at most one column); the cells they visit are the nodes, then one boss on top.
+    // Every node of `chest_floor` (0 = bottom) is a chest instead: a class relic, no fight.
+    // Every node of `rest_floor` is a rest site. Whole floors, so every path meets one chest in the
+    // middle and one rest site right before the boss. The other floors mix fights and events: every
+    // path meets between `events` (min, max) events and `reminders` shops: 4 to 6 fights.
+    // Fights below the chest floor play only the first `pools_before_chest` of the enemy's 3 pools: no pool 3
+    // early in the run (beta testers, 2026-11-28: the early game was too punishing).
+    // Enemy life by floor is the biome's `enemy_life_curve` (data/biomes.ron).
+    map: (
+        floors: 12, width: 4, paths: 3, chest_floor: Some(5), rest_floor: Some(11), events: (3, 4), reminders: (1, 2),
+        pools_before_chest: Some(2),
+    ),
+
+    // Deck building (checked by `devtools check`).
+    deck: (
+        starter_main_size: 12,
+        starter_max_distinct_monsters: 4,
+        vestiges_max: 5,
+        pool_size: (3, 4),            // cards per list (monsters, spells, traps) of an enemy pool
+    ),
+)

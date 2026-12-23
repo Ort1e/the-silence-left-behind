@@ -1,0 +1,22 @@
+// A curse is the one Unique card that can leave the deck (the starter's field spell can't). At a rest site it is
+// swapped for a Common card of its deck (main deck), among up to 3 offered (Sexton is only a Common main deck card to compare).
+#![enable(implicit_some)]
+Run(
+    rule: "A curse can be removed from the deck: at a rest site it is swapped for a Common card",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    seed: 6,
+    steps: [
+        Go(Named("root_bargain")),
+        Choose(0),
+        PickFirst,
+        Leave,
+        Expect((removable: ["rotting_burden"], not_removable: ["unfinished_spire"])),
+        ClimbTo(Rest),
+        Go(Rest),
+        Swap("rotting_burden"),
+        Expect((at: Rest, swap_offer: (like: "sexton", at_most: 3))),
+        SwapSlot(0),
+        Expect((deck_lacks: ["rotting_burden"])),
+        Leave,
+    ],
+)

@@ -1,0 +1,21 @@
+// Saved and read back in the Old Theater, the run is there, on the same map, with its deck.
+#![enable(implicit_some)]
+Run(
+    rule: "A run saved in the second biome comes back there",
+    seed: 2,
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Upgrade("soaring_spire"),
+        Reload,
+        Expect((at: Map, biome: "old_theater", floor: 0, deck_has: ["soaring_spire"])),
+        ClimbTo(Event),
+        Go(Event),
+        Choose(1),
+        Leave,
+        Reload,
+        Expect((at: Map, biome: "old_theater")),
+    ],
+)

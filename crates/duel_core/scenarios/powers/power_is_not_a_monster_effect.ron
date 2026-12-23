@@ -1,0 +1,21 @@
+// The enemy's set Ringborn Ironwheel negates monster effects. A power isn't one: Overture (3 energy) brings Knight
+// back from the graveyard, and Ironwheel never fires; it stays set.
+#![enable(implicit_some)]
+(
+    rule: "A power isn't a monster effect: what negates monster effects doesn't stop it",
+    doc: "docs/design/game-design.md#rewards--powers",
+    powers: ["overture"],
+    board: (
+        player: (energy: 3, graveyard: ["knight"]),
+        enemy: (set: ["rb_ironwheel"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_ironwheel"]))),
+        Do(Power(target: Card("knight"))),
+        Expect((
+            prompt: false,
+            player: (monsters: ["knight"], graveyard: [], energy: 0),
+            enemy: (spell_traps: ["rb_ironwheel"], graveyard: []),
+        )),
+    ],
+)

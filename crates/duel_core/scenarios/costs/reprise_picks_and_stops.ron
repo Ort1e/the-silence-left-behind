@@ -1,0 +1,18 @@
+// Reprise shuffles up to 3 banished Machines back: you pick them one at a time and can stop early. It draws 1 only if
+// it shuffled 2 or more. Of Knight, Sexton and Clangbone, you take Knight back and stop: 1 card in the deck, no draw
+// (the hand stays empty), the other two stay banished.
+#![enable(implicit_some)]
+(
+    rule: "An effect that shuffles back up to N banished cards lets you pick them and stop early",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["reprise"], banished: ["knight", "sexton", "clangbone"], deck: []),
+    ),
+    steps: [
+        Do(Spell(card: "reprise")),
+        Do(Recycle("knight")),
+        // Stop after one: under 2 shuffled, so no draw.
+        Do(StopRecycling),
+        Expect((prompt: false, player: (banished: ["sexton", "clangbone"], deck_size: 1, hand: [], graveyard: ["reprise"]))),
+    ],
+)

@@ -1,0 +1,18 @@
+// A test relic with DrawOnFirstGraveyardBanish: Knell Golem used from the graveyard banishes itself from it, which
+// counts as the first banish of the fight: you draw 1 (Hinge, the top card of the deck; Wick under it).
+#![enable(implicit_some)]
+(
+    rule: "A graveyard effect that banishes its own card draws with the relic",
+    doc: "docs/design/class-dirgewrought.md#relics",
+    against: "lychgate",
+    relics: ["test_bell"],
+    test_relics: [(id: "test_bell", effect: Some(DrawOnFirstGraveyardBanish(count: 1)))],
+    board: (
+        player: (graveyard: ["knell_golem"], deck: ["wick", "hinge"]),
+        enemy: (set: ["barred_way"]),
+    ),
+    steps: [
+        Do(Graveyard(card: "knell_golem", target: Enemy("barred_way"))),
+        Expect((player: (hand: ["hinge"], banished: ["knell_golem"], deck_size: 1))),
+    ],
+)

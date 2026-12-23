@@ -1,0 +1,87 @@
+// French words of data/enemies/old_stag/cards.ron, by id.
+{
+    "os_yearling": (
+        name: "Daguet Ramure",
+        flavor: "Il n'a pas encore appris à détourner les yeux le premier.",
+    ),
+    "os_browser": (
+        name: "Brouteur Ramure",
+        flavor: "Il mange l'écorce qu'il lui faut, et laisse l'arbre debout.",
+    ),
+    "os_hoof": (
+        name: "Sabot Ramure",
+        flavor: "On entend un pas. Puis toute la forêt se tait.",
+    ),
+    "os_rutting_ground": (
+        name: "Place de rut Ramure",
+        flavor: "L'herbe n'a jamais repoussé. Il revient pourtant chaque automne.",
+    ),
+    "os_velvet": (
+        name: "Velours Ramure",
+        flavor: "Doux, chaud, et déjà en lambeaux.",
+    ),
+    "os_long_winter": (
+        name: "Long hiver Ramure",
+        flavor: "Il en a connu de pires, et il est resté debout.",
+    ),
+    "os_startle": (
+        name: "Sursaut Ramure",
+        flavor: "Le coup tombe là où il se tenait.",
+    ),
+    "os_bellow": (
+        name: "Brame Ramure",
+        flavor: "Ce qui venait d'arriver s'est ravisé.",
+    ),
+    "os_shed_tine": (
+        name: "Andouiller tombé Ramure",
+        flavor: "Il en perdait un chaque année. Ils coupent encore.",
+    ),
+    "os_buck": (
+        name: "Brocard Ramure",
+        flavor: "Il ne charge pas. Il marche, et l'on s'écarte.",
+    ),
+    "os_hart": (
+        name: "Dix-cors Ramure",
+        flavor: "Dix hivers sur la tête. Il les porte droits.",
+    ),
+    "os_rutting_stag": (
+        name: "Cerf en rut Ramure",
+        flavor: "Il n'a plus de rival. Il appelle quand même.",
+    ),
+    "os_crown": (
+        name: "Couronne Ramure",
+        flavor: "Personne ne la lui a donnée. Personne ne l'a réclamée.",
+    ),
+    "os_rut": (
+        name: "Saison du rut Ramure",
+        flavor: "Quelques jours durant, il oublie qu'il est vieux.",
+    ),
+    "os_trample": (
+        name: "Piétinement Ramure",
+        flavor: "Il ne s'est pas retourné pour voir.",
+    ),
+    "os_hoar_runner": (
+        name: "Coureur de givre Ramure",
+        flavor: "Le givre sur son dos n'a jamais le temps de prendre.",
+    ),
+    "os_hoar_crown": (
+        name: "Couronne de givre Ramure",
+        flavor: "Des oiseaux y nichaient. La glace a gardé les nids.",
+    ),
+    "os_old_stag": (
+        name: "Ancien Ramure",
+        flavor: "Les sentiers contournent les endroits où il dort.",
+    ),
+    "os_hoar_tines": (
+        name: "Andouillers de givre Ramure",
+        flavor: "Minces comme la glace, et aussi lents à lâcher.",
+    ),
+    "os_hoofbeat": (
+        name: "Coup de sabot Ramure",
+        flavor: "Une chose posée avec soin est maintenant en deux morceaux.",
+    ),
+    "os_stare": (
+        name: "Regard Ramure",
+        flavor: "Il vous regarde jusqu'à ce que vous oubliiez ce que vous faisiez.",
+    ),
+}

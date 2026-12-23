@@ -1,0 +1,13 @@
+// French words of data/enemies/collector/cards.ron, by id.
+{
+    "co_label": (name: "Collectionneur Étiquette", flavor: "Un nom, d'une écriture soignée. La chose nommée n'est plus là."),
+    "co_shelf": (name: "Collectionneur Étagère", flavor: "Il reste de la place pour une de plus. Toujours."),
+    "co_showcase": (name: "Collectionneur Vitrine", flavor: "Un verre si propre qu'on n'y voit que soi."),
+    "co_lot": (name: "Collectionneur Lot", flavor: "Vendu d'un bloc. Personne n'a demandé ce qu'il contenait."),
+    "co_cabinet": (name: "Collectionneur Cabinet", flavor: "Chaque tiroir est plein, et chaque tiroir est le vôtre."),
+    "co_curio": (name: "Collectionneur Curiosité", flavor: "Une petite chose, prise sur le dessus. Elle ne vous manquera pas."),
+    "co_haul": (name: "Collectionneur Butin", flavor: "Deux d'un coup, et l'étagère en veut encore."),
+    "co_catalogue": (name: "Collectionneur Catalogue", flavor: "Tendez la main et il vous inscrit."),
+    "co_ledger": (name: "Collectionneur Registre", flavor: "Chaque entrée vous en coûte deux."),
+    "co_lock": (name: "Collectionneur Serrure", flavor: "Sous verre, et pas pour vous."),
+}

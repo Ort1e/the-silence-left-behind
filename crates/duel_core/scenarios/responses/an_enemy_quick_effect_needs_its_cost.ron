@@ -1,0 +1,40 @@
+// The test Warden's Quick effect ("Quick, banish 1 Lychgate monster from your graveyard: destroy 1 monster, once per
+// turn") costs a Lychgate monster from its graveyard, which is empty: it can't answer. Your Knight (1000 ATK)
+// destroys it (8000 -> 7800).
+#![enable(implicit_some)]
+(
+    rule: "An enemy Quick effect whose cost can't be paid doesn't answer",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (
+                    trigger: Quick,
+                    cost: Some(Banish(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+                    action: DestroyCards(zones: Monster),
+                    once_per_turn: true,
+                ),
+            ],
+        ),
+    ],
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (monsters: ["test_warden"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight", target: "test_warden")),
+        Expect((
+            player: (monsters: ["knight"]),
+            enemy: (monsters: [], graveyard: ["test_warden"], life: 7800),
+        )),
+    ],
+)

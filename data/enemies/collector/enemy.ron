@@ -1,0 +1,23 @@
+// The Collector: it takes cards from the top of your deck, and a field spell turns each into strength for its guards.
+// Break the Cabinet, not the guards; and mind the clock: an empty deck hurts. Design: docs/design/enemies.md
+(
+    life_points: 10000,
+    design_doc: Some("docs/design/enemies.md"),
+    pools: (
+        (
+            monsters: ["co_label", "co_shelf", "co_showcase"],
+            spells: ["co_cabinet", "co_curio", "co_haul"],
+            traps: ["co_catalogue", "co_ledger", "co_lock"],
+        ),
+        (
+            monsters: ["co_label", "co_shelf", "co_showcase", "co_lot"],
+            spells: ["co_cabinet", "co_curio", "co_haul"],
+            traps: ["co_catalogue", "co_ledger", "co_lock"],
+        ),
+        (
+            monsters: ["co_shelf", "co_showcase", "co_lot"],
+            spells: ["co_cabinet", "co_haul", "co_curio"],
+            traps: ["co_catalogue", "co_ledger", "co_lock"],
+        ),
+    ),
+)

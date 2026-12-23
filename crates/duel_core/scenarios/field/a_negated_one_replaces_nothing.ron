@@ -1,0 +1,17 @@
+// The enemy's Ringborn Sovereign of the Ring negates the activation of your spells (once per turn): you play Buried
+// Spire from the hand over your Unfinished Spire; it is negated and goes to the graveyard, and Unfinished Spire stays
+// in your field zone.
+#![enable(implicit_some)]
+(
+    rule: "A negated field spell goes to the graveyard and doesn't replace yours",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (
+        player: (hand: ["buried_spire"], field: "unfinished_spire"),
+        enemy: (monsters: ["rb_sovereign_of_the_ring"]),
+    ),
+    steps: [
+        Expect((player: (spell_traps: ["unfinished_spire"]), enemy: (monsters: ["rb_sovereign_of_the_ring"]))),
+        Do(Spell(card: "buried_spire")),
+        Expect((player: (spell_traps: ["unfinished_spire"], graveyard: ["buried_spire"]))),
+    ],
+)

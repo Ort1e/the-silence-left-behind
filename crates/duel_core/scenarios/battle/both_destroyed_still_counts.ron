@@ -1,0 +1,24 @@
+// Equal ATK, both in attack position: Knight (1000) attacks Sandwarden (1000), both are destroyed, and the enemy's
+// still counts as having destroyed yours by battle: the enemy's set trap Spilled Oath (burns half of the ATK of the
+// monster its side destroyed) deals half of Knight's 1000 (8000 -> 7500), then goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "When two monsters of equal ATK battle, both are destroyed, each by the other",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (monsters: ["knight"]),
+        enemy: (monsters: ["rb_sandwarden"], set: ["rb_spilled_oath"]),
+    ),
+    steps: [
+        Expect((
+            player: (atk: [("knight", 1000)]),
+            enemy: (atk: [("rb_sandwarden", 1000)], spell_traps: ["rb_spilled_oath"]),
+        )),
+        Do(Attack(attacker: "knight", target: "rb_sandwarden")),
+        Expect((
+            player: (monsters: [], graveyard: ["knight"], life: 7500),
+            enemy: (monsters: [], spell_traps: [], graveyard: ["rb_sandwarden", "rb_spilled_oath"]),
+        )),
+    ],
+)

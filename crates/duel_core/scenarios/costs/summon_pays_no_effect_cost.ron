@@ -1,0 +1,18 @@
+// Brass Lament: on summon, you can erode 2 to add a Dirgewrought card from your deck. Summoning it pays nothing: the
+// cost is paid only if you use the effect. Its three deck cards (Knight, Sexton, Clangbone, only there to be eroded
+// or searched) all stay: 3 cards before and after you decline.
+#![enable(implicit_some)]
+(
+    rule: "Summoning a monster never pays its effect's cost",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["brass_lament"], deck: ["knight", "sexton", "clangbone"]),
+    ),
+    steps: [
+        Do(Summon(card: "brass_lament")),
+        // The question is Brass Lament's optional summon effect; nothing is paid yet.
+        Expect((prompt: true, player: (monsters: ["brass_lament"], deck_size: 3, graveyard: []))),
+        Do(Decline),
+        Expect((prompt: false, player: (deck_size: 3, graveyard: []))),
+    ],
+)

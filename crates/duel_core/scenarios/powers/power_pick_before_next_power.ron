@@ -1,0 +1,22 @@
+// Interlude: set 1 Dirgewrought trap from your deck. Its pick is part of the power, still resolving: it comes first
+// (Downbeat or Swell; Sexton, a monster, isn't offered), then the choice of the next power (Cadenza or Overture).
+// Swell ends up set, Cadenza current.
+#![enable(implicit_some)]
+(
+    rule: "A power's own deck pick comes before the choice of the next power",
+    doc: "docs/design/game-design.md#rewards--powers",
+    seed: 3,
+    powers: ["interlude", "cadenza", "overture"],
+    board: (
+        player: (energy: 3, deck: ["downbeat", "swell", "sexton"]),
+    ),
+    steps: [
+        Expect((power: "interlude")),
+        Do(Power()),
+        Legal([Pick("downbeat"), Pick("swell")]),
+        Do(Pick("swell")),
+        Legal([NextPower("cadenza"), NextPower("overture")]),
+        Do(NextPower("cadenza")),
+        Expect((power: "cadenza", player: (spell_traps: ["swell"], deck_size: 2, energy: 0))),
+    ],
+)

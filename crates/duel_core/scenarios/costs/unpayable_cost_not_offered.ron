@@ -1,0 +1,21 @@
+// Staccato: banish 3 cards from your graveyard; destroy 1 monster the opponent controls. With only two Sextons in the
+// graveyard, one card short, it can't be activated on Ringborn Toothbearer: ending the turn is the only move.
+#![enable(implicit_some)]
+(
+    rule: "An effect whose cost can't be paid isn't offered",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    board: (
+        player: (hand: ["staccato"], graveyard: ["sexton", "sexton"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        // Two cards in the graveyard: Staccato can't be activated.
+        Cannot(Spell(card: "staccato", target: Enemy("rb_toothbearer"))),
+        Legal([EndTurn]),
+        // Nothing moved: Staccato is still in the hand, the graveyard and the enemy's monster are as they were.
+        Expect((
+            player: (hand: ["staccato"], graveyard: ["sexton", "sexton"], banished: [], life: 8000),
+            enemy: (monsters: ["rb_toothbearer"], graveyard: []),
+        )),
+    ],
+)

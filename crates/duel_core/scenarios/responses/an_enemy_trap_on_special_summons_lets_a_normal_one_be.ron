@@ -1,0 +1,18 @@
+// Ringborn Oathbind answers a special summon only (that monster can't attack this turn): Knight, normal summoned
+// from the hand, goes by; it can attack, and the trap stays set.
+#![enable(implicit_some)]
+(
+    rule: "An enemy trap that answers special summons lets a normal summon be",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    board: (
+        player: (hand: ["knight"]),
+        enemy: (set: ["rb_oathbind"]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["rb_oathbind"]))),
+        Do(Summon(card: "knight")),
+        Can(Attack(attacker: "knight")),
+        Expect((enemy: (spell_traps: ["rb_oathbind"], graveyard: []))),
+    ],
+)

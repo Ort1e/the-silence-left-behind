@@ -1,0 +1,18 @@
+// Minimal drawing (Edison format): 1 card per turn, from the top of the deck. The player going first
+// doesn't draw on that turn. The deck holds Knight, Sexton and Clangbone (Clangbone on top), only there to be
+// drawn: turn 1 ends with an empty hand and 3 cards in the deck, turn 2 starts with Clangbone in hand and 2 left.
+#![enable(implicit_some)]
+(
+    rule: "You draw 1 card at the start of each of your turns, except the first turn of the player going first",
+    doc: "docs/design/game-design.md#hand--draw",
+    first: Player,
+    board: (
+        player: (deck: ["knight", "sexton", "clangbone"]),
+    ),
+    steps: [
+        Expect((turn: 1, player: (hand: [], deck_size: 3))),
+        Do(EndTurn),
+        // The top card is the last one of the list: Clangbone; Knight and Sexton stay in the deck.
+        Expect((turn: 2, player: (hand: ["clangbone"], deck_size: 2))),
+    ],
+)

@@ -1,0 +1,37 @@
+// A test monster that holds defense position and, like Ringborn Sovereign of the Ring, negates the first spell or trap you activate each
+// turn. Ringborn Twinblade (1600 ATK) attacks you directly twice. Your first Downbeat is negated (the attack hits:
+// 8000 -> 6400); the second Downbeat negates the second attack. Downbeat costs nothing, so both Lyre Wraiths stay.
+#![enable(implicit_some)]
+(
+    rule: "An enemy that negates your spells and traps negates the first one each turn only",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_negator",
+            kind: Monster,
+            archetypes: ["ringborn"],
+            level: 4,
+            atk: 3000,
+            defense_position: true,
+            def: 2800,
+            effects: [(trigger: Continuous, action: NegateSpellTrap, once_per_turn: true)],
+        ),
+    ],
+    board: (
+        player: (set: ["downbeat", "downbeat"], graveyard: ["lyre_wraith", "lyre_wraith"]),
+        enemy: (monsters: ["rb_twinblade"], defense: ["test_negator"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, enemy: (monsters: ["rb_twinblade", "test_negator"]))),
+        // Negated by the test monster: the first attack hits.
+        Do(Trap("downbeat")),
+        Expect((player: (life: 6400, graveyard: ["downbeat", "lyre_wraith", "lyre_wraith"]))),
+        // Twinblade's second attack: this Downbeat resolves.
+        Do(Trap("downbeat")),
+        Expect((
+            turn: 2,
+            player: (life: 6400, spell_traps: [], graveyard: ["downbeat", "downbeat", "lyre_wraith", "lyre_wraith"]),
+        )),
+    ],
+)

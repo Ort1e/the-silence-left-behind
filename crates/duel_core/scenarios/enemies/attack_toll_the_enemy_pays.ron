@@ -1,0 +1,18 @@
+// The toll belongs to the side being attacked, whoever attacks: with The Verdict on your side, the enemy pays 300 for
+// each attack it declares. On its turn Ringborn Tollhound (1400 ATK) attacks you directly: the Ringborn pay 300
+// (6000 -> 5700) and you take 1400 (8000 -> 6600).
+#![enable(implicit_some)]
+(
+    rule: "An attack toll on your side makes the enemy pay for its attacks",
+    doc: "docs/design/game-design.md#enemy-design",
+    board: (
+        player: (field: "vv_the_verdict"),
+        enemy: (monsters: ["rb_tollhound"]),
+    ),
+    steps: [
+        Expect((player: (spell_traps: ["vv_the_verdict"]), enemy: (monsters: ["rb_tollhound"], life: 6000))),
+        // The enemy's turn: Ringborn Tollhound attacks.
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 5700), player: (life: 6600, spell_traps: ["vv_the_verdict"]))),
+    ],
+)

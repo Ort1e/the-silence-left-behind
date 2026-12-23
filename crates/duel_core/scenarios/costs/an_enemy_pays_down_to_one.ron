@@ -1,0 +1,14 @@
+// One life point more than the cost is enough: with 301, Lychgate Latch pays its 300 (on summon: pay 300; deal 400)
+// and the enemy keeps 1. You take 400 and its 1600 ATK attack: 8000 -> 6000.
+#![enable(implicit_some)]
+(
+    rule: "An enemy can pay a life cost down to 1 life point",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    board: (enemy: (life: 301)),
+    enemy_turn: (monsters: ["latch"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (life: 1), player: (life: 6000))),
+    ],
+)

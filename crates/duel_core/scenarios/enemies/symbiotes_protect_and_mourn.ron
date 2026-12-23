@@ -1,0 +1,24 @@
+// Symbiote Barkbrother protects another Symbiote from destruction once per turn; Symbiote Colony Heart heals 500 when
+// an ally is destroyed. Your two Reliquary - Scepter of Silence (2500 ATK) attack Symbiote Vinelet (2100 ATK: 1400,
+// + 200 for each of its 2 allies, + 300 from Colony Heart). The first attack deals 400 (7000 -> 6600) but Barkbrother
+// keeps Vinelet on the field; the second destroys it: Colony Heart heals, up to the enemy's starting 7000 (6600 ->
+// 7000), then the battle's 400 land (7000 -> 6600).
+#![enable(implicit_some)]
+(
+    rule: "An ally can protect a monster once per turn, and its loss can heal",
+    doc: "docs/design/enemies.md#the-symbiotes",
+    against: "symbiotes",
+    first: Enemy,
+    board: (
+        player: (monsters: ["scepter_of_silence", "scepter_of_silence"]),
+        enemy: (monsters: ["sy_vinelet", "sy_barkbrother", "sy_colony_heart"]),
+    ),
+    steps: [
+        Expect((enemy: (life: 7000, atk: [("sy_vinelet", 2100)]))),
+        Do(Attack(attacker: "scepter_of_silence", target: "sy_vinelet")),
+        Expect((enemy: (monsters: ["sy_vinelet", "sy_barkbrother", "sy_colony_heart"], life: 6600))),
+        // The second Scepter, which hasn't attacked yet.
+        Do(Attack(attacker: "scepter_of_silence", target: "sy_vinelet")),
+        Expect((enemy: (monsters: ["sy_barkbrother", "sy_colony_heart"], graveyard: ["sy_vinelet"], life: 6600))),
+    ],
+)

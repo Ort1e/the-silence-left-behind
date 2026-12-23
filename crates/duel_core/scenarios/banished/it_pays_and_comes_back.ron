@@ -1,0 +1,18 @@
+// Lychgate's dead come back: your Evening Verse, summoned from Knight and Sexton, banishes Wick; Wick pays 600 life
+// points (8000 -> 7400) and returns to the field.
+#![enable(implicit_some)]
+(
+    rule: "An enemy monster that returns when banished pays its cost and comes back",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+        enemy: (monsters: ["wick"]),
+    ),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        // Evening Verse's on-summon effect: banish 1 card the opponent controls, Wick.
+        Do(Use(target: Enemy("wick"))),
+        Expect((enemy: (monsters: ["wick"], banished: [], life: 7400))),
+    ],
+)

@@ -1,0 +1,17 @@
+// A test relic with LowerMillCost: your mill costs are 1 lower. Regalia Clash costs "mill 1", so it mills nothing: the
+// deck keeps its 2 Clangbones (placed only to be milled) and only the spell and its target reach the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A relic can lower your mill costs",
+    doc: "docs/design/class-lychgate.md#relics",
+    relics: ["test_mill"],
+    test_relics: [(id: "test_mill", effect: Some(LowerMillCost(amount: 1)))],
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["clangbone", "clangbone"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "regalia_clash", target: Enemy("rb_toothbearer"))),
+        Expect((player: (graveyard: ["regalia_clash"]), enemy: (monsters: [], graveyard: ["rb_toothbearer"]))),
+    ],
+)

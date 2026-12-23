@@ -1,0 +1,17 @@
+// French words of data/archetypes/lychgate/archetype.ron, by id.
+(
+    name: "Mortseuil",
+    intro: "Vous avez laissé une porte ouverte, un jour. Vous ne savez plus de quel côté vous étiez.",
+    powers: {
+        "knock": "Heurt",
+        "lantern": "Lanterne",
+        "ferry": "Passeur",
+        "unbar": "Débarre",
+        "dusk": "Crépuscule",
+    },
+    relics: {
+        "coffin_nail": "Clou de cercueil",
+        "lych_lantern": "Lanterne des morts",
+        "ferryman_obol": "Obole du passeur",
+    },
+)

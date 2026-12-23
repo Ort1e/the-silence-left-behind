@@ -1,0 +1,15 @@
+// French words of data/enemies/prompters/cards.ron, by id.
+{
+    "pr_whisper": (name: "Souffleur Murmure", flavor: "On l'entend un temps avant d'en avoir besoin. Puis un temps après."),
+    "pr_line": (name: "Souffleur Réplique", flavor: "La suivante est déjà écrite. Elle n'est pas la vôtre."),
+    "pr_margin": (name: "Souffleur Marge", flavor: "Les notes y sont de votre main, et vous ne vous souvenez pas les avoir écrites."),
+    "pr_page": (name: "Souffleur Page", flavor: "Tournée avant que vous ayez fini de la lire."),
+    "pr_lantern": (name: "Souffleur Lanterne", flavor: "Elle éclaire le texte, jamais la scène."),
+    "pr_cue": (name: "Souffleur Signal", flavor: "Un mot, et deux des vôtres sont dites."),
+    "pr_prompt": (name: "Souffleur Soufflerie", flavor: "Il vous souffle la réplique, et la raye du registre."),
+    "pr_book": (name: "Souffleur Livre", flavor: "Chaque réplique que vous oubliez y est écrite."),
+    "pr_erasure": (name: "Souffleur Rature", flavor: "Avancez, et votre dernière réplique est biffée."),
+    "pr_echo": (name: "Souffleur Écho", flavor: "Il répète ce que vous avez perdu, un peu plus fort."),
+    "pr_hush": (name: "Souffleur Chut", flavor: "Un doigt sur les lèvres, et une réplique de plus s'efface."),
+    "pr_cut": (name: "Souffleur Coupure", flavor: "Dites-le, et deux de vos répliques sont coupées."),
+}

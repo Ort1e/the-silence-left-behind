@@ -1,0 +1,90 @@
+// English words of data/enemies/tragedy/cards.ron, by id.
+{
+    // ---------- Act 1: walls ----------
+    "tr_prologue": (
+        name: "Tragedy Prologue",
+        flavor: "Everyone knows how it ends. They still ask you to sit.",
+    ),
+    "tr_chorus": (
+        name: "Tragedy Chorus",
+        flavor: "It says what will happen, and hopes to be wrong.",
+    ),
+    "tr_mourner": (
+        name: "Tragedy Mourner",
+        flavor: "Dressed for a death that keeps being put off.",
+    ),
+    "tr_colossus": (
+        name: "Tragedy Colossus",
+        flavor: "A painted wall, and no one has ever found its back.",
+    ),
+    "tr_omen": (
+        name: "Tragedy Omen",
+        flavor: "A bird crossed the stage. Nobody had brought one.",
+    ),
+    "tr_interval": (
+        name: "Tragedy Interval",
+        flavor: "The house lights rise. No one leaves.",
+    ),
+    "tr_soliloquy": (
+        name: "Tragedy Soliloquy",
+        flavor: "Spoken to nobody. You were not meant to hear it.",
+    ),
+    "tr_hesitation": (
+        name: "Tragedy Hesitation",
+        flavor: "The blade stops. It always stops here.",
+    ),
+    "tr_aside": (
+        name: "Tragedy Aside",
+        flavor: "A word to the audience, and your line is lost.",
+    ),
+    "tr_trapdoor": (
+        name: "Tragedy Trapdoor",
+        flavor: "Enter from below. Wait there.",
+    ),
+    // ---------- Act 2: duels ----------
+    "tr_dagger": (
+        name: "Tragedy Dagger",
+        flavor: "There is only one on stage. They take turns.",
+    ),
+    "tr_champion": (
+        name: "Tragedy Champion",
+        flavor: "It rehearsed the fight, never the ending.",
+    ),
+    "tr_avenger": (
+        name: "Tragedy Avenger",
+        flavor: "Someone was wronged. The script no longer says who.",
+    ),
+    "tr_kinslayer": (
+        name: "Tragedy Kinslayer",
+        flavor: "It knew the face a moment too late.",
+    ),
+    "tr_challenge": (
+        name: "Tragedy Challenge",
+        flavor: "The glove falls. It has fallen every night.",
+    ),
+    "tr_riposte": (
+        name: "Tragedy Riposte",
+        flavor: "The counter was written before your stroke.",
+    ),
+    // ---------- Act 3: the finale ----------
+    "tr_catharsis": (
+        name: "Tragedy Catharsis",
+        flavor: "Everything is felt at once, on both sides of the footlights.",
+    ),
+    "tr_protagonist": (
+        name: "Tragedy Protagonist",
+        flavor: "The one who must die, and has other plans.",
+    ),
+    "tr_fate": (
+        name: "Tragedy Fate",
+        flavor: "It was in the first line, had you listened.",
+    ),
+    "tr_exodus": (
+        name: "Tragedy Exodus",
+        flavor: "Clear the stage. Only one may remain.",
+    ),
+    "tr_denial": (
+        name: "Tragedy Denial",
+        flavor: "No, said the actor. Not tonight.",
+    ),
+}

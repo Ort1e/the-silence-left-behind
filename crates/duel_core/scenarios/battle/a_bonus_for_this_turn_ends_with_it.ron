@@ -1,0 +1,21 @@
+// A bonus "this turn" lasts until the end of the turn it was given in, and "the first summon each turn" counts again
+// every turn: Hunter's Charm gives 300 ATK to Knight (1000 -> 1300), the first summon of turn 1, no longer in turn 2,
+// where Sexton (600 -> 900) is the first summon. Two Clangbones in the deck are only there to be drawn.
+#![enable(implicit_some)]
+(
+    rule: "A bonus for this turn ends with the turn; a first summon each turn counts again each turn",
+    doc: "docs/design/game-design.md#rewards--powers",
+    relics: ["hunters_charm"],
+    board: (
+        player: (hand: ["knight", "sexton"], deck: ["clangbone", "clangbone"]),
+    ),
+    steps: [
+        Do(Summon(card: "knight")),
+        Expect((player: (atk: [("knight", 1300)]))),
+        // Turn 2 draws a Clangbone.
+        Do(EndTurn),
+        Expect((turn: 2, player: (atk: [("knight", 1000)], hand: ["sexton", "clangbone"]))),
+        Do(Summon(card: "sexton")),
+        Expect((player: (atk: [("knight", 1000), ("sexton", 900)]))),
+    ],
+)

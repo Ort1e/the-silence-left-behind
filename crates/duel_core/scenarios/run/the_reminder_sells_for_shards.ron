@@ -1,0 +1,20 @@
+// The Reminder is a shop node: class and neutral cards, a relic and a card removal, all paid in memory shards. What
+// can't be paid can't be bought; a card bought joins the deck (13 cards, 14 after).
+#![enable(implicit_some)]
+Run(
+    rule: "The Reminder sells cards, a relic and a card removal for memory shards",
+    seed: 26,
+    doc: "docs/design/game-design.md#memory-shards--the-reminder",
+    steps: [
+        ClimbTo(Reminder),
+        Go(Reminder),
+        Expect((at: Shop, shards: 68, deck_size: 13)),
+        Cannot(BuyRelic),
+        BuyCard(0),
+        Expect((at: Shop, shards: 28, deck_size: 14)),
+        // A card off its shelf is gone, and what is left does not buy the relic.
+        Cannot(BuyRelic),
+        Leave,
+        Expect((at: Map)),
+    ],
+)

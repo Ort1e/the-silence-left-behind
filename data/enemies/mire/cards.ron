@@ -1,0 +1,141 @@
+// The Mire enemy cards. Card text is generated from `effects`; how its numbers are tuned: docs/BALANCE.md.
+// Readable overview: docs/generated/en/enemies/mire.md
+[
+    // ---------- Pool 1 (turns 1–3): wet ground ----------
+    (
+        id: "mi_sink_leech",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("insect"),
+        level: 3,
+        atk: 1200,
+        def: 900,
+        effects: [(trigger: OnSummon, action: HalveOpponentAtk, once_per_fight: true)],
+    ),
+    (
+        id: "mi_reed_lurker",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("beast"),
+        level: 4,
+        atk: 1400,
+        def: 1100,
+        effects: [(trigger: OnSummon, action: CannotAttackNextTurn)],
+    ),
+    (
+        // A wall: it only waits.
+        id: "mi_peat_sleeper",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("plant"),
+        level: 4,
+        atk: 800,
+        def: 1400,
+        defense_position: true,
+    ),
+    (
+        // Each card the Mire returns makes it deeper.
+        id: "mi_sunken_field",
+        kind: FieldSpell,
+        archetypes: ["mire"],
+        effects: [(
+            trigger: Continuous,
+            action: CounterBoost(filter: (archetype: Some("mire"), monster: true), per_counter: 100, max_counters: Some(4), on: Returned),
+        )],
+    ),
+    (
+        id: "mi_silt_grip",
+        kind: Spell,
+        archetypes: ["mire"],
+        effects: [(trigger: OnActivate, action: CannotAttackNextTurn)],
+    ),
+    (
+        id: "mi_slow_sink",
+        kind: Spell,
+        archetypes: ["mire"],
+        effects: [(trigger: OnActivate, action: ReturnToHand(zones: Monster))],
+    ),
+    (
+        id: "mi_still_water",
+        kind: Trap,
+        archetypes: ["mire"],
+        effects: [(trigger: WhenEnemyAttacks, action: NegateAttack, once_per_fight: true)],
+    ),
+    (
+        id: "mi_sucking_silt",
+        kind: Trap,
+        archetypes: ["mire"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: HoldSummoned)],
+    ),
+    (
+        // The halving lasts: once per fight.
+        id: "mi_leech_bloom",
+        kind: Trap,
+        archetypes: ["mire"],
+        effects: [(trigger: WhenEnemyAttacks, action: HalveAttackerAtk, once_per_fight: true)],
+    ),
+
+    // ---------- Pool 2 (turns 4–6): it holds what stands on it ----------
+    (
+        id: "mi_silt_strangler",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("beast"),
+        level: 4,
+        atk: 1400,
+        def: 1200,
+        effects: [(trigger: OnSummon, action: CannotAttackNextTurn)],
+    ),
+    (
+        // Guardian: the first attack of a turn sinks.
+        id: "mi_reed_warden",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("plant"),
+        level: 4,
+        atk: 1000,
+        def: 1400,
+        defense_position: true,
+        effects: [(trigger: Continuous, action: BlockAttack)],
+    ),
+    (
+        id: "mi_peat_maw",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("plant"),
+        level: 4,
+        atk: 1400,
+        def: 1400,
+        effects: [(trigger: OnSummon, action: ReturnToHand(zones: Monster), once_per_fight: true)],
+    ),
+    (
+        id: "mi_peat_swallow",
+        kind: Spell,
+        archetypes: ["mire"],
+        effects: [(trigger: OnActivate, action: ReturnToHand(zones: SpellTrap))],
+    ),
+    (
+        id: "mi_bog_undertow",
+        kind: Trap,
+        archetypes: ["mire"],
+        effects: [(trigger: WhenEnemyAttacks, action: ReturnToHand(zones: Monster), once_per_fight: true)],
+    ),
+
+    // ---------- Pool 3 (turn 7+): the ground gives way ----------
+    (
+        id: "mi_drowned_host",
+        kind: Monster,
+        archetypes: ["mire"],
+        race: Some("plant"),
+        level: 7,
+        atk: 2400,
+        def: 2200,
+        effects: [(trigger: OnSummon, action: ReturnToHand(zones: Monster), once_per_fight: true)],
+    ),
+    (
+        id: "mi_quaking_bog",
+        kind: Trap,
+        archetypes: ["mire"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: ReturnToHand(zones: Monster), once_per_fight: true)],
+    ),
+]

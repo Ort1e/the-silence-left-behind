@@ -1,0 +1,20 @@
+// The Flooded Pit's Current is set. When your Sexton attacks, the trap answers: with Pit Gill (the herald) and
+// Pit Fin (4 + 4) on its field, it Accords Pit Maestro (level 8); Gill and Fin go to the graveyard as materials.
+#![enable(implicit_some)]
+(
+    rule: "A trap can Accord summon when the opponent attacks",
+    doc: "docs/design/game-design.md#accord",
+    against: "pit",
+    first: Enemy,
+    board: (
+        player: (monsters: ["sexton"]),
+        enemy: (monsters: ["pt_fin", "pt_gill"], set: ["pt_current"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: [], vestiges: ["pt_maestro"]),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "pt_fin")),
+        Expect((
+            enemy: (monsters: ["pt_maestro"], graveyard: ["pt_current", "pt_fin", "pt_gill"]),
+        )),
+    ],
+)

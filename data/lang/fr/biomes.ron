@@ -1,0 +1,6 @@
+// Les biomes de data/biomes.ron, par id : `name`, et `intro`, une ligne sur la carte quand la partie y arrive
+// (aucune pour le premier biome : la ligne de la Doctrine y est déjà).
+{
+    "deep_forest": (name: "Forêt profonde"),
+    "old_theater": (name: "Vieux Théâtre", intro: "La salle est noire. Quelque part, la pièce continue."),
+}

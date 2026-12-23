@@ -1,0 +1,18 @@
+// The Prompters' Book (pr_book) mills 1 card of your deck at the start of the Prompters' turn: the Page (pr_page, 2100 ATK, +200 for the card
+// milled) hits you for 2300. Your deck is hinge, wick and knell_golem: you lose the top one.
+#![enable(implicit_some)]
+(
+    rule: "AtTurnStart: a face-up card acts at the start of its owner's turn",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick", "knell_golem"]),
+        enemy: (field: "pr_book", monsters: ["pr_page"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (life: 5700))),
+    ],
+)

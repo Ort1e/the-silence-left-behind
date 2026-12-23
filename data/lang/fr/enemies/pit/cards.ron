@@ -1,0 +1,18 @@
+// French words of data/enemies/pit/cards.ron, by id.
+{
+    "pt_scale": (name: "Écaille de la Fosse", flavor: "Elle joue la même note à chaque retour."),
+    "pt_fin": (name: "Nageoire de la Fosse", flavor: "Elle tient mieux la mesure que le chef."),
+    "pt_gill": (name: "Branchie de la Fosse", flavor: "Elle respire là où les musiciens ne le peuvent plus."),
+    "pt_brine": (name: "Saumure de la Fosse", flavor: "L'eau se souvient du dernier accord, et pique."),
+    "pt_eddy": (name: "Remous de la Fosse", flavor: "Les fauteuils tournent, lentement, face à la scène."),
+    "pt_undertow": (name: "Ressac de la Fosse", flavor: "Il tire, et ce qu'il prend revient trempé."),
+    "pt_maestro": (name: "Maestro de la Fosse", flavor: "Il dirige sous l'eau, et l'eau obéit."),
+    "pt_drowned_chorus": (name: "Chœur noyé de la Fosse", flavor: "Quarante voix, un seul souffle, retenu des années."),
+    "pt_rising_water": (name: "Eau montante de la Fosse", flavor: "Un rang de fauteuils de plus disparaît."),
+    "pt_flood": (name: "Crue de la Fosse", flavor: "Les portes n'ont jamais mené dehors."),
+    "pt_backwash": (name: "Reflux de la Fosse", flavor: "Ce qui a quitté la scène y revient."),
+    "pt_ebb": (name: "Jusant de la Fosse", flavor: "Votre coup tombe où elle était, et elle n'y est plus."),
+    "pt_whirl": (name: "Tourbillon de la Fosse", flavor: "Votre bras est plus lourd qu'avant."),
+    "pt_current": (name: "Courant de la Fosse", flavor: "Il s'appuie sur vous, doucement."),
+    "pt_riptide": (name: "Raz de la Fosse", flavor: "Sous la surface, une seconde marée."),
+}

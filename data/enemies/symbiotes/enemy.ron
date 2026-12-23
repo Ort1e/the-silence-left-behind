@@ -1,0 +1,27 @@
+// The Symbiotes: weak alone, strong together. Removing the right one weakens the whole group. Design: docs/design/enemies.md
+(
+    life_points: 7000,
+    design_doc: Some("docs/design/enemies.md"),
+    // The group stays on the field.
+    tag_out: false,
+    pools: (
+        (
+            // Small creatures, the first ties.
+            monsters: ["sy_mosscap", "sy_vinelet", "sy_barkbrother"],
+            spells: ["sy_shared_canopy", "sy_pollen_drift", "sy_rising_sap"],
+            traps: ["sy_thorn_pact", "sy_woven_roots", "sy_clinging_ivy"],
+        ),
+        (
+            // Stronger support.
+            monsters: ["sy_nectar_stag", "sy_sporemother", "sy_burrfang", "sy_barkbrother"],
+            spells: ["sy_shared_canopy", "sy_rising_sap", "sy_strangling_root"],
+            traps: ["sy_thorn_pact", "sy_woven_roots", "sy_old_grudge"],
+        ),
+        (
+            // The heart of the colony.
+            monsters: ["sy_colony_heart", "sy_sporemother", "sy_burrfang", "sy_nectar_stag"],
+            spells: ["sy_shared_canopy", "sy_full_bloom", "sy_strangling_root"],
+            traps: ["sy_thorn_pact", "sy_old_grudge", "sy_clinging_ivy"],
+        ),
+    ),
+)

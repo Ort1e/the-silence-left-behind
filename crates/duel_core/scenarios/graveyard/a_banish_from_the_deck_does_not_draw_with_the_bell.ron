@@ -1,0 +1,21 @@
+// A test relic with DrawOnFirstGraveyardBanish: only a banish from the graveyard counts. Lychgate Opening banishes
+// Hinge from the deck (the hand stays empty), then Vigil banishes a monster of the graveyard and draws Knell Golem,
+// the top of the deck (Wick is left under it).
+#![enable(implicit_some)]
+(
+    rule: "A banish from the deck does not count for the graveyard relic",
+    doc: "docs/design/class-dirgewrought.md#relics",
+    against: "lychgate",
+    relics: ["test_bell"],
+    test_relics: [(id: "test_bell", effect: Some(DrawOnFirstGraveyardBanish(count: 1)))],
+    board: (
+        player: (hand: ["opening", "vigil"], graveyard: ["hinge"], deck: ["hinge", "wick", "knell_golem"]),
+    ),
+    steps: [
+        Do(Spell(card: "opening")),
+        Do(Pick("hinge")),
+        Expect((player: (hand: ["vigil"], banished: ["hinge"], deck_size: 2))),
+        Do(Spell(card: "vigil")),
+        Expect((player: (hand: ["knell_golem"], deck_size: 1))),
+    ],
+)

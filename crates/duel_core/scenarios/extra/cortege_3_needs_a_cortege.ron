@@ -1,0 +1,14 @@
+// Maestro of Dust (Cortege-3): 3 monsters including a Cortege monster. Hollow Plate, Sexton and the Cortege Lullaby
+// Engine meet it: all three go to the graveyard and Maestro of Dust comes out. From a draft (thornledger, seed 3).
+#![enable(implicit_some)]
+(
+    rule: "A Cortege monster's material requirements must be met: Maestro of Dust needs a Cortege monster among its 3",
+    doc: "docs/design/game-design.md#cortege",
+    board: (
+        player: (monsters: ["hollow_plate", "lullaby_engine", "sexton"], extra: ["maestro_of_dust"]),
+    ),
+    steps: [
+        Do(Cortege(card: "maestro_of_dust", materials: ["hollow_plate", "lullaby_engine", "sexton"])),
+        Expect((player: (monsters: ["maestro_of_dust"], graveyard: ["hollow_plate", "lullaby_engine", "sexton"]))),
+    ],
+)

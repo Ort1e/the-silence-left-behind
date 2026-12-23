@@ -1,0 +1,24 @@
+// The Old Stag's stags lose an equip instead of being destroyed (UnequipInstead): the weakest one goes, here
+// Sandspur (no ATK) rather than Velvet (+200), and the battle damage is dealt all the same: Hollow Plate's 2100
+// against Yearling's 1600 (1400 + Velvet's 200) deals 500, the Old Stag falls from 8000 to 7500, Yearling stays.
+#![enable(implicit_some)]
+(
+    rule: "A monster that loses an equip instead of being destroyed loses its weakest one, and the battle still deals damage",
+    doc: "docs/design/enemies.md#the-old-stag",
+    against: "old_stag",
+    first: Enemy,
+    board: (
+        player: (monsters: ["hollow_plate"]),
+        enemy: (monsters: ["os_yearling"], equips: [("os_velvet", "os_yearling"), ("rb_sandspur", "os_yearling")]),
+    ),
+    steps: [
+        Expect((
+            player: (atk: [("hollow_plate", 2100)]),
+            enemy: (atk: [("os_yearling", 1600)], spell_traps: ["os_velvet", "rb_sandspur"]),
+        )),
+        Do(Attack(attacker: "hollow_plate", target: "os_yearling")),
+        Expect((
+            enemy: (monsters: ["os_yearling"], graveyard: ["rb_sandspur"], spell_traps: ["os_velvet"], life: 7500),
+        )),
+    ],
+)

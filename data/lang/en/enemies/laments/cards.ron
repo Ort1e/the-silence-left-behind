@@ -1,0 +1,16 @@
+// English words of data/enemies/laments/cards.ron, by id.
+{
+    "la_tear": (name: "Lament Tear", flavor: "Paid by the hour. This one is for free."),
+    "la_sob": (name: "Lament Sob", flavor: "It rises, because someone has to be heard."),
+    "la_willow": (name: "Lament Willow", flavor: "Bowed so low that nothing dares to stand taller."),
+    "la_salt": (name: "Lament Salt", flavor: "What is left when every tear has dried."),
+    "la_choir": (name: "Lament Choir", flavor: "Hired by the row, and it fills the whole hall."),
+    "la_weep": (name: "Lament Weep", flavor: "The first sob is a cue. The rest follow."),
+    "la_wake": (name: "Lament Wake", flavor: "Three nights of weeping, and the dead stand up to be thanked."),
+    "la_hall": (name: "Lament Hall", flavor: "Every empty seat holds someone's grief."),
+    "la_requiem": (name: "Lament Requiem", flavor: "You were not asked to attend. You were asked to fall."),
+    "la_urn": (name: "Lament Urn", flavor: "What is poured out of it is not water."),
+    "la_bell": (name: "Lament Bell", flavor: "One toll a turn, and one more of them falls."),
+    "la_vigil": (name: "Lament Vigil", flavor: "She watches the dead, and is warmed by it."),
+    "la_mourning": (name: "Lament Mourning", flavor: "Step back. The house is in mourning."),
+}

@@ -1,0 +1,17 @@
+// An event has no fight and no card reward: one choice of two, then the map. The first event met is entered, its
+// first choice taken, and leaving it goes straight back to the map.
+#![enable(implicit_some)]
+Run(
+    seed: 3,
+    rule: "An event is one choice of two, with no fight and no card reward",
+    doc: "docs/design/game-design.md#run-structure",
+    steps: [
+        ClimbTo(Event),
+        Go(Event),
+        Expect((at: Event)),
+        // The event's first choice, whatever it is.
+        Choose(0),
+        Leave,
+        Expect((at: Map)),
+    ],
+)

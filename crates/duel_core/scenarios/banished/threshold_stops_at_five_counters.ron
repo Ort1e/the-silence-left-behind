@@ -1,0 +1,19 @@
+// The enemy's field spell Threshold counts each banishment, up to 5 counters (+100 ATK each to Lychgate monsters):
+// at 5, Wick has 2000 (1500 + 500). Your Scepter of Silence (2500) destroys it; Wick is banished and back, and finds
+// no sixth counter: still 2000.
+#![enable(implicit_some)]
+(
+    rule: "The Threshold holds at most 5 counters",
+    doc: "docs/design/enemies.md#lychgate",
+    against: "lychgate",
+    first: Enemy,
+    board: (
+        player: (monsters: ["scepter_of_silence"]),
+        enemy: (monsters: ["wick"], field: "threshold", counters: [("threshold", 5)]),
+    ),
+    steps: [
+        Expect((enemy: (spell_traps: ["threshold"], atk: [("wick", 2000)]))),
+        Do(Attack(attacker: "scepter_of_silence", target: "wick")),
+        Expect((enemy: (spell_traps: ["threshold"], monsters: ["wick"], atk: [("wick", 2000)]))),
+    ],
+)

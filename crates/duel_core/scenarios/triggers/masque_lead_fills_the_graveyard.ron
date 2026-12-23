@@ -1,0 +1,24 @@
+// The Masque's loop: Hollow Lead's summon sends a Masque trap from the deck to the graveyard (Fallen Prop or Missed
+// Cue; you pick Missed Cue), and from there the trap works at once: Missed Cue, banished, sets the next Masque trap,
+// Fallen Prop. Knight, not a Masque trap, is only there to stay in the deck (1 card left).
+#![enable(implicit_some)]
+(
+    rule: "A summon effect can send a trap to the graveyard, where a Masque trap works again",
+    doc: "docs/design/class-dirgewrought.md#the-masque",
+    board: (
+        player: (hand: ["masque_hollow_lead"], deck: ["masque_fallen_prop", "masque_missed_cue", "knight"]),
+    ),
+    steps: [
+        Do(Summon(card: "masque_hollow_lead")),
+        // Hollow Lead's optional summon effect asks; Use() takes it.
+        Expect((prompt: true)),
+        Do(Use()),
+        // Two Masque traps in the deck: you pick which one goes.
+        Legal([Pick("masque_fallen_prop"), Pick("masque_missed_cue")]),
+        Do(Pick("masque_missed_cue")),
+        Expect((player: (graveyard: ["masque_missed_cue"], deck_size: 2))),
+        // Missed Cue's graveyard effect: banish it, set 1 Masque trap from the deck.
+        Do(Graveyard(card: "masque_missed_cue")),
+        Expect((player: (spell_traps: ["masque_fallen_prop"], banished: ["masque_missed_cue"], deck_size: 1))),
+    ],
+)

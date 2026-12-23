@@ -1,0 +1,127 @@
+// The Headliners cards: stars (level 5+, tributes) and the extras they use. Card text is generated from `effects`.
+[
+    // ---------- Extras ----------
+    (
+        id: "hl_handbill",
+        kind: Monster,
+        archetypes: ["headliner", "headliner_extra"],
+        race: Some("fairy"),
+        level: 2,
+        atk: 1000,
+        def: 700,
+        effects: [(trigger: OnSummon, action: GainLife(300))],
+    ),
+    (
+        id: "hl_usher",
+        kind: Monster,
+        archetypes: ["headliner", "headliner_extra"],
+        race: Some("fairy"),
+        level: 4,
+        atk: 1900,
+        def: 1200,
+        effects: [(trigger: OnSummon, action: SummonFromPool((archetype: Some("headliner_extra"), monster: true)), once_per_turn: true)],
+    ),
+    (
+        id: "hl_lamplighter",
+        kind: Monster,
+        archetypes: ["headliner", "headliner_extra"],
+        race: Some("fairy"),
+        level: 3,
+        atk: 1200,
+        def: 1800,
+        effects: [(trigger: Continuous, action: BlockAttack, once_per_turn: true)],
+    ),
+    // ---------- Stars ----------
+    (
+        id: "hl_billing",
+        kind: Monster,
+        archetypes: ["headliner"],
+        race: Some("fairy"),
+        level: 5,
+        atk: 2600,
+        def: 1500,
+        effects: [(trigger: OnSummon, action: Burn(500), mandatory: true)],
+    ),
+    (
+        id: "hl_spotlight",
+        kind: Monster,
+        archetypes: ["headliner"],
+        race: Some("fairy"),
+        level: 6,
+        atk: 2700,
+        def: 1800,
+        effects: [(trigger: OnSummon, action: DestroyCards(zones: SpellTrap), mandatory: true)],
+    ),
+    (
+        id: "hl_marquee",
+        kind: Monster,
+        archetypes: ["headliner"],
+        race: Some("fairy"),
+        level: 7,
+        atk: 2900,
+        def: 2000,
+        effects: [(trigger: OnSummon, action: HalveOpponentAtk, mandatory: true)],
+    ),
+    (
+        id: "hl_throne",
+        kind: Monster,
+        archetypes: ["headliner"],
+        race: Some("fairy"),
+        level: 8,
+        atk: 3200,
+        def: 2300,
+        effects: [(trigger: OnSummon, action: DestroyCards(zones: Monster), mandatory: true)],
+    ),
+    // ---------- Spells ----------
+    (
+        // Pays them back: the house cheers, and every Headliner on the stage grows.
+        id: "hl_ovation",
+        kind: ContinuousSpell,
+        archetypes: ["headliner"],
+        effects: [(trigger: Continuous, action: BoostAtk(filter: (archetype: Some("headliner"), monster: true), amount: 300))],
+    ),
+    (
+        id: "hl_curtain_call",
+        kind: Spell,
+        archetypes: ["headliner"],
+        effects: [(trigger: OnActivate, action: GainLife(700))],
+    ),
+    (
+        id: "hl_footlights",
+        kind: Spell,
+        archetypes: ["headliner"],
+        effects: [(trigger: OnActivate, action: Burn(500))],
+    ),
+    // ---------- Traps ----------
+    (
+        id: "hl_standing_room",
+        kind: Trap,
+        archetypes: ["headliner"],
+        effects: [(trigger: WhenOpponentSpecialSummons, action: CannotAttackThisTurn, once_per_fight: true)],
+    ),
+    (
+        id: "hl_velvet_rope",
+        kind: Trap,
+        archetypes: ["headliner"],
+        effects: [(trigger: WhenEnemyAttacks, action: NegateAttack, once_per_fight: true)],
+    ),
+    (
+        id: "hl_stage_door",
+        kind: Trap,
+        archetypes: ["headliner"],
+        effects: [(trigger: WhenEnemyAttacks, action: HalveAttackerAtk, once_per_fight: true)],
+    ),
+    (
+        id: "hl_encore",
+        kind: Trap,
+        archetypes: ["headliner"],
+        effects: [
+            (
+                trigger: WhenEnemyAttacks,
+                action: DestroyCards(zones: Monster),
+                cost: Some(Tribute(count: 1, filter: (archetype: Some("headliner"), monster: true))),
+                once_per_fight: true,
+            ),
+        ],
+    ),
+]

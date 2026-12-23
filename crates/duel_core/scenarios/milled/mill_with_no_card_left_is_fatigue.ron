@@ -1,0 +1,17 @@
+// An empty deck has nothing to mill: each card the Prompters cannot take is a fatigue counter (500, then 1000 damage).
+// Cue takes 2, so 2 counters; a third comes with your draw at the start of turn 2 (1500 damage), 3000 in all.
+#![enable(implicit_some)]
+(
+    rule: "Mill with no card left in the deck is a fatigue counter",
+    doc: "docs/design/enemies.md#the-prompters",
+    against: "prompters",
+    first: Player,
+    board: (
+        player: (deck: []),
+    ),
+    enemy_turn: (monsters: [], spells: ["pr_cue"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((player: (graveyard: [], fatigue: 3, life: 5000))),
+    ],
+)

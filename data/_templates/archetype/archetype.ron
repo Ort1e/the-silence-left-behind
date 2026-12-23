@@ -1,0 +1,35 @@
+// Copy this folder to data/archetypes/<your_archetype_id>/ and fill it in; _templates/lang/en/archetype/ (the names) to
+// data/lang/en/archetypes/<your_archetype_id>/.
+// Then: cargo run -p devtools -- check. A test (templates_load) loads these templates as if copied: keep them valid.
+(
+    design_doc: Some("docs/design/class-my-archetype.md"),
+    // Tags of the class's subsets, if any: their cards don't carry the class's own tag (its searches skip them).
+    subsets: [],
+    // Starter rules: 12 main deck cards, max 4 different monsters, Vestiges max 5.
+    starter: (
+        main: [
+            ("my_monster", 3),
+            ("my_spell", 2),
+        ],
+        extra: [],
+    ),
+    // Archetype powers (energy numbers in data/rules.ron): exactly one `basic: true`,
+    // at least `energy.loadout` of them. `action` is any card Action. Every other power is in
+    // `unlocked_at_start` (a new save has them unlocked: events give them) or `unlocks` (wins unlock them in this order), once.
+    unlocked_at_start: ["my_power_2"],
+    unlocks: ["my_power_3"],
+    powers: [
+        (id: "my_basic_power", basic: true, action: Draw(1)),
+        (id: "my_power_2", action: SearchDeck((archetype: Some("my_archetype")))),
+        (id: "my_power_3", action: DestroyCards(zones: FaceDown)),
+    ],
+    // Class relics, found in the run's chest: an `effect` (see duel_core/src/content/relic.rs), or
+    // `draft: true` with its text in `drafts` of data/lang/en/ (designed, not implemented: never drops).
+    relics: [
+        (id: "my_relic", effect: Some(EnergyOnCortegeSummon(amount: 1))),
+        (id: "my_draft_relic", draft: true),
+    ],
+    // The id of the relic a run owns from the start (one of `relics`, not a draft): never found in a chest.
+    // Required: `devtools check` refuses a Doctrine without one.
+    starter_relic: "my_relic",
+)

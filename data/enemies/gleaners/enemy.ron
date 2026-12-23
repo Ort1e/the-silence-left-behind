@@ -1,0 +1,32 @@
+// Gleaner: weak monsters that stay and swarm, a counter spell that grows every turn,
+// Accord bosses late. Design: docs/design/enemies.md
+(
+    life_points: 8000,
+    design_doc: Some("docs/design/enemies.md"),
+    // Its flavor texts stay hidden (docs/lore/narrative.md, "Flavor text").
+    doctrine: true,
+    // Its monsters stay on the field after battling.
+    tag_out: false,
+    // Falling Wing always goes in the middle spell/trap zone, a habit kept from a friend's Edison games.
+    fixed_zone: Some((card: "gl_falling_wing", zone: 1)),
+    pools: (
+        (
+            monsters: ["gl_foehn", "gl_bise", "gl_levanter"],
+            spells: ["gl_wind_tally", "gl_roost", "gl_gust"],
+            traps: ["gl_murder_of_crows", "gl_barrier_of_feathers", "gl_parting_wind"],
+        ),
+        (
+            // The swarm: Khamsin and Harmattan call another Gleaner; Falling Wing trades one for 2 cards.
+            monsters: ["gl_khamsin", "gl_chinook", "gl_harmattan", "gl_zonda"],
+            spells: ["gl_wind_tally", "gl_roost", "gl_tailwind"],
+            traps: ["gl_falling_wing", "gl_murder_of_crows", "gl_barrier_of_feathers"],
+        ),
+        (
+            // Accord bosses: heralds Foehn (3) and Harmattan (2) with Khamsin (4) and Chinook (5), and a finisher.
+            monsters: ["gl_foehn", "gl_harmattan", "gl_khamsin", "gl_chinook"],
+            spells: ["gl_wind_tally", "gl_last_gust", "gl_tailwind"],
+            traps: ["gl_falling_wing", "gl_murder_of_crows", "gl_parting_wind"],
+            vestiges: ["gl_carrion_sovereign", "gl_ironquill"],
+        ),
+    ),
+)

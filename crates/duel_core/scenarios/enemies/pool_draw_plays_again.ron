@@ -1,0 +1,16 @@
+// The opening spell draws 1: the enemy plays one more card, Downbeat.
+#![enable(implicit_some)]
+(
+    rule: "An enemy that draws plays one more spell or trap",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(1))]),
+    ],
+    enemy_turn: (opening: "tc_draw", traps: ["downbeat"], monsters: [], spells: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (spell_traps: ["downbeat"]))),
+    ],
+)

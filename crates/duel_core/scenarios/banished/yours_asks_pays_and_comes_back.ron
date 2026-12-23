@@ -1,0 +1,18 @@
+// Your banished monsters act too. You play Lychgate Vigil, banishing your Lychgate Wick from the graveyard to pay for
+// it, and recover 400 (7000 -> 7400). Once Vigil has resolved, you are asked about Wick: you pay 600 (7400 -> 6800)
+// and it returns to the field.
+#![enable(implicit_some)]
+(
+    rule: "Your monster that returns when banished asks you, pays its cost and comes back",
+    doc: "docs/design/class-lychgate.md#identity",
+    against: "lychgate",
+    board: (
+        player: (hand: ["vigil"], graveyard: ["wick"], life: 7000),
+    ),
+    steps: [
+        Do(Spell(card: "vigil")),
+        Expect((prompt: true, player: (banished: ["wick"], life: 7400))),
+        Do(Use()),
+        Expect((prompt: false, player: (monsters: ["wick"], banished: [], graveyard: ["vigil"], life: 6800))),
+    ],
+)

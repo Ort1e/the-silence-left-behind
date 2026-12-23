@@ -1,0 +1,91 @@
+// French words of data/enemies/ringborn/cards.ron, by id.
+{
+    "rb_toothbearer": (
+        name: "Porte-croc Arénide",
+        flavor: "Le croc est plus vieux que le cou qui le porte.",
+    ),
+    "rb_sandwarden": (
+        name: "Garde-sable Arénide",
+        flavor: "Il tient la ligne jusqu'à ce que quelqu'un vienne la tenir à son tour.",
+    ),
+    "rb_tollhound": (
+        name: "Molosse de la dîme Arénide",
+        flavor: "Il a survécu à trois noms, et répond encore à chacun.",
+    ),
+    "rb_overgrown_ring": (
+        name: "Cercle envahi Arénide",
+        flavor: "Les gradins sont pleins de racines. Le sable est encore ratissé.",
+    ),
+    "rb_toothblade": (
+        name: "Lame-croc Arénide",
+        flavor: "La poignée a pris la forme d'une main qui n'est pas celle-ci.",
+    ),
+    "rb_oath_trial": (
+        name: "Épreuve du serment Arénide",
+        flavor: "Tout le monde prête serment. Personne ne demande lequel.",
+    ),
+    "rb_sparring": (
+        name: "Passe d'armes Arénide",
+        flavor: "Ce n'est qu'un entraînement. Le sable ne fait pas la différence.",
+    ),
+    "rb_yield": (
+        name: "Reddition Arénide",
+        flavor: "Une main se lève. Une autre vient recevoir le coup.",
+    ),
+    "rb_ironwheel": (
+        name: "Roue de fer Arénide",
+        flavor: "Personne ne l'a construite. Elle tournait déjà à leur arrivée.",
+    ),
+    "rb_sandlash": (
+        name: "Fouet de sable Arénide",
+        flavor: "Le sable tient le compte. Il ne parle que quand quelqu'un tombe.",
+    ),
+    "rb_oathbind": (
+        name: "Lien du serment Arénide",
+        flavor: "C'était trop tôt. Attendez qu'on vous appelle.",
+    ),
+    "rb_tollhammer": (
+        name: "Marteau de la dîme Arénide",
+        flavor: "Un creux pour chaque main qui l'a porté avant celle-ci.",
+    ),
+    "rb_houndmaster": (
+        name: "Mène-molosses Arénide",
+        flavor: "Les molosses regardent encore derrière, cherchant qui les menait avant.",
+    ),
+    "rb_netcaster": (
+        name: "Lance-filet Arénide",
+        flavor: "Il remonte ce qu'on avait laissé reposer.",
+    ),
+    "rb_sandspur": (
+        name: "Éperon de sable Arénide",
+        flavor: "Fait pour les pas de quelqu'un d'autre.",
+    ),
+    "rb_crowds_toll": (
+        name: "Dîme de la foule Arénide",
+        flavor: "La foule est partie depuis longtemps. Elle acclame encore.",
+    ),
+    "rb_twinblade": (
+        name: "Double lame Arénide",
+        flavor: "Un tranchant pour qui tombe, l'autre pour qui reste debout.",
+    ),
+    "rb_shared_oath": (
+        name: "Serment partagé Arénide",
+        flavor: "Deux voix ont juré. Une seule a été entendue.",
+    ),
+    "rb_champion_of_sand": (
+        name: "Champion de sable Arénide",
+        flavor: "Deux noms ont été donnés. Un seul est resté en mémoire.",
+    ),
+    "rb_sovereign_of_the_ring": (
+        name: "Monarque du cercle Arénide",
+        flavor: "Le trône n'est jamais resté vide assez longtemps pour refroidir.",
+    ),
+    "rb_last_toll": (
+        name: "Dernière dîme Arénide",
+        flavor: "Il faut bien que quelqu'un vienne en dernier. Le cercle a décidé qui.",
+    ),
+    "rb_spilled_oath": (
+        name: "Serment répandu Arénide",
+        flavor: "Ce qu'il a juré est encore humide.",
+    ),
+}

@@ -1,0 +1,21 @@
+// A test relic with DrawOnFirstGraveyardBanish (Mourner's Bell's word). Lychgate Vigil banishes a monster of your
+// graveyard as its cost: the first time, you draw 1 (Hinge, the top card of the deck Wick, Sill, Hinge). Playing a second Vigil the same fight
+// banishes another, and draws nothing. A new fight draws again: the flag is the fight's own, like the other
+// once-a-fight relics.
+#![enable(implicit_some)]
+(
+    rule: "A relic can draw you a card the first time each fight you banish from your graveyard",
+    doc: "docs/design/class-dirgewrought.md#relics",
+    against: "lychgate",
+    relics: ["test_bell"],
+    test_relics: [(id: "test_bell", effect: Some(DrawOnFirstGraveyardBanish(count: 1)))],
+    board: (
+        player: (hand: ["vigil", "vigil"], graveyard: ["hinge", "hinge"], deck: ["wick", "sill", "hinge"]),
+    ),
+    steps: [
+        Do(Spell(card: "vigil")),
+        Expect((player: (hand: ["vigil", "hinge"], banished: ["hinge"], deck_size: 2))),
+        Do(Spell(card: "vigil")),
+        Expect((player: (hand: ["hinge"], banished: ["hinge", "hinge"], deck_size: 2))),
+    ],
+)

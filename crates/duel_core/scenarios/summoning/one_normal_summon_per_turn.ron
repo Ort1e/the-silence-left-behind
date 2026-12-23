@@ -1,0 +1,16 @@
+// One normal summon per turn: once Knight is summoned, Sexton, also in hand, can't be summoned, in attack position
+// or in defense.
+#![enable(implicit_some)]
+(
+    rule: "You can normal summon only once per turn, in attack or in defense",
+    doc: "docs/design/game-design.md#hand--draw",
+    board: (
+        player: (hand: ["knight", "sexton"]),
+    ),
+    steps: [
+        Do(Summon(card: "knight")),
+        Expect((player: (monsters: ["knight"], hand: ["sexton"]))),
+        Cannot(Summon(card: "sexton")),
+        Cannot(Summon(card: "sexton", defense: true)),
+    ],
+)

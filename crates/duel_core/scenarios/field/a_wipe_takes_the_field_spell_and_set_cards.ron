@@ -1,0 +1,19 @@
+// Hard Frost (discard 1, here the Knight; destroy all the spells and traps the opponent controls) takes the enemy's
+// field spell (rb_overgrown_ring) and its set card (Lychgate Barred Way) at once. Its monster stays, and so does your set trap.
+#![enable(implicit_some)]
+(
+    rule: "A spell and trap wipe takes the field spell and the set cards, not the monsters",
+    doc: "docs/design/game-design.md#hand--draw",
+    against: "lychgate",
+    board: (
+        player: (hand: ["hard_frost", "knight"], set: ["downbeat"]),
+        enemy: (monsters: ["rb_toothbearer"], field: "rb_overgrown_ring", set: ["barred_way"]),
+    ),
+    steps: [
+        Do(Spell(card: "hard_frost")),
+        Expect((
+            player: (spell_traps: ["downbeat"]),
+            enemy: (monsters: ["rb_toothbearer"], spell_traps: []),
+        )),
+    ],
+)

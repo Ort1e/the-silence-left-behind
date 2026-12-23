@@ -1,0 +1,18 @@
+// Lychgate Tithe: pay 500 life points; destroy 1 spell or trap the opponent controls. With 501 life points the enemy
+// can pay: 501 -> 1, and Tithe destroys your set Downbeat.
+#![enable(implicit_some)]
+(
+    rule: "An enemy can pay a spell's life cost down to 1 life point",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    against: "lychgate",
+    first: Player,
+    board: (
+        player: (set: ["downbeat"]),
+        enemy: (life: 501),
+    ),
+    enemy_turn: (monsters: [], spells: ["tithe"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (spell_traps: [], graveyard: ["downbeat"]), enemy: (life: 1))),
+    ],
+)

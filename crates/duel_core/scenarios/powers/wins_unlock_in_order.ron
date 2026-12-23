@@ -1,0 +1,10 @@
+// Each won run unlocks the next power of the class, in order (`unlocks` in its archetype.ron); a new save
+// already has Cadenza unlocked.
+#![enable(implicit_some)]
+Run(
+    rule: "Each won run unlocks the next power of the class, in order",
+    doc: "docs/design/game-design.md#saved-progress",
+    steps: [
+        Expect((unlocks: "requiem")),
+    ],
+)

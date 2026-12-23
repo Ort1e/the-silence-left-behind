@@ -1,0 +1,6 @@
+// The biomes of data/biomes.ron, by id: `name`, and `intro`, a line on the map when the run arrives there (the
+// first biome has none: the Doctrine's line is shown instead).
+{
+    "deep_forest": (name: "Deep Forest"),
+    "old_theater": (name: "Old Theater", intro: "The house is dark. Somewhere, the play goes on."),
+}

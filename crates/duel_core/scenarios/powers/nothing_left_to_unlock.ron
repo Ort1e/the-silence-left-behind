@@ -1,0 +1,12 @@
+// The Dirgewrought powers unlock in order (Cadenza from the start, then Requiem, Interlude, Finale), then the
+// Doctrines not playable yet. Lychgate is playable from the start, so with every power unlocked a Dirgewrought
+// win has nothing left to unlock, and neither has a win of Lychgate with its powers.
+#![enable(implicit_some)]
+Run(
+    rule: "Once every power is unlocked and no Doctrine is left to unlock, a win unlocks nothing",
+    doc: "docs/design/game-design.md#saved-progress",
+    unlocked: ["requiem", "interlude", "finale"],
+    steps: [
+        Expect((unlocks: None)),
+    ],
+)

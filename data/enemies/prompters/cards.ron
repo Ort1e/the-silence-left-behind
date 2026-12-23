@@ -1,0 +1,115 @@
+// The Prompters cards: spellcasters with no effect (the pressure is the clock), spells that send the top of your deck
+// to your graveyard, a book that turns each into strength, a trap that empties your graveyard. Card text is generated
+// from `effects`.
+[
+    // ---------- Monsters ----------
+    (
+        id: "pr_whisper",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 3,
+        atk: 1600,
+        def: 1300,
+        effects: [],
+    ),
+    (
+        id: "pr_line",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 4,
+        atk: 1800,
+        def: 1600,
+        effects: [],
+    ),
+    (
+        id: "pr_margin",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 5,
+        atk: 2300,
+        def: 1900,
+        effects: [],
+    ),
+    (
+        id: "pr_page",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 5,
+        atk: 2100,
+        def: 2300,
+        effects: [],
+    ),
+    (
+        id: "pr_echo",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 4,
+        atk: 1700,
+        def: 1400,
+        effects: [(trigger: WhenOpponentMilled, action: TurnBoostAtk(filter: (archetype: Some("prompter"), monster: true), amount: 300), once_per_turn: true)],
+    ),
+    (
+        id: "pr_hush",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 6,
+        atk: 2400,
+        def: 2000,
+        effects: [(trigger: AtTurnStart, action: MillTopOfDeck(1))],
+    ),
+    (
+        id: "pr_lantern",
+        kind: Monster,
+        archetypes: ["prompter"],
+        race: Some("spellcaster"),
+        level: 7,
+        atk: 3000,
+        def: 2400,
+        effects: [],
+    ),
+    // ---------- Spells ----------
+    (
+        id: "pr_cue",
+        kind: Spell,
+        archetypes: ["prompter"],
+        effects: [(trigger: OnActivate, action: MillTopOfDeck(2))],
+    ),
+    (
+        id: "pr_prompt",
+        kind: Spell,
+        archetypes: ["prompter"],
+        effects: [
+            (trigger: OnActivate, action: MillTopOfDeck(3)),
+            (trigger: OnActivate, action: BanishFromOpponentGraveyard),
+        ],
+    ),
+    (
+        // The book: each card of your deck it mills makes its monsters stronger. Destroy it and the count starts again.
+        id: "pr_book",
+        kind: FieldSpell,
+        archetypes: ["prompter"],
+        effects: [
+            (trigger: Continuous, action: CounterBoost(filter: (archetype: Some("prompter"), monster: true), per_counter: 200, max_counters: Some(6), on: Milled)),
+            (trigger: AtTurnStart, action: MillTopOfDeck(1)),
+        ],
+    ),
+    // ---------- Traps ----------
+    (
+        id: "pr_erasure",
+        kind: Trap,
+        archetypes: ["prompter"],
+        effects: [(trigger: WhenEnemyAttacks, action: BanishFromOpponentGraveyard, once_per_fight: true)],
+    ),
+    (
+        id: "pr_cut",
+        kind: Trap,
+        archetypes: ["prompter"],
+        effects: [(trigger: WhenEnemySpell, action: MillTopOfDeck(2), once_per_fight: true)],
+    ),
+]

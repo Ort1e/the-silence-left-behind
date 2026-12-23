@@ -1,0 +1,282 @@
+//! The collection screen: every card of the classes, the generic cards and the enemies' cards, a page each,
+//! grouped by rarity; a card not seen yet is a face-down slot. Then the powers (locked or not) and the relics.
+
+use super::{CardView, deck_key, relic_text};
+use crate::session::Session;
+use crate::text::{CardWord, Collection};
+use duel_core::CardId;
+use duel_core::Rarity;
+use duel_core::content::{ArchetypeDef, EnemyDef};
+use duel_core::content::{GENERIC, RelicDef};
+use duel_core::describe::{action_text, capitalize};
+use duel_core::run::unlock::{playable_doctrines, unlocked_powers};
+
+/// One row of a page: the cards of a rarity (`None`: an enemy's, which have none).
+#[derive(Debug, Clone)]
+pub struct RarityRow {
+    pub rarity: Option<Rarity>,
+    /// The rarity's name.
+    pub heading: Option<String>,
+    /// Face down (`card: None`) if not seen yet.
+    pub cards: Vec<CardView>,
+}
+
+/// A power or a relic, with what it does.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Entry {
+    pub name: String,
+    /// Power or relic, unlocked or locked.
+    pub line: String,
+    /// Empty for a relic not found yet.
+    pub text: String,
+    /// Unlocked, or found.
+    pub on: bool,
+}
+
+#[derive(Debug, Clone)]
+pub struct Page {
+    pub name: String,
+    pub rows: Vec<RarityRow>,
+    pub powers: Vec<Entry>,
+    pub relics: Vec<Entry>,
+    /// The page of an enemy.
+    pub enemy: bool,
+    pub seen: usize,
+    pub all: usize,
+}
+
+impl Page {
+    /// Its tab: the name and how many were seen.
+    pub fn tab(&self, s: &Session) -> String {
+        let (name, n, all) = (self.name.clone(), self.seen, self.all);
+        s.say(Collection::Page { name, n, all })
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct CollectionView {
+    pub pages: Vec<Page>,
+    /// "N of M cards seen".
+    pub cards_seen: String,
+    /// "N of M flavor texts revealed".
+    pub flavors: String,
+    /// The page shown, from 0.
+    pub at: usize,
+    pub title: String,
+    pub hint: String,
+    /// The label over the enemies' tabs.
+    pub enemies: String,
+    pub powers: String,
+    pub relics: String,
+}
+
+/// The classes the save can play: the only ones the collection tells about.
+pub fn playable(s: &Session) -> Vec<&ArchetypeDef> {
+    let ids = playable_doctrines(&s.content, &s.keeper.save.progress.unlocked);
+    let all = &s.content.archetypes;
+    all.iter().filter(|a| ids.contains(&a.id)).collect()
+}
+
+/// The cards of a data folder that can be had: no draft.
+fn cards_of(s: &Session, source: &str) -> Vec<CardId> {
+    let mut cards = s.content.cards_from(source);
+    cards.retain(|&c| !s.content.cards.get(c).draft);
+    cards.sort_by_key(|&c| deck_key(&s.content.cards, c));
+    cards
+}
+
+/// The cards an enemy plays: those found in its pools, without a draft, each once.
+fn pool_cards(s: &Session, e: &EnemyDef) -> Vec<CardId> {
+    let mut cards: Vec<CardId> = e
+        .pools
+        .iter()
+        .flat_map(|p| p.cards())
+        .filter_map(|id| s.content.cards.find(id))
+        .filter(|&c| !s.content.cards.get(c).draft)
+        .collect();
+    cards.sort_by_key(|&c| deck_key(&s.content.cards, c));
+    cards.dedup();
+    cards
+}
+
+fn slot(s: &Session, c: CardId) -> CardView {
+    let d = s.content.cards.get(c);
+    match s.seen(&d.id) {
+        true => CardView::of_def(d, c),
+        false => CardView::hidden(None),
+    }
+}
+
+/// A page of cards: one row per rarity, or one row for an enemy.
+fn page(s: &Session, name: String, cards: &[CardId], enemy: bool) -> Page {
+    let rarities = match enemy {
+        true => vec![None],
+        false => [
+            Rarity::Common,
+            Rarity::Uncommon,
+            Rarity::Rare,
+            Rarity::Unique,
+        ]
+        .map(Some)
+        .to_vec(),
+    };
+    let rows = rarities.into_iter().filter_map(|r| {
+        let of = cards
+            .iter()
+            .filter(|&&c| enemy || Some(s.content.cards.get(c).rarity) == r);
+        let row: Vec<CardView> = of.map(|&c| slot(s, c)).collect();
+        (!row.is_empty()).then_some(RarityRow {
+            rarity: r,
+            heading: r.map(|r| s.say(CardWord::rarity(r))),
+            cards: row,
+        })
+    });
+    let seen = cards
+        .iter()
+        .filter(|&&c| s.seen(&s.content.cards.get(c).id));
+    Page {
+        name,
+        rows: rows.collect(),
+        powers: vec![],
+        relics: vec![],
+        enemy,
+        seen: seen.count(),
+        all: cards.len(),
+    }
+}
+
+fn relic(s: &Session, r: &RelicDef) -> Entry {
+    let on = s.seen(&r.id);
+    Entry {
+        name: match on {
+            true => s.voice().relic(r),
+            false => s.say(Collection::NotFound),
+        },
+        // Never found in a chest: a class's own from the first run.
+        line: s.say(match s.starter_relic(&r.id) {
+            true => Collection::StarterRelic,
+            false => Collection::Relic,
+        }),
+        text: if on {
+            relic_text(s.voice(), r)
+        } else {
+            String::new()
+        },
+        on,
+    }
+}
+
+/// Every power of the classes, unlocked or locked: a run's basic ones, those of a new save, those wins unlocked.
+pub fn powers(s: &Session) -> Vec<Entry> {
+    let unlocked = &s.keeper.save.progress.unlocked;
+    let mut powers = Vec::new();
+    for a in playable(s) {
+        let mut owned = a.starting_powers();
+        owned.extend(unlocked_powers(&s.content, &a.id, unlocked));
+        for p in &a.powers {
+            let on = owned.contains(&p.id);
+            powers.push(Entry {
+                name: s.voice().power(p),
+                line: s.say(match on {
+                    true => Collection::Unlocked,
+                    false => Collection::Locked,
+                }),
+                text: capitalize(&action_text(s.voice().language(), &p.action)),
+                on,
+            });
+        }
+    }
+    powers
+}
+
+/// Every relic that can be found: the classes' ones, then the generic ones.
+pub fn relics(s: &Session) -> Vec<Entry> {
+    let class = playable(s).into_iter().flat_map(|a| &a.relics);
+    let all = class.chain(&s.content.relics).filter(|r| r.implemented());
+    all.map(|r| relic(s, r)).collect()
+}
+
+/// The powers, then the relics: the order of the entries of the powers page.
+pub fn entries(s: &Session) -> Vec<Entry> {
+    let mut all = powers(s);
+    all.extend(relics(s));
+    all
+}
+
+/// How many pages: the classes, the generic cards, the powers and relics, the enemies.
+pub fn page_count(s: &Session) -> usize {
+    playable(s).len() + 2 + s.content.enemies.len()
+}
+
+fn powers_and_relics(s: &Session) -> Page {
+    let (powers, relics) = (powers(s), relics(s));
+    let entries = powers.iter().chain(&relics);
+    let seen = entries.clone().filter(|e| e.on).count();
+    Page {
+        name: s.say(Collection::PowersAndRelics),
+        rows: vec![],
+        seen,
+        all: entries.count(),
+        powers,
+        relics,
+        enemy: false,
+    }
+}
+
+/// Every page, and the counters over all the cards.
+pub fn collection(s: &Session) -> CollectionView {
+    let c = &s.content;
+    let mut pages = Vec::new();
+    let mut all: Vec<CardId> = Vec::new();
+    let mut add = |pages: &mut Vec<Page>, name: String, source: &str, enemy: bool| {
+        let cards = cards_of(s, source);
+        pages.push(page(s, name, &cards, enemy));
+        all.extend(cards);
+    };
+    for a in playable(s) {
+        add(
+            &mut pages,
+            s.voice().archetype(a),
+            &format!("archetypes/{}", a.id),
+            false,
+        );
+    }
+    add(&mut pages, s.say(Collection::Generic), GENERIC, false);
+    pages.push(powers_and_relics(s));
+    for e in &c.enemies {
+        let cards = pool_cards(s, e);
+        pages.push(page(s, s.voice().enemy(e), &cards, true));
+        // A Doctrine plays its class's cards, already counted with the class.
+        if !c.rules.doctrines.contains(&e.id) {
+            all.extend(cards);
+        }
+        // Its name tells what is ahead: hidden until one of its cards was seen.
+        if let Some(p) = pages.last_mut().filter(|p| p.seen == 0) {
+            p.name = s.say(Collection::Unmet);
+        }
+    }
+    let seen = |&&card: &&CardId| s.seen(&c.cards.get(card).id);
+    let n = all.iter().filter(seen).count();
+    let cards_seen = s.say(Collection::CardsSeen { n, all: all.len() });
+    let with_flavor: Vec<CardId> = all
+        .into_iter()
+        .filter(|&card| c.card_flavor(s.lang(), card).is_some())
+        .collect();
+    let read = with_flavor.iter().filter(|&&card| s.flavor_read(card));
+    let n = read.count();
+    let flavors = s.say(Collection::FlavorsRevealed {
+        n,
+        all: with_flavor.len(),
+    });
+    CollectionView {
+        pages,
+        cards_seen,
+        flavors,
+        at: s.pages.collection_page(),
+        title: s.say(Collection::Title),
+        hint: s.say(Collection::Hint),
+        enemies: s.say(Collection::Enemies),
+        powers: s.say(Collection::Powers),
+        relics: s.say(Collection::Relics),
+    }
+}

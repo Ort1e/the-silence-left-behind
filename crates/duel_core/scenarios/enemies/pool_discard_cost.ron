@@ -1,0 +1,17 @@
+// The spell discards a card, from the pool, and burns.
+#![enable(implicit_some)]
+(
+    rule: "An enemy pays a discard from its pool",
+    doc: "docs/design/game-design.md#a-piloted-sides-deck",
+    against: "lychgate",
+    first: Player,
+    test_cards: [
+        (id: "tc_big", kind: Monster, level: 8, atk: 100, def: 100, archetypes: ["dirgewrought"]),
+        (id: "tc_pay", kind: Spell, effects: [(trigger: OnActivate, cost: Some(Discard(count: 1, filter: (monster: true))), action: Burn(100))]),
+    ],
+    enemy_turn: (monsters: ["tc_big"], spells: ["tc_pay"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: ["tc_big"]))),
+    ],
+)

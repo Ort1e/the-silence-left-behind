@@ -1,0 +1,21 @@
+// Tribute summons, level 7 or higher: two monsters you control.
+// Scepter of Silence: level 8, 2500 ATK; its summon effect is mandatory and targets nothing, so no question comes.
+// Two Knights are on the field: no tribute or one tribute is refused, both go to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A normal summon of a level 7 or higher monster tributes exactly 2 monsters you control",
+    doc: "docs/design/game-design.md#vestiges--summoning",
+    board: (
+        player: (hand: ["scepter_of_silence"], monsters: ["knight", "knight"]),
+    ),
+    steps: [
+        // No tribute or one tribute: not offered. Only both Knights.
+        Legal([
+            Summon(card: "scepter_of_silence", tributes: ["knight", "knight"]),
+            Summon(card: "scepter_of_silence", tributes: ["knight", "knight"], defense: true),
+            Cortege(card: "lullaby_engine", materials: ["knight"]), EndTurn, Position("knight"),
+        ]),
+        Do(Summon(card: "scepter_of_silence", tributes: ["knight", "knight"])),
+        Expect((player: (monsters: ["scepter_of_silence"], graveyard: ["knight", "knight"]))),
+    ],
+)

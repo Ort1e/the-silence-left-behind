@@ -1,0 +1,19 @@
+// The Flooded Pit's Flood costs one of its own fish banished from its graveyard: with Scale there, the enemy plays
+// Flood, Scale goes to the banished cards (nothing comes back at once), and the burn hits you for 500.
+#![enable(implicit_some)]
+(
+    rule: "An enemy spell can pay its cost by banishing one of its own cards from the graveyard",
+    doc: "docs/design/enemies.md#the-flooded-pit",
+    against: "pit",
+    board: (
+        enemy: (graveyard: ["pt_scale"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["pt_flood"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((
+            player: (life: 7500),
+            enemy: (banished: ["pt_scale"], graveyard: []),
+        )),
+    ],
+)

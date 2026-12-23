@@ -1,0 +1,21 @@
+// The Mire's Slow Sink returns your monster to your hand: Knight goes back to the hand (next to Clangbone, the
+// deck's one card, drawn on turn 2), and Keen Blade, its equip, left with no monster, goes to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A monster returned to the hand leaves its equip, which goes to the graveyard",
+    doc: "docs/design/enemies.md#the-mire",
+    against: "mire",
+    board: (
+        player: (monsters: ["knight"], equips: [("keen_blade", "knight")], deck: ["clangbone"]),
+    ),
+    // The enemy's turn plays Slow Sink and nothing else.
+    enemy_turn: (monsters: [], spells: ["mi_slow_sink"], traps: []),
+    steps: [
+        Expect((player: (monsters: ["knight"], spell_traps: ["keen_blade"]))),
+        Do(EndTurn),
+        Expect((
+            turn: 2,
+            player: (monsters: [], hand: ["knight", "clangbone"], graveyard: ["keen_blade"], spell_traps: []),
+        )),
+    ],
+)

@@ -1,0 +1,17 @@
+// The Collector's Curio takes the top card of your deck, face up. Your deck is Hinge, Wick, Knell Golem, the top being
+// the last: Knell Golem is banished in the enemy's turn 1, and you draw Wick at the start of your turn 2.
+#![enable(implicit_some)]
+(
+    rule: "Banish the top of the opponent's deck: the top card goes to the banished cards",
+    doc: "docs/design/enemies.md#the-collector",
+    against: "collector",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick", "knell_golem"]),
+    ),
+    enemy_turn: (monsters: [], spells: ["co_curio"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, player: (banished: ["knell_golem"], hand: ["wick"], deck_size: 1, life: 8000, fatigue: 0))),
+    ],
+)

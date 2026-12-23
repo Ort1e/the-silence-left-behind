@@ -1,0 +1,18 @@
+// The Laments' Weep mills 2 monsters of its pool: Lament Sob is summoned first, so only Lament Willow (2 copies) is left to mill. A
+// milled Willow gives its Laments 500 ATK for the turn: once a turn for both copies: the Sob hits you for 1700 + 500, not 1700.
+// Your deck (hinge, wick) only gives you cards to draw, or to lose.
+#![enable(implicit_some)]
+(
+    rule: "A card milled from a pool acts: WhenMilled",
+    doc: "docs/design/enemies.md#laments",
+    against: "laments",
+    first: Player,
+    board: (
+        player: (deck: ["hinge", "wick"], life: 8000),
+    ),
+    enemy_turn: (monsters: ["la_sob", "la_willow"], spells: ["la_weep"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (graveyard: ["la_willow", "la_willow"]), player: (life: 5800))),
+    ],
+)
