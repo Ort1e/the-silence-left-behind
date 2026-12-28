@@ -1,86 +1,220 @@
-// The events of the run (docs/design/biome-deep-forest.md and biome-old-theater.md, "Events"): two choices each, an outcome list per choice.
+// The events of the run (docs/design/biome-deep-forest.md and biome-old-theater.md, "Events"): 2 to 4 choices on a page, an outcome list per choice.
 // The map picks which event each event node holds. The text of an outcome is generated, the rest is in data/lang/en/.
 // Outcomes: Life(+/-n), RemoveCard, Card("id of a Unique card of generic.ron"), PickStaple(how many are shown),
 // Shards(min, max) (memory shards, drawn from the run's seed), UnlockPower, GenericRelic, SwapCard (a deck card for one of the same rarity and kind, as at a rest site),
-// PickRare(how many of the class's Rare cards are shown), GainCurse (a curse joins the deck), Nothing (a choice that
-// leaves). At most one of RemoveCard / PickStaple / UnlockPower / SwapCard / PickRare per choice, last (GainCurse
+// PickRare(how many of the class's Rare cards are shown), GainCurse("id of a curse of generic.ron"), PayShards(n) (a price: the choice
+// is refused without them), CopyCard, NextFight(+/-percent of the next enemy's life), Nothing (a choice that leaves).
+// A choice can open a page (`then: Some("id")`, one of the event's `pages`; one without choices is an ending) or roll
+// (`odds: Some((percent, good: (outcomes, then), bad: (outcomes, then)))`). At most one of RemoveCard / PickStaple / UnlockPower / SwapCard / PickRare / CopyCard per choice, last (GainCurse
 // comes before it); SwapCard and PickRare do nothing if there is no card to swap or to take.
 [
     (
         id: "forgotten_offering",
         choices: [
-            (outcomes: [RemoveCard]),
-            (outcomes: [Shards(15, 25)]),
+            (outcomes: [Life(-800), RemoveCard]),
+            (outcomes: [Relic("pact_root")]),
+            (odds: Some((
+                percent: 50,
+                good: (outcomes: [GenericRelic]),
+                bad: (outcomes: [GainCurse("thorned_debt")]),
+            ))),
         ],
     ),
     (
         id: "last_campsite",
         choices: [
             (outcomes: [PickStaple(3)]),
-            (outcomes: [Life(700)]),
+            (outcomes: [Life(500)]),
+            (then: Some("tracks")),
+        ],
+        pages: [
+            (
+                id: "tracks",
+                choices: [
+                    (outcomes: [Life(-600), PickRare(3)]),
+                    (outcomes: [Shards(10, 15)]),
+                ],
+            ),
         ],
     ),
     (
         id: "hollow_well",
         choices: [
-            (outcomes: [Life(-600), Card("black_water")]),
-            (outcomes: [Life(300)]),
+            (outcomes: [Life(-300)], then: Some("deep")),
+            (outcomes: [PayShards(15), Life(1000)]),
+            (outcomes: [Nothing]),
+        ],
+        pages: [
+            (
+                id: "deep",
+                choices: [
+                    (outcomes: [Card("black_water")]),
+                    (odds: Some((
+                        percent: 60,
+                        good: (outcomes: [GenericRelic]),
+                        bad: (outcomes: [GainCurse("silt")]),
+                    ))),
+                ],
+            ),
         ],
     ),
     (
         id: "forgotten_blade",
         choices: [
             (outcomes: [Card("rust_eaten_blade")]),
-            (outcomes: [RemoveCard]),
+            (outcomes: [Shards(15, 25)]),
+            (outcomes: [NextFight(-15)]),
         ],
     ),
     (
         id: "old_passage",
         choices: [
             (outcomes: [UnlockPower]),
-            (outcomes: [RemoveCard]),
+            (outcomes: [Life(-600), CopyCard]),
+            (outcomes: [Shards(10, 15)]),
+        ],
+    ),
+    (
+        id: "root_bargain",
+        choices: [
+            (outcomes: [GainCurse("rotting_burden"), PickRare(3)]),
+            (outcomes: [GainCurse("thorned_debt"), GenericRelic]),
+            (outcomes: [Nothing]),
         ],
     ),
     (
         id: "verdant_spring",
         choices: [
-            (outcomes: [Life(1200)]),
-            (outcomes: [GenericRelic]),
+            (outcomes: [Life(1000)]),
+            (outcomes: [PickStaple(3)]),
+            (then: Some("upstream")),
+        ],
+        pages: [
+            (
+                id: "upstream",
+                choices: [
+                    (odds: Some((
+                        percent: 50,
+                        good: (outcomes: [Life(2000)]),
+                        bad: (outcomes: [GainCurse("silt")]),
+                    ))),
+                    (outcomes: [Nothing]),
+                ],
+            ),
+        ],
+    ),
+    (
+        id: "the_snare",
+        choices: [
+            (outcomes: [Life(-400), NextFight(-20)]),
+            (outcomes: [Shards(20, 30), GainCurse("rotting_burden")]),
+            (outcomes: [Nothing]),
+        ],
+    ),
+    (
+        id: "open_burrow",
+        choices: [
+            (odds: Some((
+                percent: 80,
+                good: (outcomes: [Shards(10, 15)], then: Some("deeper")),
+                bad: (outcomes: [Life(-300)], then: Some("caved_in")),
+            ))),
+            (outcomes: [Nothing]),
+        ],
+        pages: [
+            (
+                id: "deeper",
+                choices: [
+                    (odds: Some((
+                        percent: 65,
+                        good: (outcomes: [Shards(20, 25)], then: Some("deepest")),
+                        bad: (outcomes: [Life(-500)], then: Some("caved_in")),
+                    ))),
+                    (outcomes: [Nothing]),
+                ],
+            ),
+            (
+                id: "deepest",
+                choices: [
+                    (odds: Some((
+                        percent: 50,
+                        good: (outcomes: [Shards(35, 45)]),
+                        bad: (outcomes: [Life(-500), GainCurse("silt")], then: Some("caved_in")),
+                    ))),
+                    (outcomes: [Nothing]),
+                ],
+            ),
+            (id: "caved_in"),
+        ],
+    ),
+    (
+        id: "toll_stone",
+        choices: [
+            (outcomes: [PayShards(30), PickRare(3)]),
+            (outcomes: [Shards(35, 45), GainCurse("thorned_debt")]),
+            (outcomes: [GenericRelic, NextFight(20)]),
+        ],
+    ),
+    (
+        id: "shed_antlers",
+        choices: [
+            (outcomes: [CopyCard]),
+            (then: Some("stag")),
+            (outcomes: [Nothing]),
+        ],
+        pages: [
+            (
+                id: "stag",
+                choices: [
+                    (outcomes: [SwapCard]),
+                    (outcomes: [Life(600)]),
+                ],
+            ),
         ],
     ),
     (
         id: "ghost_light",
         choices: [
-            (outcomes: [Life(-800), GenericRelic]),
+            (outcomes: [Life(-800), Relic("twin_mirror")]),
             (outcomes: [Life(800)]),
+            (odds: Some((
+                percent: 50,
+                good: (outcomes: [PickRare(3)]),
+                bad: (outcomes: [GainCurse("stage_fright")]),
+            ))),
         ],
     ),
     (
         id: "dressing_room",
         choices: [
             (outcomes: [SwapCard]),
-            (outcomes: [Shards(15, 25)]),
+            (outcomes: [Relic("reminder_seal")]),
+            (then: Some("knock")),
+        ],
+        pages: [
+            (
+                id: "knock",
+                choices: [
+                    (outcomes: [GainCurse("stage_fright"), CopyCard]),
+                    (outcomes: [Nothing]),
+                ],
+            ),
         ],
     ),
     (
         id: "ticket_booth",
         choices: [
             (outcomes: [Life(-1000), PickRare(3)]),
-            (outcomes: [RemoveCard]),
-        ],
-    ),
-    (
-        id: "root_bargain",
-        choices: [
-            (outcomes: [GainCurse, PickRare(3)]),
-            (outcomes: [Nothing]),
+            (outcomes: [PayShards(40), Relic("annotated_libretto")]),
+            (outcomes: [NextFight(15), PickStaple(3)]),
         ],
     ),
     (
         id: "prompt_box",
         choices: [
+            (outcomes: [PayShards(30), RemoveCard]),
             (outcomes: [PickStaple(3)]),
-            (outcomes: [RemoveCard]),
+            (outcomes: [GainCurse("forgotten_line"), PickRare(3)]),
         ],
     ),
     (
@@ -88,6 +222,76 @@
         choices: [
             (outcomes: [Life(-700), SwapCard]),
             (outcomes: [Shards(15, 25)]),
+            (odds: Some((
+                percent: 60,
+                good: (outcomes: [NextFight(-25)]),
+                bad: (outcomes: [GainCurse("forgotten_line")]),
+            ))),
+        ],
+    ),
+    (
+        id: "trapdoor",
+        choices: [
+            (outcomes: [UnlockPower]),
+            (outcomes: [NextFight(-15)]),
+            (outcomes: [Shards(10, 15)]),
+        ],
+    ),
+    (
+        id: "understudy",
+        choices: [
+            (outcomes: [CopyCard]),
+            (outcomes: [SwapCard]),
+            (odds: Some((
+                percent: 50,
+                good: (outcomes: [GenericRelic]),
+                bad: (outcomes: [GainCurse("stage_fright")]),
+            ))),
+        ],
+    ),
+    (
+        id: "lost_property",
+        choices: [
+            (outcomes: [PickStaple(3)]),
+            (outcomes: [GainCurse("forgotten_line"), GenericRelic]),
+            (outcomes: [PayShards(20), Life(900)]),
+        ],
+    ),
+    (
+        id: "full_house",
+        choices: [
+            (odds: Some((
+                percent: 80,
+                good: (outcomes: [Shards(10, 15)], then: Some("second_act")),
+                bad: (outcomes: [Life(-300)], then: Some("booed")),
+            ))),
+            (outcomes: [Nothing]),
+        ],
+        pages: [
+            (
+                id: "second_act",
+                choices: [
+                    (odds: Some((
+                        percent: 65,
+                        good: (outcomes: [Shards(20, 30)], then: Some("last_act")),
+                        bad: (outcomes: [Life(-600)], then: Some("booed")),
+                    ))),
+                    (outcomes: [Nothing]),
+                ],
+            ),
+            (
+                id: "last_act",
+                choices: [
+                    (odds: Some((
+                        percent: 50,
+                        good: (outcomes: [PickRare(3)], then: Some("ovation")),
+                        bad: (outcomes: [Life(-500), GainCurse("stage_fright")], then: Some("booed")),
+                    ))),
+                    (outcomes: [Nothing]),
+                ],
+            ),
+            (id: "ovation"),
+            (id: "booed"),
         ],
     ),
 ]

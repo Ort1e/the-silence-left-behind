@@ -9,7 +9,7 @@ fn board(enemy_atk: i32, window: Window) -> Game {
     let mut g = quiet(3, true);
     let toothbearer = with_atk(&mut g, "rb_toothbearer", enemy_atk);
     g.board.enemy.monsters[0] = monster(toothbearer);
-    g.queue.window = Some(window);
+    g.ask_about(window);
     g
 }
 
@@ -75,7 +75,7 @@ fn a_set_trap_that_answers_the_event_is_worth_it() {
 fn a_quick_effect_is_worth_it_when_it_can_aim_at_the_card_the_window_is_about() {
     let mut g = board(500, DIRECT);
     let (maestro, sexton) = (id(&g, "maestro_of_dust"), id(&g, "sexton"));
-    g.queue.window = Some(Window::OwnDestroyed { card: sexton });
+    g.ask_about(Window::OwnDestroyed { card: sexton });
     g.board.player.monsters[1] = monster(maestro);
     g.board.player.graveyard = vec![sexton; 3];
     assert!(
@@ -83,10 +83,11 @@ fn a_quick_effect_is_worth_it_when_it_can_aim_at_the_card_the_window_is_about() 
         "your destroyed monster: nothing to aim at"
     );
     let toothbearer = g.board.enemy.monsters[0].as_ref().unwrap().card;
-    g.queue.window = Some(Window::OpponentSpecialSummoned {
+    let summoned = Window::OpponentSpecialSummoned {
         card: toothbearer,
         zone: 0,
-    });
+    };
+    g.ask_about(summoned);
     assert!(g.worth_answering());
     g.board.player.graveyard.clear();
     assert!(!g.worth_answering(), "Maestro's cost can't be paid");

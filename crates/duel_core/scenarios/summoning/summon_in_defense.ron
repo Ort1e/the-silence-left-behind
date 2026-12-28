@@ -1,4 +1,4 @@
-// Beta testers (2026-11-28): you can normal summon a monster in defense position, face-up. Knight has 1200 DEF: the enemy's Toothbearer
+// You can normal summon a monster in defense position, face-up. Knight has 1200 DEF: the enemy's Toothbearer
 // (1100 ATK), summoned on its turn, can't beat it, so it doesn't attack and your life stays at 8000.
 #![enable(implicit_some)]
 (

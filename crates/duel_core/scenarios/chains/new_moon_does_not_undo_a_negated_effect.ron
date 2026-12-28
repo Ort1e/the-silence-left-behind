@@ -1,0 +1,27 @@
+// You summon Sexton and use its effect: link 1. The enemy's test Veto negates that effect, not the monster: link 2. You answer
+// with New Moon on Sexton. The effect is negated all the same: Knight stays in the deck.
+#![enable(implicit_some)]
+(
+    rule: "Turning a monster face-down doesn't bring back an effect that was negated on the chain",
+    doc: "docs/design/game-design.md#turned-face-down",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_veto",
+            kind: Trap,
+            archetypes: ["ringborn"],
+            effects: [(trigger: WhenEnemyMonsterEffect, action: NegateEffect)],
+        ),
+    ],
+    board: (
+        player: (hand: ["sexton", "new_moon"], deck: ["knight"]),
+        enemy: (set: ["test_veto"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Expect((window: true, links: 2)),
+        Do(Spell(card: "new_moon", target: Own("sexton"))),
+        Expect((player: (monsters: ["sexton"], face_down: ["sexton"], graveyard: ["new_moon"], deck_size: 1))),
+    ],
+)

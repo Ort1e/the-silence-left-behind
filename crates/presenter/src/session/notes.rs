@@ -2,14 +2,7 @@
 //! from the version button.
 
 use super::{Screen, Session};
-use crate::changelog::{self, Page, Release};
-
-/// Characters on a row of the notes, and rows on a page (a gap between two lines counts as one): a panel of 1400
-/// by 720 pixels at 20 pixels.
-const WIDTH: usize = 150;
-const ROWS: usize = 36;
-/// The same on a phone: a panel of 1150 by 390 pixels.
-const SMALL: (usize, usize) = (118, 18);
+use crate::changelog::{self, Release};
 
 /// The patch notes screen: what it lists.
 #[derive(Debug, Clone, Default)]
@@ -20,16 +13,6 @@ pub struct Notes {
     pub news: bool,
     /// Newest first.
     pub releases: Vec<&'static Release>,
-    pub page: usize,
-    /// A small screen (a phone): shorter pages. The front end says so.
-    pub small: bool,
-}
-
-impl Notes {
-    pub fn pages(&self) -> Vec<Page<'static>> {
-        let (width, rows) = if self.small { SMALL } else { (WIDTH, ROWS) };
-        changelog::pages(&self.releases, width, rows)
-    }
 }
 
 impl Session {

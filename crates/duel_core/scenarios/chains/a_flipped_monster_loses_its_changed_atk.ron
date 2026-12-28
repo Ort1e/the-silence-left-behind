@@ -1,0 +1,31 @@
+// The test Riser ("Ignition: its ATK becomes 3000") has used its effect. Turned face-down with New Moon, then up again the same
+// turn (it hasn't changed position yet), it has its printed 1000 ATK. The effect is used up for this turn all the same.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down loses the changes made to its ATK, not the memory of what it did this turn",
+    doc: "docs/design/game-design.md#turned-face-down",
+    test_cards: [
+        (
+            id: "test_riser",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 1000,
+            def: 1000,
+            role: Some(Beater),
+            effects: [(trigger: Ignition, action: SetAtk(3000), once_per_turn: true)],
+        ),
+    ],
+    board: (
+        player: (hand: ["new_moon"], monsters: ["test_riser"]),
+    ),
+    steps: [
+        Do(Effect(card: "test_riser")),
+        Do(Pass),
+        Expect((player: (atk: [("test_riser", 3000)]))),
+        Do(Spell(card: "new_moon", target: Own("test_riser"))),
+        Do(Position("test_riser")),
+        Expect((player: (face_down: [], atk: [("test_riser", 1000)]))),
+        Cannot(Effect(card: "test_riser")),
+    ],
+)

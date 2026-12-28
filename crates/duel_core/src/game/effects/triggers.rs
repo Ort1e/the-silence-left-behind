@@ -1,101 +1,35 @@
 //! Trigger effects and turn-start burns.
 
-use crate::card::{Action, CardId, Effect, Trigger};
-use crate::game::{Decider, Game, GameEvent, QueuedStep, Resolution, Source, Spot, Who};
+use crate::card::{Action, CardId, Trigger};
+use crate::game::{Game, Resolution, Source, Who};
 use crate::game::{LogEntry, Note};
 
 impl Game {
-    /// Resolves the `t` effects of `r`'s card (its actions become `r.rest`), unless the opponent answers them first.
+    /// Resolves the `t` effects of `r`'s card (its actions become `r.rest`).
     pub(in crate::game) fn resolve_trigger(&mut self, t: Trigger, r: Resolution) {
-        let (w, zone) = (r.who, r.zone);
         let Some(c) = r.card else { return };
-        if self.spent(w, c) {
-            return;
-        }
-        let effects: Vec<Effect> = self
-            .card(c)
-            .effects
-            .iter()
-            .filter(|e| e.trigger == t && self.life_allows(w, e))
-            .cloned()
+        let effects = self.card(c).effects.iter();
+        let actions: Vec<Action> = effects
+            .filter(|e| e.trigger == t && self.life_allows(r.who, e))
+            .map(|e| e.action.clone())
             .collect();
-        if effects.is_empty() {
-            return;
+        if !actions.is_empty() {
+            self.resolve_actions(r.then(actions));
         }
-        if effects.iter().any(|e| e.once_per_fight) {
-            self.side_mut(w).used_once_per_fight.push(c);
-        }
-        // The enemy's set traps answer your monster's effect at once, before it resolves (not a spell, a trap or a
-        // power). Example: Ironwheel negates it (`triggers/a_trap_answers_the_trigger_not_the_summon`).
-        if self.piloted(w.other())
-            && self.card(c).kind.is_monster()
-            && matches!(
-                t,
-                Trigger::OnSummon
-                    | Trigger::OnEmerge
-                    | Trigger::OnAllySummoned
-                    | Trigger::OnAllyDestroyed
-                    | Trigger::OnBanished
-                    | Trigger::BanishFromGraveyard
-                    | Trigger::Ignition
-                    | Trigger::Quick
-            )
-        {
-            let (negated, _) = self.trap_response(w.other(), Trigger::WhenEnemyMonsterEffect, zone);
-            if negated {
-                self.emit(GameEvent::Negated { card: c, by: None });
-                self.note(LogEntry::About {
-                    card: c,
-                    note: Note::EffectNegated,
-                });
-                return;
-            }
-            // Then their Quick effect, aimed at the monster; if it leaves, its effect no longer happens.
-            if self.quick_response(w.other(), zone) && zone.is_some() && !self.still_at(w, c, zone)
-            {
-                self.note(LogEntry::NoLongerHappens);
-                return;
-            }
-        }
-        let actions: Vec<Action> = effects.into_iter().map(|e| e.action).collect();
-        self.resolve_actions(r.then(actions));
     }
 
-    /// A trigger of a piloted monster. It waits in the queue during its side's turn, so the opponent can answer it; else it
-    /// resolves at once, like an enemy trap.
-    pub(in crate::game) fn pool_trigger(
-        &mut self,
-        w: Who,
-        card: CardId,
-        trigger: Trigger,
-        zone: usize,
-    ) {
-        if !self.card(card).effects.iter().any(|e| e.trigger == trigger)
-            || self.spent(w, card)
-            || self.only_wasted(w, card, trigger)
-            || !self.effect_payable(w, card, trigger)
+    /// A trigger of a piloted monster waits for the chain to end, if it would do something.
+    pub(in crate::game) fn pool_trigger(&mut self, w: Who, card: CardId, t: Trigger, zone: usize) {
+        if !self.spent(w, card) && !self.only_wasted(w, card, t) && self.effect_payable(w, card, t)
         {
-            return;
-        }
-        if self.ai(w).active {
-            self.queue.steps.push_front(QueuedStep::Effect {
-                who: w,
-                card,
-                trigger,
-                zone: Some(zone),
-            });
-        } else {
-            self.emit_activated(w, card, Spot::Monster(zone));
-            let r = Resolution::new(w, Some(card), None, None);
-            self.pay_effect_cost(Decider::Pilot, trigger, &r);
-            self.resolve_pool_effect(w, card, trigger, Some(zone));
+            self.queue_trigger(w, card, t, Some(zone));
         }
     }
 
     /// `OnAllySummoned` or `OnAllyDestroyed`: the other face-up monsters of `w` than the one that was in `zone`, each once per turn.
     pub(in crate::game) fn ally_triggers(&mut self, w: Who, zone: usize, trigger: Trigger) {
         for z in (0..self.rules.zones).filter(|&z| z != zone) {
-            let Some(m) = self.side(w).monsters[z].as_ref().filter(|m| !m.face_down) else {
+            let Some(m) = self.side(w).monsters[z].as_ref().filter(|m| m.acts()) else {
                 continue;
             };
             let c = m.card;
@@ -132,26 +66,30 @@ impl Game {
         }
     }
 
-    /// Start of a piloted `w`'s turn: each face-up card of `w` with an `AtTurnStart` effect resolves it, once a card.
-    pub(in crate::game) fn turn_start_effects(&mut self, w: Who) {
-        if !self.piloted(w) {
-            return;
-        }
-        let t = Trigger::AtTurnStart;
-
-        let mut cards: Vec<(CardId, Option<usize>)> = Vec::new();
+    /// The face-up cards of `w` with an effect of trigger `t`, each name once, with its zone (a monster's only).
+    pub(super) fn cards_in_force_with(&self, w: Who, t: Trigger) -> Vec<(CardId, Option<usize>)> {
+        let mut found: Vec<(CardId, Option<usize>)> = Vec::new();
         for (src, e) in self.active_effects(w) {
             let zone = match src {
                 Source::Monster(z, _) => Some(z),
                 _ => None,
             };
-            if e.trigger == t && !cards.iter().any(|&(c, _)| c == src.card()) {
-                cards.push((src.card(), zone));
+            if e.trigger == t && !found.iter().any(|&(c, _)| c == src.card()) {
+                found.push((src.card(), zone));
             }
         }
-        for (c, zone) in cards {
+        found
+    }
+
+    /// Start of a piloted `w`'s turn: each face-up card of `w` with an `AtTurnStart` effect: it waits for a chain, once a card.
+    pub(in crate::game) fn turn_start_effects(&mut self, w: Who) {
+        if !self.piloted(w) {
+            return;
+        }
+        let t = Trigger::AtTurnStart;
+        for (c, zone) in self.cards_in_force_with(w, t) {
             if self.outcome.is_none() {
-                self.resolve_trigger(t, Resolution::new(w, Some(c), None, zone));
+                self.queue_trigger(w, c, t, zone);
             }
         }
     }

@@ -7,13 +7,26 @@ phrases! { "Sentence";
 pub(crate) enum SentencePhrase {
     /// A sentence and its period.
     End { text: String },
-    Cost { cost: String, effect: String },
-    OncePerTurn { text: String },
-    /// `OncePerTurn`, after an action that can say it itself.
-    OncePerTurnSaid { text: String },
-    OncePerFight { text: String },
+    /// What an effect costs: a line of its own.
+    CostLine { cost: String },
+    /// What it does: a line of its own.
+    EffectLine { effect: String },
+    /// Two parts of a header.
+    Join { first: String, second: String },
+    /// A header its controller may ignore.
+    Optional { text: String },
+    /// The header of a lasting effect.
+    Permanent,
+    OncePerTurn,
+    OncePerFight,
     /// `Effect::if_life_at_most`.
-    IfLifeAtMost { n: i32, effect: String },
+    IfLifeAtMost { n: i32 },
+    /// The first line of a block on a card with several.
+    Numbered { n: u8, text: String },
+    /// Two costs of one effect.
+    AndCost { first: String, second: String },
+    /// The cost of an effect used from the graveyard.
+    BanishThisCard,
     /// Two effects of one trigger, read as one: the first, then the second.
     Then { first: String, second: String },
     /// `SelfAtk` that doesn't last.
@@ -21,36 +34,35 @@ pub(crate) enum SentencePhrase {
 }}
 
 phrases! { "Trigger";
-/// Before an effect; `...Can`: its controller has the choice.
+/// When an effect happens, as its header says it.
 pub(crate) enum TriggerPhrase {
-    WhenEnemyAttacks { effect: String },
+    WhenEnemyAttacks,
     /// `WhenEnemyAttacks`, for a monster that evades.
-    Evade { effect: String },
-    WhenEnemyMonsterEffect { effect: String },
-    WhenEnemySpell { effect: String },
-    OnSummon { effect: String },
-    OnSummonCan { effect: String },
-    OnEmerge { effect: String },
-    OnAllySummoned { effect: String },
-    OnAllyDestroyed { effect: String },
-    OnBanished { effect: String },
-    BanishedIgnition { effect: String },
-    BanishedQuick { effect: String },
-    WhenMilled { effect: String },
-    WhenOpponentMilled { effect: String },
-    AtTurnStart { effect: String },
-    TagIn { effect: String },
-    BanishFromGraveyard { effect: String },
-    Ignition { effect: String },
-    Quick { effect: String },
-    WouldBeDestroyed { effect: String },
-    WhenOwnMonsterDestroyed { effect: String },
-    WhenOpponentSpecialSummons { effect: String },
-    WhenOwnMonsterDestroysByBattle { effect: String },
-    OnLifePaid { effect: String },
-    OnLifeRegained { effect: String },
-    WhenDrawn { effect: String },
-    WhenAttacked { effect: String },
+    Evade,
+    WhenEnemyMonsterEffect,
+    WhenEnemySpell,
+    OnSummon,
+    OnEmerge,
+    OnAllySummoned,
+    OnAllyDestroyed,
+    OnBanished,
+    BanishedIgnition,
+    BanishedQuick,
+    WhenMilled,
+    WhenOpponentMilled,
+    AtTurnStart,
+    TagIn,
+    BanishFromGraveyard,
+    Ignition,
+    Quick,
+    WouldBeDestroyed,
+    WhenOwnMonsterDestroyed,
+    WhenOpponentSpecialSummons,
+    WhenOwnMonsterDestroysByBattle,
+    OnLifePaid,
+    OnLifeRegained,
+    WhenDrawn,
+    WhenAttacked,
 }}
 
 phrases! { "Cost";

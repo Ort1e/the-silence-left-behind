@@ -9,6 +9,8 @@ use duel_core::run::NodeRef;
 /// The owned powers to choose from, and the fight to start once they are set.
 pub struct Inventory {
     pub powers: Vec<PowerChoice>,
+    /// The id of the power marked to start the fights, kept while it is unpicked.
+    pub start: Option<String>,
     /// Set when the powers are changed in a fight not yet played: that fight starts again.
     pub then: Option<NodeRef>,
 }
@@ -25,7 +27,13 @@ impl Session {
         };
         let mut powers = PowerChoice::all(&self.content, &run.archetype, &run.equipped);
         powers.retain(|p| run.powers.contains(&p.id));
-        self.pages.set_inventory(Some(Inventory { powers, then }));
+        let start = run.starting_power(&self.content);
+        let inventory = Inventory {
+            powers,
+            start,
+            then,
+        };
+        self.pages.set_inventory(Some(inventory));
         self.error = None;
         self.screen = Screen::Inventory;
     }
@@ -38,12 +46,20 @@ impl Session {
         let then = inv.then;
         let on = inv.powers.iter().filter(|p| p.on);
         let ids: Vec<String> = on.map(|p| p.id.clone()).collect();
+        let start = PowerChoice::starting(&inv.powers, inv.start.as_deref()).map(str::to_owned);
         // Back from a changed fight the run is in `Map` again; nothing changed: nothing traced.
         let changed = run.equipped != ids;
         match run.equip(&self.content, &ids) {
             Ok(()) => {
+                // Marked only if it isn't the one the fight would start on anyway.
+                let mark =
+                    start.filter(|id| run.starting_power(&self.content).as_ref() != Some(id));
+                let mark = mark.filter(|id| run.start_on(id).is_ok());
                 if changed {
                     self.trace(TrailStep::Do(Choice::Equip(ids)));
+                }
+                if let Some(id) = mark {
+                    self.trace(TrailStep::Do(Choice::StartOn(id)));
                 }
                 self.pages.set_inventory(None);
                 match then {
@@ -100,6 +116,30 @@ impl Session {
             (Screen::Inventory, Some(i)) => &i.powers,
             (Screen::Setup, _) => &self.setup.powers,
             _ => &[],
+        }
+    }
+
+    /// Screens with a power choice: the power the fight starts on, by its place in `power_choices`.
+    pub fn starting_choice(&self) -> Option<usize> {
+        let marked = match (self.screen, self.pages.inventory()) {
+            (Screen::Inventory, Some(i)) => i.start.as_deref(),
+            _ => self.setup.start.as_deref(),
+        };
+        let powers = self.power_choices();
+        let id = PowerChoice::starting(powers, marked)?;
+        powers.iter().position(|p| p.id == id)
+    }
+
+    /// Screens with a power choice: marks the picked power `i` to start the fight.
+    pub fn mark_start(&mut self, i: usize) {
+        let Some(id) = self.power_choices().get(i).filter(|p| p.on) else {
+            return;
+        };
+        let id = id.id.clone();
+        match (self.screen, self.pages.inventory_mut()) {
+            (Screen::Inventory, Some(inv)) => inv.start = Some(id),
+            (Screen::Setup, _) => self.setup.start = Some(id),
+            _ => {}
         }
     }
 

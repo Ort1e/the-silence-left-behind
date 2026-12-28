@@ -8,6 +8,7 @@ use crate::input::Clickable;
 use crate::input::pad::Spot;
 use crate::layout::action_bar;
 use crate::look::button::Button;
+use crate::screens::map::Legend;
 use crate::target::{Go, Key, NavGo, OverGo, Route, RunGo, Target};
 use bevy::prelude::*;
 use bevy::ui::UiGlobalTransform;
@@ -37,6 +38,7 @@ pub(super) fn all(app: &mut App, case: &Case) -> Faults {
         put("spec rects", frame::spec(app));
     }
     super::calm(app);
+    put("legend holds its rows", legend(app));
     put("text fits", fit::texts(app));
     put("text cut", super::text::cut(app));
     put("text at floor", super::text::floor(app));
@@ -257,6 +259,38 @@ pub(super) fn phases_clear(app: &mut App) -> Vec<String> {
             let both = pill.intersect(button);
             if both.width() > 1.0 && both.height() > 1.0 {
                 out.push(format!("a phase {pill:?} covers a button {button:?}"));
+            }
+        }
+    }
+    out
+}
+
+/// The map legend's rows and dots, all inside its box: the box clips, and a dot is no text.
+fn legend(app: &mut App) -> Vec<String> {
+    let w = app.world_mut();
+    let mut q = w.query_filtered::<Entity, With<Legend>>();
+    let mut todo: Vec<Entity> = q.iter(w).collect();
+    let mut out = Vec::new();
+    while let Some(panel) = todo.pop() {
+        let mut nodes = w.query::<(&ComputedNode, &UiGlobalTransform)>();
+        let Ok((n, g)) = nodes.get(w, panel) else {
+            continue;
+        };
+        let room = fit::rect(n, g).inflate(1.5);
+        let mut under: Vec<Entity> = w
+            .get::<Children>(panel)
+            .into_iter()
+            .flatten()
+            .copied()
+            .collect();
+        while let Some(e) = under.pop() {
+            under.extend(w.get::<Children>(e).into_iter().flatten().copied());
+            let Ok((n, g)) = nodes.get(w, e) else {
+                continue;
+            };
+            let at = fit::rect(n, g);
+            if !(room.contains(at.min) && room.contains(at.max)) {
+                out.push(format!("{at:?} leaves the legend {room:?}"));
             }
         }
     }

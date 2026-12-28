@@ -7,7 +7,7 @@ mod imagine;
 mod planner;
 
 /// Every enemy's name: a fight against each.
-fn enemies(c: &Content) -> Vec<String> {
+pub(in crate::tests) fn enemies(c: &Content) -> Vec<String> {
     c.enemies.iter().map(|e| e.id.clone()).collect()
 }
 

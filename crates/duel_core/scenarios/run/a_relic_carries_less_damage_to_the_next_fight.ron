@@ -1,0 +1,13 @@
+// A test relic with LifeCarried (Pact Root's word): a won fight that left 4000 of 8000 LP starts the next one 400 lower, not 1000. The Bell is no heal.
+#![enable(implicit_some)]
+Run(
+    rule: "A relic can lower the damage carried to the next fight",
+    doc: "docs/design/game-design.md#rewards--powers",
+    relics: ["test_root"],
+    test_relics: [(id: "test_root", event_only: true, effect: Some(LifeCarried(percent: 10)))],
+    steps: [
+        Go(Fight),
+        WinWith(4000),
+        Expect((start_life: 7600)),
+    ],
+)

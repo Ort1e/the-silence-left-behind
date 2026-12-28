@@ -79,7 +79,7 @@ fn downbeat_asks_which_monster_to_banish_then_negates() {
     g.board.player.graveyard = cards(&g, &["sexton", "clangbone"]);
     g.board.enemy.monsters[0] = monster(id(&g, "rb_twinblade"));
     g.apply(PlayerAction::EndTurn).unwrap();
-    g.apply(PlayerAction::ActivateTrap {
+    g.apply(PlayerAction::ActivateSet {
         zone: 0,
         choice: None,
     })

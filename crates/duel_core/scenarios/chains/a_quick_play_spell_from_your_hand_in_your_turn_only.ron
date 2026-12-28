@@ -1,0 +1,29 @@
+// The test Flash ("Quick-play: destroy 1 monster") is in your hand. In your turn it can be used at once, or set. In the
+// enemy's turn, with one still in the hand, Ringborn Toothbearer attacks and nothing is asked: it can't answer from there.
+#![enable(implicit_some)]
+(
+    rule: "A quick-play spell is used from the hand in your turn only",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_flash",
+            kind: QuickSpell,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: OnActivate, action: DestroyCards(zones: Monster))],
+        ),
+    ],
+    board: (
+        player: (hand: ["test_flash", "test_flash"]),
+        enemy: (monsters: ["rb_sandwarden"]),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Can(Set("test_flash")),
+        Do(Spell(card: "test_flash", target: Enemy("rb_sandwarden"))),
+        // The other copy could answer your own link.
+        Do(Pass),
+        Expect((player: (hand: ["test_flash"], graveyard: ["test_flash"]), enemy: (monsters: [], graveyard: ["rb_sandwarden"]))),
+        Do(EndTurn),
+        Expect((turn: 2, window: false, player: (graveyard: ["test_flash"], life: 6900))),
+    ],
+)

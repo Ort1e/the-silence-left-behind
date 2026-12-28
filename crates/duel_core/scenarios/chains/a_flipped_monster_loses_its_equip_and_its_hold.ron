@@ -1,0 +1,20 @@
+// Sexton (600 ATK) wears a Keen Blade and is held: it can't attack in your next turn. You turn it face-down with New Moon. The
+// blade goes to the graveyard. Next turn you turn Sexton up: it has its printed ATK and it can attack.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down loses its equips and what keeps it from attacking",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["new_moon"], monsters: ["sexton"], equips: [("keen_blade", "sexton")], held: ["sexton"]),
+    ),
+    steps: [
+        Expect((player: (atk: [("sexton", 1900)]))),
+        Do(Spell(card: "new_moon", target: Own("sexton"))),
+        Expect((player: (monsters: ["sexton"], defense: ["sexton"], face_down: ["sexton"], spell_traps: [], graveyard: ["keen_blade", "new_moon"]))),
+        Do(EndTurn),
+        Cannot(Attack(attacker: "sexton")),
+        Do(Position("sexton")),
+        Expect((turn: 2, player: (face_down: [], defense: [], atk: [("sexton", 600)]))),
+        Can(Attack(attacker: "sexton")),
+    ],
+)

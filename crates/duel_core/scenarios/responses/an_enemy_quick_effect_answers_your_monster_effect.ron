@@ -1,9 +1,10 @@
 // You summon Sexton and use its effect (send a Dirgewrought monster from your deck to the graveyard). The test Warden
 // ("Quick, banish 1 Lychgate monster from your graveyard: destroy 1 monster, once per turn") answers it, aimed at
-// Sexton: Sexton is destroyed and its effect no longer happens (Knight stays in your deck).
+// Sexton: link 2 resolves first and destroys Sexton. Its effect is on the chain already: it still resolves (Knight goes
+// to the graveyard).
 #![enable(implicit_some)]
 (
-    rule: "An enemy Quick effect that removes the monster whose effect you activated stops that effect",
+    rule: "Removing a monster doesn't stop the effect it activated: only a negation does",
     doc: "docs/design/game-design.md#chain--responses",
     against: "lychgate",
     first: Enemy,
@@ -34,7 +35,7 @@
         Do(Summon(card: "sexton")),
         Do(Use()),
         Expect((
-            player: (monsters: [], graveyard: ["sexton"], deck_size: 1),
+            player: (monsters: [], graveyard: ["knight", "sexton"], deck_size: 0),
             enemy: (monsters: ["test_warden"], banished: ["sill"]),
         )),
     ],

@@ -4,6 +4,7 @@ use super::help::HelpWords;
 use super::nouns::Nouns;
 use super::phrases::Phrases;
 use super::releases::ReleaseNames;
+use super::tutorial::TutorialWords;
 use super::words::Words;
 use crate::Lang;
 use std::collections::BTreeMap;
@@ -17,6 +18,8 @@ pub struct Language {
     pub(crate) phrases: Phrases,
     /// `help.ron`: the help screen's words, as written.
     pub help: HelpWords,
+    /// `tutorial.ron`: what the tutorial says.
+    pub tutorial: TutorialWords,
     /// `releases.ron`: the names of the releases, by version.
     pub releases: ReleaseNames,
 }
@@ -29,6 +32,7 @@ impl Language {
             nouns: Nouns::default(),
             phrases: Phrases::default(),
             help: HelpWords::default(),
+            tutorial: TutorialWords::default(),
             releases: ReleaseNames::new(),
         }
     }

@@ -96,6 +96,10 @@ impl Fight {
                 let can = s.power_choices().get(i).is_some_and(|p| p.on || room);
                 when(can, move |f| f.session.toggle_power(i))
             }
+            SetupGo::StartPower(i) => {
+                let can = s.power_choices().get(i).is_some_and(|p| p.on);
+                when(can, move |f| f.session.mark_start(i))
+            }
         }
     }
 }

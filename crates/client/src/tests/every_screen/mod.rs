@@ -38,6 +38,7 @@ pub(super) fn state(f: &Fight) -> String {
         (f.run_menu_over(), "tools"),
         (f.nav.has(Sheet::Deck), "deck"),
         (f.log_over(), "log"),
+        (f.nav.has(Sheet::Board), "board"),
         (f.relics_over(), "relics"),
         (f.nav.has(Sheet::Report), "report"),
         (f.nav.has(Sheet::Abandon), "confirm"),

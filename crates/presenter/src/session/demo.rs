@@ -104,15 +104,14 @@ impl Session {
         self.pages.demo.as_ref().is_some_and(|d| d.steps.is_empty())
     }
 
-    /// The help line a demonstration shows.
-    pub fn demo_sentence(&self) -> Option<&str> {
-        self.pages.demo.as_ref().map(|d| d.sentence.as_str())
-    }
-
     /// Is the move at `index` of `legal_actions()` the one the demonstration waits for? Then it is taken as done.
     /// Once every move is made, the player may make `FREE_MOVES` of their own, no more; answering a window or a
     /// question the scenario left open is always allowed and not counted.
     pub(super) fn demo_accepts(&mut self, index: usize) -> bool {
+        // A step to read comes first.
+        if self.tutorial_reading() {
+            return false;
+        }
         if self.demo_done() {
             let asked = self
                 .bout
@@ -124,6 +123,7 @@ impl Session {
         let done = wanted == Some(index);
         if done && let Some(d) = self.pages.demo.as_mut() {
             d.steps.pop_front();
+            self.tutorial_advance();
         }
         done
     }
@@ -146,6 +146,9 @@ impl Session {
 
     /// Where in `legal_actions()` the move the demonstration waits for is.
     pub fn demo_move(&self) -> Option<usize> {
+        if self.tutorial_reading() {
+            return None;
+        }
         let g = self.bout.game()?;
         match self.pages.demo.as_ref()?.steps.front()? {
             ScenarioStep::Do(m) => scenario::index(g, m),
@@ -169,6 +172,7 @@ impl Session {
             .demo_move()
             .and_then(|i| g.legal_actions().into_iter().nth(i));
         Some(match next {
+            None if self.tutorialing() => line,
             Some(a) => self.say(Guide::ShowMeTry {
                 line,
                 action: self.demo_action(g, &a),
@@ -253,11 +257,6 @@ impl Session {
     /// The tutorial under way, if the demonstration is one.
     pub(super) fn tutorial_under_way(&self) -> Option<&super::tutorial::Tutorial> {
         self.pages.demo.as_ref()?.tutorial.as_ref()
-    }
-
-    /// The moves of the scenario still to make.
-    pub(super) fn demo_moves_left(&self) -> usize {
-        self.pages.demo.as_ref().map_or(0, |d| d.steps.len())
     }
 }
 

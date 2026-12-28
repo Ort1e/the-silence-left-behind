@@ -1,8 +1,17 @@
 //! Offscreen pictures of the game (a fight or any other screen), without a window.
-//! cargo run -p client --example shot -- out.png 1920 1080 [bot actions] [enemy] [hold|click|drawer|deck|menu|newrun|reset|setup|map|loadout|reward|deckpanel|chest|rest|prepare|rested|event|remove|staple|result|upgrade|over|options|pause|collection|help|maphelp|touchhint|tools|notes|news|rundeck|fightdeck|error|log|fightlog|picker|window|target|shelf|attack|anim] [ms]
+//! cargo run -p client --example shot -- out.png 1920 1080 [bot actions] [enemy] [hold|click|drawer|deck|menu|newrun|reset|setup|map|loadout|reward|deckpanel|chest|rest|prepare|rested|event|remove|staple|result|upgrade|over|lost|entrance|options|pause|collection|collectionrelics|help|maphelp|maptools|touchhint|tools|notes|news|rundeck|fightdeck|error|log|fightlog|picker|window|target|shelf|attack|anim] [ms]
 //! A language code (`fr`) anywhere among them: in that language; `nohover`: nothing pointed at;
 //! `pad` or `pad:rra`: a controller's focus, after these pushes (`pad.rs`).
-//! `guide<n>.<p>`: the help's n-th section, at its p-th page (both from 0).
+//! `field`: your monster with the most effects on it is pointed at.
+//! `tutorial<n>`: the tutorial, `n` steps in.
+//! `event:<id>`: that event's first page; `choose:<id>:<n>`: after its n-th choice (from 0); `roll:<id>:<n>`: half
+//! a second into that choice's roll.
+//! `map:<n>`: the map, n floors up; `map:<n>:1`: in the second biome.
+//! `upgrade:2`: the second biome's boss reward; `lost`: a lost run; `entrance`: a boss's title card (name the boss
+//! as the enemy).
+//! `large`: the largest text; `colorblind`: the other palette.
+//! `term`: the first marked word on screen is pointed at.
+//! `guide<n>`: the help's n-th section (from 0).
 //! `relics`: a run's first fight with two relics, the first pointed at.
 //! `attack` / `anim`: that long after an attack, or the bot's next action, has started.
 
@@ -21,10 +30,14 @@ use client::target::{Go, OverGo, Pile, RunGo, SetupGo, Target};
 use client::{FightScreen, Playing};
 use duel_core::Zone;
 use duel_core::{Lang, Who};
+use presenter::save::TextSize;
 use std::time::Duration;
 
+mod hover;
 mod pad;
 mod screens;
+mod term;
+use hover::hover;
 use screens::screen;
 
 #[derive(Resource)]
@@ -36,6 +49,10 @@ struct Asked {
     lang: Lang,
     /// Nothing is pointed at.
     nohover: bool,
+    large: bool,
+    colorblind: bool,
+    /// A marked word is pointed at.
+    term: bool,
     pad: Option<pad::Script>,
 }
 
@@ -48,11 +65,21 @@ impl Asked {
         // `nohover` anywhere: nothing is pointed at.
         let nohover = args.iter().any(|a| a == "nohover");
         args.retain(|a| a != "nohover");
+        let mut flag = |word: &str| {
+            let found = args.iter().any(|a| a == word);
+            args.retain(|a| a != word);
+            found
+        };
+        let (large, colorblind) = (flag("large"), flag("colorblind"));
+        let term = flag("term");
         let pad = pad::asked(&mut args);
         Asked {
             args,
             lang,
             nohover,
+            large,
+            colorblind,
+            term,
             pad,
         }
     }
@@ -76,12 +103,23 @@ fn scene(asked: &Asked) -> Fight {
         enemy: asked.args.get(5).cloned(),
         setup: duel_core::Setup::default(),
     };
-    let mut fight = Fight::new(content, start, true).instant();
+    let mut fight = Fight::new(content, start, true);
+    // `entrance` keeps its motion: a boss's title card is what is asked.
+    if asked.mode() != Some("entrance") {
+        fight = fight.instant();
+    }
     while fight.session.lang() != asked.lang {
         fight.session.switch_language();
     }
+    if asked.large {
+        fight.session.set_text_size(TextSize::Larger);
+    }
+    fight.session.set_colorblind(asked.colorblind);
     let mode = asked.mode();
-    play_bot(&mut fight, asked.number(4, 0), mode);
+    // Stepping through the first turn would skip the title card.
+    if mode != Some("entrance") {
+        play_bot(&mut fight, asked.number(4, 0), mode);
+    }
     pose(&mut fight, mode);
     fight
 }
@@ -162,6 +200,7 @@ fn take_picture(app: &mut App, (w, h): (u32, u32), when: Frames, path: String) {
         shown_for,
         attack,
         shot_at,
+        roll,
     } = when;
     app.add_systems(
         Startup,
@@ -189,6 +228,12 @@ fn take_picture(app: &mut App, (w, h): (u32, u32), when: Frames, path: String) {
             if *n == 30 && shown_for > 0 {
                 act(&mut fight, attack);
             }
+            if let Some(i) = roll
+                && *n + 30 == shot_at
+            {
+                fight.animate();
+                fight.click(Target::Screen(Go::Run(RunGo::EventChoice(i))));
+            }
             if *n == shot_at {
                 c.spawn(Screenshot::image(t.0.clone()))
                     .observe(save_to_disk(path.clone()));
@@ -206,6 +251,7 @@ struct Frames {
     shown_for: u32,
     attack: bool,
     shot_at: u32,
+    roll: Option<usize>,
 }
 
 fn main() {
@@ -230,6 +276,9 @@ fn main() {
         _ => 0,
     };
     let attack = mode == Some("attack");
+    // The choice made just before the shot, so that its roll is on screen.
+    let roll = mode.and_then(|m| m.strip_prefix("roll:"));
+    let roll = roll.and_then(|m| m.rsplit_once(':')?.1.parse::<usize>().ok());
     let wait: u32 = std::env::var("SHOT_WAIT_FRAMES")
         .ok()
         .and_then(|v| v.parse().ok())
@@ -240,6 +289,7 @@ fn main() {
         shown_for,
         attack,
         shot_at,
+        roll,
     };
     let mut app = App::new();
     if let Some(script) = script {
@@ -269,37 +319,17 @@ fn main() {
             Some("setup") => Target::Screen(Go::Setup(SetupGo::AddCard(0))),
             Some("map") => Target::Screen(Go::Run(RunGo::Node((0, 0)))),
             Some("collection") => Target::Screen(Go::Over(OverGo::Look(0))),
+            Some("field") => pointed,
             Some(m) if m.starts_with("guide") => pointed,
             Some("relics") if h < 520 => Target::Relics,
             Some("relics") => Target::Relic(0),
             _ => Target::Hand(0),
         })));
+    if asked.term {
+        term::point(&mut app, shot_at);
+    }
     take_picture(&mut app, (w, h), when, path);
     app.run();
-}
-
-/// What the pointer is on in the picture.
-fn hover(fight: &Fight, mode: Option<&str>) -> Target {
-    match mode {
-        Some("setup") => Target::Screen(Go::Setup(SetupGo::AddCard(0))),
-        Some("map") => Target::Screen(Go::Run(RunGo::Node((0, 0)))),
-        Some("collection") => Target::Screen(Go::Over(OverGo::Look(0))),
-        Some("rundeck" | "fightdeck") => {
-            let first = fight.session.run_deck().first().map(|&(id, _)| id);
-            first.map_or(Target::Hand(0), |id| {
-                Target::Screen(Go::Over(OverGo::Look(id)))
-            })
-        }
-        // The first card the section's page names.
-        Some(m) if m.starts_with("guide") => {
-            let shown = fight.session.guide_shown();
-            let card = shown.and_then(|s| s.lines.iter().find_map(|l| l.cards.first().copied()));
-            card.map_or(Target::Hand(0), |id| {
-                Target::Screen(Go::Over(OverGo::Look(id)))
-            })
-        }
-        _ => Target::Hand(0),
-    }
 }
 
 /// Takes a field card that needs a target, if there is one.

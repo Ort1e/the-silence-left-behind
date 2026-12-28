@@ -136,8 +136,9 @@ fn step(app: &mut App, screen: Screen, seed: u64, tally: &mut Tally) -> ControlF
             assert!(fight(app).game().is_some_and(|g| g.stepping()));
             play(app, seed.is_multiple_of(2), &label);
             tally.fights += 1;
-            assert!(!fight(app).can(Go::Nav(NavGo::Menu)), "the run goes on");
-            go(app, Go::Run(RunGo::Continue));
+            // The finished fight goes on by itself to its result.
+            app.update();
+            assert_ne!(fight(app).session.screen, Screen::Fight, "{label}");
         }
         Screen::Reward => take_reward(app, tally),
         Screen::Chest => open_chest(app, &label),
@@ -196,9 +197,10 @@ fn check_over(app: &mut App, seed: u64, tally: &Tally) {
 #[test]
 fn screens_play_whole_runs() {
     let mut seen = Vec::new();
-    // Seeds found once: 20 reaches the map, an event, a fight and the end (lost), 21 a reward, 36 a chest and 50 a
-    // rest site (the greedy bot rarely gets there since the role rewrite, 2026-11-26). Both parities, both languages.
-    for seed in [20, 21, 36, 50] {
+    // Seeds found once: 20 reaches the map, an event, a fight and the end (lost), 21 a reward, 36 a chest and 54 a
+    // rest site (the greedy bot rarely gets there since the role rewrite, 2026-11-26). Both parities, both
+    // languages.
+    for seed in [20, 21, 36, 54] {
         let mut app = start(seed);
         let mut tally = Tally::default();
         walk_run(&mut app, usize::MAX, |app, _, screen| {

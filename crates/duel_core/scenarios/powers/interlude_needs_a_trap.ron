@@ -1,0 +1,12 @@
+// No Dirgewrought trap in the deck or the graveyard: Interlude can't be used. Sexton there is no trap.
+#![enable(implicit_some)]
+(
+    rule: "Interlude needs a Dirgewrought trap in your deck or your graveyard",
+    doc: "docs/design/class-dirgewrought.md#the-5-archetype-powers",
+    powers: ["interlude"],
+    board: (player: (deck: ["sexton"], graveyard: ["sexton"], energy: 3)),
+    steps: [
+        Cannot(Power()),
+        Expect((player: (energy: 3))),
+    ],
+)

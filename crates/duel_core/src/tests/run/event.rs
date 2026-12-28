@@ -89,10 +89,10 @@ fn no_path_meets_an_event_twice() {
         }
     }
     let total: usize = held.values().sum();
-    assert_eq!(held.len(), 7);
+    assert_eq!(held.len(), 11);
     for (event, n) in held {
         let share = n as f64 / total as f64;
-        assert!((0.12..0.22).contains(&share), "{event}: {share}");
+        assert!((0.06..0.13).contains(&share), "{event}: {share}");
     }
 }
 
@@ -147,7 +147,7 @@ fn an_event_has_no_fight_then_the_map() {
     assert!(run.choices().is_empty());
     assert!(run.leave_event(c).is_err(), "a choice to make first");
     assert!(run.event_card(c, 0).is_err() && run.event_back().is_err());
-    assert!(run.choose_event(c, 2).is_err(), "two choices");
+    assert!(run.choose_event(c, 4).is_err(), "no such choice");
     run.choose_event(c, 1).unwrap();
     assert!(run.choose_event(c, 0).is_err(), "one choice only");
     answer_event(c, &mut run);

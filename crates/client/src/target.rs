@@ -53,6 +53,8 @@ pub enum Target {
     NewFight,
     Replay,
     LookAtBoard,
+    /// "Got it" on a tutorial step.
+    TutorialRead,
     Screen(Go),
 }
 
@@ -74,6 +76,8 @@ pub enum Key {
     /// A hand card in a fight, a digit of the seed before a run.
     Digit(u8),
     Erase,
+    /// Keeps the panel of what is pointed at, or lets it go.
+    Read,
 }
 
 /// What a controller's button does (the D-pad and the left stick move the focus).

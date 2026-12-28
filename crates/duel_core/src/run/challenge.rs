@@ -1,4 +1,4 @@
-//! Racing Mirror Bot: how two runs of the same seed are compared (`docs/plans/done/mirrored-mode.md`).
+//! Racing Mirror Bot: how two runs of the same seed are compared (`docs/design/game-design.md`, "Saved progress").
 
 use std::cmp::Ordering;
 
@@ -49,7 +49,7 @@ pub fn compare(player: RunResult, bot: RunResult) -> Ordering {
     (player.won, player.floors, player.life).cmp(&(bot.won, bot.floors, bot.life))
 }
 
-/// What a result was played against: results with another stamp don't compare (`docs/plans/done/mirrored-mode.md`).
+/// What a result was played against: results with another stamp don't compare (`docs/design/game-design.md`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Stamp {
     /// `mirror::VERSION`.

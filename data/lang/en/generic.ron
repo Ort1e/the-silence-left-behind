@@ -29,6 +29,14 @@
             name: "Uprooting",
             flavor: "The hole it leaves is deeper than the thing was tall.",
         ),
+        "new_moon": (
+            name: "New Moon",
+            flavor: "It is still there. It has only turned its face away.",
+        ),
+        "struck_name": (
+            name: "Struck Name",
+            flavor: "Someone drew a line through it. It has not answered since.",
+        ),
         "rust_eaten_blade": (
             name: "Rust-Eaten Blade",
             flavor: "The tree held it longer than any hand did.",
@@ -44,6 +52,22 @@
         "rotting_burden": (
             name: "Rotting Burden",
             flavor: "It grew in your hand while you were not looking.",
+        ),
+        "thorned_debt": (
+            name: "Thorned Debt",
+            flavor: "You signed nothing. It holds you to it.",
+        ),
+        "silt": (
+            name: "Silt",
+            flavor: "It weighs what the water weighed, and it stays.",
+        ),
+        "forgotten_line": (
+            name: "Forgotten Line",
+            flavor: "The house waits for the next word. So do you.",
+        ),
+        "stage_fright": (
+            name: "Stage Fright",
+            flavor: "The light finds you before you find your hands.",
         ),
         "black_water": (
             name: "Black Water",
@@ -65,5 +89,13 @@
         "worn_compass": "Worn Compass",
         "ashen_coin": "Ashen Coin",
         "quiet_bell": "Quiet Bell",
+        "peddler_purse": "Peddler's Purse",
+        "opera_glasses": "Opera Glasses",
+        "cracked_hourglass": "Cracked Hourglass",
+        "empty_throne": "Empty Throne",
+        "twin_mirror": "Twin Mirror",
+        "pact_root": "Pact Root",
+        "annotated_libretto": "Annotated Libretto",
+        "reminder_seal": "Seal of the Reminder",
     },
 )

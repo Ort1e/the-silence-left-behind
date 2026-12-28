@@ -1,6 +1,6 @@
-// Burrower Loamjaw is set face-down and emerges when attacked: Reliquary - Hollow Plate (2100 ATK) attacks it, it turns
+// Burrower Loamjaw is set face-down and emerges when attacked: Reliquary - Hollow Plate (2000 ATK) attacks it, it turns
 // face-up in attack position and its effect burns you 400 (8000 -> 7600) before the battle, which then uses its ATK:
-// 2100 against 1400, Loamjaw is destroyed and the enemy takes 700 (5000 -> 4300).
+// 2000 against 1400, Loamjaw is destroyed and the enemy takes 600 (5000 -> 4400).
 #![enable(implicit_some)]
 (
     rule: "A face-down enemy monster attacked on its own trigger emerges in attack position before damage",
@@ -16,7 +16,7 @@
         Do(Attack(attacker: "hollow_plate", target: "bu_loamjaw")),
         Expect((
             player: (life: 7600),
-            enemy: (monsters: [], graveyard: ["bu_loamjaw"], life: 4300),
+            enemy: (monsters: [], graveyard: ["bu_loamjaw"], life: 4400),
         )),
     ],
 )

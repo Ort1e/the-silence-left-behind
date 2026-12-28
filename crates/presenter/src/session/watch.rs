@@ -117,18 +117,9 @@ impl Session {
     /// back then.
     pub fn watch_step(&mut self) -> Option<RunResult> {
         let mut bot = self.mirror.take_bot()?;
-        let stop = matches!(
-            self.screen,
-            Screen::Map
-                | Screen::Fight
-                | Screen::Reward
-                | Screen::Chest
-                | Screen::Rest
-                | Screen::Event
-                | Screen::Shop
-                | Screen::Upgrade
-        );
-        if stop && let Err(e) = self.bot_acts(&mut bot) {
+        if self.screen.in_run()
+            && let Err(e) = self.bot_acts(&mut bot)
+        {
             self.error = Some(e);
         }
         // One fight watched may be over already.
@@ -211,6 +202,11 @@ impl Session {
             Choice::Equip(ids) => {
                 if let Some(run) = self.flow.run_in_progress() {
                     run.equip(&self.content, &ids)?;
+                }
+            }
+            Choice::StartOn(id) => {
+                if let Some(run) = self.flow.run_in_progress() {
+                    run.start_on(&id)?;
                 }
             }
             Choice::Node(node) => self.watch_node(bot, node),

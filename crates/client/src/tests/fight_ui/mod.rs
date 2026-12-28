@@ -120,8 +120,8 @@ fn panel_texts(app: &mut App, which: Panel) -> Vec<String> {
 }
 
 fn texts_under(w: &World, e: Entity, out: &mut Vec<String>) {
-    if let Some(t) = w.get::<Text>(e) {
-        out.push(t.0.clone());
+    if w.get::<Text>(e).is_some() {
+        out.push(crate::tests::kit::whole(w, e));
     }
     if let Some(kids) = w.get::<Children>(e) {
         for k in kids.iter() {

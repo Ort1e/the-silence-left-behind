@@ -4,7 +4,7 @@
 use super::walk::go;
 use super::*;
 use crate::layout::Layout;
-use crate::target::{Go, NavGo, Watch};
+use crate::target::{Go, NavGo, Target, Watch};
 use crate::tests::kit::{all_reached, drawn};
 use duel_core::Lang;
 use presenter::Screen;
@@ -54,7 +54,9 @@ fn a_controller_reaches_skip_and_every_step() {
                     drawn(&mut app, Go::Watch(Watch::Stop)),
                     "{label}: no Skip button"
                 );
-                if let Some(i) = fight(&mut app).session.demo_move() {
+                if fight(&mut app).session.tutorial_reading() {
+                    fight(&mut app).click(Target::TutorialRead);
+                } else if let Some(i) = fight(&mut app).session.demo_move() {
                     fight(&mut app).session.apply(i);
                 }
                 app.update();

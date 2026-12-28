@@ -40,7 +40,9 @@ fn a_window_shows_its_answers() {
             pass.0.starts_with("Let it") && pass.1 == Target::Answer(Button::Pass),
             "{p:?}"
         );
-        let used: Vec<Target> = p.buttons.iter().map(|b| b.1).collect();
+        // More answers than buttons: the rest are played from their card.
+        let shown = &p.buttons[..p.buttons.len() - 2];
+        let used: Vec<Target> = shown.iter().map(|b| b.1).collect();
         for (i, b) in answers.iter().zip(&used) {
             assert_eq!(*b, Target::Respond(*i));
             assert!(f.card_at(*b).is_some(), "{i:?}: nothing to read");

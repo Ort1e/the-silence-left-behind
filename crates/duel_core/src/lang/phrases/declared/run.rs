@@ -1,6 +1,6 @@
 //! Relics, events and the questions of a fight.
 
-use super::Cards;
+use super::{Cards, Monsters};
 use crate::lang::phrases::phrases;
 
 phrases! { "Relic";
@@ -8,7 +8,7 @@ phrases! { "Relic";
 pub(crate) enum RelicPhrase<'a> {
     StartInGraveyard { n: u8, card: Cards<'a> },
     EnergyOnCortegeSummon { n: u32 },
-    LowerMillCost { n: u8 },
+    RaiseMillCost { n: u8 },
     HealAtStart { n: i32 },
     ReduceFirstBattleDamage { n: i32 },
     BoostFirstSummon { n: i32 },
@@ -19,6 +19,22 @@ pub(crate) enum RelicPhrase<'a> {
     StartBanished { n: u8, card: Cards<'a> },
     HealAfterWin { n: i32 },
     DrawOnFirstGraveyardBanish { n: u8 },
+    FewerTributes { n: u8 },
+    StartSet { n: u8, card: Cards<'a> },
+    SendOnFirstLoss { n: u8, card: Cards<'a> },
+    AtkBoost { n: i32, monster: Monsters<'a> },
+    AtkBoostAtLowLife { n: i32, life: i32, monster: Monsters<'a> },
+    BurnOnGraveyardBanish { n: i32 },
+    HealOnLifePaid { n: i32 },
+    BurnOnLifePaid { n: i32 },
+    DrawOnFirstLifePaid { n: u8 },
+    EnemyLessLife { n: u32 },
+    CopyAddedCards,
+    MoreShards { n: u32 },
+    MoreOffered { n: u8 },
+    MorePicks { n: u8 },
+    ReminderDiscount { n: u32 },
+    LifeCarried { n: u32 },
 }}
 
 phrases! { "Outcome";
@@ -31,11 +47,19 @@ pub(crate) enum OutcomePhrase {
     PickStaple { n: usize },
     UnlockPower,
     GenericRelic,
+    NamedRelic { relic: String, text: String },
     SwapCard { n: usize },
     PickRare { n: usize },
-    GainCurse,
     GainShards { min: u32, max: u32 },
+    PayShards { n: u32 },
+    CopyCard,
+    EnemyLifeLower { n: i32 },
+    EnemyLifeHigher { n: i32 },
     Nothing,
+    /// `does`: one side of a roll, whole sentences.
+    Chance { percent: u8, does: String },
+    /// The choice opens another page.
+    GoesOn,
 }}
 
 phrases! { "Gain";
@@ -60,6 +84,9 @@ pub(crate) enum GainPhrase {
     /// `RelicFound`, for a relic that doesn't exist anymore.
     RelicUnknown { relic: String },
     ShardsFound { n: u32 },
+    ShardsPaid { n: u32 },
+    EnemyLifeLower { n: i32 },
+    EnemyLifeHigher { n: i32 },
     /// No card to swap or to take.
     Nothing,
 }}
@@ -71,18 +98,23 @@ pub(crate) enum WindowPhrase {
     MonsterEffect { card: String },
     OwnDestroyed { card: String },
     OpponentSpecialSummoned { card: String },
+    /// Your own effect is the last link of the chain.
+    OwnLink { card: String },
 }}
 
 phrases! { "Prompt";
 pub(crate) enum PromptPhrase {
     /// A mandatory effect.
     ChooseTarget { card: String },
+    /// Several effects wait: which one goes on the chain next.
+    NextEffect,
     UseEffect { card: String },
     UseEffectCost { card: String, cost: String },
     PickToHand { card: String },
     PickToGraveyard { card: String },
     PickToSummon { card: String },
     PickToSet { card: String },
+    PickFromEitherToSet { card: String },
     PickAny { card: String },
     /// The `card` of a pick that no card and no known power asks.
     SomePower,

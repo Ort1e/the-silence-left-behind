@@ -1,4 +1,4 @@
-// Ringborn Twinblade (1600 ATK, 1200 DEF) can't beat Hollow Plate (`hollow_plate`, 2100 ATK) and would lose 500 life if it were
+// Ringborn Twinblade (1600 ATK, 1200 DEF) can't beat Hollow Plate (`hollow_plate`, 2000 ATK) and would lose 500 life if it were
 // attacked: on its turn the enemy turns it to defense position, and it stays there (it doesn't attack).
 #![enable(implicit_some)]
 (

@@ -3,7 +3,7 @@
 #![enable(implicit_some)]
 (
     rule: "Recovering life makes your cards that wait for it act; a heal that gains nothing doesn't",
-    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    doc: "docs/design/class-lychgate.md#subset-the-watch",
     board: (
         player: (hand: ["watch_dawn", "watch_hourglass", "watch_dawn"], defense: ["watch_vesper"]),
         enemy: (life: 8000),

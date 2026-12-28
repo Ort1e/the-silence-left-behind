@@ -3,7 +3,7 @@
 //! easiest comes first, so the hard fights wait for a stronger deck. Rests keep their place first when low, as Sensible.
 
 /// A fight won less often than this is left for last, if another choice isn't.
-pub const SKIP_BELOW: f64 = 0.40;
+pub(crate) const SKIP_BELOW: f64 = 0.40;
 /// The win rate of a node with no fight in the table (a chest, an event, the boss): a neutral middle.
 const NEUTRAL: f64 = 0.5;
 

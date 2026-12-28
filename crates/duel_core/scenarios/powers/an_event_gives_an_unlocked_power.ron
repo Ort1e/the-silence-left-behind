@@ -4,7 +4,7 @@
 Run(
     rule: "An event can give, for this run only, a power the save has unlocked",
     doc: "docs/design/game-design.md#rewards--powers",
-    seed: 9,
+    seed: 27,
     steps: [
         Go(Named("old_passage")),
         // The event's first option: take the power.

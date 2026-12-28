@@ -49,6 +49,12 @@ pub struct RunScenario {
     /// The class can't be played by this save: no run starts (then `steps` stay empty).
     #[serde(default)]
     pub refused: bool,
+    /// Relics that exist only in this scenario, given to your class: `relics` can name them.
+    #[serde(default)]
+    pub test_relics: Vec<crate::content::RelicDef>,
+    /// Relics the run owns from the start, besides the starter.
+    #[serde(default)]
+    pub relics: Vec<String>,
     /// What is done in the run and checked, in order.
     pub steps: Vec<RunStep>,
 }
@@ -56,10 +62,14 @@ pub struct RunScenario {
 impl RunScenario {
     /// The content this scenario plays on: the real one, with its class overrides.
     pub fn content<'a>(&self, c: &'a Content) -> std::borrow::Cow<'a, Content> {
-        if self.class_order.is_none() && self.classes_at_start.is_none() {
+        let relics = self.test_relics.is_empty();
+        if relics && self.class_order.is_none() && self.classes_at_start.is_none() {
             return std::borrow::Cow::Borrowed(c);
         }
         let mut own = c.clone();
+        if let Some(a) = own.archetypes.iter_mut().find(|a| a.id == self.class) {
+            a.relics.extend(self.test_relics.iter().cloned());
+        }
         if let Some(order) = &self.class_order {
             own.rules.doctrines = order.clone();
         }
@@ -134,6 +144,8 @@ pub enum RunStep {
     Upgrade(String),
     /// The powers brought to the next fights.
     Equip(Vec<String>),
+    /// The power the next fights start on.
+    StartOn(String),
     /// The game is closed and opened again: the run is saved and read back.
     Reload,
     /// The game is closed at the next node of that kind, before it ends, then opened again.
@@ -208,6 +220,8 @@ pub struct RunExpect {
     pub powers: Option<Vec<String>>,
     /// The powers brought to the next fight, as a set.
     pub equipped: Option<Vec<String>>,
+    /// The power the next fight starts on.
+    pub starts_on: Option<String>,
     /// The card reward on offer.
     pub offer: Option<OfferExpect>,
     /// The cards a rest site offers for the swapped one.

@@ -1,5 +1,9 @@
 //! Anonymous balance analytics: compact run summary, gzip JSONL encoding/decoding, and local trace.
 
+mod id;
+
+pub use id::{Secret, new_secret, player_id};
+
 use flate2::Compression;
 use flate2::read::MultiGzDecoder;
 use flate2::write::GzEncoder;
@@ -20,6 +24,10 @@ pub struct AnalyticsRun {
     /// Player's local honest run history (including this run), for skill-tier grouping.
     pub player_runs: u32,
     pub player_wins: u32,
+    /// `player_id`: the same for one save's runs on the same `data_hash` only. Empty for a player who was not
+    /// asked about it (accepted up to 1.9.0).
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub player: String,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub offers: Vec<OfferLog>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -65,26 +73,37 @@ pub fn encode_gzip_jsonl(run: &AnalyticsRun) -> Result<Vec<u8>, String> {
     encoder.finish().map_err(|e| e.to_string())
 }
 
-/// Decodes one or more concatenated gzip-compressed JSONL streams into `AnalyticsRun`s.
-pub fn decode_gzip_jsonl(bytes: &[u8]) -> Result<Vec<AnalyticsRun>, String> {
-    if bytes.is_empty() {
-        return Ok(Vec::new());
+/// The most a file may hold once unpacked: a few KB of gzip can hold a thousand times as much.
+const OPEN_MAX: u64 = 64 * 1024 * 1024;
+
+/// What a file of analytics holds.
+#[derive(Debug, Default, PartialEq, Eq)]
+pub struct Decoded {
+    pub runs: Vec<AnalyticsRun>,
+    /// Lines, or ends of a file, that can't be read: a stranger may post anything.
+    pub unreadable: usize,
+}
+
+/// Decodes one or more concatenated gzip-compressed JSONL streams. What can't be read hides nothing before it, and
+/// a bad line hides none after it.
+pub fn decode_gzip_jsonl(bytes: &[u8]) -> Decoded {
+    let mut out = Decoded::default();
+    let mut text = Vec::new();
+    let mut open = MultiGzDecoder::new(bytes).take(OPEN_MAX);
+    // On an error, what was unpacked before it is there.
+    if !bytes.is_empty() && open.read_to_end(&mut text).is_err() {
+        out.unreadable += 1;
     }
-    let mut decoder = MultiGzDecoder::new(bytes);
-    let mut text = String::new();
-    decoder
-        .read_to_string(&mut text)
-        .map_err(|e| e.to_string())?;
-    let mut runs = Vec::new();
-    for line in text.lines() {
-        let trimmed = line.trim();
-        if trimmed.is_empty() {
+    for line in text.split(|&b| b == b'\n') {
+        if line.trim_ascii().is_empty() {
             continue;
         }
-        let run: AnalyticsRun = serde_json::from_str(trimmed).map_err(|e| e.to_string())?;
-        runs.push(run);
+        match serde_json::from_slice(line) {
+            Ok(run) => out.runs.push(run),
+            Err(_) => out.unreadable += 1,
+        }
     }
-    Ok(runs)
+    out
 }
 
 #[cfg(test)]
@@ -100,6 +119,7 @@ mod tests {
             floors: 12,
             player_runs: 10,
             player_wins: 4,
+            player: "0123456789abcdef0123456789abcdef".to_owned(),
             offers: vec![OfferLog {
                 floor: 1,
                 offered: vec!["strike".into(), "guard".into(), "bash".into()],
@@ -125,7 +145,19 @@ mod tests {
         assert!(combined.starts_with(&[0x1f, 0x8b]), "valid gzip header");
         combined.extend_from_slice(&encode_gzip_jsonl(&r2).expect("encode r2"));
 
-        let decoded = decode_gzip_jsonl(&combined).expect("decode concatenated");
-        assert_eq!(decoded, vec![r1, r2]);
+        let decoded = decode_gzip_jsonl(&combined);
+        assert_eq!((decoded.runs, decoded.unreadable), (vec![r1, r2], 0));
+    }
+
+    #[test]
+    fn what_cannot_be_read_hides_nothing_else() {
+        let good = encode_gzip_jsonl(&sample_run("won")).expect("encoded");
+        let mut bad = GzEncoder::new(Vec::new(), Compression::default());
+        bad.write_all(b"{\"v\":1}\n").expect("written");
+        let bad = bad.finish().expect("packed");
+        let file = [&good[..], &bad, &good, b"garbage"].concat();
+        let decoded = decode_gzip_jsonl(&file);
+        assert_eq!((decoded.runs.len(), decoded.unreadable), (2, 2));
+        assert_eq!(decode_gzip_jsonl(b""), Decoded::default());
     }
 }

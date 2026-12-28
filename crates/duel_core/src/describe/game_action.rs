@@ -22,7 +22,7 @@ impl Game {
                     self.target_suffix(target)
                 )
             }
-            PlayerAction::SetTrap { hand } => format!("Set {}", self.name(p.hand[*hand])),
+            PlayerAction::SetCard { hand } => format!("Set {}", self.name(p.hand[*hand])),
             PlayerAction::GraveyardEffect { graveyard, choice } => {
                 self.describe_graveyard(p.graveyard[*graveyard], choice)
             }
@@ -60,12 +60,13 @@ impl Game {
                 format!("Change {name} to the other position")
             }
             PlayerAction::EndTurn => "End turn".into(),
-            PlayerAction::ActivateTrap { zone, choice } => self.describe_trap(*zone, choice),
+            PlayerAction::ActivateSet { zone, choice } => self.describe_trap(*zone, choice),
             PlayerAction::Pass => "Don't respond".into(),
-            PlayerAction::ActivateTrigger { target } => {
+            PlayerAction::ActivateTrigger { index, target } => {
                 let (n, cost) = match &self.queue.prompt {
-                    Some(Prompt::Trigger { card, trigger, .. }) => {
-                        (self.name(*card), self.cost_suffix(*card, *trigger))
+                    Some(Prompt::Trigger { waiting }) => {
+                        let w = &waiting[*index];
+                        (self.name(w.card), self.cost_suffix(w.card, w.trigger))
                     }
                     _ => ("?".into(), String::new()),
                 };
@@ -85,45 +86,37 @@ impl Game {
         }
     }
 
+    /// The names of your monsters in `zones`.
+    fn zone_names(&self, zones: &[usize]) -> String {
+        let cards = self.zone_cards(Who::Player, zones);
+        let names: Vec<String> = cards.iter().map(|&c| self.name(c)).collect();
+        names.join(" + ")
+    }
+
     fn describe_normal_summon(&self, card: CardId, tributes: &[usize], defense: bool) -> String {
-        let p = &self.board.player;
         let card = self.name(card);
         let tribute = if tributes.is_empty() {
             String::new()
         } else {
-            let names: Vec<String> = tributes
-                .iter()
-                .map(|&z| self.name(p.monsters[z].as_ref().unwrap().card))
-                .collect();
-            format!(" tributing {}", names.join(" + "))
+            format!(" tributing {}", self.zone_names(tributes))
         };
         let position = if defense { " in defense" } else { "" };
         format!("Normal summon {card}{position}{tribute}")
     }
 
     fn describe_cortege(&self, card: CardId, materials: &[usize]) -> String {
-        let p = &self.board.player;
-        let mats: Vec<String> = materials
-            .iter()
-            .map(|&z| self.name(p.monsters[z].as_ref().unwrap().card))
-            .collect();
         format!(
             "Cortege summon {} using {}",
             self.name(card),
-            mats.join(" + ")
+            self.zone_names(materials)
         )
     }
 
     fn describe_effigy(&self, card: CardId, materials: &[usize]) -> String {
-        let mats: Vec<String> = self
-            .zone_cards(materials)
-            .iter()
-            .map(|&c| self.name(c))
-            .collect();
         format!(
             "Effigy summon {} with {}",
             self.name(card),
-            mats.join(" + ")
+            self.zone_names(materials)
         )
     }
 

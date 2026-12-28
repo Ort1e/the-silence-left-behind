@@ -2,7 +2,7 @@
 
 use super::{rarity, rarity_as};
 use crate::icon::Icon;
-use duel_core::describe::Hint;
+use duel_core::describe::{Hint, hint};
 use duel_core::{CardDef, CardId, Game, Kind, Rarity, Who};
 
 /// Frame color family of a card.
@@ -22,9 +22,11 @@ impl CardKind {
     pub fn of(d: &CardDef) -> CardKind {
         match d.kind {
             Kind::Monster => CardKind::Monster,
-            Kind::Spell | Kind::ContinuousSpell | Kind::FieldSpell | Kind::EquipSpell => {
-                CardKind::Spell
-            }
+            Kind::Spell
+            | Kind::QuickSpell
+            | Kind::ContinuousSpell
+            | Kind::FieldSpell
+            | Kind::EquipSpell => CardKind::Spell,
             Kind::Trap => CardKind::Trap,
             Kind::Cortege | Kind::Effigy | Kind::Accord | Kind::Amalgam => CardKind::Extra,
         }
@@ -53,6 +55,8 @@ pub struct CardView {
     /// Effigy materials attached.
     pub materials: usize,
     pub cannot_attack: bool,
+    /// Its effects are negated for as long as it stays face-up on the field.
+    pub negated: bool,
     pub icon: Icon,
     /// Level stars (main-deck monsters, Accord, Amalgam) or Effigy rank; 0 for the rest.
     pub level: u8,
@@ -64,6 +68,22 @@ pub struct CardView {
 impl CardView {
     pub fn of(g: &Game, c: CardId) -> CardView {
         CardView::of_def(g.card(c), c)
+    }
+
+    /// A face-down monster of `who`'s side, with its printed stats. The enemy's hides what it is only if it hid itself
+    /// (it burrows): one you saw before it was turned face-down stays readable.
+    pub fn turned_down(g: &Game, c: CardId, who: Who, materials: usize) -> CardView {
+        let shown = if who == Who::Enemy && g.card(c).burrow.is_some() {
+            CardView::hidden(hint(g.card(c)))
+        } else {
+            CardView::of_side(g, c, who)
+        };
+        CardView {
+            face_down: true,
+            attack_position: false,
+            materials,
+            ..shown
+        }
     }
 
     /// A card of `who`'s side: the enemy's shows no rarity, even a class card it plays.
@@ -102,6 +122,7 @@ impl CardView {
             hint: None,
             materials: 0,
             cannot_attack: false,
+            negated: false,
             icon: Icon::for_card(d),
             level: if monster { d.level } else { 0 },
             cortege_rating: d.cortege_rating,
@@ -130,7 +151,11 @@ mod tests {
         for def in c.cards.cards.iter() {
             if matches!(
                 def.kind,
-                Kind::Spell | Kind::ContinuousSpell | Kind::FieldSpell | Kind::EquipSpell
+                Kind::Spell
+                    | Kind::QuickSpell
+                    | Kind::ContinuousSpell
+                    | Kind::FieldSpell
+                    | Kind::EquipSpell
             ) {
                 assert_eq!(CardKind::of(def), CardKind::Spell);
                 return;

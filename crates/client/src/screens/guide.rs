@@ -9,14 +9,15 @@ use crate::look::button::{button, button_node};
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::panel;
+use crate::look::terms;
 use crate::look::theme::{self, text};
 use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, NavGo, OverGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
-use presenter::CardId;
 use presenter::view::{GuideLine, GuideView};
+use presenter::{CardId, Voice};
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
     frame::base(c, f);
@@ -89,16 +90,17 @@ fn page(c: &mut ChildSpawnerCommands, f: &Fight, v: &GuideView, at: &Memory) {
     list.with_children(|c| {
         let size = f.layout.pick(theme::HEADING, theme::TITLE);
         c.spawn(text(shown.title.clone(), size, theme::GLOW));
-        c.spawn(text(shown.intro.clone(), theme::BODY, theme::MUTED));
+        let voice = f.session.voice();
+        terms::rules(c, voice, &shown.intro, false, (theme::BODY, theme::MUTED));
         for line in &shown.lines {
-            rule(c, line, &v.show_me);
+            rule(c, voice, line, &v.show_me);
         }
     });
     scroll::bar(c, area, list_id);
 }
 
 /// A line after its bullet, and under it the cards it names.
-fn rule(c: &mut ChildSpawnerCommands, line: &GuideLine, show_me: &str) {
+fn rule(c: &mut ChildSpawnerCommands, voice: Voice, line: &GuideLine, show_me: &str) {
     let row = Node {
         column_gap: px(10.0),
         width: percent(100.0),
@@ -113,7 +115,7 @@ fn rule(c: &mut ChildSpawnerCommands, line: &GuideLine, show_me: &str) {
             flex_grow: 1.0,
             ..default()
         };
-        c.spawn((text(line.text.clone(), theme::BODY, theme::TEXT), room));
+        terms::rules(c, voice, &line.text, false, (theme::BODY, theme::TEXT)).insert(room);
         if let Some(i) = line.show {
             let go = Target::Screen(Go::Nav(NavGo::ShowMe(i)));
             // At the right end of the row.

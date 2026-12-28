@@ -1,63 +1,129 @@
-// French words of data/events.ron, by id; the choices' labels in their order.
+// French words of data/events.ron, by id; the choices' labels in their order; `pages`: those of the other pages, by id.
 {
     "forgotten_offering": (
         name: "L'Offrande oubliée",
         text: "Un vieil autel de pierre se dresse sous les racines d'un arbre immense. Ses offrandes ont pourri depuis longtemps, mais quelque chose demeure.",
-        choices: ["Laisser quelque chose", "Prendre ce qui reste"],
+        choices: ["Laisser quelque chose", "Prendre ce qui reste", "Soulever la pierre"],
     ),
     "last_campsite": (
         name: "Le Dernier Campement",
-        text: "Un foyer froid, quelques affaires éparses, et les traces d'un départ précipité.",
-        choices: ["Fouiller les affaires", "Se reposer un instant"],
+        text: "Un foyer froid, quelques affaires éparses, et les traces d'un départ précipité. Une bougie a été laissée là, à brûler jusqu'au dernier doigt.",
+        choices: ["Fouiller les affaires", "Se reposer un instant", "Suivre les traces"],
+        pages: {
+            "tracks": (text: "Les traces s'enfoncent dans les ronces. Quelque chose est tombé de l'autre côté.", choices: ["Traverser les ronces", "Rebrousser chemin"]),
+        },
     ),
     "hollow_well": (
         name: "Le Puits creux",
         text: "Un puits se dresse dans une clairière. L'eau est noire, et quelque chose luit tout au fond.",
-        choices: ["Plonger la main dans le puits", "Ne pas y toucher"],
+        choices: ["Plonger la main dans le puits", "Jeter une offrande", "Ne pas y toucher"],
+        pages: {
+            "deep": (text: "Le froid monte jusqu'au coude. L'eau remue, et la lueur est un peu plus bas.", choices: ["Prendre de l'eau", "Plonger plus loin"]),
+        },
     ),
     "forgotten_blade": (
         name: "Une lame oubliée",
         text: "Une arme rouillée est plantée dans un tronc. Le bois a poussé autour d'elle.",
-        choices: ["Prendre la lame", "La laisser là"],
+        choices: ["Prendre la lame", "La briser", "La laisser à l'arbre"],
     ),
     "old_passage": (
         name: "Le Vieux Passage",
         text: "Un vieux passage s'ouvre là où il ne devrait pas y en avoir. Ses pierres portent des symboles étrangement familiers.",
-        choices: ["Suivre les marques", "Faire demi-tour"],
+        choices: ["Suivre les marques", "Tracer sa propre marque", "Faire demi-tour"],
     ),
     "root_bargain": (
         name: "Le Marché des racines",
         text: "Un arbre fendu de l'intérieur, et dans la fente, quelque chose de brillant. Les racines tout autour sont tendues, comme si elles retenaient une dette.",
-        choices: ["Prendre ce qui brille", "Le laisser aux racines"],
+        choices: ["Prendre ce qui brille", "Fouiller entre les racines", "Le laisser aux racines"],
     ),
     "verdant_spring": (
         name: "La Source verdoyante",
         text: "Une eau claire coule entre les racines. Un instant, la forêt semble presque accueillante.",
-        choices: ["Boire à la source", "Cueillir ce qui pousse autour"],
+        choices: ["Boire à la source", "Cueillir ce qui pousse autour", "Remonter le courant"],
+        pages: {
+            "upstream": (text: "L'eau sort d'une fente dans la mousse, claire d'un côté, lourde de vase de l'autre.", choices: ["Boire à l'origine", "Revenir sur ses pas"]),
+        },
+    ),
+    "the_snare": (
+        name: "Le Collet",
+        text: "Un collet de fil de fer, serré. Ce qu'il retient respire encore, et vous regarde.",
+        choices: ["Libérer l'animal", "Prendre la prise", "Passer son chemin"],
+    ),
+    "open_burrow": (
+        name: "Le Terrier ouvert",
+        text: "Un terrier assez large pour s'y glisser. De petites choses brillantes tapissent les parois, plus nombreuses vers le bas.",
+        choices: ["Se glisser dedans", "Passer son chemin"],
+        pages: {
+            "deeper": (text: "Le boyau se resserre. Plus bas, les parois brillent davantage.", choices: ["Descendre encore", "Remonter"]),
+            "deepest": (text: "La terre craque au-dessus. Tout un trésor repose juste hors de portée.", choices: ["Atteindre le fond", "Remonter"]),
+            "caved_in": (text: "La voûte cède. Vous vous traînez jusqu'à la lumière."),
+        },
+    ),
+    "toll_stone": (
+        name: "La Pierre de péage",
+        text: "Une pierre plate en travers du chemin, couverte d'entailles. Quelqu'un compte encore ceux qui passent.",
+        choices: ["Payer le péage", "Signer la pierre", "Refuser"],
+    ),
+    "shed_antlers": (
+        name: "Les Bois tombés",
+        text: "Deux bois gisent dans la mousse, pareils jusqu'à la dernière pointe. Celui qui les a perdus n'est pas loin.",
+        choices: ["En prendre un", "Suivre le cerf", "Les laisser"],
+        pages: {
+            "stag": (text: "Il attend dans une clairière, puis baisse la tête, comme pour proposer un échange.", choices: ["Proposer un échange", "Se reposer près de lui"]),
+        },
     ),
     "ghost_light": (
         name: "La Servante",
         text: "Une lampe brûle encore sur la scène vide. Rien d'autre ne bouge, et pourtant elle ne semble pas abandonnée.",
-        choices: ["Entrer dans la lumière", "S'asseoir à côté"],
+        choices: ["Entrer dans la lumière", "S'asseoir à côté", "L'éteindre"],
     ),
     "dressing_room": (
         name: "La Loge",
         text: "Un miroir cerné d'ampoules mortes, une chaise encore tiède, et un costume préparé pour quelqu'un qui n'est pas venu.",
-        choices: ["Essayer le costume", "S'asseoir un moment"],
+        choices: ["Essayer le costume", "Fouiller les tiroirs", "Attendre qu'on frappe"],
+        pages: {
+            "knock": (text: "Trois coups. « C'est à vous », dit une voix derrière la porte.", choices: ["Répondre", "Garder le silence"]),
+        },
     ),
     "ticket_booth": (
         name: "Le Guichet",
         text: "Derrière la vitre, il reste un billet. Il porte un numéro de place, mais pas de date.",
-        choices: ["Payer le billet", "Laisser quelque chose au guichet"],
+        choices: ["L'échanger contre son souffle", "Payer au guichet", "Entrer sans payer"],
     ),
     "prompt_box": (
         name: "Le Trou du souffleur",
         text: "Sous la scène, un texte usé à force d'être manipulé. Chaque réplique est annotée d'une main qui semble familière.",
-        choices: ["Lire les marges", "Brûler le texte"],
+        choices: ["Brûler une page", "Lire les marges", "Apprendre le rôle"],
     ),
     "orchestra_stand": (
         name: "Le Pupitre de l'orchestre",
-        text: "Une partition reste ouverte sur sa dernière mesure écrite. Celui qui l'a écrite ne s'est pas arrêté exprès.",
-        choices: ["Jouer la dernière mesure", "Refermer la partition"],
+        text: "Une partition reste ouverte sur sa dernière mesure écrite. Celui qui l'a écrite pensait revenir.",
+        choices: ["Récrire une mesure", "Refermer la partition", "Continuer à jouer"],
+    ),
+    "trapdoor": (
+        name: "La Trappe",
+        text: "Un carré découpé dans les planches, son anneau poli par l'usage. Des voix montent d'en dessous, en pleine répétition.",
+        choices: ["Descendre", "Écouter sous les planches", "La clouer"],
+    ),
+    "understudy": (
+        name: "La Doublure",
+        text: "Quelqu'un attend en coulisses et articule vos répliques. Il les a apprises mieux que vous ne le voudriez.",
+        choices: ["Lui apprendre votre rôle", "Échanger les places", "L'envoyer en scène"],
+    ),
+    "lost_property": (
+        name: "Les Objets trouvés",
+        text: "Des étagères de gants, de masques et de clés, chacun avec son étiquette. Certaines sont vierges.",
+        choices: ["Réclamer un objet", "Réclamer ce qui n'est pas à soi", "Laisser une pièce"],
+    ),
+    "full_house": (
+        name: "Salle comble",
+        text: "Toutes les places sont prises et personne ne fait un bruit. Les planches sont à vous, si vous le voulez.",
+        choices: ["Jouer le premier acte", "Quitter la scène"],
+        pages: {
+            "second_act": (text: "Un murmure d'approbation. Des pièces tombent à vos pieds.", choices: ["Jouer le deuxième acte", "Saluer et sortir"]),
+            "last_act": (text: "La salle se penche en avant. Personne n'a jamais fini cette scène.", choices: ["Jouer le dernier acte", "Saluer et sortir"]),
+            "ovation": (text: "La salle se lève. Pour une fois, la pièce finit."),
+            "booed": (text: "Une réplique vous échappe. Le silence se retourne contre vous, et le rideau tombe."),
+        },
     ),
 }

@@ -1,9 +1,13 @@
 //! Captures anonymous run offers/fights and emits the finished `AnalyticsRun` when opted in.
 
 use super::Session;
-use crate::analytics::{AnalyticsRun, FightLog, OfferLog, RunTrace};
+use crate::analytics::{AnalyticsRun, FightLog, OfferLog, RunTrace, player_id};
 use crate::save::AnalyticsConsent;
 use duel_core::Outcome;
+use duel_core::run::Run;
+
+/// The most finished runs kept while they can't be sent.
+const QUEUE_MAX: usize = 50;
 
 impl Session {
     /// The oldest finished run waiting to be sent (`Save::analytics_queue`).
@@ -16,13 +20,20 @@ impl Session {
         self.analytics_revision
     }
 
-    /// The head of the queue was sent, or cannot be encoded: drop it and keep the save.
-    pub fn queued_analytics_sent(&mut self) {
-        if !self.keeper.save.analytics_queue.is_empty() {
-            self.keeper.save.analytics_queue.remove(0);
+    /// `run` was sent, or never can be: it leaves the queue, and the save is kept.
+    pub fn analytics_done(&mut self, run: &AnalyticsRun) {
+        let queue = &mut self.keeper.save.analytics_queue;
+        // The queue may have changed while it was on its way.
+        if let Some(i) = queue.iter().position(|r| r == run) {
+            queue.remove(i);
             self.analytics_revision += 1;
             self.keeper.write();
         }
+    }
+
+    /// The version of the game, told by the front end: this crate has its own.
+    pub fn set_game_version(&mut self, version: &str) {
+        version.clone_into(&mut self.game_version);
     }
 
     pub(super) fn reset_analytics_trace(&mut self) {
@@ -66,24 +77,15 @@ impl Session {
         });
     }
 
-    /// Builds and queues an `AnalyticsRun` if the run is honest and the player opted in.
-    /// Must be called after `record_race` so `challenge.records` includes this run.
-    pub(super) fn emit_analytics(&mut self, outcome: &'static str) {
-        if self.mirror.detached() {
-            return;
-        }
+    /// Queues the summary of `run`, which ended, if the player opted in. Called by what records the run
+    /// (`challenge.rs`), after the record: once a run, never for a cheated one.
+    pub(super) fn emit_analytics(&mut self, run: &Run, outcome: &'static str) {
         let trace = std::mem::take(&mut self.keeper.save.analytics_trace);
         if self.settings().analytics != AnalyticsConsent::Accepted {
             return;
         }
-        let Some(run) = self.flow.run() else {
-            return;
-        };
-        if run.cheated {
-            return;
-        }
         let records = &self.keeper.save.challenge.records;
-        let player_runs = u32::try_from(records.len()).unwrap_or(u32::MAX).max(1);
+        let player_runs = u32::try_from(records.len()).unwrap_or(u32::MAX);
         let player_wins =
             u32::try_from(records.iter().filter(|r| r.player.won).count()).unwrap_or(u32::MAX);
         let deck = run
@@ -91,19 +93,26 @@ impl Session {
             .into_iter()
             .map(|id| self.content.cards.get(id).id.clone())
             .collect();
-        self.keeper.save.analytics_queue.push(AnalyticsRun {
-            v: env!("CARGO_PKG_VERSION").to_owned(),
-            data_hash: self.content.data_hash,
+        let data_hash = self.content.data_hash;
+        let secret = self.keeper.save.analytics_secret.as_ref();
+        let player = secret.map_or_else(String::new, |s| player_id(s, data_hash));
+        let queue = &mut self.keeper.save.analytics_queue;
+        queue.push(AnalyticsRun {
+            v: self.game_version.clone(),
+            data_hash,
             archetype: run.archetype.clone(),
             outcome: outcome.to_owned(),
             floors: run.run_floors_cleared(),
             player_runs,
             player_wins,
+            player,
             offers: trace.offers,
             relics: run.relics.clone(),
             deck,
             fights: trace.fights,
         });
+        // Long offline: the oldest go.
+        queue.drain(..queue.len().saturating_sub(QUEUE_MAX));
         self.analytics_revision += 1;
         self.keeper.write();
     }

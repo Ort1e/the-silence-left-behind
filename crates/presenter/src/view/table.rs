@@ -2,7 +2,7 @@
 //! never names the engine's types and every question to the rules is asked here.
 
 use super::{CardView, PowerView, SideView, card_text_as, deck_key, enemy_turn, fatigue_next};
-use super::{focused, rarity, rarity_as};
+use super::{focused, rarity_as};
 use crate::icon::Icon;
 use crate::intent::{Intent, Pile};
 use crate::text::{Hud, Told, Voice};
@@ -50,6 +50,11 @@ impl<'a> Table<'a> {
         CardView::of(self.0, c)
     }
 
+    /// The monster `c` of `who`'s side once turned face-down.
+    pub fn turned_down_view(self, c: CardId, who: Who, materials: usize) -> CardView {
+        CardView::turned_down(self.0, c, who, materials)
+    }
+
     pub fn side_view(self, who: Who) -> SideView {
         SideView::of(self.0, who)
     }
@@ -76,8 +81,19 @@ impl<'a> Table<'a> {
         }
     }
 
-    pub fn rarity(self, c: CardId) -> Option<Rarity> {
-        rarity(self.0.card(c))
+    /// The ATK and DEF of a monster card, as they stand if it is on the field at `at`.
+    pub fn stats_line(self, voice: Voice, c: CardId, at: Option<(Who, usize)>) -> Option<String> {
+        super::stats::stats_line(voice, self.0, self.0.card(c), at)
+    }
+
+    /// What acts on the monster of `who` in `zone`, one line each.
+    pub fn effect_lines(self, voice: Voice, who: Who, zone: usize) -> Vec<String> {
+        super::stats::effect_lines(voice, self.0, who, zone)
+    }
+
+    /// Is an effect still to resolve (a chain under way, or waiting for its answers)?
+    pub fn resolving(self) -> bool {
+        self.0.resolving()
     }
 
     pub fn outcome(self) -> Option<Outcome> {
@@ -148,10 +164,18 @@ impl<'a> Table<'a> {
     }
 
     /// The name and the number of acts of a boss: one act when it plays no act of its own.
-    pub fn entrance(self, voice: Voice) -> Option<(String, u32)> {
+    pub fn entrance(self, voice: Voice) -> Option<(String, String, u32)> {
         let def = &self.0.ai(Who::Enemy).def;
-        def.boss
-            .then(|| (voice.enemy(def), def.acts_at_life.len() as u32 + 1))
+        def.boss.then(|| {
+            let acts = def.acts_at_life.len() as u32 + 1;
+            (def.id.clone(), voice.enemy(def), acts)
+        })
+    }
+
+    /// The enemy's id, if it is a boss.
+    pub fn boss_id(self) -> Option<&'a str> {
+        let def = &self.0.ai(Who::Enemy).def;
+        def.boss.then_some(def.id.as_str())
     }
 
     /// The life totals the boss's acts begin at.

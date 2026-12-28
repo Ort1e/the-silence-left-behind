@@ -59,11 +59,13 @@ fn the_settings_survive_a_reset_but_analytics_is_asked_again() {
         analytics: AnalyticsConsent::Accepted,
     };
     k.save.settings = mine;
+    k.save.analytics_secret = Some([1; 32]);
     k.save.progress.revealed.insert("a".into());
     k.write();
     let mut back = Keeper::open(dir.store());
     assert_eq!(back.save.settings, mine);
     back.reset();
+    assert!(back.save.analytics_secret.is_none(), "a new one later");
     assert!(back.save.progress.revealed.is_empty());
     let expected = Settings {
         analytics: AnalyticsConsent::Unasked,

@@ -277,16 +277,16 @@ fn a_negated_card_of_yours_is_an_answer() {
 
 /// Plays the open event: its first choice (and first cards: a swap asks twice) that doesn't lose the run, then leaves.
 fn play_event(s: &mut Session) {
-    let run = s.flow.run().expect("a run");
-    let event = run.event(&s.content).expect("an event").clone();
-    let safe = |x: &_| !run.choice_kills(&s.content, x);
-    let i = event.choices.iter().position(safe).expect("a safe choice");
-    s.choose_event(i);
     let all = 0..s.content.cards.cards.len();
-    while let Some(card) = all.clone().find(|&c| s.card_offers(c)) {
-        s.pick_card(card);
-        s.take_card();
-        assert!(s.error.is_none(), "{:?}", s.error);
+    while s.flow.event_step() != Some(&duel_core::run::EventStep::Done) {
+        let run = s.flow.run().expect("a run");
+        let i = run.safe_event_choices(&s.content)[0];
+        s.choose_event(i);
+        while let Some(card) = all.clone().find(|&c| s.card_offers(c)) {
+            s.pick_card(card);
+            s.take_card();
+            assert!(s.error.is_none(), "{:?}", s.error);
+        }
     }
     s.leave_event();
     // No power left to give: a card reward, none taken.
@@ -320,12 +320,8 @@ fn an_event_can_lose_the_run() {
     let mut s = Session::new(test_content().clone(), None);
     s.start_run();
     let run = s.flow.run_mut().expect("a run");
-    run.start_life = 600;
-    run.state = duel_core::RunState::Event(duel_core::run::EventState {
-        event: "hollow_well".into(),
-        step: duel_core::run::EventStep::Choose,
-        gains: vec![],
-    });
+    run.start_life = 300;
+    run.state = duel_core::RunState::Event(duel_core::run::EventState::open("hollow_well"));
     s.screen = Screen::Event;
     s.choose_event(0);
     assert_eq!(s.screen, Screen::RunOver);

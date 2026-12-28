@@ -3,6 +3,7 @@
 use super::fight;
 use crate::target::{Go, Key, RunGo, SetupGo};
 use crate::tests::kit::{go, run, walk_to_fight};
+use bevy::prelude::App;
 use presenter::Screen;
 
 #[test]
@@ -50,4 +51,35 @@ fn powers_are_chosen_in_the_inventory() {
     assert_eq!(fight(&mut app).session.screen, Screen::Inventory);
     go(&mut app, Go::Setup(SetupGo::StartFight));
     assert_eq!(fight(&mut app).session.screen, Screen::Fight);
+}
+
+#[test]
+fn the_marked_power_starts_the_fight() {
+    let mut app = run(20);
+    {
+        let mut f = fight(&mut app);
+        let s = &mut f.session;
+        let mut run = s.flow.run().cloned().expect("a run");
+        run.unlockable = vec!["cadenza".to_owned()];
+        assert!(run.unlock_power(&s.content).is_some());
+        s.flow.set_run(Some(run));
+    }
+    go(&mut app, Go::Run(RunGo::Inventory));
+    let count = fight(&mut app).session.power_choices().len();
+    for i in 0..count {
+        if !fight(&mut app).chosen(Go::Setup(SetupGo::Power(i))) {
+            go(&mut app, Go::Setup(SetupGo::Power(i)));
+        }
+    }
+    let marked = |app: &mut App, i| fight(app).chosen(Go::Setup(SetupGo::StartPower(i)));
+    assert!(marked(&mut app, 0), "the basic one by default");
+    go(&mut app, Go::Setup(SetupGo::StartPower(1)));
+    assert!(marked(&mut app, 1) && !marked(&mut app, 0));
+    go(&mut app, Go::Setup(SetupGo::StartFight));
+    walk_to_fight(&mut app, 1);
+    let power = fight(&mut app)
+        .game()
+        .and_then(|g| g.current_power())
+        .map(|p| p.id.clone());
+    assert_eq!(power.as_deref(), Some("cadenza"));
 }

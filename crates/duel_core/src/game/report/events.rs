@@ -37,6 +37,17 @@ pub enum Spot {
     Outside,
 }
 
+/// One link of a chain as told: its number is its place in the list, from 1.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LinkMark {
+    pub who: Who,
+    /// `None`: your power.
+    pub card: Option<CardId>,
+    /// Where the card is now (a power: nowhere).
+    pub spot: Option<Spot>,
+    pub negated: bool,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GameEvent {
     /// `face_down`: it arrives set. The card is always the real one: a front end hides
@@ -56,6 +67,13 @@ pub enum GameEvent {
         zone: usize,
         card: CardId,
         attack_position: bool,
+    },
+    /// The face-up monster in `zone` is turned face-down, in defense position: it loses all that affected it.
+    /// Its ATK and DEF are the printed ones again.
+    TurnedDown {
+        who: Who,
+        zone: usize,
+        card: CardId,
     },
     /// The face-up monster in `zone` is now in attack position or, not, in defense position.
     PositionChanged {
@@ -89,6 +107,12 @@ pub enum GameEvent {
         card: Option<CardId>,
         place: Option<Place>,
     },
+    /// The links of a chain that has had two or more, each time one is added or about to resolve (`resolving`: the last
+    /// one); empty once it is over. A chain of one link is never told.
+    Chain {
+        links: Vec<LinkMark>,
+        resolving: bool,
+    },
     /// The effect of this card, or its attack, doesn't happen. `by`: the monster that negates it
     /// with nothing activated (a trap tells its own activation).
     Negated {
@@ -120,6 +144,8 @@ pub enum GameEvent {
         atk: i32,
         def: i32,
         cannot_attack: bool,
+        /// Its effects are negated.
+        negated: bool,
     },
     /// The player's power energy is now `to`.
     Energy {
@@ -163,12 +189,13 @@ impl GameEvent {
                 | GameEvent::StatsChanged { .. }
                 | GameEvent::Counters { .. }
                 | GameEvent::PhaseStarted { .. }
+                | GameEvent::Chain { .. }
         )
     }
 }
 
-/// What is shown of a monster beside its card: ATK, DEF, kept from attacking.
-type Shown = (i32, i32, bool);
+/// What is shown of a monster beside its card: ATK, DEF, kept from attacking, negated.
+type Shown = (i32, i32, bool, bool);
 
 /// The fight's log, the events not taken yet, and what was last told for each monster zone (player, enemy).
 #[derive(Debug, Clone, Default)]
@@ -239,7 +266,7 @@ impl Game {
     /// A front end shows `card`'s printed ATK and DEF from now on.
     pub(in crate::game) fn told_printed(&mut self, w: Who, zone: usize, card: CardId) {
         let d = self.card(card);
-        let printed = (d.atk, d.def, false);
+        let printed = (d.atk, d.def, false, false);
         *self.recorder.told(w, zone) = Some(printed);
     }
 
@@ -263,20 +290,22 @@ impl Game {
                 let Some(m) = &self.side(who).monsters[zone] else {
                     continue;
                 };
+                let negated = m.negated;
                 let held = m.cannot_attack || m.cannot_attack_next > 0;
                 if self.face_down(who, zone) {
                     continue;
                 }
                 let (atk, def) = (self.atk(who, zone), self.def(who, zone));
                 let told = self.recorder.told(who, zone);
-                if *told != Some((atk, def, held)) {
-                    *told = Some((atk, def, held));
+                if *told != Some((atk, def, held, negated)) {
+                    *told = Some((atk, def, held, negated));
                     self.emit(GameEvent::StatsChanged {
                         who,
                         zone,
                         atk,
                         def,
                         cannot_attack: held,
+                        negated,
                     });
                 }
             }

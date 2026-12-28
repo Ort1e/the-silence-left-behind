@@ -46,7 +46,7 @@
           rustc = toolchain;
         };
 
-        # Builds the CLI, the game window and the dev tools. The game data is installed next to them and
+        # Builds the game window and the tools. The game data is installed next to them and
         # found through $THE_SILENCE_LEFT_BEHIND_DATA, so the binaries work from anywhere.
         the-silence-left-behind = rustPlatform.buildRustPackage {
           pname = "the-silence-left-behind";
@@ -60,14 +60,15 @@
           cargoLock.lockFile = ./Cargo.lock;
           nativeBuildInputs = [ pkgs.makeWrapper pkgs.pkg-config ];
           buildInputs = [ pkgs.alsa-lib pkgs.udev ];
-          cargoBuildFlags = [ "-p" "client" "-p" "devtools" ];
+          cargoBuildFlags = [
+            "-p"
+            "client"
+          ];
           cargoTestFlags = [ "--workspace" ];
 
           postInstall = ''
             mkdir -p $out/share/the-silence-left-behind
             cp -r data $out/share/the-silence-left-behind/data
-            wrapProgram $out/bin/devtools \
-              --set-default THE_SILENCE_LEFT_BEHIND_DATA $out/share/the-silence-left-behind/data
             wrapProgram $out/bin/client \
               --set-default THE_SILENCE_LEFT_BEHIND_DATA $out/share/the-silence-left-behind/data \
               --prefix LD_LIBRARY_PATH : ${pkgs.lib.makeLibraryPath clientLibs}
@@ -86,8 +87,6 @@
         apps = {
           # nix run [-- seed]       -> the game window
           default = flake-utils.lib.mkApp { drv = the-silence-left-behind; name = "client"; };
-          # nix run .#devtools -- check | describe | cards | sim | replay
-          devtools = flake-utils.lib.mkApp { drv = the-silence-left-behind; name = "devtools"; };
           # nix run .#client [-- seed]  -> the game window
           client = flake-utils.lib.mkApp { drv = the-silence-left-behind; name = "client"; };
         };
@@ -106,14 +105,10 @@
             pkgs.wasm-bindgen-cli_0_2_130 # web build: same version as wasm-bindgen in crates/client/Cargo.toml
             pkgs.binaryen # wasm-opt
             pkgs.zip
-            pkgs.gh # GitHub CLI: release runs (gh run list / rerun / watch), gh release view
+            pkgs.unzip
             pkgs.pkg-config # sound and controllers: alsa-sys and libudev-sys find their libraries through it
             pkgs.alsa-lib
             pkgs.udev
-            # The device pass (packaging/device-pass/): scripted phone-size checks
-            # of the web build in headless Chromium, driven by plain Node over CDP.
-            pkgs.nodejs
-            pkgs.chromium
           ];
           LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath clientLibs;
           # Windows release builds link with MinGW (zig's MinGW lacks libsynchronization).
@@ -124,14 +119,10 @@
             # or native C code (blake3) is built for Windows and the Linux link fails.
             unset CC CXX LD NM RANLIB AR
             export CC_x86_64_pc_windows_gnu=x86_64-w64-mingw32-gcc AR_x86_64_pc_windows_gnu=x86_64-w64-mingw32-ar
-            echo "The Silence Left Behind dev shell: cargo run -p client | cargo run -p devtools -- check | cargo test"
+            echo "The Silence Left Behind dev shell: cargo run -p client | cargo test"
           '';
         };
 
-        # The sampling study of the balance (crates/devtools/lab/README.md).
-        devShells.lab = pkgs.mkShell {
-          packages = [ (pkgs.python313.withPackages (ps: [ ps.numpy ps.scikit-learn ])) ];
-        };
 
         formatter = pkgs.nixpkgs-fmt;
       });

@@ -3,9 +3,9 @@
 
 use crate::look::baked::Baked;
 use crate::look::frames::Frames;
-use bevy::asset::RenderAssetUsages;
+use crate::look::texture;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+use cardgen::image::Rgba;
 use presenter::Icon;
 use presenter::view::CardKind;
 
@@ -61,7 +61,7 @@ impl FromWorld for Icons {
         Icons(
             Icon::ALL
                 .iter()
-                .filter_map(|&i| Some((i, images.add(image(rgba(i.svg())?)))))
+                .filter_map(|&i| Some((i, images.add(texture(rgba(i.svg())?)))))
                 .collect(),
             frames,
             baked,
@@ -69,23 +69,9 @@ impl FromWorld for Icons {
     }
 }
 
-fn image(data: Vec<u8>) -> Image {
-    Image::new(
-        Extent3d {
-            width: SIZE,
-            height: SIZE,
-            depth_or_array_layers: 1,
-        },
-        TextureDimension::D2,
-        data,
-        TextureFormat::Rgba8UnormSrgb,
-        RenderAssetUsages::default(),
-    )
-}
-
-/// `SIZE` x `SIZE` pixels, alpha not premultiplied (as Bevy wants it). Every icon is one white shape.
-fn rgba(svg: &[u8]) -> Option<Vec<u8>> {
-    cardgen::image::Rgba::from_svg(svg, SIZE, [255; 3]).map(|r| r.data)
+/// `SIZE` x `SIZE` pixels. Every icon is one white shape.
+fn rgba(svg: &[u8]) -> Option<Rgba> {
+    Rgba::from_svg(svg, SIZE, [255; 3])
 }
 
 #[cfg(test)]
@@ -95,7 +81,7 @@ mod tests {
     #[test]
     fn every_icon_has_pixels() {
         for i in Icon::ALL {
-            let p = rgba(i.svg()).unwrap_or_default();
+            let p = rgba(i.svg()).map_or(Vec::new(), |r| r.data);
             assert!(p.chunks(4).any(|c| c[3] > 200), "{} is blank", i.name());
         }
     }

@@ -1,0 +1,25 @@
+// Below the chest floor, a tag-in too comes from the pool the enemy is on. Pool 2 holds only Ringborn Tollhound, pool 3
+// only Ringborn Toothbearer: on its 7th turn the enemy still plays Tollhound, which attacks you directly and tags out.
+// Its pool holds no other monster, so nothing takes its place, and Toothbearer never comes.
+// (Empty deck and a lot of life: seven turns of fatigue and no hand to discard.)
+#![enable(implicit_some)]
+(
+    rule: "Below the chest floor, a tag-in never comes from pool 3",
+    doc: "docs/design/enemies.md#ringborn",
+    before_chest: true,
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_tollhound"], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn), Do(EndTurn),
+        Expect((turn: 7, enemy: (monsters: []))),
+        // The enemy's 7th turn: still pool 2, for the tag-in as well.
+        Do(EndTurn),
+        Expect((turn: 8, enemy: (monsters: []))),
+    ],
+)

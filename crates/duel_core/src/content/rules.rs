@@ -114,9 +114,10 @@ pub struct LifeRules {
 /// Flavor texts (docs/lore/narrative.md, "Flavor text").
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct FlavorRules {
-    /// How many the boss reveals, among the cards met in the run that belong to no Doctrine
-    /// (no Doctrine flavor text is revealed for now).
+    /// How many the boss reveals, among the cards met in the run that belong to no Doctrine.
     pub boss_reveals: usize,
+    /// How many more of the class played, in the order of its `story`.
+    pub class_reveals: usize,
 }
 
 /// The card reward after a fight (docs/design/game-design.md, "Rewards & powers").

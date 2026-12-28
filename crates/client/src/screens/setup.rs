@@ -59,6 +59,16 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
                 choice(c, name, Go::Setup(SetupGo::Power(i)));
             }
         });
+        if f.powers_on() > 1 {
+            label(c, "Starts on");
+            row(c, |c| {
+                for (i, [name, ..]) in v.powers.iter().enumerate() {
+                    if f.session.power_choices().get(i).is_some_and(|p| p.on) {
+                        choice(c, name, Go::Setup(SetupGo::StartPower(i)));
+                    }
+                }
+            });
+        }
         label(c, "Reward cards added to the starter (a run earns them)");
         row(c, |c| {
             for (i, [name, ..]) in v.cards.iter().enumerate() {

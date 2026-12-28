@@ -128,6 +128,7 @@ impl Game {
             set_half_turn: self.half_turn,
             equipped_to: None,
             counters: 0,
+            waiting: false,
         });
     }
 
@@ -182,6 +183,7 @@ impl Game {
             set_half_turn: self.half_turn,
             equipped_to: None,
             counters: 0,
+            waiting: false,
         });
         self.emit_move(w, c, from, Spot::Field);
     }
@@ -193,7 +195,7 @@ impl Game {
         Some(c)
     }
 
-    fn send_equips_to_graveyard(&mut self, w: Who, zone: usize) {
+    pub(in crate::game) fn send_equips_to_graveyard(&mut self, w: Who, zone: usize) {
         for s in 0..self.rules.zones {
             let hit =
                 matches!(&self.side(w).spell_traps[s], Some(st) if st.equipped_to == Some(zone));
@@ -318,6 +320,11 @@ impl Game {
                 .rposition(|&c| c == card)
                 .map(Spot::Banished),
         }
+    }
+
+    /// True if `card` is still face-up in monster zone `zone`.
+    pub(in crate::game) fn up_at(&self, w: Who, card: CardId, zone: usize) -> bool {
+        self.still_at(w, card, Some(zone)) && !self.face_down(w, zone)
     }
 
     /// True if `card` is still where its effect waits (`spot_of`).

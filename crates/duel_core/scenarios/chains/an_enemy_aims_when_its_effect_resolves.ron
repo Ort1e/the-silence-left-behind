@@ -1,0 +1,51 @@
+// The test Raider ("when summoned: destroy 1 monster") aims at your highest ATK when its effect resolves. The test Tall has
+// 1500 ATK and a Keen Blade (2800). You turn it face-down with the set New Moon: the blade is lost, so the test Wide (1800)
+// is now the highest, and the one destroyed. Exactly one monster is.
+#![enable(implicit_some)]
+(
+    rule: "The enemy picks what it destroys as its effect resolves: a monster turned face-down counts with its printed ATK",
+    doc: "docs/design/game-design.md#turned-face-down",
+    against: "lychgate",
+    enemy_turn: (monsters: ["test_raider"], spells: [], traps: []),
+    test_cards: [
+        (
+            id: "test_tall",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 1500,
+            def: 2000,
+            role: Some(Beater),
+            effects: [],
+        ),
+        (
+            id: "test_wide",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 1800,
+            def: 1000,
+            role: Some(Beater),
+            effects: [],
+        ),
+        (
+            id: "test_raider",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 100,
+            def: 100,
+            role: Some(Beater),
+            effects: [(trigger: OnSummon, action: DestroyCards(zones: Monster))],
+        ),
+    ],
+    board: (
+        player: (monsters: ["test_tall", "test_wide"], set: ["new_moon"], equips: [("keen_blade", "test_tall")]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true, links: 1)),
+        Do(TrapAt(card: "new_moon", target: Own("test_tall"))),
+        Expect((player: (monsters: ["test_tall"], face_down: ["test_tall"], graveyard: ["keen_blade", "new_moon", "test_wide"]))),
+    ],
+)

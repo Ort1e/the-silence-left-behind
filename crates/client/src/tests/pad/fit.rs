@@ -78,7 +78,10 @@ pub(in crate::tests) fn texts(app: &mut App) -> Vec<String> {
                 && !in_hand(w, *e)
                 && !scrolled_out(w, *e, rect(n, g))
         })
-        .map(|(_, t, n, g, p)| (t.0.clone(), rect(n, g), p.map(ChildOf::parent)))
+        .map(|(e, _, n, g, p)| {
+            let said = crate::tests::kit::whole(w, e);
+            (said, rect(n, g), p.map(ChildOf::parent))
+        })
         .collect();
     for (text, at, parent) in texts {
         let name: String = text.chars().take(30).collect();

@@ -1,5 +1,5 @@
 // Gleaner Falling Wing (the Gleaners' set trap answering an attack: tribute 1 Gleaner monster; destroy up to 2 cards)
-// was too strong when it came back every turn (beta testers, 2026-11-28). Dirgewrought Sexton attacks Gleaner Foehn:
+// was too strong when it came back every turn. Dirgewrought Sexton attacks Gleaner Foehn:
 // Falling Wing tributes Foehn and destroys your Sexton and Dirgewrought Knight, so the attack never lands. Once per
 // fight: its pool still holds it, but the Gleaners never set it again.
 #![enable(implicit_some)]

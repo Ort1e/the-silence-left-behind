@@ -36,7 +36,7 @@ impl Game {
     pub(in crate::game) fn normal_summons(&self, hand: usize) -> Vec<PlayerAction> {
         let p = &self.board.player;
         let d = self.card(p.hand[hand]);
-        let need = self.rules.tributes_for(d.level);
+        let need = self.tributes_needed(d.level);
         let tribute_sets = if need == 0 {
             if p.free_monster_zone().is_some() {
                 vec![vec![]]

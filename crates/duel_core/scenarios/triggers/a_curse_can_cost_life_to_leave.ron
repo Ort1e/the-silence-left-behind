@@ -1,0 +1,17 @@
+// Thorned Debt is drawn: it must be summoned, then its on-summon effect pays 500 life and destroys it.
+#![enable(implicit_some)]
+(
+    rule: "A curse can make you pay life when it is summoned",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    board: (
+        player: (life: 3000, hand: [], deck: ["thorned_debt"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Cannot(EndTurn),
+        Do(Summon(card: "thorned_debt")),
+        Expect((prompt: false, player: (life: 2500, monsters: [], graveyard: ["thorned_debt"]))),
+        Can(EndTurn),
+    ],
+)

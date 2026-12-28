@@ -25,7 +25,7 @@ fn no_reward_holds_them_and_the_staple_pool_has_no_event_card() {
     let c = test_content();
     let pool = reward_pool(c, "dirgewrought", 0);
     let staples = c.staples();
-    assert_eq!(staples.len(), 7);
+    assert_eq!(staples.len(), 9);
     let events = c.event_cards();
     assert_eq!(events.len(), 2);
     assert!(events.iter().all(|id| !staples.contains(id)));
@@ -192,7 +192,7 @@ fn black_water_negates_an_attack_for_free() {
     g.board.enemy.monsters[0] = monster(id(&g, "rb_toothbearer"));
     g.apply(PlayerAction::EndTurn).unwrap();
     let lp = g.board.player.life_points;
-    g.apply(PlayerAction::ActivateTrap {
+    g.apply(PlayerAction::ActivateSet {
         zone: 0,
         choice: None,
     })

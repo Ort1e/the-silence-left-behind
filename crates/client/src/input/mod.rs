@@ -8,7 +8,9 @@ pub mod touch;
 
 use crate::fight::sync::Slot;
 use crate::layout::Layout;
+use crate::look::terms::Told;
 use crate::screens::Detail;
+use crate::state::Fight;
 use crate::target::{Key, Target};
 use crate::{Playing, Read, Step};
 use bevy::ecs::system::SystemParam;
@@ -94,11 +96,15 @@ fn click(
     };
     if e.button == PointerButton::Primary
         && let Ok(c) = q.get(e.event_target())
-        && !touch::reading(e.pointer.id, e.duration, &fight, c.0, !details.is_empty())
         && !scrolled()
     {
-        clicked.0 = slots.get(e.event_target()).ok().copied();
-        fight.click(c.0);
+        // A long press reads: the panel stays for the taps on its words.
+        if touch::reading(e.pointer.id, e.duration, &fight, c.0, !details.is_empty()) {
+            fight.picking.pin(Some(c.0));
+        } else {
+            clicked.0 = slots.get(e.event_target()).ok().copied();
+            fight.click(c.0);
+        }
     }
 }
 
@@ -195,12 +201,13 @@ fn scale(
 
 /// The keys that have no role (`roles::ROLES` has the others) and what they are (the digits apart): the
 /// help lists them all (`state::help::KEYS`).
-pub const BINDINGS: [(KeyCode, Key); 5] = [
+pub const BINDINGS: [(KeyCode, Key); 6] = [
     (KeyCode::KeyE, Key::EndTurn),
     (KeyCode::Space, Key::Skip),
     (KeyCode::Backspace, Key::Erase),
     (KeyCode::KeyL, Key::Log),
     (KeyCode::KeyD, Key::Deck),
+    (KeyCode::KeyI, Key::Read),
 ];
 
 /// Every key the keyboard reads: the roles first.
@@ -255,14 +262,22 @@ fn typing(
     }
 }
 
+/// Pins the panel of what is pointed at, or lets the pinned one go.
+pub(super) fn pin(fight: &mut Fight, at: Option<Target>) {
+    let at = at.filter(|&t| fight.picking.pinned().is_none() && touch::readable(fight, t));
+    fight.picking.pin(at);
+}
+
 fn keys(
     keys: Res<ButtonInput<KeyCode>>,
     mouse: Res<ButtonInput<MouseButton>>,
     hover: Res<Hover>,
+    term: Res<Told>,
     mut fight: ResMut<Playing>,
 ) {
     // A click beside everything only fast-forwards.
-    if mouse.just_released(MouseButton::Left) && hover.0.is_none() {
+    if mouse.just_released(MouseButton::Left) && hover.0.is_none() && !term.pointing() {
+        fight.picking.pin(None);
         fight.flush();
         fight.close_drawer();
     }
@@ -279,11 +294,19 @@ fn keys(
                 .position(|d| d == k)
                 .map(|i| Key::Digit(i as u8))
         };
-        if let Some(key) = bound.or_else(digit) {
-            fight.key(key);
+        match bound.or_else(digit) {
+            Some(Key::Read) => pin(&mut fight, hover.0),
+            Some(key) => fight.key(key),
+            None => {}
         }
     }
     if mouse.just_pressed(MouseButton::Right) {
-        fight.key(Key::Cancel);
+        // With nothing to close, on a card: pins its panel.
+        let reads = hover.0.is_some_and(|t| touch::readable(&fight, t));
+        if reads && !fight.can_cancel() && fight.picking.pinned().is_none() {
+            pin(&mut fight, hover.0);
+        } else {
+            fight.key(Key::Cancel);
+        }
     }
 }

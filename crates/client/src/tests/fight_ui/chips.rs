@@ -2,11 +2,13 @@
 
 use super::*;
 use crate::fight::badge::{Mark, TributeChip};
+use crate::fight::chain_mark::{self, At, ChainChips, Number};
 use crate::fight::state_mark::{StateMark, mark};
 use crate::fight::sync::{Look, Staged};
 use crate::input::Hover;
 use crate::look::theme;
 use crate::motion::effects::Acts;
+use presenter::{LinkMark, Spot};
 
 /// Hovering a picked tribute turns its chip's count into a cross, and back.
 #[test]
@@ -181,4 +183,47 @@ fn the_card_frames_paint_the_look() {
         .expect("the card");
     assert_eq!(border, BorderColor::all(theme::TEXT), "{target:?}");
     assert_eq!(back, BackgroundColor(theme::CARD), "{target:?}");
+}
+
+/// A chain's numbers: one chip per link, two on the same card side by side, none once it is over.
+#[test]
+fn the_chain_numbers_its_links_where_their_cards_are() {
+    let mut app = started_app();
+    app.update();
+    let link = |spot, negated| LinkMark {
+        who: Who::Player,
+        card: None,
+        spot,
+        negated,
+    };
+    let zone = Some(Spot::Monster(0));
+    let chain = vec![link(zone, true), link(None, false), link(zone, false)];
+    let groups = {
+        let mut f = fight(&mut app);
+        let stage = f.playback.stage_mut();
+        stage.chain = chain;
+        stage.resolving = true;
+        chain_mark::marks(f.playback.stage(), f.layout)
+    };
+    let number = |number, now, cancelled| Number {
+        number,
+        now,
+        cancelled,
+    };
+    assert_eq!(groups.len(), 2);
+    assert_eq!(
+        groups[0].1,
+        [number(1, false, true), number(3, true, false)]
+    );
+    assert_eq!(groups[1], (At::Power, vec![number(2, false, false)]));
+    app.update();
+    assert_eq!(count::<ChainChips>(&mut app), 2);
+    fight(&mut app).playback.stage_mut().chain.clear();
+    app.update();
+    assert_eq!(count::<ChainChips>(&mut app), 0);
+}
+
+fn count<T: Component>(app: &mut App) -> usize {
+    let w = app.world_mut();
+    w.query::<&T>().iter(w).count()
 }

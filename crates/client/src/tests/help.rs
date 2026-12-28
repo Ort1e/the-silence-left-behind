@@ -104,8 +104,6 @@ fn the_map_has_a_legend() {
         Help::LegendEvent,
         Help::LegendRest,
         Help::LegendReminder,
-        Help::LegendPath,
-        Help::LegendNext,
     ] {
         assert!(shows(&mut app, h.clone()), "{h:?}");
     }

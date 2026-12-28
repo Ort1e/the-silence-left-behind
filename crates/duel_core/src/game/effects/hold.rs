@@ -56,10 +56,10 @@ impl Game {
         }
     }
 
-    /// `w`'s monster zone with the highest ATK.
+    /// The zone of `w`'s face-up monster with the highest ATK.
     pub(in crate::game) fn strongest(&self, w: Who) -> Option<usize> {
         (0..self.rules.zones)
-            .filter(|&z| self.side(w).monsters[z].is_some())
+            .filter(|&z| self.side(w).monsters[z].is_some() && !self.face_down(w, z))
             .max_by_key(|&z| self.atk(w, z))
     }
 
@@ -73,7 +73,8 @@ impl Game {
     /// `w`'s monster in zone `z` can't attack in `w`'s next `turns` turns, and this turn too if `this_turn`.
     pub(in crate::game) fn hold(&mut self, w: Who, z: usize, this_turn: bool, turns: u8) {
         let name = self.public_name(w, z);
-        let Some(m) = self.side_mut(w).monsters[z].as_mut() else {
+        let m = self.side_mut(w).monsters[z].as_mut();
+        let Some(m) = m.filter(|m| !m.face_down) else {
             return;
         };
         m.cannot_attack_next = m.cannot_attack_next.max(turns);
@@ -87,7 +88,8 @@ impl Game {
 
     /// Halves the ATK of `w`'s monster in zone `z` (from its current base, not its boosts).
     pub(in crate::game) fn halve_atk(&mut self, w: Who, z: usize) {
-        let Some(m) = self.side(w).monsters[z].as_ref() else {
+        let m = self.side(w).monsters[z].as_ref();
+        let Some(m) = m.filter(|m| !m.face_down) else {
             return;
         };
         let (c, base) = (m.card, m.atk_override.unwrap_or(self.card(m.card).atk));

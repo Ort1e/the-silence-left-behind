@@ -1,9 +1,11 @@
 //! What is written in a language: `Content::written`, and the names, flavor and event texts.
 
 use crate::content::Content;
-use crate::lang::words::{ArchetypeWords, BiomeWords, CardWords, EnemyWords, EventWords, Words};
+use crate::lang::words::{
+    ArchetypeWords, BiomeWords, CardWords, EnemyWords, EventWords, PageWords, Words,
+};
 use crate::lang::written::Written;
-use crate::lang::{Lang, Language, help, releases};
+use crate::lang::{Lang, Language, help, releases, tutorial};
 use std::collections::BTreeMap;
 
 impl Content {
@@ -15,6 +17,7 @@ impl Content {
             nouns,
             phrases,
             help,
+            tutorial,
             releases,
         } = self.language(lang);
         let mut out = Written::default();
@@ -22,6 +25,7 @@ impl Content {
         nouns.written(&mut out);
         phrases.written(&mut out);
         help::written(help, &mut out);
+        tutorial::written(tutorial, &mut out);
         releases::written(releases, &mut out);
         if let Some(texts) = self.texts.get(&lang) {
             texts.written("text", &mut out);
@@ -86,11 +90,18 @@ impl Words {
                 name,
                 text,
                 choices,
+                pages,
             } = words;
             out.add("event", id, name);
             out.add("event_text", id, text);
             for (i, label) in choices.iter().enumerate() {
                 out.add("choice", &format!("{id}.{i}"), label);
+            }
+            for (page, PageWords { text, choices }) in pages {
+                out.add("event_text", &format!("{id}.{page}"), text);
+                for (i, label) in choices.iter().enumerate() {
+                    out.add("choice", &format!("{id}.{page}.{i}"), label);
+                }
             }
         }
         for (id, BiomeWords { name, intro }) in biomes {

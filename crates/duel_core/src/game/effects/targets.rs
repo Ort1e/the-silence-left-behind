@@ -20,6 +20,8 @@ impl Game {
                     || self.deck_picks(w, a).is_some_and(|m| m.is_empty())
                     // A wipe picks nothing: it needs a card to destroy.
                     || matches!(a, Action::DestroyAll { zones } if self.zones_held(w.other(), *zones).is_empty())
+                    // So does a recycle that draws nothing: a banished card to take back.
+                    || matches!(a, Action::ShuffleBanishedIntoDeck { draw: 0, .. } if self.recycle_options(w, a, &[]).is_empty())
             })
         {
             return vec![];
@@ -82,23 +84,26 @@ impl Game {
             | Action::SearchDeck(f)
             | Action::SendFromDeckToGraveyard(f)
             | Action::SetFromDeck(f)
+            | Action::SetFromDeckOrGraveyard(f)
             | Action::BanishFromDeck(f)
             | Action::BanishFromOwnGraveyard(f) => Some(f),
             _ => None,
         }
     }
 
-    /// The deck cards a deck-pick action can take now (distinct ids); `None` for other actions.
+    /// The cards a deck-pick action can take now (distinct ids); `None` for other actions.
     pub(in crate::game) fn deck_picks(&self, w: Who, a: &Action) -> Option<Vec<CardId>> {
         if self.piloted(w) && matches!(a, Action::BanishFromDeck(_)) {
             // It has no deck: it banishes from its pool.
             return None;
         }
+        let s = self.side(w);
         let pile = match a {
-            Action::BanishFromOwnGraveyard(_) => &self.side(w).graveyard,
-            _ => &self.side(w).deck,
+            Action::BanishFromOwnGraveyard(_) => s.graveyard.clone(),
+            Action::SetFromDeckOrGraveyard(_) => [&s.graveyard[..], &s.deck[..]].concat(),
+            _ => s.deck.clone(),
         };
-        Self::deck_pick_filter(a).map(|f| self.matching(pile, f))
+        Self::deck_pick_filter(a).map(|f| self.matching(&pile, f))
     }
 
     /// What a targeted action can pick when it is activated; `None` if it targets nothing
@@ -122,6 +127,7 @@ impl Game {
                 }
                 self.enemy_targets(*zones)
             }
+            Action::FlipFaceDown => self.flip_targets(w),
             Action::OneOf(list) => list
                 .iter()
                 .filter_map(|a| self.targets(w, a))
@@ -142,6 +148,19 @@ impl Game {
             }
             _ => return None,
         })
+    }
+
+    /// The monsters `FlipFaceDown` can turn, the opponent's first.
+    fn flip_targets(&self, w: Who) -> Vec<Target> {
+        let zones = |side: Who, target: fn(usize) -> Target| {
+            let zones = 0..self.rules.zones;
+            zones
+                .filter(move |&z| self.can_flip_down(side, z))
+                .map(target)
+        };
+        zones(w.other(), Target::EnemyMonster)
+            .chain(zones(w, Target::OwnMonster))
+            .collect()
     }
 
     /// The enemy's cards in `zones`, as targets.
@@ -183,7 +202,9 @@ impl Game {
             Action::SpecialSummonFromDeck(_)
             | Action::SpecialSummonFromGraveyard(_)
             | Action::CortegeSummonFromGraveyard => s.free_monster_zone().is_some(),
-            Action::SetFromDeck(_) => s.free_spell_trap_zone().is_some(),
+            Action::SetFromDeck(_) | Action::SetFromDeckOrGraveyard(_) => {
+                s.free_spell_trap_zone().is_some()
+            }
             _ => true,
         }
     }

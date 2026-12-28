@@ -119,19 +119,15 @@ impl Game {
             LogEntry::SetsFromPool { who } => {
                 format!("{} a card from the pool.", verb(*who, "set"))
             }
-            LogEntry::Trap {
+            LogEntry::Trap { who, card } => {
+                format!("{} {}.", verb(*who, "activate"), self.card_name(*card))
+            }
+            LogEntry::Resolves {
+                number,
                 who,
                 card,
-                negates_attack,
-            } => {
-                let end = if *negates_attack {
-                    ": the attack is negated."
-                } else {
-                    "."
-                };
-                let n = self.card_name(*card);
-                format!("{} {n}{end}", verb(*who, "activate"))
-            }
+                negated,
+            } => self.link_words(*number, *who, *card, *negated),
             LogEntry::Equips { who, equip, card } => format!(
                 "{} {} to {}.",
                 verb(*who, "equip"),
@@ -232,6 +228,15 @@ impl Game {
         }
     }
 
+    fn link_words(&self, number: usize, who: Who, card: Option<CardId>, negated: bool) -> String {
+        let name = card.map_or("the power", |c| self.card_name(c));
+        if negated {
+            format!("Chain {number}: {name} is cancelled.")
+        } else {
+            format!("Chain {number}: {} {name}.", verb(who, "resolve"))
+        }
+    }
+
     fn deed(&self, who: Who, deed: Deed, card: CardId) -> String {
         let n = self.card_name(card);
         let v = |word| verb(who, word);
@@ -247,6 +252,7 @@ impl Game {
             Deed::AddToHand => format!("{} {n} to the hand.", v("add")),
             Deed::AddBanishedToHand => format!("{} banished {n} to the hand.", v("add")),
             Deed::SetFromDeck => format!("{} {n} from the deck.", v("set")),
+            Deed::SetFromGraveyard => format!("{} {n} from the graveyard.", v("set")),
             Deed::SendFromDeck => format!("{} {n} from the deck to the graveyard.", v("send")),
             Deed::SendFromPool => format!("{} {n} from the pool to the graveyard.", v("send")),
             Deed::Keep => format!("{} {n} for later.", v("keep")),
@@ -277,6 +283,7 @@ impl Game {
             }
             Fate::Emerges => format!("{who}: {n} emerges."),
             Fate::TurnsUp => format!("{who}: {n} turns face-up."),
+            Fate::TurnedDown => format!("{who}: {n} is turned face-down."),
             Fate::Destroyed { banished } => {
                 let end = if banished { " and banished" } else { "" };
                 format!("{who}: {n} is destroyed{end}.")
@@ -313,6 +320,7 @@ impl Game {
             Note::LeftGraveyard => format!("{n} banished from the graveyard."),
             Note::SameSpot => format!("{n}: same spot as always."),
             Note::EffectNegated => format!("The effect of {n} is negated."),
+            Note::Negated => format!("{n} is negated while it is face-up."),
             Note::NegatesActivation => format!("Enemy's {n} negates the activation."),
             Note::UsedInEnemyTurn => format!("You use {n} during the enemy's turn."),
             Note::NotUsed => format!("You don't use {n}'s effect."),
@@ -328,7 +336,7 @@ impl Game {
         let relic = self.reg.languages.relic_name(Lang::En, id);
         match did {
             RelicDid::Weakens(amount) => format!(
-                "{relic}: enemy monsters lose {amount} ATK until the end of their first turn."
+                "{relic}: enemy monsters have {amount} less ATK until the end of the enemy's first turn."
             ),
             RelicDid::Sends { cards, banished } => {
                 let names: Vec<&str> = cards.iter().map(|&c| self.card_name(c)).collect();
@@ -344,6 +352,9 @@ impl Game {
             }
             RelicDid::LessDamage(less) => format!("{relic}: {less} less battle damage."),
             RelicDid::Draws(count) => format!("{relic}: draw {count}."),
+            RelicDid::Burns(amount) => format!("{relic}: {amount} damage."),
+            RelicDid::Sets(card) => format!("{relic}: {} is set.", self.card_name(*card)),
+            RelicDid::LessLife(less) => format!("{relic}: the enemy starts with {less} less LP."),
             RelicDid::Boosts { card, amount } => {
                 let n = self.card_name(*card);
                 format!("{relic}: {n} gains {amount} ATK this turn.")

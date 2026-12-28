@@ -161,7 +161,7 @@ fn tollhammer_tag_in_destroys_unless_negated() {
             let act = g
                 .legal_actions()
                 .into_iter()
-                .find(|a| matches!(a, PlayerAction::ActivateTrap { zone: 0, .. }));
+                .find(|a| matches!(a, PlayerAction::ActivateSet { zone: 0, .. }));
             if let Some(act) = act.filter(|_| answer) {
                 g.apply(act).unwrap();
             } else {

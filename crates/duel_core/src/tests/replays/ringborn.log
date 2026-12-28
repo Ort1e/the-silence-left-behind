@@ -46,7 +46,8 @@ Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
 You take 500 damage (6400 LP left).
 Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Tollhammer tags in.
+You: Dirgewrought Sexton is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
 You tribute Dirgewrought Lullaby Engine.
@@ -58,37 +59,26 @@ You pick Dirgewrought Clangbone.
 You pick Dirgewrought Clangbone.
 You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
-You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
-Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 300 damage (4200 LP left).
-You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1800 LP left).
-You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (900 LP left).
+You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
+Enemy: Ringborn Tollhammer is destroyed.
+Enemy takes 500 damage (4000 LP left).
+You: Dirgewrought Knell Golem attacks directly.
+Enemy takes 1700 damage (2300 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 500 damage (5900 LP left).
-Enemy: Ringborn Tollhound tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
-You banish Dirgewrought Unfinished Spire from the graveyard.
-You add Dirgewrought Sexton to the hand.
-You activate Dirgewrought Reprise.
-You pick Dirgewrought Unfinished Spire.
-You shuffle 1 banished card(s) into the deck.
-You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
-Enemy: Ringborn Houndmaster is destroyed.
+You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
+Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 300 damage (2000 LP left).
 Enemy activates Ringborn Sandlash.
-You take 500 damage (5400 LP left).
-Enemy takes 700 damage (200 LP left).
-You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1400 damage (0 LP left).
+You take 500 damage (5900 LP left).
+You: Dirgewrought Clangbone attacks directly.
+Enemy takes 900 damage (1100 LP left).
+You: Reliquary - Hollow Plate attacks directly.
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 2
 Fight against Ringborn (6000 LP).
@@ -178,7 +168,9 @@ Enemy: Ringborn Houndmaster tags in.
 You draw Dirgewrought Sexton.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
@@ -227,124 +219,157 @@ Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
 You take 100 damage (7900 LP left).
 Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Houndmaster tags in.
+Enemy: Ringborn Netcaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Ringborn Sandlash is destroyed.
-You: Dirgewrought Unfinished Spire is destroyed.
+Chain 1: Enemy resolves Ringborn Netcaster.
+Dirgewrought Sexton banished from the graveyard.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Clangbone is summoned.
-You banish Dirgewrought Unfinished Spire from the graveyard.
-You add Reliquary - Hollow Plate to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
 You pick Dirgewrought Knell Golem.
-You pick Dirgewrought Unfinished Spire.
+You pick Dirgewrought Sexton.
 You shuffle 3 banished card(s) into the deck.
-You draw Dirgewrought Clangbone.
+You draw Dirgewrought Sexton.
 --- Enemy turn 3 ---
 Enemy: Ringborn Toothbearer is summoned.
-Enemy equips Ringborn Toothblade to Ringborn Houndmaster.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+Enemy equips Ringborn Toothblade to Ringborn Netcaster.
+Enemy: Ringborn Netcaster attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
 You take 1300 damage (6600 LP left).
 Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
-You take 1100 damage (5500 LP left).
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Sandwarden tags in in defense.
-Enemy: Ringborn Toothbearer tags out.
+You take 800 damage (5800 LP left).
+Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Houndmaster tags in.
---- Your turn 3 ---
-You draw Dirgewrought Reprise.
-You use the power Overture.
-You: Dirgewrought Clangbone is summoned.
-You tribute Dirgewrought Clangbone.
-You: Reliquary - Hollow Plate is summoned.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
+You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
+You activate Dirgewrought Lullaby Engine's effect.
+You discard Dirgewrought Sexton as the cost.
+You add Reliquary - Hollow Plate to the hand.
+Enemy: Ringborn Toothbearer tags out.
+Enemy: Ringborn Tollhound tags in.
+--- Your turn 3 ---
+You draw Dirgewrought Knell Golem.
+You tribute Dirgewrought Lullaby Engine.
+You: Reliquary - Hollow Plate is summoned.
+You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
-Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (4400 LP left).
---- Enemy turn 4 ---
-Enemy: Ringborn Houndmaster is summoned.
-Enemy activates Ringborn Overgrown Ring.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 800 damage (4700 LP left).
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
---- Your turn 4 ---
-You draw Dirgewrought Sexton.
-You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Ringborn Overgrown Ring is destroyed.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
+You send Dirgewrought Clangbone from the deck to the graveyard.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Lullaby Engine is summoned.
+You banish Dirgewrought Unfinished Spire from the graveyard.
+You add Dirgewrought Sexton to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
-You pick Dirgewrought Knell Golem.
-You shuffle 2 banished card(s) into the deck.
-You draw Dirgewrought Knell Golem.
+You pick Dirgewrought Clangbone.
+You pick Dirgewrought Unfinished Spire.
+You shuffle 3 banished card(s) into the deck.
+You draw Dirgewrought Sexton.
+You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
+Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 600 damage (4500 LP left).
+--- Enemy turn 4 ---
+Enemy: Ringborn Tollhammer is summoned.
+Enemy sets a card.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 800 damage (5000 LP left).
+Enemy: Ringborn Tollhammer attacks Dirgewrought Lullaby Engine.
+You: Dirgewrought Lullaby Engine is destroyed.
+You take 1800 damage (3200 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Netcaster tags in.
+Dirgewrought Lullaby Engine banished from the graveyard.
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Houndmaster tags in.
+--- Your turn 4 ---
+You draw Dirgewrought Reprise.
+You: Dirgewrought Knell Golem is summoned.
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (3900 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 1200 damage (3500 LP left).
-Enemy: Ringborn Houndmaster attacks directly.
-You take 1400 damage (2100 LP left).
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Netcaster tags in.
-Dirgewrought Sexton banished from the graveyard.
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Tollhammer tags in.
---- Your turn 5 ---
-You draw Dirgewrought Downbeat.
-You: Dirgewrought Knell Golem is summoned.
-You set a card.
-You activate Dirgewrought Reprise.
-You pick Dirgewrought Sexton.
-You shuffle 1 banished card(s) into the deck.
---- Enemy turn 6 ---
-Enemy activates Ringborn Overgrown Ring.
 Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
-Enemy: Ringborn Netcaster is destroyed.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 400 damage (1700 LP left).
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Netcaster tags in.
-Dirgewrought Knell Golem banished from the graveyard.
---- Your turn 6 ---
-You draw Dirgewrought Sexton.
-You use the power Overture.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
+You take 300 damage (2900 LP left).
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
+--- Your turn 5 ---
+You draw Dirgewrought Clangbone.
+You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Ringborn Ironwheel.
-The effect of Dirgewrought Sexton is negated.
+Chain 2: Enemy resolves Ringborn Ironwheel.
+The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
-You banish Dirgewrought Downbeat from the graveyard.
-You draw Dirgewrought Unfinished Spire.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Lullaby Engine.
+You pick Dirgewrought Knell Golem.
+You pick Dirgewrought Clangbone.
+You shuffle 3 banished card(s) into the deck.
+You draw Dirgewrought Clangbone.
+You: Dirgewrought Lullaby Engine is summoned.
+You activate Dirgewrought Lullaby Engine's effect.
+You discard Dirgewrought Clangbone as the cost.
+You add Dirgewrought Unfinished Spire to the hand.
 You activate Dirgewrought Unfinished Spire.
+--- Enemy turn 6 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
+You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Sandspur.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Knell Golem from the deck to the graveyard.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 900 damage (2000 LP left).
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 500 damage (1500 LP left).
+Enemy: Ringborn Netcaster attacks Dirgewrought Lullaby Engine.
+You: Dirgewrought Lullaby Engine is destroyed.
+You take 1400 damage (100 LP left).
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
+--- Your turn 6 ---
+You draw Dirgewrought Downbeat.
+You use the power Overture.
+You: Dirgewrought Knell Golem is summoned.
+You: Dirgewrought Clangbone is summoned.
+You set a card.
 --- Enemy turn 7 ---
-Enemy: Ringborn Tollhound is summoned.
-Enemy activates Ringborn Last Toll.
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 1000 damage (700 LP left).
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 700 damage (0 LP left).
+Enemy: Ringborn Twinblade is summoned.
+Enemy sets a card.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+You activate Dirgewrought Downbeat.
+The attack is negated.
+Enemy: Ringborn Tollhammer is destroyed.
+Enemy activates Ringborn Sandlash.
+You take 500 damage (0 LP left).
 You lost the fight.
 === seed 4
 Fight against Ringborn (6000 LP).
@@ -401,7 +426,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
@@ -412,39 +437,90 @@ You: Dirgewrought Lullaby Engine is summoned.
 You: Dirgewrought Sexton is destroyed.
 You take 900 damage (4900 LP left).
 Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Tollhound tags in.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Downbeat.
 You: Dirgewrought Knell Golem is summoned.
+You banish Dirgewrought Unfinished Spire from the graveyard.
+You add Dirgewrought Clangbone to the hand.
 You set a card.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
-You shuffle 1 banished card(s) into the deck.
-You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
-Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 300 damage (4700 LP left).
-You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
-Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1000 damage (3700 LP left).
-You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (3400 LP left).
+You pick Dirgewrought Unfinished Spire.
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Clangbone.
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (4500 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Overgrown Ring.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Sexton.
 You banish Dirgewrought Downbeat from the graveyard.
-You draw Dirgewrought Sexton.
+You draw Dirgewrought Unfinished Spire.
+You activate Dirgewrought Unfinished Spire.
+You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
+Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (3100 LP left).
-You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (1400 LP left).
+Enemy takes 300 damage (4200 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
-You won the fight!
+Enemy takes 2300 damage (1900 LP left).
+--- Enemy turn 5 ---
+Enemy: Ringborn Houndmaster is summoned.
+Enemy sets a card.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Lullaby Engine.
+You: Dirgewrought Lullaby Engine is destroyed.
+You take 1100 damage (3800 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
+--- Your turn 6 ---
+You draw Dirgewrought Sexton.
+You use the power Overture.
+You: Dirgewrought Sexton is summoned.
+You: Dirgewrought Sexton is summoned.
+--- Enemy turn 6 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is destroyed.
+You take 300 damage (3500 LP left).
+Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
+The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
+You: Dirgewrought Sexton is destroyed.
+You take 1000 damage (2500 LP left).
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Dirgewrought Sexton is destroyed.
+--- Your turn 7 ---
+Empty deck! Fatigue counter is now 1.
+You take 500 damage (2000 LP left).
+You: Dirgewrought Sexton is summoned.
+--- Enemy turn 7 ---
+Enemy: Ringborn Toothbearer is summoned.
+Enemy activates Ringborn Shared Oath.
+Enemy: Ringborn Houndmaster is used as material.
+Enemy: Ringborn Toothbearer is used as material.
+Enemy amalgamates its materials into Ringborn Champion of Sand!
+Enemy: Ringborn Champion of Sand is summoned.
+You: Dirgewrought Sexton is destroyed.
+Enemy: Ringborn Champion of Sand attacks directly.
+You take 3000 damage (0 LP left).
+You lost the fight.
 === seed 5
 Fight against Ringborn (6000 LP).
 You draw Dirgewrought Reprise.
@@ -509,9 +585,9 @@ You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
 Enemy takes 300 damage (3900 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1500 LP left).
+Enemy takes 2300 damage (1600 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (600 LP left).
+Enemy takes 900 damage (700 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
@@ -525,11 +601,11 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 300 damage (400 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (5400 LP left).
-Enemy takes 300 damage (300 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 6
 Fight against Ringborn (6000 LP).
@@ -594,97 +670,88 @@ You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 4 ---
 Enemy activates Ringborn Last Toll.
 Enemy: Ringborn Tollhound attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhound is destroyed.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
 You take 500 damage (3300 LP left).
 Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Netcaster tags in.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Clangbone is summoned.
-Dirgewrought Lullaby Engine banished from the graveyard.
+Enemy: Ringborn Twinblade tags in.
 --- Your turn 4 ---
 You draw Dirgewrought Sexton.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Knell Golem from the deck to the graveyard.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Reliquary - Hollow Plate.
-You tribute Dirgewrought Clangbone.
-You: Reliquary - Hollow Plate is summoned.
-You activate Dirgewrought Reprise.
-You pick Dirgewrought Clangbone.
-You pick Dirgewrought Lullaby Engine.
-You shuffle 2 banished card(s) into the deck.
-You draw Dirgewrought Knell Golem.
-You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
-Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1400 damage (4600 LP left).
 --- Enemy turn 5 ---
-Enemy: Ringborn Houndmaster is summoned.
-Enemy equips Ringborn Sandspur to Ringborn Netcaster.
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 800 damage (2500 LP left).
-Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Clangbone from the deck to the graveyard.
-You: Dirgewrought Sexton is destroyed.
-You take 500 damage (2000 LP left).
-Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Netcaster tags in.
-Reliquary - Hollow Plate banished from the graveyard.
---- Your turn 5 ---
-Empty deck! Fatigue counter is now 1.
-You take 500 damage (1500 LP left).
-You: Dirgewrought Knell Golem is summoned.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Reprise.
-You pick Dirgewrought Clangbone.
-You pick Reliquary - Hollow Plate.
-You pick Dirgewrought Clangbone.
-You shuffle 3 banished card(s) into the deck.
-You draw Reliquary - Hollow Plate.
---- Enemy turn 6 ---
-Enemy: Ringborn Houndmaster is summoned.
-Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is destroyed.
-You take 100 damage (1400 LP left).
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+Enemy: Ringborn Tollhammer is summoned.
+Enemy sets a card.
+Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Ringborn Sandspur is destroyed.
+Enemy: Ringborn Sandlash is destroyed.
 You: Dirgewrought Sexton is destroyed.
-You take 800 damage (600 LP left).
-Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You take 700 damage (2600 LP left).
+Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 500 damage (100 LP left).
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-Enemy: Ringborn Houndmaster tags out.
+You take 700 damage (1900 LP left).
+Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 900 damage (1000 LP left).
+Enemy: Ringborn Twinblade tags out.
 Enemy: Ringborn Netcaster tags in.
 Dirgewrought Sexton banished from the graveyard.
---- Your turn 6 ---
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
+--- Your turn 5 ---
+Empty deck! Fatigue counter is now 1.
+You take 500 damage (500 LP left).
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
+You tribute Dirgewrought Sexton.
+You: Reliquary - Hollow Plate is summoned.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Knell Golem.
+You pick Dirgewrought Sexton.
+You pick Dirgewrought Clangbone.
+You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
+You banish Dirgewrought Unfinished Spire from the graveyard.
+You add Dirgewrought Knell Golem to the hand.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Unfinished Spire.
+You shuffle 1 banished card(s) into the deck.
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (5400 LP left).
+--- Enemy turn 6 ---
+Enemy: Ringborn Houndmaster is summoned.
+Enemy equips Ringborn Sandspur to Ringborn Netcaster.
+Enemy: Ringborn Netcaster switches to defense position.
+--- Your turn 6 ---
+You draw Dirgewrought Unfinished Spire.
+You: Dirgewrought Knell Golem is summoned.
+You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Clangbone from the deck to the graveyard.
-You use the power Overture.
-You: Dirgewrought Clangbone is summoned.
+You send Dirgewrought Sexton from the deck to the graveyard.
+You activate Dirgewrought Unfinished Spire.
+You: Dirgewrought Knell Golem attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 300 damage (5100 LP left).
+You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
+Enemy: Ringborn Sandwarden is destroyed.
+Enemy takes 1300 damage (3800 LP left).
 --- Enemy turn 7 ---
-Enemy: Ringborn Toothbearer is summoned.
-Enemy equips Ringborn Toothblade to Ringborn Tollhammer.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 1400 damage (0 LP left).
+Enemy: Ringborn Tollhound is summoned.
+Enemy activates Ringborn Overgrown Ring.
+Enemy: Ringborn Netcaster switches to attack position.
+Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 800 damage (0 LP left).
 You lost the fight.
 === seed 7
 Fight against Ringborn (6000 LP).
@@ -702,9 +769,9 @@ You: Dirgewrought Knell Golem is summoned.
 You activate Dirgewrought Unfinished Spire.
 You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
+Enemy takes 600 damage (5400 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (7500 LP left).
-Enemy takes 600 damage (5400 LP left).
 --- Enemy turn 2 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy equips Ringborn Toothblade to Ringborn Sandwarden.
@@ -735,7 +802,9 @@ Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Sandwarden tags in in defense.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Sandwarden.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Sexton from the deck to the graveyard.
 --- Your turn 3 ---
@@ -776,9 +845,9 @@ You pick Dirgewrought Sexton.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
 Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 700 damage (2300 LP left).
+Enemy takes 600 damage (2400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1400 LP left).
+Enemy takes 900 damage (1500 LP left).
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1700 damage (0 LP left).
 You won the fight!
@@ -816,52 +885,129 @@ Enemy: Ringborn Netcaster attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
 You take 1400 damage (6600 LP left).
 Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Tollhammer tags in.
+You: Dirgewrought Knell Golem is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
+You: Dirgewrought Knell Golem is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
 You pick Dirgewrought Clangbone.
 You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
-You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
-Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 300 damage (5100 LP left).
-You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4200 LP left).
-You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3300 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Houndmaster is summoned.
-Enemy activates Ringborn Oath Trial.
+Enemy equips Ringborn Toothblade to Ringborn Tollhammer.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is destroyed.
+You take 600 damage (6000 LP left).
 Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Toothblade is destroyed.
 You: Dirgewrought Sexton is destroyed.
-You take 500 damage (6100 LP left).
+You take 500 damage (5500 LP left).
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Sandwarden tags in in defense.
 Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Tollhound tags in.
 --- Your turn 3 ---
 You draw Dirgewrought Clangbone.
-You tribute Dirgewrought Sexton.
-You: Reliquary - Hollow Plate is summoned.
 You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
-You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
-Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 300 damage (3000 LP left).
-You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (2100 LP left).
-You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
-You won the fight!
+You tribute Dirgewrought Sexton.
+You: Reliquary - Hollow Plate is summoned.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Sexton from the deck to the graveyard.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Knell Golem.
+You pick Dirgewrought Clangbone.
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Clangbone.
+You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
+Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 900 damage (4500 LP left).
+--- Enemy turn 4 ---
+Enemy: Ringborn Houndmaster is summoned.
+Enemy activates Ringborn Crowd's Toll.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 1000 damage (4500 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
+--- Your turn 4 ---
+You draw Dirgewrought Downbeat.
+You: Dirgewrought Clangbone is summoned.
+You set a card.
+--- Enemy turn 5 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy activates Ringborn Overgrown Ring.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Clangbone.
+You activate Dirgewrought Downbeat.
+The attack is negated.
+Enemy: Ringborn Tollhammer is destroyed.
+Enemy: Ringborn Netcaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 800 damage (3700 LP left).
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
+You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhammer.
+You: Dirgewrought Sexton is destroyed.
+--- Your turn 5 ---
+You draw Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is summoned.
+You banish Dirgewrought Downbeat from the graveyard.
+You draw Dirgewrought Reprise.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Clangbone.
+You shuffle 1 banished card(s) into the deck.
+You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
+Enemy: Ringborn Sandwarden is destroyed.
+--- Enemy turn 6 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy sets a card.
+Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is destroyed.
+You take 200 damage (3500 LP left).
+Enemy: Ringborn Tollhammer attacks directly.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Overgrown Ring is destroyed.
+You take 1800 damage (1700 LP left).
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Netcaster tags in.
+Dirgewrought Sexton banished from the graveyard.
+--- Your turn 6 ---
+You draw Dirgewrought Clangbone.
+You use the power Overture.
+You: Dirgewrought Sexton is summoned.
+You: Dirgewrought Clangbone is summoned.
+--- Enemy turn 7 ---
+Enemy: Ringborn Twinblade is summoned.
+Enemy equips Ringborn Toothblade to Ringborn Netcaster.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 800 damage (900 LP left).
+Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 1600 damage (0 LP left).
+You lost the fight.
 === seed 9
 Fight against Ringborn (6000 LP).
 You draw Dirgewrought Downbeat.
@@ -887,7 +1033,8 @@ You set a card.
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy sets a card.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Toothbearer is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Sexton.
@@ -951,9 +1098,9 @@ You draw Dirgewrought Unfinished Spire.
 You activate Dirgewrought Unfinished Spire.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer is destroyed.
+Enemy takes 500 damage (5500 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (4900 LP left).
-Enemy takes 600 damage (5400 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Overgrown Ring.
@@ -964,10 +1111,12 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Sexton from the deck to the graveyard.
-You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Knell Golem is summoned.
@@ -976,38 +1125,41 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Clangbone to the hand.
-You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
-Enemy: Ringborn Tollhammer is destroyed.
-Enemy takes 100 damage (5300 LP left).
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 400 damage (5100 LP left).
 --- Enemy turn 6 ---
 Enemy: Ringborn Netcaster is summoned.
-Enemy equips Ringborn Sandspur to Ringborn Netcaster.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Knell Golem.
+Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
+Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 200 damage (3900 LP left).
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+You take 500 damage (3600 LP left).
+Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1300 damage (2600 LP left).
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
+You take 1400 damage (2200 LP left).
 Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Houndmaster tags in.
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Netcaster tags in.
+Dirgewrought Sexton banished from the graveyard.
 --- Your turn 6 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (2100 LP left).
+You take 500 damage (1700 LP left).
 You use the power Overture.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 7 ---
 Enemy: Ringborn Toothbearer is summoned.
-Enemy equips Ringborn Toothblade to Ringborn Tollhammer.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+Enemy equips Ringborn Toothblade to Ringborn Netcaster.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 1500 damage (600 LP left).
-Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You take 600 damage (1100 LP left).
+Enemy: Ringborn Netcaster attacks Reliquary - Hollow Plate.
+You: Reliquary - Hollow Plate is destroyed.
+You take 800 damage (300 LP left).
+Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 1400 damage (0 LP left).
+You take 1100 damage (0 LP left).
 You lost the fight.
 === seed 10
 Fight against Ringborn (6000 LP).
@@ -1033,14 +1185,16 @@ Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Tollhound tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Ringborn Tollhound.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
 You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 2 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
@@ -1051,13 +1205,13 @@ You use the power Overture.
 You: Dirgewrought Lullaby Engine is summoned.
 You: Dirgewrought Knell Golem attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 300 damage (4800 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (6700 LP left).
-Enemy takes 300 damage (4700 LP left).
 You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (4400 LP left).
+Enemy takes 300 damage (4500 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (2000 LP left).
+Enemy takes 2300 damage (2200 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Toothbearer.
@@ -1071,9 +1225,9 @@ You draw Dirgewrought Downbeat.
 You set a card.
 You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 300 damage (1700 LP left).
+Enemy takes 300 damage (1900 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 11
 Fight against Ringborn (6000 LP).
@@ -1133,7 +1287,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Sexton.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1400 damage (4600 LP left).
+Enemy takes 1300 damage (4700 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Houndmaster.
@@ -1154,7 +1308,7 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 1000 damage (3600 LP left).
+Enemy takes 900 damage (3800 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
@@ -1227,9 +1381,9 @@ You: Dirgewrought Knell Golem is summoned.
 You activate Dirgewrought Unfinished Spire.
 You: Dirgewrought Knell Golem attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 300 damage (5700 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (7500 LP left).
-Enemy takes 300 damage (5700 LP left).
 You: Dirgewrought Lullaby Engine attacks directly.
 Enemy takes 300 damage (5400 LP left).
 --- Enemy turn 2 ---
@@ -1246,7 +1400,7 @@ You tribute Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 1000 damage (4400 LP left).
+Enemy takes 900 damage (4500 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy sets a card.
@@ -1264,9 +1418,9 @@ Enemy: Ringborn Houndmaster tags in.
 You: Dirgewrought Unfinished Spire is destroyed.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (3700 LP left).
+Enemy takes 600 damage (3900 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (3100 LP left).
+Enemy takes 600 damage (3300 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Houndmaster.
@@ -1296,7 +1450,8 @@ You draw Dirgewrought Clangbone.
 Enemy: Ringborn Netcaster is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
@@ -1377,13 +1532,15 @@ You set a card.
 Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Crowd's Toll.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Toothbearer is destroyed.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
 You take 1600 damage (6400 LP left).
 Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Netcaster tags in.
+Dirgewrought Lullaby Engine banished from the graveyard.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Clangbone is summoned.
@@ -1392,14 +1549,14 @@ You draw Dirgewrought Reprise.
 --- Enemy turn 3 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy sets a card.
-Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
+Enemy: Ringborn Netcaster attacks Dirgewrought Clangbone.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Ringborn Sandlash is destroyed.
 You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (5900 LP left).
-Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Tollhound tags in.
+You take 800 damage (5600 LP left).
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Toothbearer tags in.
 --- Your turn 3 ---
 You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
@@ -1412,28 +1569,30 @@ You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Sexton from the deck to the graveyard.
 You activate Dirgewrought Reprise.
+You pick Dirgewrought Lullaby Engine.
 You pick Dirgewrought Knell Golem.
 You pick Dirgewrought Clangbone.
-You shuffle 2 banished card(s) into the deck.
+You shuffle 3 banished card(s) into the deck.
 You draw Reliquary - Hollow Plate.
 --- Enemy turn 4 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
+Enemy: Ringborn Toothbearer attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 500 damage (5400 LP left).
-You take 300 damage (5100 LP left).
+You take 500 damage (5100 LP left).
 Enemy: Ringborn Netcaster attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
 You take 800 damage (4300 LP left).
-Enemy: Ringborn Tollhound tags out.
+Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Dirgewrought Unfinished Spire is destroyed.
 Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
 You: Dirgewrought Sexton is destroyed.
@@ -1443,7 +1602,9 @@ You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Clangbone to the hand.
 You activate Dirgewrought Reprise.
@@ -1454,7 +1615,7 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer is destroyed.
-Enemy takes 300 damage (5700 LP left).
+Enemy takes 200 damage (5800 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Netcaster.
@@ -1462,73 +1623,80 @@ Enemy: Ringborn Houndmaster switches to defense position.
 --- Your turn 5 ---
 You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
-You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
-Enemy: Ringborn Sandwarden is destroyed.
-You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
-Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 400 damage (5300 LP left).
---- Enemy turn 6 ---
-Enemy: Ringborn Netcaster is summoned.
-Enemy sets a card.
-Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is destroyed.
-You take 300 damage (4000 LP left).
-Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
---- Your turn 6 ---
-You draw Dirgewrought Unfinished Spire.
-You use the power Overture.
-You: Dirgewrought Knell Golem is summoned.
-You: Dirgewrought Clangbone is summoned.
-You activate Dirgewrought Unfinished Spire.
-You: Dirgewrought Clangbone attacks Ringborn Houndmaster.
-Enemy activates Ringborn Yield.
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Netcaster tags in.
-Reliquary - Hollow Plate banished from the graveyard.
---- Enemy turn 7 ---
-Enemy: Ringborn Twinblade is summoned.
-Enemy activates Ringborn Last Toll.
-Enemy: Ringborn Netcaster attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 800 damage (3200 LP left).
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
+You: Dirgewrought Lullaby Engine is summoned.
+You activate Dirgewrought Lullaby Engine's effect.
+You discard Dirgewrought Clangbone as the cost.
+You add Dirgewrought Unfinished Spire to the hand.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Sandspur is destroyed.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
-You: Dirgewrought Knell Golem is destroyed.
-You take 100 damage (3100 LP left).
-Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 700 damage (2400 LP left).
-Enemy: Ringborn Twinblade attacks directly.
-You take 1600 damage (800 LP left).
-Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhound tags in.
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Toothbearer tags in.
-Enemy: Ringborn Twinblade tags out.
---- Your turn 7 ---
-Empty deck! Fatigue counter is now 1.
-You take 500 damage (300 LP left).
-You: Dirgewrought Clangbone is summoned.
+You activate Dirgewrought Unfinished Spire.
 You activate Dirgewrought Reprise.
-You pick Reliquary - Hollow Plate.
+You pick Dirgewrought Knell Golem.
 You pick Dirgewrought Clangbone.
 You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
---- Enemy turn 8 ---
+You: Dirgewrought Sexton attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
+Enemy: Ringborn Netcaster is destroyed.
+Enemy takes 600 damage (5200 LP left).
+--- Enemy turn 6 ---
+Enemy: Ringborn Houndmaster is summoned.
+Enemy sets a card.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 500 damage (3800 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
+--- Your turn 6 ---
+You draw Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is summoned.
+You use the power Overture.
+You: Dirgewrought Sexton is summoned.
+You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
+Enemy: Ringborn Sandwarden is destroyed.
+--- Enemy turn 7 ---
 Enemy: Ringborn Twinblade is summoned.
-Enemy activates Ringborn Overgrown Ring.
-Enemy: Ringborn Tollhound attacks Dirgewrought Clangbone.
+Enemy activates Ringborn Last Toll.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is destroyed.
+You take 100 damage (3700 LP left).
+Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Ringborn Overgrown Ring is destroyed.
+Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
+The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
+You: Dirgewrought Sexton is destroyed.
+You take 700 damage (3000 LP left).
+Enemy: Ringborn Twinblade attacks Dirgewrought Lullaby Engine.
+You: Dirgewrought Lullaby Engine is destroyed.
+You take 1300 damage (1700 LP left).
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Tollhound tags in.
+Enemy: Ringborn Twinblade tags out.
+Enemy: Ringborn Toothbearer tags in.
+--- Your turn 7 ---
+Empty deck! Fatigue counter is now 1.
+You take 500 damage (1200 LP left).
+You: Dirgewrought Clangbone is summoned.
+--- Enemy turn 8 ---
+Enemy: Ringborn Twinblade is summoned.
+Enemy sets a card.
+Enemy: Ringborn Tollhound attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (0 LP left).
+You take 500 damage (700 LP left).
+You take 300 damage (400 LP left).
+Enemy: Ringborn Toothbearer attacks directly.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
+You take 1400 damage (0 LP left).
 You lost the fight.
-You take 300 damage (0 LP left).
 === seed 14
 Fight against Ringborn (6000 LP).
 You draw Dirgewrought Reprise.
@@ -1579,7 +1747,9 @@ Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Sparring.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Sparring.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Sexton.
@@ -1634,11 +1804,11 @@ You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4100 LP left).
+Enemy takes 900 damage (4200 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
@@ -1655,7 +1825,8 @@ You set a card.
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 Enemy activates Ringborn Sandlash.
 You take 500 damage (3300 LP left).
@@ -1665,7 +1836,9 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
@@ -1682,7 +1855,9 @@ Enemy: Ringborn Tollhammer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
 You: Dirgewrought Unfinished Spire is destroyed.
 Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
@@ -1739,7 +1914,8 @@ Enemy equips Ringborn Toothblade to Ringborn Tollhound.
 Enemy: Ringborn Toothbearer attacks directly.
 You take 1400 damage (5500 LP left).
 Enemy: Ringborn Tollhound attacks directly.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhound is destroyed.
 Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Sandwarden tags in in defense.
@@ -1771,7 +1947,9 @@ Enemy: Ringborn Houndmaster tags out.
 Enemy: Ringborn Tollhound tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhound.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
 --- Your turn 4 ---
@@ -1783,73 +1961,79 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Tollhound.
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Ringborn Toothblade is destroyed.
+Chain 1: Enemy resolves Ringborn Toothblade.
+Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
 You take 500 damage (4500 LP left).
 Enemy: Ringborn Tollhound tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
+Enemy: Ringborn Twinblade tags in.
 --- Your turn 5 ---
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
+You: Reliquary - Hollow Plate attacks Ringborn Twinblade.
+Enemy: Ringborn Twinblade is destroyed.
+Enemy takes 700 damage (4400 LP left).
 --- Enemy turn 5 ---
-Enemy: Ringborn Netcaster is summoned.
+Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
 You take 900 damage (3600 LP left).
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Dirgewrought Sexton is destroyed.
-You take 800 damage (2800 LP left).
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
-Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Dirgewrought Sexton is destroyed.
 --- Your turn 6 ---
 You draw Dirgewrought Clangbone.
-You use the power Overture.
-You: Dirgewrought Knell Golem is summoned.
-You: Dirgewrought Clangbone is summoned.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Yield is destroyed.
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (3800 LP left).
 --- Enemy turn 6 ---
-Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 800 damage (2000 LP left).
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is destroyed.
-You take 400 damage (1600 LP left).
+Enemy: Ringborn Houndmaster is summoned.
+Enemy equips Ringborn Sandspur to Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 800 damage (2800 LP left).
 Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Netcaster tags in.
-Dirgewrought Knell Golem banished from the graveyard.
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Houndmaster tags in.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (1100 LP left).
-You banish Dirgewrought Clangbone from the graveyard.
+You take 500 damage (2300 LP left).
+You use the power Overture.
 You: Dirgewrought Sexton is summoned.
+You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 7 ---
-Enemy equips Ringborn Toothblade to Ringborn Netcaster.
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
+Enemy: Ringborn Twinblade is summoned.
+Enemy sets a card.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 1200 damage (1100 LP left).
+Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1600 damage (0 LP left).
+You take 1000 damage (100 LP left).
+Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 1000 damage (0 LP left).
 You lost the fight.
 === seed 16
 Fight against Ringborn (6000 LP).
@@ -1872,80 +2056,100 @@ You activate Dirgewrought Unfinished Spire.
 --- Enemy turn 2 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Netcaster.
-Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Ringborn Sandspur is destroyed.
+Chain 1: Enemy resolves Ringborn Sandspur.
+Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
 You take 800 damage (7200 LP left).
 Enemy: Ringborn Netcaster attacks directly.
 You take 1700 damage (5500 LP left).
 Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Sandwarden tags in in defense.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
 Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhound tags in.
+Enemy: Ringborn Tollhammer tags in.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Clangbone is summoned.
---- Enemy turn 3 ---
-Enemy: Ringborn Toothbearer is summoned.
-Enemy sets a card.
-Enemy: Ringborn Tollhound attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (5000 LP left).
-You take 300 damage (4700 LP left).
-Enemy: Ringborn Toothbearer attacks directly.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
-You take 1100 damage (3600 LP left).
-Enemy: Ringborn Tollhound tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
-Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Tollhound tags in.
---- Your turn 3 ---
-You draw Dirgewrought Sexton.
-You use the power Overture.
-You: Dirgewrought Sexton is summoned.
-Enemy activates Ringborn Oathbind.
-Dirgewrought Sexton can't attack this turn.
-You: Dirgewrought Sexton is summoned.
 You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Reliquary - Hollow Plate to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
-You pick Dirgewrought Clangbone.
 You pick Dirgewrought Unfinished Spire.
-You shuffle 3 banished card(s) into the deck.
-You draw Dirgewrought Reprise.
---- Enemy turn 4 ---
-Enemy sets a card.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 800 damage (2800 LP left).
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 800 damage (2000 LP left).
-You take 300 damage (1700 LP left).
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Dirgewrought Sexton is destroyed.
-Enemy: Ringborn Tollhound tags out.
-Enemy: Ringborn Netcaster tags in.
-Dirgewrought Sexton banished from the graveyard.
---- Your turn 4 ---
+You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is summoned.
---- Enemy turn 5 ---
+--- Enemy turn 3 ---
+Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 800 damage (4700 LP left).
+Enemy: Ringborn Tollhammer attacks directly.
+You take 1800 damage (2900 LP left).
+Enemy: Ringborn Tollhound attacks directly.
+You take 1400 damage (1500 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Houndmaster tags in.
+Enemy: Ringborn Tollhound tags out.
+Enemy: Ringborn Sandwarden tags in in defense.
+--- Your turn 3 ---
+You draw Dirgewrought Unfinished Spire.
+You: Dirgewrought Knell Golem is summoned.
+You use the power Overture.
+You: Dirgewrought Clangbone is summoned.
+You activate Dirgewrought Unfinished Spire.
+You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
+Enemy: Ringborn Sandwarden is destroyed.
+Enemy activates Ringborn Sandlash.
+You take 500 damage (1000 LP left).
+--- Enemy turn 4 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy activates Ringborn Overgrown Ring.
+Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 500 damage (500 LP left).
+Enemy: Ringborn Toothbearer tags out.
+Enemy: Ringborn Tollhammer tags in.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
+You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhammer.
 You: Dirgewrought Knell Golem is destroyed.
-You take 400 damage (1300 LP left).
-Enemy: Ringborn Netcaster attacks directly.
-You take 1700 damage (0 LP left).
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Sexton from the deck to the graveyard.
+--- Your turn 4 ---
+You draw Dirgewrought Downbeat.
+You tribute Dirgewrought Sexton.
+You: Reliquary - Hollow Plate is summoned.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Overgrown Ring is destroyed.
+You set a card.
+You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
+Enemy: Ringborn Netcaster is destroyed.
+Enemy takes 600 damage (5400 LP left).
+--- Enemy turn 5 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy sets a card.
+Enemy: Ringborn Tollhammer switches to defense position.
+Enemy: Ringborn Houndmaster switches to defense position.
+--- Your turn 5 ---
+You draw Dirgewrought Reprise.
+You: Dirgewrought Clangbone is summoned.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Clangbone.
+You pick Dirgewrought Knell Golem.
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Sexton.
+You: Dirgewrought Clangbone attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy activates Ringborn Sandlash.
+You take 500 damage (0 LP left).
 You lost the fight.
 === seed 17
 Fight against Ringborn (6000 LP).
@@ -1986,7 +2190,7 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Crowd's Toll.
@@ -2002,9 +2206,9 @@ You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer is destroyed.
-Enemy takes 600 damage (4400 LP left).
+Enemy takes 500 damage (4600 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3500 LP left).
+Enemy takes 900 damage (3700 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
@@ -2015,7 +2219,9 @@ Enemy: Ringborn Tollhammer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Ringborn Ironwheel is destroyed.
+Chain 1: Enemy resolves Ringborn Houndmaster.
 You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Downbeat.
@@ -2033,16 +2239,17 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (2800 LP left).
+Enemy takes 600 damage (3100 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (2200 LP left).
+Enemy takes 600 damage (2500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1600 LP left).
+Enemy takes 600 damage (1900 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Knell Golem.
@@ -2050,9 +2257,11 @@ You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Unfinished Spire.
 You activate Dirgewrought Unfinished Spire.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (700 LP left).
+Enemy takes 900 damage (1000 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (0 LP left).
+Enemy takes 900 damage (100 LP left).
+You: Reliquary - Hollow Plate attacks directly.
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 18
 Fight against Ringborn (6000 LP).
@@ -2112,7 +2321,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Sexton.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Sparring.
@@ -2126,7 +2335,7 @@ You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 1000 damage (4000 LP left).
+Enemy takes 900 damage (4200 LP left).
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 --- Enemy turn 4 ---
@@ -2155,25 +2364,26 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
 Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 700 damage (3300 LP left).
+Enemy takes 600 damage (3600 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (2400 LP left).
+Enemy takes 900 damage (2700 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1500 LP left).
+Enemy takes 900 damage (1800 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Netcaster is destroyed.
 --- Your turn 6 ---
 You draw Dirgewrought Clangbone.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (600 LP left).
+Enemy takes 900 damage (900 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 19
 Fight against Ringborn (6000 LP).
@@ -2215,7 +2425,8 @@ You draw Dirgewrought Clangbone.
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy sets a card.
 Enemy: Ringborn Tollhound attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhound is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
@@ -2249,9 +2460,9 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 600 damage (5400 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (5600 LP left).
-Enemy takes 700 damage (5300 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
@@ -2267,7 +2478,7 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (4600 LP left).
+Enemy takes 600 damage (4800 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Overgrown Ring.
@@ -2289,9 +2500,9 @@ You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
 Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 500 damage (4100 LP left).
+Enemy takes 400 damage (4400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3200 LP left).
+Enemy takes 900 damage (3500 LP left).
 --- Enemy turn 6 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
@@ -2302,7 +2513,9 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Ringborn Overgrown Ring is destroyed.
+Chain 1: Enemy resolves Ringborn Houndmaster.
 You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 7 ---
 You draw Dirgewrought Sexton.
@@ -2310,13 +2523,13 @@ You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (2900 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (3700 LP left).
-Enemy takes 700 damage (2500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1900 LP left).
+Enemy takes 600 damage (2300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1300 LP left).
+Enemy takes 600 damage (1700 LP left).
 --- Enemy turn 7 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
@@ -2331,12 +2544,25 @@ You take 500 damage (2400 LP left).
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Twinblade.
 Enemy: Ringborn Twinblade is destroyed.
-Enemy takes 500 damage (800 LP left).
+Enemy takes 400 damage (1300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (200 LP left).
+Enemy takes 600 damage (700 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (0 LP left).
-You won the fight!
+Enemy takes 600 damage (100 LP left).
+--- Enemy turn 8 ---
+Enemy: Ringborn Tollhound is summoned.
+Enemy equips Ringborn Toothblade to Ringborn Tollhound.
+Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 1300 damage (1100 LP left).
+Enemy activates Ringborn Spilled Oath.
+You take 300 damage (800 LP left).
+Enemy: Ringborn Tollhound tags out.
+Enemy: Ringborn Toothbearer tags in.
+--- Your turn 9 ---
+Empty deck! Fatigue counter is now 2.
+You take 1000 damage (0 LP left).
+You lost the fight.
 === seed 20
 Fight against Ringborn (6000 LP).
 You draw Dirgewrought Reprise.
@@ -2378,10 +2604,12 @@ Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Downbeat.
 You tribute Dirgewrought Lullaby Engine.
@@ -2393,12 +2621,13 @@ You add Dirgewrought Clangbone to the hand.
 You set a card.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1100 damage (4900 LP left).
+Enemy takes 1000 damage (5000 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Houndmaster is destroyed.
 Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -2409,9 +2638,11 @@ Enemy: Ringborn Toothbearer tags in.
 You draw Dirgewrought Reprise.
 You use the power Overture.
 You: Dirgewrought Sexton is summoned.
-Enemy activates Ringborn Oathbind.
-Dirgewrought Sexton can't attack this turn.
 You activate Dirgewrought Sexton's effect.
+Enemy activates Ringborn Oathbind.
+Chain 2: Enemy resolves Ringborn Oathbind.
+Dirgewrought Sexton can't attack this turn.
+Chain 1: You resolve Dirgewrought Sexton.
 You send Dirgewrought Sexton from the deck to the graveyard.
 You: Dirgewrought Clangbone is summoned.
 You banish Dirgewrought Downbeat from the graveyard.
@@ -2424,9 +2655,9 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 700 damage (4200 LP left).
+Enemy takes 600 damage (4400 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 600 damage (3600 LP left).
+Enemy takes 600 damage (3800 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Houndmaster.
@@ -2445,11 +2676,11 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
 Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 700 damage (2900 LP left).
+Enemy takes 600 damage (3200 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (1200 LP left).
+Enemy takes 1700 damage (1500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (300 LP left).
+Enemy takes 900 damage (600 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Crowd's Toll.
@@ -2466,7 +2697,7 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
 Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 700 damage (0 LP left).
+Enemy takes 600 damage (0 LP left).
 You won the fight!
 === seed 21
 Fight against Ringborn (6000 LP).
@@ -2540,7 +2771,7 @@ Enemy: Ringborn Toothbearer is destroyed.
 Enemy takes 300 damage (5700 LP left).
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1400 damage (4300 LP left).
+Enemy takes 1300 damage (4400 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy activates Ringborn Last Toll.
@@ -2552,12 +2783,12 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 600 damage (3700 LP left).
+Enemy takes 600 damage (3800 LP left).
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 1300 damage (2400 LP left).
+Enemy takes 1200 damage (2600 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1500 LP left).
+Enemy takes 900 damage (1700 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
@@ -2568,15 +2799,19 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhammer.
+You: Reliquary - Hollow Plate is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
-You: Reliquary - Hollow Plate is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Downbeat.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You set a card.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
@@ -2588,7 +2823,8 @@ You: Dirgewrought Clangbone is summoned.
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -2617,7 +2853,10 @@ Enemy: Ringborn Tollhound tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Ringborn Ironwheel.
+Chain 3: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Clangbone is negated.
+Chain 2: Dirgewrought Clangbone is cancelled.
+Chain 1: Enemy resolves Ringborn Tollhound.
 Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Twinblade tags in.
 --- Your turn 7 ---
@@ -2626,7 +2865,7 @@ You take 1000 damage (2400 LP left).
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Knell Golem attacks Ringborn Twinblade.
 Enemy: Ringborn Twinblade is destroyed.
-Enemy takes 100 damage (1400 LP left).
+Enemy takes 100 damage (1600 LP left).
 --- Enemy turn 8 ---
 Enemy: Ringborn Twinblade is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Twinblade.
@@ -2635,11 +2874,13 @@ You: Dirgewrought Clangbone is destroyed.
 You take 500 damage (1900 LP left).
 You take 300 damage (1600 LP left).
 Enemy activates Ringborn Spilled Oath.
-You take 450 damage (1150 LP left).
-Enemy: Ringborn Twinblade attacks Dirgewrought Knell Golem.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Spilled Oath.
+You take 450 damage (1150 LP left).
+Enemy: Ringborn Twinblade attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
 You take 400 damage (750 LP left).
 Enemy: Ringborn Twinblade attacks Dirgewrought Sexton.
@@ -2682,126 +2923,138 @@ Enemy: Ringborn Overgrown Ring is destroyed.
 You: Dirgewrought Clangbone is destroyed.
 You take 900 damage (7100 LP left).
 Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Clangbone.
 You use the power Overture.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Clangbone is summoned.
---- Enemy turn 3 ---
-Enemy: Ringborn Houndmaster is summoned.
-Enemy activates Ringborn Oath Trial.
-Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (6600 LP left).
-Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
-You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (6100 LP left).
-Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Tollhound tags in.
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Toothbearer tags in.
---- Your turn 4 ---
-You draw Dirgewrought Downbeat.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
-You set a card.
+You banish Dirgewrought Unfinished Spire from the graveyard.
+You add Reliquary - Hollow Plate to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
-You pick Dirgewrought Clangbone.
-You pick Dirgewrought Clangbone.
-You shuffle 3 banished card(s) into the deck.
-You draw Dirgewrought Knell Golem.
---- Enemy turn 4 ---
-Enemy sets a card.
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
-Enemy: Ringborn Tollhound is destroyed.
-Enemy: Ringborn Toothbearer attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 500 damage (5600 LP left).
+You pick Dirgewrought Unfinished Spire.
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Sexton.
+--- Enemy turn 3 ---
+Enemy: Ringborn Toothbearer is summoned.
+Enemy activates Ringborn Oath Trial.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 800 damage (6300 LP left).
+Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 500 damage (5800 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhound tags in.
 Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Dirgewrought Sexton is destroyed.
+Enemy: Ringborn Houndmaster tags in.
+--- Your turn 4 ---
+You draw Dirgewrought Sexton.
+You tribute Dirgewrought Lullaby Engine.
+You: Reliquary - Hollow Plate is summoned.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Clangbone is summoned.
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (5400 LP left).
+--- Enemy turn 4 ---
+Enemy: Ringborn Twinblade is summoned.
+Enemy sets a card.
+Enemy: Ringborn Tollhound attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 800 damage (5000 LP left).
+You take 300 damage (4700 LP left).
+Enemy: Ringborn Tollhound tags out.
+Enemy: Ringborn Toothbearer tags in.
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
-You: Dirgewrought Knell Golem is summoned.
-You banish Dirgewrought Downbeat from the graveyard.
-You draw Reliquary - Hollow Plate.
-You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
-Enemy: Ringborn Sandwarden is destroyed.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Knell Golem from the deck to the graveyard.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Spilled Oath is destroyed.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Clangbone.
+You pick Dirgewrought Clangbone.
+You pick Dirgewrought Knell Golem.
+You shuffle 3 banished card(s) into the deck.
+You draw Dirgewrought Clangbone.
+You: Reliquary - Hollow Plate attacks Ringborn Twinblade.
+Enemy: Ringborn Twinblade is destroyed.
+Enemy takes 400 damage (5000 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Houndmaster is summoned.
-Enemy activates Ringborn Crowd's Toll.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is destroyed.
-You take 200 damage (5400 LP left).
-Enemy: Ringborn Tollhammer attacks Dirgewrought Lullaby Engine.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
-You banish Dirgewrought Knell Golem from the graveyard.
-Enemy activates Ringborn Ironwheel.
-The effect of Dirgewrought Knell Golem is negated.
-You: Dirgewrought Lullaby Engine is destroyed.
-You take 2000 damage (3400 LP left).
+Enemy sets a card.
+Enemy: Ringborn Toothbearer attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 800 damage (3900 LP left).
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 800 damage (3100 LP left).
+Enemy: Ringborn Toothbearer tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
 Enemy: Ringborn Houndmaster tags out.
 Enemy: Ringborn Netcaster tags in.
-Dirgewrought Lullaby Engine banished from the graveyard.
-Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
+Reliquary - Hollow Plate banished from the graveyard.
 --- Your turn 6 ---
-You draw Dirgewrought Clangbone.
+You draw Dirgewrought Downbeat.
 You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Knell Golem from the deck to the graveyard.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Yield is destroyed.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
-You tribute Dirgewrought Sexton.
-You: Reliquary - Hollow Plate is summoned.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Reprise.
-You pick Dirgewrought Knell Golem.
-You pick Dirgewrought Lullaby Engine.
-You pick Dirgewrought Clangbone.
-You shuffle 3 banished card(s) into the deck.
-You draw Dirgewrought Knell Golem.
-You banish Dirgewrought Unfinished Spire from the graveyard.
-You add Dirgewrought Clangbone to the hand.
-You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
-Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (5300 LP left).
+You set a card.
 --- Enemy turn 6 ---
-Enemy: Ringborn Houndmaster is summoned.
-Enemy equips Ringborn Sandspur to Ringborn Netcaster.
+Enemy sets a card.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
+You activate Dirgewrought Downbeat.
+The attack is negated.
+Enemy: Ringborn Tollhammer is destroyed.
 Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1100 damage (2300 LP left).
+You take 1100 damage (2000 LP left).
 Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
+Enemy: Ringborn Houndmaster tags in.
 --- Your turn 7 ---
+You draw Dirgewrought Unfinished Spire.
+You: Dirgewrought Clangbone is summoned.
+You banish Dirgewrought Downbeat from the graveyard.
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (1800 LP left).
-You: Dirgewrought Knell Golem is summoned.
+You take 500 damage (1500 LP left).
+You activate Dirgewrought Unfinished Spire.
 --- Enemy turn 7 ---
-Enemy: Ringborn Toothbearer is summoned.
-Enemy activates Ringborn Shared Oath.
-Enemy: Ringborn Houndmaster is used as material.
-Enemy: Ringborn Toothbearer is used as material.
-Enemy amalgamates its materials into Ringborn Sovereign of the Ring!
-Enemy: Ringborn Sovereign of the Ring is summoned.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is destroyed.
-You take 400 damage (1400 LP left).
-Enemy: Ringborn Sovereign of the Ring attacks directly.
-You take 3000 damage (0 LP left).
+Enemy: Ringborn Tollhound is summoned.
+Enemy sets a card.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 500 damage (1000 LP left).
+Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
+The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
+You: Dirgewrought Sexton is destroyed.
+You take 500 damage (500 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Tollhound tags out.
+Enemy: Ringborn Twinblade tags in.
+--- Your turn 8 ---
+Empty deck! Fatigue counter is now 2.
+You take 1000 damage (0 LP left).
 You lost the fight.
 === seed 23
 Fight against Ringborn (6000 LP).
@@ -2868,7 +3121,7 @@ Enemy: Ringborn Houndmaster tags in.
 You: Dirgewrought Downbeat is destroyed.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (5300 LP left).
+Enemy takes 600 damage (5400 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Tollhound.
@@ -2900,9 +3153,9 @@ You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 1000 damage (4300 LP left).
+Enemy takes 900 damage (4500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3400 LP left).
+Enemy takes 900 damage (3600 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Houndmaster.
@@ -3024,7 +3277,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 2 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy equips Ringborn Toothblade to Ringborn Sandwarden.
@@ -3038,9 +3291,9 @@ You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4100 LP left).
+Enemy takes 900 damage (4200 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1700 LP left).
+Enemy takes 2300 damage (1900 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
@@ -3054,11 +3307,11 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 300 damage (1400 LP left).
+Enemy takes 300 damage (1600 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (500 LP left).
+Enemy takes 900 damage (700 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 25
 Fight against Ringborn (6000 LP).
@@ -3093,9 +3346,11 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
-Enemy activates Ringborn Oathbind.
-Dirgewrought Sexton can't attack this turn.
 You activate Dirgewrought Sexton's effect.
+Enemy activates Ringborn Oathbind.
+Chain 2: Enemy resolves Ringborn Oathbind.
+Dirgewrought Sexton can't attack this turn.
+Chain 1: You resolve Dirgewrought Sexton.
 You send Dirgewrought Sexton from the deck to the graveyard.
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
@@ -3127,7 +3382,7 @@ You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
 Enemy takes 300 damage (4800 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (2400 LP left).
+Enemy takes 2300 damage (2500 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy equips Ringborn Toothblade to Ringborn Sandwarden.
@@ -3136,9 +3391,9 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1500 LP left).
+Enemy takes 900 damage (1600 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 26
 Fight against Ringborn (6000 LP).
@@ -3180,10 +3435,12 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Lullaby Engine is summoned.
-Enemy activates Ringborn Oathbind.
-Dirgewrought Lullaby Engine can't attack this turn.
 You activate Dirgewrought Lullaby Engine's effect.
 You discard Dirgewrought Reprise as the cost.
+Enemy activates Ringborn Oathbind.
+Chain 2: Enemy resolves Ringborn Oathbind.
+Dirgewrought Lullaby Engine can't attack this turn.
+Chain 1: You resolve Dirgewrought Lullaby Engine.
 You add Reliquary - Hollow Plate to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
@@ -3200,7 +3457,8 @@ Enemy takes 900 damage (3900 LP left).
 Enemy: Ringborn Tollhound is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Tollhound.
 Enemy: Ringborn Tollhound attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhound is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
@@ -3209,7 +3467,7 @@ You: Reliquary - Hollow Plate is summoned.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Sexton.
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1500 LP left).
+Enemy takes 2300 damage (1600 LP left).
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1700 damage (0 LP left).
 You won the fight!
@@ -3227,10 +3485,12 @@ Enemy sets a card.
 You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Lullaby Engine is summoned.
-Enemy activates Ringborn Oathbind.
-Dirgewrought Lullaby Engine can't attack this turn.
 You activate Dirgewrought Lullaby Engine's effect.
 You discard Dirgewrought Sexton as the cost.
+Enemy activates Ringborn Oathbind.
+Chain 2: Enemy resolves Ringborn Oathbind.
+Dirgewrought Lullaby Engine can't attack this turn.
+Chain 1: You resolve Dirgewrought Lullaby Engine.
 You add Dirgewrought Unfinished Spire to the hand.
 You activate Dirgewrought Unfinished Spire.
 You set a card.
@@ -3238,7 +3498,8 @@ You set a card.
 Enemy: Ringborn Toothbearer is summoned.
 Enemy sets a card.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Houndmaster is destroyed.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
@@ -3264,19 +3525,23 @@ Enemy: Ringborn Tollhound tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
-You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 3 ---
 You draw Reliquary - Hollow Plate.
 You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You use the power Overture.
 You: Dirgewrought Sexton is summoned.
-Enemy activates Ringborn Oathbind.
-Dirgewrought Sexton can't attack this turn.
 You activate Dirgewrought Sexton's effect.
+Enemy activates Ringborn Oathbind.
+Chain 2: Enemy resolves Ringborn Oathbind.
+Dirgewrought Sexton can't attack this turn.
+Chain 1: You resolve Dirgewrought Sexton.
 You send Dirgewrought Sexton from the deck to the graveyard.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
@@ -3295,7 +3560,7 @@ You pick Dirgewrought Unfinished Spire.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1100 damage (4900 LP left).
+Enemy takes 1000 damage (5000 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
@@ -3370,7 +3635,9 @@ Enemy: Ringborn Houndmaster tags out.
 Enemy: Ringborn Sandwarden tags in in defense.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Ringborn Sandwarden.
 --- Your turn 2 ---
 You draw Dirgewrought Downbeat.
 You tribute Dirgewrought Lullaby Engine.
@@ -3390,15 +3657,16 @@ You use the power Overture.
 You: Dirgewrought Lullaby Engine is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 900 damage (5100 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (6400 LP left).
-Enemy takes 1000 damage (5000 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Oath Trial.
 Enemy: Ringborn Toothbearer switches to attack position.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Toothbearer is destroyed.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
@@ -3417,9 +3685,9 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 1000 damage (4000 LP left).
+Enemy takes 900 damage (4200 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3100 LP left).
+Enemy takes 900 damage (3300 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy sets a card.
@@ -3430,8 +3698,7 @@ Enemy: Ringborn Spilled Oath is destroyed.
 You: Dirgewrought Sexton is destroyed.
 You take 200 damage (5100 LP left).
 Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
+Enemy: Ringborn Tollhound tags in.
 --- Your turn 5 ---
 You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
@@ -3441,53 +3708,52 @@ You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
-You banish Dirgewrought Unfinished Spire from the graveyard.
-You add Dirgewrought Sexton to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
 You pick Dirgewrought Clangbone.
-You pick Dirgewrought Unfinished Spire.
-You shuffle 3 banished card(s) into the deck.
-You draw Dirgewrought Clangbone.
-You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
-Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (2400 LP left).
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Knell Golem.
+You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
+Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 900 damage (2400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1800 LP left).
+Enemy takes 900 damage (1500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1200 LP left).
+Enemy takes 900 damage (600 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 800 damage (4300 LP left).
+You take 500 damage (4600 LP left).
 Enemy: Ringborn Houndmaster tags out.
 Enemy: Ringborn Tollhammer tags in.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
+You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhammer.
 You: Reliquary - Hollow Plate is destroyed.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Clangbone from the deck to the graveyard.
 --- Your turn 6 ---
-You draw Dirgewrought Unfinished Spire.
-You use the power Overture.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-Enemy activates Ringborn Ironwheel.
-The effect of Dirgewrought Sexton is negated.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Knell Golem from the deck to the graveyard.
-You activate Dirgewrought Unfinished Spire.
+You draw Dirgewrought Sexton.
+You: Dirgewrought Knell Golem is summoned.
 --- Enemy turn 6 ---
 Enemy: Ringborn Netcaster is summoned.
-Enemy sets a card.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
+Enemy activates Ringborn Overgrown Ring.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is destroyed.
+You take 100 damage (4500 LP left).
+Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Ringborn Ironwheel is destroyed.
+Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
+The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Sexton is destroyed.
-You take 900 damage (3400 LP left).
-Enemy: Ringborn Netcaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 800 damage (2600 LP left).
+You take 800 damage (3700 LP left).
 Enemy: Ringborn Tollhammer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You: Dirgewrought Unfinished Spire is destroyed.
@@ -3496,21 +3762,24 @@ Enemy: Ringborn Tollhammer tags in.
 You: Dirgewrought Sexton is destroyed.
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (2100 LP left).
+You take 500 damage (3200 LP left).
+You use the power Overture.
+You: Dirgewrought Sexton is summoned.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
-You: Dirgewrought Clangbone is summoned.
+You: Dirgewrought Sexton is summoned.
 --- Enemy turn 7 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy sets a card.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 800 damage (1300 LP left).
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 1200 damage (2000 LP left).
 Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1200 damage (100 LP left).
-Enemy: Ringborn Toothbearer attacks directly.
-You take 1100 damage (0 LP left).
+You take 1600 damage (400 LP left).
+Enemy: Ringborn Toothbearer attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 900 damage (0 LP left).
 You lost the fight.
 === seed 29
 Fight against Ringborn (6000 LP).
@@ -3531,10 +3800,12 @@ You activate Dirgewrought Unfinished Spire.
 --- Enemy turn 1 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Toothbearer.
-Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Ringborn Toothblade is destroyed.
+Chain 1: Enemy resolves Ringborn Toothblade.
+Enemy: Ringborn Toothbearer attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
 You take 800 damage (7200 LP left).
 Enemy: Ringborn Toothbearer tags out.
@@ -3579,9 +3850,9 @@ You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Knell Golem to the hand.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
+Enemy takes 1000 damage (5000 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (5900 LP left).
-Enemy takes 1100 damage (4900 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy activates Ringborn Oath Trial.
@@ -3601,12 +3872,13 @@ You: Dirgewrought Knell Golem is summoned.
 You set a card.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (4200 LP left).
+Enemy takes 600 damage (4400 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Twinblade is summoned.
 Enemy sets a card.
 Enemy: Ringborn Twinblade attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Twinblade is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
@@ -3619,61 +3891,60 @@ You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy activates Ringborn Yield.
 Enemy: Ringborn Sandwarden tags out.
-Enemy: Ringborn Netcaster tags in.
-Dirgewrought Sexton banished from the graveyard.
+Enemy: Ringborn Tollhound tags in.
 --- Enemy turn 5 ---
-Enemy: Ringborn Tollhammer is summoned.
+Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Crowd's Toll.
-Enemy: Ringborn Netcaster attacks Reliquary - Hollow Plate.
-You: Reliquary - Hollow Plate is destroyed.
-You take 100 damage (4500 LP left).
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+Enemy: Ringborn Tollhound attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 900 damage (3600 LP left).
-Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Houndmaster tags in.
-Enemy: Ringborn Tollhammer tags out.
+You take 500 damage (4100 LP left).
+You take 300 damage (3800 LP left).
+Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 1300 damage (2500 LP left).
+Enemy: Ringborn Tollhound tags out.
 Enemy: Ringborn Netcaster tags in.
-Dirgewrought Knell Golem banished from the graveyard.
+Dirgewrought Clangbone banished from the graveyard.
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
 --- Your turn 6 ---
 You draw Dirgewrought Unfinished Spire.
 You use the power Overture.
-You: Dirgewrought Sexton is summoned.
+You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Unfinished Spire.
 --- Enemy turn 6 ---
-Enemy: Ringborn Tollhammer is summoned.
+Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Overgrown Ring.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (3100 LP left).
 Enemy: Ringborn Netcaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 800 damage (1700 LP left).
+Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
-You: Dirgewrought Clangbone is destroyed.
-You take 800 damage (2300 LP left).
-Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
+You: Dirgewrought Knell Golem is destroyed.
+You take 100 damage (1600 LP left).
+Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 900 damage (1400 LP left).
-Enemy: Ringborn Houndmaster tags out.
+You take 500 damage (1100 LP left).
 Enemy: Ringborn Netcaster tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
 Enemy: Ringborn Tollhammer tags out.
 Enemy: Ringborn Netcaster tags in.
 Dirgewrought Sexton banished from the graveyard.
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhammer tags in.
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (900 LP left).
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Lullaby Engine is summoned.
+You take 500 damage (600 LP left).
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Overgrown Ring is destroyed.
 --- Enemy turn 7 ---
 Enemy: Ringborn Twinblade is summoned.
-Enemy equips Ringborn Toothblade to Ringborn Netcaster.
-Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 1400 damage (0 LP left).
+Enemy equips Ringborn Toothblade to Ringborn Tollhammer.
+Enemy: Ringborn Netcaster attacks directly.
+You take 1700 damage (0 LP left).
 You lost the fight.
 === seed 30
 Fight against Ringborn (6000 LP).
@@ -3707,7 +3978,8 @@ Enemy takes 300 damage (5100 LP left).
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Crowd's Toll.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Sexton.
@@ -3756,13 +4028,17 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhammer.
 You: Dirgewrought Knell Golem is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Reprise.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
@@ -3782,10 +4058,12 @@ Enemy: Ringborn Tollhammer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Dirgewrought Unfinished Spire is destroyed.
 Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
 You: Dirgewrought Sexton is destroyed.
@@ -3804,7 +4082,7 @@ You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Clangbone to the hand.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer is destroyed.
-Enemy takes 300 damage (400 LP left).
+Enemy takes 200 damage (500 LP left).
 --- Enemy turn 6 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
@@ -3822,33 +4100,33 @@ Enemy: Ringborn Netcaster tags in.
 Dirgewrought Lullaby Engine banished from the graveyard.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
 Enemy: Ringborn Tollhammer is destroyed.
-Enemy takes 300 damage (100 LP left).
+Enemy takes 200 damage (300 LP left).
 --- Enemy turn 7 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Netcaster.
 Enemy: Ringborn Netcaster attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 100 damage (4100 LP left).
+You take 200 damage (4000 LP left).
 Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 800 damage (3300 LP left).
+You take 800 damage (3200 LP left).
 Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Twinblade tags in.
 Enemy: Ringborn Tollhound tags out.
 Enemy: Ringborn Toothbearer tags in.
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 2.
-You take 1000 damage (2300 LP left).
+You take 1000 damage (2200 LP left).
 You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 8 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
 Enemy: Ringborn Twinblade attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 200 damage (2100 LP left).
+You take 200 damage (2000 LP left).
 Enemy: Ringborn Twinblade attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 1000 damage (1100 LP left).
+You take 1000 damage (1000 LP left).
 Enemy: Ringborn Toothbearer attacks directly.
 You take 1400 damage (0 LP left).
 You lost the fight.
@@ -3927,7 +4205,8 @@ You set a card.
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Houndmaster is destroyed.
 Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -4026,89 +4305,115 @@ Enemy: Ringborn Overgrown Ring is destroyed.
 You: Dirgewrought Lullaby Engine is destroyed.
 You take 1500 damage (6500 LP left).
 Enemy: Ringborn Tollhammer tags out.
-Enemy: Ringborn Toothbearer tags in.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
---- Enemy turn 3 ---
-Enemy: Ringborn Houndmaster is summoned.
-Enemy sets a card.
-Enemy: Ringborn Toothbearer attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 500 damage (6000 LP left).
-Enemy: Ringborn Houndmaster attacks directly.
-You use Dirgewrought Unfinished Spire during the enemy's turn.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Clangbone from the deck to the graveyard.
-You take 1400 damage (4600 LP left).
-Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Tollhound tags in.
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Toothbearer tags in.
---- Your turn 3 ---
-You draw Reliquary - Hollow Plate.
-You tribute Dirgewrought Sexton.
-You: Reliquary - Hollow Plate is summoned.
-You use the power Overture.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
-You activate Dirgewrought Sexton's effect.
-You send Dirgewrought Sexton from the deck to the graveyard.
+You banish Dirgewrought Unfinished Spire from the graveyard.
+You add Reliquary - Hollow Plate to the hand.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
-You pick Dirgewrought Clangbone.
-You pick Dirgewrought Clangbone.
-You shuffle 3 banished card(s) into the deck.
-You draw Dirgewrought Clangbone.
-You: Reliquary - Hollow Plate attacks Ringborn Toothbearer.
-Enemy activates Ringborn Yield.
-Enemy: Ringborn Toothbearer tags out.
-Enemy: Ringborn Houndmaster tags in.
-You: Dirgewrought Unfinished Spire is destroyed.
---- Enemy turn 4 ---
-Enemy activates Ringborn Crowd's Toll.
-Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 1300 damage (3300 LP left).
-You take 300 damage (3000 LP left).
-Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
-You: Dirgewrought Sexton is destroyed.
-You take 1300 damage (1700 LP left).
-Enemy: Ringborn Tollhound tags out.
-Enemy: Ringborn Tollhammer tags in.
-You: Reliquary - Hollow Plate is destroyed.
-Enemy: Ringborn Houndmaster tags out.
-Enemy: Ringborn Netcaster tags in.
-Reliquary - Hollow Plate banished from the graveyard.
---- Your turn 4 ---
-You draw Dirgewrought Knell Golem.
-You: Dirgewrought Knell Golem is summoned.
-You banish Dirgewrought Unfinished Spire from the graveyard.
-You add Dirgewrought Clangbone to the hand.
-You activate Dirgewrought Reprise.
-You pick Reliquary - Hollow Plate.
 You pick Dirgewrought Unfinished Spire.
 You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Unfinished Spire.
 You activate Dirgewrought Unfinished Spire.
+--- Enemy turn 3 ---
+Enemy: Ringborn Toothbearer is summoned.
+Enemy sets a card.
+Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
+You: Dirgewrought Clangbone is destroyed.
+You take 500 damage (6000 LP left).
+Enemy: Ringborn Toothbearer attacks directly.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Knell Golem from the deck to the graveyard.
+You take 1100 damage (4900 LP left).
+Enemy: Ringborn Houndmaster tags out.
+Enemy: Ringborn Tollhound tags in.
+Enemy: Ringborn Toothbearer tags out.
+Enemy: Ringborn Houndmaster tags in.
+You: Dirgewrought Unfinished Spire is destroyed.
+--- Your turn 3 ---
+You draw Dirgewrought Sexton.
+You tribute Dirgewrought Sexton.
+You: Reliquary - Hollow Plate is summoned.
+You use the power Overture.
+You: Dirgewrought Knell Golem is summoned.
+You banish Dirgewrought Unfinished Spire from the graveyard.
+You add Dirgewrought Sexton to the hand.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Clangbone.
+You pick Dirgewrought Unfinished Spire.
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
+Enemy activates Ringborn Sandlash.
+You take 500 damage (4400 LP left).
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (5400 LP left).
+--- Enemy turn 4 ---
+Enemy: Ringborn Netcaster is summoned.
+Enemy activates Ringborn Overgrown Ring.
+Enemy: Ringborn Tollhound switches to defense position.
+Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is destroyed.
+You take 300 damage (4100 LP left).
+Enemy: Ringborn Netcaster tags out.
+Enemy: Ringborn Tollhammer tags in.
+You: Reliquary - Hollow Plate is destroyed.
+--- Your turn 4 ---
+You draw Dirgewrought Unfinished Spire.
+You banish Dirgewrought Knell Golem from the graveyard.
+Enemy: Ringborn Overgrown Ring is destroyed.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Sexton's effect.
+You send Dirgewrought Clangbone from the deck to the graveyard.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
+You activate Dirgewrought Unfinished Spire.
+You activate Dirgewrought Reprise.
+You pick Dirgewrought Knell Golem.
+You pick Dirgewrought Clangbone.
+You shuffle 2 banished card(s) into the deck.
+You draw Dirgewrought Knell Golem.
 --- Enemy turn 5 ---
 Enemy: Ringborn Houndmaster is summoned.
+Enemy activates Ringborn Overgrown Ring.
+Enemy: Ringborn Tollhound switches to attack position.
+Enemy: Ringborn Tollhammer attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 900 damage (3200 LP left).
+Enemy: Ringborn Tollhound attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 500 damage (2700 LP left).
+You take 300 damage (2400 LP left).
+Enemy: Ringborn Houndmaster attacks directly.
+You take 1400 damage (1000 LP left).
+Enemy: Ringborn Tollhammer tags out.
+Enemy: Ringborn Netcaster tags in.
+Dirgewrought Sexton banished from the graveyard.
+Enemy: Ringborn Tollhound tags out.
+Enemy: Ringborn Tollhammer tags in.
+Enemy: Ringborn Houndmaster tags out.
+--- Your turn 5 ---
+You draw Dirgewrought Clangbone.
+You: Dirgewrought Knell Golem is summoned.
+--- Enemy turn 6 ---
+Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
-Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
+Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 100 damage (1600 LP left).
-Enemy: Ringborn Netcaster attacks directly.
+You take 600 damage (400 LP left).
+Enemy: Ringborn Tollhammer attacks directly.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Ringborn Sandlash is destroyed.
-You take 1700 damage (0 LP left).
+Enemy: Ringborn Overgrown Ring is destroyed.
+You take 1800 damage (0 LP left).
 You lost the fight.
 === seed 33
 Fight against Ringborn (6000 LP).
@@ -4156,9 +4461,9 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
+Enemy takes 300 damage (5700 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (6700 LP left).
-Enemy takes 300 damage (5700 LP left).
 You: Dirgewrought Sexton attacks directly.
 Enemy takes 900 damage (4800 LP left).
 You: Dirgewrought Sexton attacks directly.
@@ -4188,7 +4493,8 @@ Enemy takes 900 damage (2100 LP left).
 Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Reprise.
@@ -4197,7 +4503,7 @@ You draw Reliquary - Hollow Plate.
 You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 34
 Fight against Ringborn (6000 LP).
@@ -4222,7 +4528,8 @@ Enemy takes 300 damage (5700 LP left).
 Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhammer is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
@@ -4250,11 +4557,11 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
+Enemy takes 1300 damage (1500 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (7500 LP left).
-Enemy takes 1400 damage (1400 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (500 LP left).
+Enemy takes 900 damage (600 LP left).
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1700 damage (0 LP left).
 You won the fight!
@@ -4278,15 +4585,19 @@ You set a card.
 --- Enemy turn 1 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy equips Ringborn Toothblade to Ringborn Sandwarden.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
+Enemy: Ringborn Toothblade is destroyed.
+Chain 1: Enemy resolves Ringborn Toothblade.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
-You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Ringborn Toothblade is destroyed.
 --- Enemy turn 2 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy activates Ringborn Oath Trial.
 Enemy: Ringborn Tollhound attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Tollhound is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Clangbone.
@@ -4310,7 +4621,9 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
 You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Knell Golem.
@@ -4320,13 +4633,13 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (5300 LP left).
+Enemy takes 600 damage (5400 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy activates Ringborn Crowd's Toll.
 Enemy: Ringborn Netcaster attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 100 damage (6600 LP left).
+You take 200 damage (6500 LP left).
 Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
 You: Dirgewrought Sexton is destroyed.
@@ -4340,10 +4653,10 @@ Enemy: Ringborn Houndmaster is summoned.
 Enemy activates Ringborn Crowd's Toll.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 500 damage (6100 LP left).
+You take 500 damage (6000 LP left).
 Enemy: Ringborn Tollhammer attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 1700 damage (4400 LP left).
+You take 1700 damage (4300 LP left).
 Enemy: Ringborn Houndmaster tags out.
 Enemy: Ringborn Netcaster tags in.
 Dirgewrought Clangbone banished from the graveyard.
@@ -4365,10 +4678,10 @@ Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Crowd's Toll.
 Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 800 damage (3600 LP left).
+You take 800 damage (3500 LP left).
 Enemy: Ringborn Houndmaster attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1300 damage (2300 LP left).
+You take 1300 damage (2200 LP left).
 Enemy: Ringborn Tollhammer attacks directly.
 You take 2300 damage (0 LP left).
 You lost the fight.
@@ -4443,14 +4756,15 @@ You draw Dirgewrought Downbeat.
 You set a card.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 600 damage (5100 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (5300 LP left).
-Enemy takes 700 damage (5000 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Toothbearer attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Toothbearer is destroyed.
 Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
@@ -4472,11 +4786,11 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 1000 damage (4000 LP left).
+Enemy takes 900 damage (4200 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3100 LP left).
+Enemy takes 900 damage (3300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (2200 LP left).
+Enemy takes 900 damage (2400 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Overgrown Ring.
@@ -4487,10 +4801,12 @@ Enemy: Ringborn Tollhammer tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
+You: Dirgewrought Unfinished Spire is destroyed.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Clangbone.
 You banish Dirgewrought Knell Golem from the graveyard.
@@ -4504,11 +4820,11 @@ You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Knell Golem to the hand.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 700 damage (1500 LP left).
+Enemy takes 600 damage (1800 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (900 LP left).
+Enemy takes 600 damage (1200 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (300 LP left).
+Enemy takes 600 damage (600 LP left).
 --- Enemy turn 6 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy sets a card.
@@ -4524,7 +4840,9 @@ You take 500 damage (2400 LP left).
 You: Dirgewrought Knell Golem is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Netcaster.
 Enemy: Ringborn Netcaster is destroyed.
-Enemy takes 400 damage (0 LP left).
+Enemy takes 300 damage (300 LP left).
+You: Dirgewrought Knell Golem attacks directly.
+Enemy takes 1400 damage (0 LP left).
 You won the fight!
 === seed 37
 Fight against Ringborn (6000 LP).
@@ -4558,7 +4876,8 @@ Enemy takes 300 damage (5400 LP left).
 Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Houndmaster is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
@@ -4569,7 +4888,7 @@ You: Reliquary - Hollow Plate is summoned.
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1700 damage (3700 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1300 LP left).
+Enemy takes 2300 damage (1400 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Sandwarden is summoned in defense.
 Enemy activates Ringborn Oath Trial.
@@ -4579,16 +4898,18 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Ringborn Ironwheel.
+Chain 2: Enemy resolves Ringborn Ironwheel.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (400 LP left).
+Enemy takes 900 damage (500 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 38
 Fight against Ringborn (6000 LP).
@@ -4614,14 +4935,16 @@ Enemy: Ringborn Tollhound tags out.
 Enemy: Ringborn Sandwarden tags in in defense.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Ringborn Sandwarden.
 --- Your turn 2 ---
 You draw Dirgewrought Clangbone.
 You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 --- Enemy turn 2 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy activates Ringborn Sparring.
@@ -4634,11 +4957,11 @@ You use the power Overture.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Ringborn Toothbearer.
 Enemy: Ringborn Toothbearer is destroyed.
-Enemy takes 600 damage (4400 LP left).
+Enemy takes 600 damage (4500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3500 LP left).
+Enemy takes 900 damage (3600 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1100 LP left).
+Enemy takes 2300 damage (1300 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Toothbearer is summoned.
 Enemy activates Ringborn Sparring.
@@ -4655,9 +4978,9 @@ You send Dirgewrought Sexton from the deck to the graveyard.
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (200 LP left).
+Enemy takes 900 damage (400 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 39
 Fight against Ringborn (6000 LP).
@@ -4691,7 +5014,9 @@ Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Tollhound tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Tollhound.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 --- Your turn 3 ---
@@ -4743,7 +5068,7 @@ Enemy: Ringborn Sandwarden tags out.
 Enemy: Ringborn Toothbearer tags in.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 700 damage (5300 LP left).
+Enemy takes 600 damage (5400 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy equips Ringborn Sandspur to Ringborn Tollhammer.
@@ -4763,7 +5088,7 @@ You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Unfinished Spire.
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
-Enemy takes 1000 damage (4300 LP left).
+Enemy takes 900 damage (4500 LP left).
 --- Enemy turn 5 ---
 Enemy: Ringborn Tollhammer is summoned.
 Enemy activates Ringborn Overgrown Ring.
@@ -4774,7 +5099,9 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Houndmaster tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Ringborn Houndmaster.
 You: Dirgewrought Unfinished Spire is destroyed.
 --- Your turn 6 ---
 You draw Dirgewrought Reprise.
@@ -4787,14 +5114,15 @@ You draw Dirgewrought Downbeat.
 You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Knell Golem to the hand.
 You set a card.
-You: Reliquary - Hollow Plate attacks Ringborn Tollhammer.
-Enemy: Ringborn Tollhammer is destroyed.
-Enemy takes 100 damage (4200 LP left).
+You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
+Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 400 damage (4100 LP left).
 --- Enemy turn 6 ---
-Enemy: Ringborn Tollhammer is summoned.
+Enemy: Ringborn Houndmaster is summoned.
 Enemy sets a card.
 Enemy: Ringborn Houndmaster attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Houndmaster is destroyed.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
@@ -4809,9 +5137,9 @@ Empty deck! Fatigue counter is now 1.
 You take 500 damage (2600 LP left).
 You: Reliquary - Hollow Plate attacks Ringborn Houndmaster.
 Enemy: Ringborn Houndmaster is destroyed.
+Enemy takes 200 damage (3900 LP left).
 Enemy activates Ringborn Sandlash.
 You take 500 damage (2100 LP left).
-Enemy takes 300 damage (3900 LP left).
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1400 damage (2500 LP left).
 You: Dirgewrought Sexton attacks directly.
@@ -4821,10 +5149,10 @@ Enemy: Ringborn Twinblade is summoned.
 Enemy equips Ringborn Toothblade to Ringborn Twinblade.
 Enemy: Ringborn Twinblade attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 400 damage (1700 LP left).
+You take 500 damage (1600 LP left).
 Enemy: Ringborn Twinblade attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 1100 damage (600 LP left).
+You take 1100 damage (500 LP left).
 Enemy: Ringborn Twinblade tags out.
 Enemy: Ringborn Tollhound tags in.
 --- Your turn 8 ---
@@ -4866,7 +5194,9 @@ Enemy: Ringborn Toothbearer tags out.
 Enemy: Ringborn Tollhound tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem is summoned.
+Chain 1: Enemy resolves Ringborn Tollhound.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
 You use the power Overture.
@@ -4886,11 +5216,11 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Ringborn Tollhound.
 Enemy: Ringborn Tollhound is destroyed.
-Enemy takes 1000 damage (5000 LP left).
+Enemy takes 900 damage (5100 LP left).
 You: Dirgewrought Knell Golem attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4100 LP left).
+Enemy takes 900 damage (4200 LP left).
 --- Enemy turn 3 ---
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
@@ -4906,11 +5236,11 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Reliquary - Hollow Plate attacks Ringborn Sandwarden.
 Enemy: Ringborn Sandwarden is destroyed.
-Enemy takes 1000 damage (3100 LP left).
+Enemy takes 900 damage (3300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (2200 LP left).
+Enemy takes 900 damage (2400 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (500 LP left).
+Enemy takes 1700 damage (700 LP left).
 --- Enemy turn 4 ---
 Enemy: Ringborn Netcaster is summoned.
 Enemy activates Ringborn Crowd's Toll.
@@ -4921,10 +5251,12 @@ Enemy: Ringborn Netcaster tags out.
 Enemy: Ringborn Tollhammer tags in.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem is summoned.
+Chain 1: Enemy resolves Ringborn Tollhammer.
+You: Reliquary - Hollow Plate is destroyed.
 Enemy activates Ringborn Oathbind.
 Dirgewrought Knell Golem can't attack this turn.
-You: Reliquary - Hollow Plate is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
 You activate Dirgewrought Reprise.
@@ -4992,7 +5324,8 @@ You set a card.
 Enemy: Ringborn Tollhound is summoned.
 Enemy sets a card.
 Enemy: Ringborn Netcaster attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Ringborn Netcaster is destroyed.
 Enemy: Ringborn Tollhammer attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.

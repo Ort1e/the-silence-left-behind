@@ -2,7 +2,7 @@
 
 use crate::layout::part::rect;
 use crate::layout::{Layout, action_bar, detail_box, panel};
-use bevy::math::Rect;
+use bevy::math::{Rect, Vec2};
 
 /// The title, over the nodes: beside the run chip on a phone.
 pub fn title(l: Layout) -> Rect {
@@ -23,17 +23,57 @@ pub fn intro(l: Layout) -> Rect {
 /// What the nodes mean: a column at the left of the Panel; a row under the map on a phone.
 pub fn legend(l: Layout) -> Rect {
     l.pick(
-        rect(24.0, 88.0, 296.0, 340.0),
+        rect(24.0, 88.0, 296.0, 392.0),
         rect(12.0, 402.0, 1146.0, 36.0),
     )
 }
 
-/// The centers of the nodes lie in it (their discs and names reach out of it).
-pub fn area(l: Layout) -> Rect {
+/// Room before the first floor and after the last one, in the scrolled map.
+const END: f32 = 70.0;
+
+/// What of the map is in sight: it scrolls in here.
+pub fn view(l: Layout) -> Rect {
     l.pick(
-        rect(340.0, 210.0, 760.0, 690.0),
-        rect(16.0, 100.0, 1138.0, 244.0),
+        rect(330.0, 154.0, 920.0, 786.0),
+        rect(16.0, 78.0, 1138.0, 304.0),
     )
+}
+
+/// From a floor to the next.
+fn step(l: Layout) -> f32 {
+    l.pick(130.0, 150.0)
+}
+
+/// The size of the whole map, and in it the rect the centers of the nodes lie in (their discs and names reach
+/// out of it). Floors go bottom to top, or left to right on a phone.
+pub fn content(l: Layout, floors: usize) -> (Vec2, Rect) {
+    let view = view(l);
+    let long = floors.saturating_sub(1) as f32 * step(l);
+    if l.compact() {
+        let size = Vec2::new(long + 2.0 * END, view.height());
+        (size, rect(END, 32.0, long, 240.0))
+    } else {
+        let size = Vec2::new(view.width(), long + 2.0 * END);
+        // Room at the right for the names of the last column.
+        (size, rect(40.0, END, 700.0, long))
+    }
+}
+
+/// How far the map is scrolled when it opens on `floor`: that floor near the start of the view, the way on
+/// ahead of it.
+pub fn start(l: Layout, floor: usize, floors: usize) -> f32 {
+    let (size, area) = content(l, floors);
+    let way = floor as f32 * step(l);
+    let view = view(l);
+    let (at, max) = if l.compact() {
+        (area.min.x + way - END, size.x - view.width())
+    } else {
+        (
+            area.max.y - way - (view.height() - END),
+            size.y - view.height(),
+        )
+    };
+    at.clamp(0.0, max.max(0.0))
 }
 
 /// Where the DetailBox is while it shows something: on a phone it leaves the run chip, the title,
@@ -102,7 +142,7 @@ mod tests {
     #[test]
     fn the_nodes_leave_the_fixed_parts_free() {
         for l in [Layout::Wide, Layout::Compact] {
-            let a = area(l);
+            let a = view(l);
             assert!(room(l).contains(a.min) && room(l).contains(a.max), "{l:?}");
             for (name, r) in fixed(l) {
                 assert!(!overlap(a, r), "{l:?}: the nodes under {name}");

@@ -109,6 +109,8 @@ pub fn json(frame: u64, fight: &Playing, icons: &Icons, hover: &Hover, shown: &S
             format!("[{:.0},{:.0}]", p.y, beyond.max(0.0))
         })
         .collect();
+    // An event's roll too: nothing can be chosen until it ends.
+    let busy = s.bout.busy() || fight.playback.playing() || fight.playback.roll().is_some();
     let fields = [
         format!("\"frame\":{frame}"),
         format!("\"screen\":{}", quoted(s.screen)),
@@ -118,7 +120,7 @@ pub fn json(frame: u64, fight: &Playing, icons: &Icons, hover: &Hover, shown: &S
         format!("\"compact\":{}", fight.layout.compact()),
         format!("\"journal\":{}", fight.log_over()),
         format!("\"preparing\":{}", icons.baked().pending()),
-        format!("\"busy\":{}", s.bout.busy() || fight.playback.playing()),
+        format!("\"busy\":{busy}"),
         format!("\"detail\":{}", shown.texts.iter().any(|v| v.get())),
         format!("\"hover\":{}", quoted(hover.0)),
         format!(

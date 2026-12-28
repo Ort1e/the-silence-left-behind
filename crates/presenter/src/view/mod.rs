@@ -4,10 +4,8 @@
 use crate::text::{CardWord, Hud, Voice};
 use duel_core::Rarity;
 use duel_core::content::RelicDef;
-use duel_core::describe::{
-    Hint, Keyword, action_text, capitalize, hint, hint_text, keyword_text, keywords, kind_text,
-    race_text, relic_keywords,
-};
+use duel_core::describe::{Hint, action_text, capitalize, hint, hint_text, kind_text, race_text};
+pub use duel_core::describe::{Keyword, Segment, keyword_text, segments};
 use duel_core::game::{Side, Zone};
 use duel_core::{CardDef, CardId, Content, Game, Kind, Lang, Registry, Who};
 
@@ -16,6 +14,7 @@ mod collection;
 mod events;
 mod prompt;
 mod screens;
+mod stats;
 pub use prompt::{Asking, ChoiceView, Press, PromptView, ShelfCard, Tone};
 pub use screens::*;
 mod table;
@@ -82,20 +81,16 @@ impl SideView {
             .enumerate()
             .map(|(z, m)| {
                 m.as_ref().map(|m| {
-                    if m.face_down && who == Who::Enemy {
-                        let hint = hint(g.card(m.card));
-                        return CardView {
-                            attack_position: false,
-                            ..CardView::hidden(hint)
-                        };
+                    if m.face_down {
+                        return CardView::turned_down(g, m.card, who, m.materials.len());
                     }
                     CardView {
-                        face_down: m.face_down,
                         atk: Some(g.atk(who, z)),
                         def: (g.card(m.card).kind != Kind::Cortege).then(|| g.def(who, z)),
                         attack_position: m.attack_position,
                         materials: m.materials.len(),
                         cannot_attack: m.cannot_attack || m.cannot_attack_next > 0,
+                        negated: m.negated,
                         ..CardView::of_side(g, m.card, who)
                     }
                 })
@@ -216,14 +211,10 @@ pub fn reward_cards(c: &Content, archetype: &str) -> Vec<AddCardView> {
             .chain(&a.starter.extra)
             .any(|(x, _)| x == id)
     };
-    c.cards
-        .cards
-        .iter()
-        .enumerate()
-        .filter(|(i, d)| {
-            let pool = c.card_source.get(i) == Some(&source) && d.upgrade_of.is_none();
-            pool && !d.draft && !in_starter(&d.id)
-        })
+    c.cards_from(&source)
+        .into_iter()
+        .map(|i| (i, c.cards.get(i)))
+        .filter(|(_, d)| d.upgrade_of.is_none() && !d.draft && !in_starter(&d.id))
         .map(|(i, d)| {
             let (line, text) = card_text(voice, d);
             AddCardView {
@@ -281,31 +272,12 @@ pub fn card_text_as(voice: Voice, d: &CardDef, enemy: bool) -> (String, String) 
             more: line,
         });
     }
-    (
-        line,
-        explained(
-            voice,
-            voice.content.display_text(lang, d, enemy),
-            &keywords(d, enemy),
-        ),
-    )
+    (line, voice.content.display_text(lang, d, enemy))
 }
 
-/// A text, then one line per keyword it uses.
-fn explained(voice: Voice, text: String, keywords: &[Keyword]) -> String {
-    let lines = keywords.iter().map(|k| keyword_text(voice.language(), *k));
-    let all: Vec<String> = std::iter::once(text).chain(lines).collect();
-    all.join("\n")
-}
-
-/// A relic's text, with what its keywords mean.
+/// A relic's text.
 pub fn relic_text(voice: Voice, r: &RelicDef) -> String {
-    let lang = voice.lang;
-    let keywords = match &r.effect {
-        Some(e) if r.implemented() => relic_keywords(e),
-        _ => Vec::new(),
-    };
-    explained(voice, voice.content.relic_text(lang, r), &keywords)
+    voice.content.relic_text(voice.lang, r)
 }
 
 #[cfg(test)]

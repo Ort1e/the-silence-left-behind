@@ -15,21 +15,16 @@ impl Game {
         zones: Zones,
         count: u8,
     ) -> Vec<Zone> {
-        if !self.piloted(w) {
-            return match pick {
-                Some(Target::EnemyMonster(z)) => vec![Zone::Monster(z)],
-                Some(Target::EnemySpellTrap(z)) => vec![Zone::SpellTrap(z)],
-                Some(Target::EnemyField) => vec![Zone::Field],
-                _ => vec![],
-            };
-        }
-        let mut out = self.zones_held(w.other(), zones);
         let aim = match pick {
             Some(Target::EnemyMonster(z)) => Some(Zone::Monster(z)),
             Some(Target::EnemySpellTrap(z)) => Some(Zone::SpellTrap(z)),
             Some(Target::EnemyField) => Some(Zone::Field),
             _ => None,
         };
+        if !self.piloted(w) {
+            return aim.into_iter().collect();
+        }
+        let mut out = self.zones_held(w.other(), zones);
         if let Some(i) = aim.and_then(|a| out.iter().position(|&z| z == a)) {
             let z = out.remove(i);
             out.insert(0, z);
@@ -147,9 +142,12 @@ impl Game {
     /// The replacement effects of `c`, in `zone` (`WouldBeDestroyed`): it loses a material or an equip instead of
     /// being destroyed. Returns true if it did.
     fn replace_destruction(&mut self, w: Who, zone: usize, c: CardId) -> bool {
+        let acts = self.side(w).monsters[zone]
+            .as_ref()
+            .is_some_and(|m| m.acts());
         let replaces = |f: fn(&Action) -> bool| {
             let mut effects = self.card(c).effects.iter();
-            effects.any(|e| e.trigger == Trigger::WouldBeDestroyed && f(&e.action))
+            acts && effects.any(|e| e.trigger == Trigger::WouldBeDestroyed && f(&e.action))
         };
         let detaches = replaces(|a| matches!(a, Action::DetachInstead));
         let unequips = replaces(|a| matches!(a, Action::UnequipInstead));
@@ -220,13 +218,10 @@ impl Game {
         }
         if !self.piloted(w) {
             self.on_own_monster_destroyed();
-            // A set trap of yours that answers it (Curtain Call) gets a window.
-            self.open_destroyed_window(c);
         }
-        // The enemy's set traps answer the destruction of its own monster at once, by battle or by effect. Example:
-        // Sandlash burns (`responses/an_enemy_trap_answers_its_monster_destroyed`).
+        // Its side's traps may answer (`responses/an_enemy_trap_answers_its_monster_destroyed`).
+        self.was_destroyed(w, c);
         if self.piloted(w) {
-            self.trap_response(w, Trigger::WhenOwnMonsterDestroyed, None);
             self.ally_triggers(w, zone, Trigger::OnAllyDestroyed);
             self.emerge_after_destruction(w);
         }

@@ -9,8 +9,9 @@ use presenter::{Item, Verb};
 
 impl Fight {
     pub fn click(&mut self, t: Target) {
+        self.picking.pin(None);
         // The release of a drag also arrives as a click.
-        if self.picking.drag_live() {
+        if self.picking.drag_live() || self.end_roll() {
             return;
         }
         // The question of Abandon is over everything: only its answers.
@@ -79,6 +80,10 @@ impl Fight {
                 self.playback.cut();
             }
             Target::LookAtBoard => self.end_dismissed = true,
+            Target::TutorialRead => {
+                self.session.tutorial_read();
+                self.follow(true);
+            }
             Target::Row(..) | Target::Life(_) => {
                 if self.picking.held().is_some() && !self.drop_held(t) {
                     self.cancel_selection();
@@ -192,6 +197,16 @@ impl Fight {
     }
 
     pub fn key(&mut self, k: Key) {
+        // A pinned panel goes first: Esc only lets it go.
+        if k != Key::Read && self.picking.pinned().is_some() {
+            self.picking.pin(None);
+            if k == Key::Cancel {
+                return;
+            }
+        }
+        if self.end_roll() {
+            return;
+        }
         if let Some(d) = self.confirm_dialog() {
             return self.confirm_key(d, k);
         }
@@ -250,7 +265,8 @@ impl Fight {
             }
             Key::Cancel => self.cancel(),
             Key::Mute => self.click(Target::Mute),
-            Key::Menu => {}
+            // The input layer pins: it knows what is pointed at.
+            Key::Menu | Key::Read => {}
             Key::Log => self.click(Target::Screen(Go::Over(OverGo::Log))),
             Key::Deck => self.click(Target::Screen(Go::Over(OverGo::Deck))),
             Key::Digit(n) if n > 0 => self.click(Target::Hand(usize::from(n) - 1)),

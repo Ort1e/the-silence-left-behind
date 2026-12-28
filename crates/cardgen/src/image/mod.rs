@@ -66,15 +66,7 @@ impl Rgba {
 
     /// A white SVG drawn `side` pixels wide at most, every pixel of it in `tint` (its alpha kept).
     pub fn from_svg(svg: &[u8], side: u32, tint: [u8; 3]) -> Option<Rgba> {
-        use resvg::{tiny_skia, usvg};
-        let tree = usvg::Tree::from_data(svg, &usvg::Options::default()).ok()?;
-        let mut map = tiny_skia::Pixmap::new(side, side)?;
-        let k = side as f32 / tree.size().width().max(tree.size().height());
-        resvg::render(
-            &tree,
-            tiny_skia::Transform::from_scale(k, k),
-            &mut map.as_mut(),
-        );
+        let map = draw_svg(svg, side)?;
         let data = map
             .pixels()
             .iter()
@@ -232,6 +224,20 @@ impl Rgba {
             (acc[3] * 255.0).round() as u8,
         ]
     }
+}
+
+/// The SVG on a square pixmap, scaled so that its longer side is `side`.
+fn draw_svg(svg: &[u8], side: u32) -> Option<resvg::tiny_skia::Pixmap> {
+    use resvg::{tiny_skia, usvg};
+    let tree = usvg::Tree::from_data(svg, &usvg::Options::default()).ok()?;
+    let mut map = tiny_skia::Pixmap::new(side, side)?;
+    let k = side as f32 / tree.size().width().max(tree.size().height());
+    resvg::render(
+        &tree,
+        tiny_skia::Transform::from_scale(k, k),
+        &mut map.as_mut(),
+    );
+    Some(map)
 }
 
 #[cfg(test)]

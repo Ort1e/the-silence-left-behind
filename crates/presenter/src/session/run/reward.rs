@@ -36,7 +36,9 @@ impl Session {
             Some(RunState::Reward(offer)) => offer.len(),
             _ => 0,
         };
-        self.content.rules.reward.picks.min(offered)
+        let run = self.flow.run();
+        run.map_or(0, |r| r.reward_picks(&self.content))
+            .min(offered)
     }
 
     pub fn take_rewards(&mut self) {

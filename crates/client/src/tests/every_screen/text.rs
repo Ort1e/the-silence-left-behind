@@ -51,10 +51,16 @@ fn scrolls(w: &World, e: Entity, thumbs: &[Entity]) -> bool {
 fn shown(app: &mut App) -> Vec<Shown> {
     let w = app.world_mut();
     let mut q = w.query::<(Entity, &Text, &InheritedVisibility)>();
-    let texts: Vec<(Entity, String)> = q
+    let seen: Vec<Entity> = q
         .iter(w)
-        .filter(|(_, t, v)| v.get() && !t.0.is_empty())
-        .map(|(e, t, _)| (e, t.0.chars().take(30).collect()))
+        .filter(|(_, _, v)| v.get())
+        .map(|(e, _, _)| e)
+        .collect();
+    let texts: Vec<(Entity, String)> = seen
+        .into_iter()
+        .map(|e| (e, crate::tests::kit::whole(w, e)))
+        .filter(|(_, said)| !said.is_empty())
+        .map(|(e, said)| (e, said.chars().take(30).collect()))
         .collect();
     texts
         .into_iter()

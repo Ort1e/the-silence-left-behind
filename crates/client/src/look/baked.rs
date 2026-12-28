@@ -4,10 +4,9 @@
 //! (`&Icons` is all it has); `bake` fills the handle a few cards per frame, so no frame stalls. A big card waits
 //! with its normal texture (`lent`) until its own is built.
 
-use crate::look::{frames, theme, z};
-use bevy::asset::{AssetHandleProvider, RenderAssetUsages};
+use crate::look::{frames, texture, theme, z};
+use bevy::asset::AssetHandleProvider;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
 use cardgen::{CardSpec, compose};
 use presenter::Lang;
 use presenter::Rarity;
@@ -162,18 +161,7 @@ pub fn bake(icons: Res<crate::look::icons::Icons>, mut images: ResMut<Assets<Ima
         let Some(card) = compose(&spec, job.width) else {
             continue;
         };
-        let image = Image::new(
-            Extent3d {
-                width: card.width,
-                height: card.height,
-                depth_or_array_layers: 1,
-            },
-            TextureDimension::D2,
-            card.data,
-            TextureFormat::Rgba8UnormSrgb,
-            RenderAssetUsages::default(),
-        );
-        let _ = images.insert(handle.id(), image);
+        let _ = images.insert(handle.id(), texture(card));
         if slice.spent() {
             break;
         }

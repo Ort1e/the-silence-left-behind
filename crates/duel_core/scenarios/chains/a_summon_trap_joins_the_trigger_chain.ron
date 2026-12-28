@@ -1,0 +1,32 @@
+// Lyre Wraith's graveyard effect special summons Sexton. Sexton's own effect is link 1; the enemy's set Snare (destroy 1
+// monster when you special summon) answers the summon on the same chain: link 2. It resolves first and destroys Sexton,
+// whose effect still sends Knight to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A trap that answers a summon goes on the chain of the summon's trigger, and resolves first",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_snare",
+            kind: Trap,
+            archetypes: ["ringborn"],
+            effects: [(trigger: WhenOpponentSpecialSummons, action: DestroyCards(zones: Monster))],
+        ),
+    ],
+    board: (
+        player: (graveyard: ["lyre_wraith"], deck: ["knight", "sexton"]),
+        enemy: (set: ["test_snare"]),
+    ),
+    steps: [
+        Do(Graveyard(card: "lyre_wraith")),
+        Do(Pick("sexton")),
+        // You are asked for Sexton's effect first: the Snare hasn't answered yet.
+        Expect((prompt: true, player: (monsters: ["sexton"]), enemy: (spell_traps: ["test_snare"]))),
+        Do(Use()),
+        Expect((
+            prompt: false,
+            player: (monsters: [], graveyard: ["knight", "sexton"], deck_size: 0),
+            enemy: (spell_traps: [], graveyard: ["test_snare"]),
+        )),
+    ],
+)

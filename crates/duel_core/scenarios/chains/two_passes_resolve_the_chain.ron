@@ -1,0 +1,48 @@
+// The same board (Lychgate Sill pays for the Warden's effect), but you let the Warden's effect go: both sides have passed in a row and the chain resolves. The Warden
+// destroys Sexton, then Sexton's effect resolves. The Veto stays set.
+#![enable(implicit_some)]
+(
+    rule: "Two passes in a row and the chain resolves",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (
+                    trigger: Quick,
+                    cost: Some(Banish(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+                    action: DestroyCards(zones: Monster),
+                    once_per_turn: true,
+                ),
+            ],
+        ),
+        (
+            id: "test_veto",
+            kind: Trap,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: WhenEnemyMonsterEffect, action: NegateEffect)],
+        ),
+    ],
+    board: (
+        player: (hand: ["sexton"], set: ["test_veto"], deck: ["knight"]),
+        enemy: (monsters: ["test_warden"], graveyard: ["sill"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Do(Pass),
+        Expect((
+            window: false,
+            links: 0,
+            player: (monsters: [], spell_traps: ["test_veto"], graveyard: ["knight", "sexton"]),
+        )),
+    ],
+)

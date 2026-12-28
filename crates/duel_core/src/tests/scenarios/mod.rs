@@ -1,5 +1,5 @@
 //! Rule scenarios: each file of `crates/duel_core/scenarios/` is one rule checked on one board, written in card ids
-//! (format and player in `crate::scenario`, plan in docs/plans/done/rules-spec.md). One test plays them all and lists every
+//! (format and player in `crate::scenario`, guide in docs/SCENARIOS.md). One test plays them all and lists every
 //! failure.
 
 mod drafts;

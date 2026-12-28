@@ -66,7 +66,9 @@ You take 600 damage (7100 LP left).
 You draw Dirgewrought Downbeat.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Sexton from the deck to the graveyard.
@@ -81,7 +83,8 @@ Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Chinook attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Chinook is destroyed.
 Enemy: Gleaner Harmattan attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -131,7 +134,7 @@ Enemy: Gleaner Zonda is destroyed.
 Enemy takes 100 damage (4900 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (4300 LP left).
+Enemy takes 500 damage (4400 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -146,13 +149,15 @@ You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
 You: Reliquary - Hollow Plate is destroyed.
-You take 50 damage (3950 LP left).
+You take 100 damage (3900 LP left).
 --- Your turn 8 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (3450 LP left).
+You take 500 damage (3400 LP left).
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 8 ---
 Enemy: Gleaner Khamsin is summoned.
@@ -163,21 +168,13 @@ Enemy: Gleaner Ironquill is summoned.
 Enemy sets a card.
 Enemy: Gleaner Ironquill attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1800 damage (1650 LP left).
+You take 1800 damage (1600 LP left).
 Enemy: Gleaner Harmattan attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 600 damage (1050 LP left).
+You take 600 damage (1000 LP left).
 --- Your turn 9 ---
 Empty deck! Fatigue counter is now 2.
-You take 1000 damage (50 LP left).
-You use the power Overture.
-You: Dirgewrought Clangbone is summoned.
---- Enemy turn 9 ---
-Enemy: Gleaner Khamsin is summoned.
-Enemy sets a card.
-Enemy: Gleaner Ironquill attacks Dirgewrought Clangbone.
-You: Dirgewrought Clangbone is destroyed.
-You take 1900 damage (0 LP left).
+You take 1000 damage (0 LP left).
 You lost the fight.
 === seed 2
 Fight against The Gleaners (8000 LP).
@@ -225,7 +222,9 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You activate Dirgewrought Reprise.
@@ -233,9 +232,9 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
+Enemy takes 900 damage (7100 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (4500 LP left).
-Enemy takes 1000 damage (7000 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -252,10 +251,10 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (6900 LP left).
+Enemy takes 100 damage (7000 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 2000 damage (4900 LP left).
+Enemy takes 1900 damage (5100 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Zonda is summoned.
@@ -278,7 +277,7 @@ You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 1100 damage (3800 LP left).
+Enemy takes 1000 damage (4100 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Chinook is summoned.
@@ -297,7 +296,7 @@ Enemy: Gleaner Barrier of Feathers is destroyed.
 You: Dirgewrought Clangbone is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (3400 LP left).
+Enemy takes 300 damage (3800 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -308,16 +307,18 @@ Enemy: Gleaner Ironquill is summoned.
 Enemy sets a card.
 Enemy: Gleaner Ironquill attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 1150 damage (2050 LP left).
+You take 1200 damage (2000 LP left).
 Enemy: Gleaner Khamsin attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 900 damage (1150 LP left).
+You take 900 damage (1100 LP left).
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (650 LP left).
+You take 500 damage (600 LP left).
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 8 ---
 Enemy: Gleaner Khamsin is tributed.
@@ -392,7 +393,8 @@ Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Chinook is summoned.
 Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Bise attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
@@ -418,7 +420,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (7600 LP left).
+Enemy takes 300 damage (7700 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Zonda is summoned.
@@ -434,7 +436,7 @@ You: Dirgewrought Knell Golem attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (7000 LP left).
+Enemy takes 500 damage (7200 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Chinook is summoned.
@@ -452,7 +454,7 @@ You: Dirgewrought Clangbone attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (6600 LP left).
+Enemy takes 300 damage (6900 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Foehn is summoned.
@@ -464,16 +466,18 @@ Enemy: Gleaner Ironquill is summoned.
 Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Harmattan attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 350 damage (2650 LP left).
+You take 400 damage (2600 LP left).
 Enemy: Gleaner Ironquill attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 1200 damage (1450 LP left).
+You take 1200 damage (1400 LP left).
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (950 LP left).
+You take 500 damage (900 LP left).
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
@@ -540,16 +544,18 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
+Enemy takes 900 damage (7100 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (4500 LP left).
-Enemy takes 1000 damage (7000 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Bise is summoned.
 Enemy activates Gleaner Wind-Tally.
-Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Gleaner Wind-Tally.
+Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
 You take 100 damage (4400 LP left).
 Enemy: Gleaner Bise attacks Dirgewrought Lullaby Engine.
@@ -564,13 +570,14 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (6000 LP left).
+Enemy takes 900 damage (6200 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Foehn attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 Enemy: Gleaner Harmattan attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
@@ -590,7 +597,7 @@ Enemy banishes Gleaner Bise from the graveyard.
 The attack is negated.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 500 damage (5500 LP left).
+Enemy takes 400 damage (5800 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Chinook is summoned.
@@ -615,6 +622,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Harmattan.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
@@ -698,7 +706,8 @@ Enemy: Gleaner Foehn is tributed.
 Enemy: Gleaner Chinook is summoned.
 Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Chinook attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Chinook is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Knell Golem.
@@ -731,7 +740,7 @@ Enemy takes 400 damage (2900 LP left).
 You: Dirgewrought Clangbone attacks directly.
 Enemy takes 900 damage (2000 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 6
 Fight against The Gleaners (8000 LP).
@@ -795,7 +804,8 @@ Enemy: Gleaner Foehn is tributed.
 Enemy: Gleaner Chinook is summoned.
 Enemy activates Gleaner Wind-Tally.
 Enemy: Gleaner Bise attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (2100 LP left).
@@ -821,7 +831,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Harmattan is summoned.
@@ -888,14 +898,14 @@ You use the power Overture.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
+Enemy takes 600 damage (7100 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (7500 LP left).
-Enemy takes 600 damage (7100 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (6100 LP left).
+Enemy takes 900 damage (6200 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (5200 LP left).
+Enemy takes 900 damage (5300 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -921,10 +931,11 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Khamsin.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Downbeat is destroyed.
+It no longer happens.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (4300 LP left).
+Enemy takes 900 damage (4400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3400 LP left).
+Enemy takes 900 damage (3500 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -935,7 +946,9 @@ You take 900 damage (6300 LP left).
 You draw Dirgewrought Clangbone.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Reprise.
@@ -1041,7 +1054,7 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy activates Gleaner Gust.
@@ -1059,9 +1072,9 @@ You: Dirgewrought Knell Golem attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1300 damage (5700 LP left).
+Enemy takes 1200 damage (5900 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4800 LP left).
+Enemy takes 900 damage (5000 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -1083,10 +1096,11 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Khamsin.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Downbeat is destroyed.
+It no longer happens.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (3900 LP left).
+Enemy takes 900 damage (4100 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3000 LP left).
+Enemy takes 900 damage (3200 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Wind-Tally.
@@ -1139,7 +1153,9 @@ Enemy: Gleaner Ironquill attacks Dirgewrought Clangbone.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Clangbone is destroyed.
 You take 1600 damage (1500 LP left).
 --- Your turn 7 ---
@@ -1180,7 +1196,8 @@ You set a card.
 Enemy: Gleaner Bise is summoned.
 Enemy sets a card.
 Enemy: Gleaner Foehn attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 Enemy: Gleaner Bise attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
@@ -1190,7 +1207,9 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
 --- Enemy turn 3 ---
@@ -1212,7 +1231,7 @@ You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Zonda is summoned.
@@ -1229,7 +1248,7 @@ You: Dirgewrought Clangbone attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 900 damage (6100 LP left).
+Enemy takes 800 damage (6300 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Khamsin is summoned.
@@ -1245,7 +1264,7 @@ You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
 You: Reliquary - Hollow Plate is destroyed.
-You take 100 damage (4200 LP left).
+You take 200 damage (4100 LP left).
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
 You banish Dirgewrought Knell Golem from the graveyard.
@@ -1262,17 +1281,17 @@ Enemy: Gleaner Chinook is summoned.
 Enemy sets a card.
 Enemy: Gleaner Chinook attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1100 damage (3100 LP left).
+You take 1100 damage (3000 LP left).
 Enemy: Gleaner Harmattan attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 400 damage (2700 LP left).
+You take 400 damage (2600 LP left).
 Enemy: Gleaner Khamsin attacks directly.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
-You take 1800 damage (900 LP left).
+You take 1800 damage (800 LP left).
 --- Your turn 6 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Knell Golem is summoned.
@@ -1287,6 +1306,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Harmattan.
 You: Dirgewrought Knell Golem is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Dirgewrought Clangbone's ATK is halved.
@@ -1329,7 +1349,7 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1400 damage (6600 LP left).
+Enemy takes 1300 damage (6700 LP left).
 --- Enemy turn 2 ---
 Enemy: Gleaner Bise is summoned.
 Enemy sets a card.
@@ -1340,11 +1360,11 @@ You use the power Overture.
 You: Dirgewrought Lullaby Engine is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 200 damage (6400 LP left).
+Enemy takes 200 damage (6500 LP left).
 You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (6100 LP left).
+Enemy takes 300 damage (6200 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (3700 LP left).
+Enemy takes 2300 damage (3900 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy activates Gleaner Wind-Tally.
@@ -1354,14 +1374,15 @@ You set a card.
 You: Dirgewrought Knell Golem attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
 You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (3400 LP left).
+Enemy takes 300 damage (3600 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1000 LP left).
+Enemy takes 2300 damage (1300 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Sexton.
@@ -1371,7 +1392,7 @@ You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (700 LP left).
+Enemy takes 300 damage (1000 LP left).
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1700 damage (0 LP left).
 You won the fight!
@@ -1402,7 +1423,7 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 2 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy sets a card.
@@ -1417,9 +1438,9 @@ Enemy banishes Gleaner Levanter from the graveyard.
 The attack is negated.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (6000 LP left).
+Enemy takes 900 damage (6200 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (5100 LP left).
+Enemy takes 900 damage (5300 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy activates Gleaner Wind-Tally.
@@ -1428,9 +1449,9 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Knell Golem attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (4200 LP left).
+Enemy takes 900 damage (4400 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1800 LP left).
+Enemy takes 2300 damage (2100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Tailwind.
@@ -1447,9 +1468,9 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (1200 LP left).
+Enemy takes 500 damage (1600 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (300 LP left).
+Enemy takes 900 damage (700 LP left).
 You: Dirgewrought Sexton attacks directly.
 Enemy takes 900 damage (0 LP left).
 You won the fight!
@@ -1489,7 +1510,7 @@ You: Reliquary - Hollow Plate is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (5600 LP left).
+Enemy takes 2300 damage (5700 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -1501,11 +1522,11 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Dirgewrought Knell Golem attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 700 damage (4900 LP left).
+Enemy takes 700 damage (5000 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4000 LP left).
+Enemy takes 900 damage (4100 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 1350 damage (2650 LP left).
+Enemy takes 1300 damage (2800 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -1525,18 +1546,19 @@ Enemy: Gleaner Khamsin is tributed.
 Enemy: Gleaner Chinook is summoned.
 Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Chinook attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Chinook is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Sexton.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1750 LP left).
+Enemy takes 900 damage (1900 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (50 LP left).
+Enemy takes 1700 damage (200 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 1350 damage (0 LP left).
+Enemy takes 1300 damage (0 LP left).
 You won the fight!
 === seed 13
 Fight against The Gleaners (8000 LP).
@@ -1564,7 +1586,8 @@ Enemy: Gleaner Foehn is summoned.
 Dirgewrought Lullaby Engine's ATK is halved.
 Enemy activates Gleaner Gust.
 Enemy: Gleaner Foehn attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
@@ -1582,7 +1605,9 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You use the power Overture.
 You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 4 ---
@@ -1615,7 +1640,7 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (7400 LP left).
+Enemy takes 500 damage (7500 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -1627,10 +1652,10 @@ You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 800 damage (6600 LP left).
+Enemy takes 800 damage (6700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 900 damage (5700 LP left).
+Enemy takes 800 damage (5900 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy: Gleaner Harmattan is summoned.
@@ -1648,10 +1673,10 @@ You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 200 damage (5500 LP left).
+Enemy takes 200 damage (5700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 1400 damage (4100 LP left).
+Enemy takes 1300 damage (4400 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Khamsin is summoned.
@@ -1659,64 +1684,61 @@ Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Harmattan attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
 You take 200 damage (4800 LP left).
-Enemy: Gleaner Khamsin attacks Dirgewrought Clangbone.
+Enemy: Gleaner Khamsin attacks Reliquary - Hollow Plate.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
-You: Dirgewrought Clangbone is destroyed.
-You take 1500 damage (3300 LP left).
+Chain 1: Dirgewrought Knell Golem is cancelled.
+You: Reliquary - Hollow Plate is destroyed.
+You take 100 damage (4700 LP left).
 --- Your turn 7 ---
 You draw Dirgewrought Clangbone.
-You banish Dirgewrought Clangbone from the graveyard.
-You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
-You pick Dirgewrought Clangbone.
-You shuffle 2 banished card(s) into the deck.
-You draw Dirgewrought Clangbone.
-You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
-Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 300 damage (3800 LP left).
+You shuffle 1 banished card(s) into the deck.
 --- Enemy turn 8 ---
-Enemy: Gleaner Khamsin is summoned.
+Enemy: Gleaner Levanter is tributed.
+Enemy: Gleaner Chinook is summoned.
+Enemy: Gleaner Chinook is used as material.
+Enemy: Gleaner Harmattan is used as material.
+Enemy accord summons Gleaner Ironquill!
+Enemy: Gleaner Ironquill is summoned.
 Enemy sets a card.
-Enemy: Gleaner Harmattan attacks Dirgewrought Clangbone.
+Enemy: Gleaner Ironquill attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 800 damage (2500 LP left).
-Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
+You take 2000 damage (2700 LP left).
+Enemy: Gleaner Khamsin attacks Dirgewrought Clangbone.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-You: Dirgewrought Sexton is destroyed.
-You take 1300 damage (1200 LP left).
+You: Dirgewrought Clangbone is destroyed.
+You take 1300 damage (1400 LP left).
 --- Your turn 8 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (700 LP left).
+You take 500 damage (900 LP left).
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Gleaner Wind-Tally is destroyed.
-You: Dirgewrought Clangbone is summoned.
+You banish Dirgewrought Clangbone from the graveyard.
+You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
 You pick Dirgewrought Knell Golem.
-You shuffle 2 banished card(s) into the deck.
+You pick Dirgewrought Clangbone.
+You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
-You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
-Enemy activates Gleaner Falling Wing.
-Gleaner Falling Wing: same spot as always.
-Enemy tributes Gleaner Levanter.
-You: Reliquary - Hollow Plate is destroyed.
-You: Dirgewrought Unfinished Spire is destroyed.
+You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 9 ---
-Enemy: Gleaner Harmattan is tributed.
-Enemy: Gleaner Chinook is summoned.
+Enemy: Gleaner Foehn is summoned.
+Dirgewrought Clangbone's ATK is halved.
 Enemy sets a card.
-Enemy: Gleaner Chinook attacks Dirgewrought Sexton.
+Enemy: Gleaner Ironquill attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 1400 damage (0 LP left).
+You take 1600 damage (0 LP left).
 You lost the fight.
 === seed 14
 Fight against The Gleaners (8000 LP).
@@ -1765,10 +1787,12 @@ You draw Reliquary - Hollow Plate.
 Enemy: Gleaner Foehn is summoned.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
+Chain 1: Enemy resolves Gleaner Foehn.
+Dirgewrought Sexton's ATK is halved.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
-Dirgewrought Sexton's ATK is halved.
 Enemy sets a card.
 Enemy: Gleaner Bise attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -1785,12 +1809,12 @@ You: Dirgewrought Knell Golem is summoned.
 You set a card.
 You: Dirgewrought Knell Golem attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
+Enemy takes 700 damage (7300 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (5900 LP left).
-Enemy takes 700 damage (7300 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (6300 LP left).
+Enemy takes 900 damage (6400 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy activates Gleaner Roost.
@@ -1802,7 +1826,7 @@ You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Knell Golem attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (3900 LP left).
+Enemy takes 2300 damage (4100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -1815,8 +1839,9 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Zonda.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Downbeat is destroyed.
+It no longer happens.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (3000 LP left).
+Enemy takes 900 damage (3200 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -1832,11 +1857,11 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 700 damage (2300 LP left).
+Enemy takes 700 damage (2500 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (1400 LP left).
+Enemy takes 900 damage (1600 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (500 LP left).
+Enemy takes 900 damage (700 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy activates Gleaner Wind-Tally.
@@ -1848,13 +1873,17 @@ Empty deck! Fatigue counter is now 1.
 You take 500 damage (5100 LP left).
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Knell Golem attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 600 damage (0 LP left).
+Enemy takes 600 damage (100 LP left).
+You: Dirgewrought Clangbone attacks directly.
+Enemy takes 900 damage (0 LP left).
 You won the fight!
 === seed 15
 Fight against The Gleaners (8000 LP).
@@ -1911,7 +1940,8 @@ You draw Dirgewrought Reprise.
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy activates Gleaner Wind-Tally.
 Enemy: Gleaner Bise attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 Enemy: Gleaner Foehn attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
@@ -1968,7 +1998,7 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -2045,27 +2075,26 @@ You: Reliquary - Hollow Plate is summoned.
 You set a card.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 800 damage (7200 LP left).
+Enemy takes 700 damage (7300 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy activates Gleaner Wind-Tally.
-Enemy: Gleaner Chinook switches to defense position.
 --- Your turn 5 ---
 You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 100 damage (7100 LP left).
+Enemy takes 100 damage (7200 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (6100 LP left).
+Enemy takes 900 damage (6300 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
-Enemy: Gleaner Chinook switches to attack position.
 Enemy: Gleaner Chinook attacks Reliquary - Hollow Plate.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Chinook is destroyed.
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
@@ -2096,9 +2125,11 @@ Enemy: Gleaner Harmattan attacks Reliquary - Hollow Plate.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Reliquary - Hollow Plate is destroyed.
-You take 550 damage (150 LP left).
+You take 600 damage (100 LP left).
 --- Your turn 7 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Clangbone is summoned.
@@ -2173,7 +2204,7 @@ You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Gleaner Barrier of Feathers is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Levanter is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -2198,25 +2229,26 @@ You: Dirgewrought Sexton attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (6600 LP left).
+Enemy takes 300 damage (6800 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (5700 LP left).
+Enemy takes 900 damage (5900 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Roost.
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Knell Golem.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4800 LP left).
+Enemy takes 900 damage (5000 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (3900 LP left).
+Enemy takes 900 damage (4100 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1500 LP left).
+Enemy takes 2300 damage (1800 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -2233,7 +2265,7 @@ Enemy banishes Gleaner Bise from the graveyard.
 The attack is negated.
 You: Reliquary - Hollow Plate attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 1300 damage (200 LP left).
+Enemy takes 1200 damage (600 LP left).
 You: Dirgewrought Sexton attacks directly.
 Enemy takes 900 damage (0 LP left).
 You won the fight!
@@ -2289,12 +2321,13 @@ You draw Dirgewrought Downbeat.
 You set a card.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Bise is summoned.
 Enemy activates Gleaner Roost.
 Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 Enemy: Gleaner Bise attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -2313,9 +2346,9 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (6000 LP left).
+Enemy takes 900 damage (6200 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (5100 LP left).
+Enemy takes 900 damage (5300 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy activates Gleaner Wind-Tally.
@@ -2328,11 +2361,11 @@ You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Gleaner Wind-Tally is destroyed.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (5000 LP left).
+Enemy takes 100 damage (5200 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (2600 LP left).
+Enemy takes 2300 damage (2900 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1700 LP left).
+Enemy takes 900 damage (2000 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Tailwind.
@@ -2345,9 +2378,9 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (1100 LP left).
+Enemy takes 500 damage (1500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (200 LP left).
+Enemy takes 900 damage (600 LP left).
 You: Dirgewrought Sexton attacks directly.
 Enemy takes 900 damage (0 LP left).
 You won the fight!
@@ -2390,7 +2423,8 @@ Enemy: Gleaner Foehn is summoned.
 Dirgewrought Clangbone's ATK is halved.
 Enemy sets a card.
 Enemy: Gleaner Bise attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 Enemy: Gleaner Foehn attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
@@ -2416,9 +2450,9 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1100 damage (6900 LP left).
+Enemy takes 1000 damage (7000 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (6300 LP left).
+Enemy takes 600 damage (6400 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy activates Gleaner Wind-Tally.
@@ -2427,11 +2461,11 @@ You draw Dirgewrought Reprise.
 You: Dirgewrought Knell Golem is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 700 damage (5600 LP left).
+Enemy takes 600 damage (5800 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1400 damage (4200 LP left).
+Enemy takes 1400 damage (4400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (3600 LP left).
+Enemy takes 600 damage (3800 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
@@ -2443,14 +2477,16 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 700 damage (2900 LP left).
+Enemy takes 600 damage (3200 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1400 damage (1500 LP left).
+Enemy takes 1400 damage (1800 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (900 LP left).
+Enemy takes 600 damage (1200 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -2487,10 +2523,29 @@ You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (800 LP left).
+Enemy takes 100 damage (1100 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 1100 damage (0 LP left).
+Enemy takes 1000 damage (100 LP left).
+--- Enemy turn 7 ---
+Enemy: Gleaner Khamsin is tributed.
+Enemy: Gleaner Chinook is summoned.
+Enemy sets a card.
+Enemy: Gleaner Chinook attacks Dirgewrought Sexton.
+You: Dirgewrought Sexton is destroyed.
+You take 1100 damage (2600 LP left).
+--- Your turn 8 ---
+You draw Dirgewrought Knell Golem.
+You: Dirgewrought Knell Golem is summoned.
+You: Reliquary - Hollow Plate attacks Gleaner Chinook.
+Enemy activates Gleaner Falling Wing.
+Gleaner Falling Wing: same spot as always.
+Enemy tributes Gleaner Chinook.
+You: Reliquary - Hollow Plate is destroyed.
+You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
+You: Dirgewrought Knell Golem attacks directly.
+Enemy takes 1400 damage (0 LP left).
 You won the fight!
 === seed 20
 Fight against The Gleaners (8000 LP).
@@ -2542,12 +2597,13 @@ Enemy: Gleaner Parting Wind is destroyed.
 You set a card.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Bise is summoned.
 Enemy sets a card.
 Enemy: Gleaner Bise attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
@@ -2563,13 +2619,13 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
+Enemy takes 900 damage (6200 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (7100 LP left).
-Enemy takes 1000 damage (6000 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (5100 LP left).
+Enemy takes 900 damage (5300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4200 LP left).
+Enemy takes 900 damage (4400 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
@@ -2585,8 +2641,9 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Harmattan.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (3600 LP left).
+Enemy takes 600 damage (3800 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
@@ -2599,7 +2656,9 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Clangbone.
@@ -2608,11 +2667,11 @@ You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Clangbone to the hand.
 You: Dirgewrought Knell Golem attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 100 damage (3500 LP left).
+Enemy takes 100 damage (3700 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 600 damage (2900 LP left).
+Enemy takes 600 damage (3100 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (2300 LP left).
+Enemy takes 600 damage (2500 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy activates Gleaner Roost.
@@ -2626,11 +2685,11 @@ You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 100 damage (2200 LP left).
+Enemy takes 100 damage (2400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1600 LP left).
+Enemy takes 600 damage (1800 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1000 LP left).
+Enemy takes 600 damage (1200 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Dirgewrought Knell Golem's ATK is halved.
@@ -2683,7 +2742,9 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You activate Dirgewrought Unfinished Spire.
 --- Enemy turn 2 ---
 Enemy: Gleaner Bise is summoned.
@@ -2738,16 +2799,17 @@ Enemy takes 900 damage (4800 LP left).
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (2400 LP left).
+Enemy takes 2300 damage (2500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1500 LP left).
+Enemy takes 900 damage (1600 LP left).
 You: Dirgewrought Knell Golem attacks directly.
 Enemy takes 1700 damage (0 LP left).
 You won the fight!
@@ -2829,10 +2891,12 @@ You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -2853,6 +2917,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Foehn.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 --- Enemy turn 5 ---
 Enemy: Gleaner Bise is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -2902,7 +2967,9 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 --- Enemy turn 2 ---
 Enemy: Gleaner Bise is summoned.
 Enemy activates Gleaner Roost.
@@ -2980,7 +3047,7 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 1600 damage (6100 LP left).
+Enemy takes 1500 damage (6200 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Foehn is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -2992,13 +3059,15 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You set a card.
 You: Dirgewrought Sexton attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (5700 LP left).
+Enemy takes 300 damage (5900 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy activates Gleaner Wind-Tally.
@@ -3007,27 +3076,28 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Clangbone attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (5600 LP left).
+Enemy takes 100 damage (5800 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4700 LP left).
+Enemy takes 900 damage (4900 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (2300 LP left).
+Enemy takes 2300 damage (2600 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Khamsin attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 8 ---
 You draw Dirgewrought Knell Golem.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (1400 LP left).
+Enemy takes 900 damage (1700 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (500 LP left).
+Enemy takes 900 damage (800 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (0 LP left).
+Enemy takes 2300 damage (0 LP left).
 You won the fight!
 === seed 24
 Fight against The Gleaners (8000 LP).
@@ -3066,7 +3136,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 2 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -3080,13 +3150,13 @@ You use the power Overture.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
+Enemy takes 700 damage (6400 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (6500 LP left).
-Enemy takes 700 damage (6300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (5400 LP left).
+Enemy takes 900 damage (5500 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 1350 damage (4050 LP left).
+Enemy takes 1300 damage (4200 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Foehn is summoned.
 Dirgewrought Knell Golem's ATK is halved.
@@ -3109,7 +3179,7 @@ Enemy: Gleaner Chinook is summoned.
 Enemy sets a card.
 Enemy: Gleaner Chinook attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 650 damage (5750 LP left).
+You take 700 damage (5700 LP left).
 --- Your turn 5 ---
 You draw Dirgewrought Clangbone.
 You banish Dirgewrought Clangbone from the graveyard.
@@ -3123,16 +3193,16 @@ Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
 Enemy: Gleaner Chinook attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 1000 damage (4750 LP left).
+You take 1000 damage (4700 LP left).
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Gleaner Falling Wing is destroyed.
 You: Dirgewrought Sexton is destroyed.
-You take 900 damage (3850 LP left).
+You take 900 damage (3800 LP left).
 Enemy: Gleaner Harmattan attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 400 damage (3450 LP left).
+You take 400 damage (3400 LP left).
 --- Your turn 6 ---
 You draw Dirgewrought Clangbone.
 You use the power Overture.
@@ -3142,16 +3212,18 @@ You: Dirgewrought Clangbone is summoned.
 Enemy activates Gleaner Roost.
 Enemy: Gleaner Chinook attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 1100 damage (2350 LP left).
+You take 1100 damage (2300 LP left).
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Sexton is destroyed.
-You take 900 damage (1450 LP left).
+You take 900 damage (1400 LP left).
 Enemy: Gleaner Harmattan attacks directly.
-You take 1300 damage (150 LP left).
+You take 1300 damage (100 LP left).
 --- Your turn 7 ---
 You draw Dirgewrought Reprise.
 You: Dirgewrought Clangbone is summoned.
@@ -3203,7 +3275,7 @@ You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Gleaner Parting Wind is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1400 damage (6600 LP left).
+Enemy takes 1300 damage (6700 LP left).
 --- Enemy turn 2 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -3237,15 +3309,15 @@ You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Reliquary - Hollow Plate is destroyed.
-You take 50 damage (7150 LP left).
+You take 100 damage (7100 LP left).
 --- Your turn 4 ---
 You draw Dirgewrought Sexton.
 You: Dirgewrought Knell Golem is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
+Enemy takes 300 damage (6400 LP left).
 Enemy activates Gleaner Parting Wind.
-You take 400 damage (6750 LP left).
-Enemy takes 300 damage (6300 LP left).
+You take 400 damage (6700 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Zonda is summoned.
@@ -3253,13 +3325,13 @@ Enemy sets a card.
 Enemy: Gleaner Zonda switches to defense position.
 Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 100 damage (6650 LP left).
+You take 100 damage (6600 LP left).
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Knell Golem is destroyed.
-You take 100 damage (6550 LP left).
+You take 100 damage (6500 LP left).
 --- Your turn 5 ---
 You draw Dirgewrought Downbeat.
 You banish Dirgewrought Knell Golem from the graveyard.
@@ -3273,11 +3345,12 @@ Enemy: Gleaner Foehn is tributed.
 Enemy: Gleaner Chinook is summoned.
 Enemy sets a card.
 Enemy: Gleaner Chinook attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Chinook is destroyed.
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 900 damage (5650 LP left).
+You take 900 damage (5600 LP left).
 --- Your turn 6 ---
 You draw Dirgewrought Reprise.
 You use the power Overture.
@@ -3296,30 +3369,32 @@ Enemy: Gleaner Harmattan is summoned.
 Enemy activates Gleaner Roost.
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 900 damage (4750 LP left).
+You take 900 damage (4700 LP left).
 Enemy: Gleaner Harmattan attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
-You take 400 damage (4350 LP left).
+You take 400 damage (4300 LP left).
 --- Your turn 7 ---
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Clangbone attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (6200 LP left).
+Enemy takes 100 damage (6300 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Harmattan is tributed.
 Enemy: Gleaner Chinook is summoned.
 Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Chinook attacks Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is destroyed.
-You take 1500 damage (2850 LP left).
+You take 1500 damage (2800 LP left).
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You: Dirgewrought Sexton is destroyed.
-You take 1300 damage (1550 LP left).
+You take 1300 damage (1500 LP left).
 --- Your turn 8 ---
 You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
@@ -3405,25 +3480,26 @@ Enemy activates Gleaner Parting Wind.
 You take 400 damage (6600 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1400 damage (6000 LP left).
+Enemy takes 1300 damage (6100 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (5100 LP left).
+Enemy takes 900 damage (5200 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 4 ---
 You draw Dirgewrought Sexton.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (3400 LP left).
+Enemy takes 1700 damage (3500 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (1000 LP left).
+Enemy takes 2300 damage (1200 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (100 LP left).
+Enemy takes 900 damage (300 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -3445,6 +3521,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Zonda.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 You: Dirgewrought Sexton attacks directly.
 Enemy takes 600 damage (0 LP left).
 You won the fight!
@@ -3473,7 +3550,8 @@ You set a card.
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy sets a card.
 Enemy: Gleaner Bise attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
@@ -3495,7 +3573,7 @@ You use the power Overture.
 You: Dirgewrought Clangbone is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Foehn is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -3508,7 +3586,9 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
@@ -3576,10 +3656,10 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Clangbone from the deck to the graveyard.
 You: Dirgewrought Knell Golem attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 400 damage (6600 LP left).
+Enemy takes 400 damage (6700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (6000 LP left).
+Enemy takes 500 damage (6200 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -3591,7 +3671,7 @@ Dirgewrought Knell Golem's ATK is halved.
 Enemy sets a card.
 Enemy: Gleaner Carrion Sovereign attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 1550 damage (0 LP left).
+You take 1600 damage (0 LP left).
 You lost the fight.
 === seed 28
 Fight against The Gleaners (8000 LP).
@@ -3618,7 +3698,9 @@ You take 700 damage (7300 LP left).
 You draw Dirgewrought Downbeat.
 You banish Dirgewrought Clangbone from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Clangbone is negated.
+Chain 1: Dirgewrought Clangbone is cancelled.
 You set a card.
 --- Enemy turn 2 ---
 Enemy: Gleaner Bise is summoned.
@@ -3635,7 +3717,7 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Bise is summoned.
 Enemy sets a card.
@@ -3655,20 +3737,23 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (6900 LP left).
+Enemy takes 100 damage (7000 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1600 damage (5300 LP left).
+Enemy takes 1500 damage (5500 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Chinook is summoned.
 Enemy sets a card.
 Enemy: Gleaner Foehn switches to attack position.
 Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -3691,6 +3776,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Khamsin.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Zonda is summoned.
@@ -3723,10 +3809,12 @@ You activate Dirgewrought Unfinished Spire.
 --- Enemy turn 1 ---
 Enemy: Gleaner Bise is summoned.
 Enemy activates Gleaner Wind-Tally.
-Enemy: Gleaner Bise attacks Dirgewrought Lullaby Engine.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
 Enemy: Gleaner Wind-Tally is destroyed.
+Chain 1: Enemy resolves Gleaner Wind-Tally.
+Enemy: Gleaner Bise attacks Dirgewrought Lullaby Engine.
 You: Dirgewrought Lullaby Engine is destroyed.
 You take 1100 damage (6900 LP left).
 --- Your turn 2 ---
@@ -3742,7 +3830,9 @@ You send Dirgewrought Clangbone from the deck to the graveyard.
 Enemy: Gleaner Levanter is summoned in defense.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Gleaner Levanter.
 Enemy activates Gleaner Roost.
 Enemy: Gleaner Bise attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -3763,7 +3853,7 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Reprise.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy sets a card.
@@ -3775,9 +3865,9 @@ You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
+Enemy takes 900 damage (6200 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (4800 LP left).
-Enemy takes 1000 damage (6000 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy: Gleaner Harmattan is summoned.
@@ -3813,6 +3903,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Harmattan.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Downbeat is destroyed.
+It no longer happens.
 --- Enemy turn 5 ---
 Enemy: Gleaner Bise is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -3859,7 +3950,8 @@ You set a card.
 Enemy: Gleaner Bise is summoned.
 Enemy activates Gleaner Gust.
 Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 Enemy: Gleaner Bise attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -3890,12 +3982,14 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You tribute Dirgewrought Sexton.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy: Gleaner Khamsin is summoned.
@@ -3907,10 +4001,10 @@ You draw Dirgewrought Reprise.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Clangbone attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (6900 LP left).
+Enemy takes 100 damage (7000 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 1200 damage (5700 LP left).
+Enemy takes 1100 damage (5900 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Foehn is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -3930,11 +4024,11 @@ You pick Dirgewrought Clangbone.
 You shuffle 1 banished card(s) into the deck.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 300 damage (5400 LP left).
+Enemy takes 200 damage (5700 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4500 LP left).
+Enemy takes 900 damage (4800 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (2800 LP left).
+Enemy takes 1700 damage (3100 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -3966,10 +4060,10 @@ You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy: Gleaner Roost is destroyed.
 You: Reliquary - Hollow Plate is destroyed.
-You take 250 damage (2450 LP left).
+You take 300 damage (2400 LP left).
 --- Your turn 7 ---
 Empty deck! Fatigue counter is now 1.
-You take 500 damage (1950 LP left).
+You take 500 damage (1900 LP left).
 You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Clangbone is summoned.
@@ -4054,9 +4148,9 @@ You: Dirgewrought Knell Golem attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1400 damage (6600 LP left).
+Enemy takes 1300 damage (6700 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (5700 LP left).
+Enemy takes 900 damage (5800 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -4086,7 +4180,8 @@ Enemy: Gleaner Zonda is summoned.
 Enemy: Gleaner Chinook is summoned.
 Enemy activates Gleaner Roost.
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 Enemy: Gleaner Chinook attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -4103,12 +4198,12 @@ Empty deck! Fatigue counter is now 1.
 You take 500 damage (5000 LP left).
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (5600 LP left).
+Enemy takes 100 damage (5700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (5200 LP left).
+Enemy takes 300 damage (5400 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4300 LP left).
+Enemy takes 900 damage (4500 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy activates Gleaner Tailwind.
@@ -4122,11 +4217,11 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 1100 damage (3200 LP left).
+Enemy takes 1000 damage (3500 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (2300 LP left).
+Enemy takes 900 damage (2600 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (1400 LP left).
+Enemy takes 900 damage (1700 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
@@ -4140,9 +4235,9 @@ You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
+Enemy takes 1000 damage (700 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (1000 LP left).
-Enemy takes 1100 damage (300 LP left).
 You: Dirgewrought Sexton attacks directly.
 Enemy takes 900 damage (0 LP left).
 You won the fight!
@@ -4213,9 +4308,9 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
+Enemy takes 1200 damage (6800 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (4500 LP left).
-Enemy takes 1300 damage (6700 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -4234,7 +4329,7 @@ Enemy banishes Gleaner Foehn from the graveyard.
 The attack is negated.
 You: Reliquary - Hollow Plate attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 1400 damage (5300 LP left).
+Enemy takes 1300 damage (5500 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -4256,7 +4351,7 @@ Enemy banishes Gleaner Zonda from the graveyard.
 The attack is negated.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (4700 LP left).
+Enemy takes 500 damage (5000 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -4271,10 +4366,10 @@ You use the power Overture.
 You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 300 damage (4400 LP left).
+Enemy takes 300 damage (4700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (3800 LP left).
+Enemy takes 500 damage (4200 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Levanter is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -4287,7 +4382,9 @@ Empty deck! Fatigue counter is now 1.
 You take 500 damage (2000 LP left).
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
@@ -4298,10 +4395,11 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Chinook.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 600 damage (3200 LP left).
+Enemy takes 600 damage (3600 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 600 damage (2600 LP left).
+Enemy takes 600 damage (3000 LP left).
 --- Enemy turn 8 ---
 Enemy: Gleaner Foehn is summoned.
 Dirgewrought Clangbone's ATK is halved.
@@ -4316,13 +4414,13 @@ You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Knell Golem attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
+Enemy takes 400 damage (2600 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (1200 LP left).
-Enemy takes 400 damage (2200 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 300 damage (1900 LP left).
+Enemy takes 300 damage (2300 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 600 damage (1300 LP left).
+Enemy takes 600 damage (1700 LP left).
 --- Enemy turn 9 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Last Gust.
@@ -4413,9 +4511,9 @@ You: Dirgewrought Clangbone is summoned.
 You set a card.
 You: Dirgewrought Knell Golem attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
+Enemy takes 200 damage (4500 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (5400 LP left).
-Enemy takes 200 damage (4500 LP left).
 You: Dirgewrought Clangbone attacks directly.
 Enemy takes 900 damage (3600 LP left).
 You: Dirgewrought Sexton attacks directly.
@@ -4424,7 +4522,8 @@ Enemy takes 900 damage (2700 LP left).
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
 Enemy: Gleaner Khamsin attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 5 ---
 You draw Dirgewrought Reprise.
@@ -4460,7 +4559,8 @@ Enemy: Gleaner Foehn is summoned.
 Dirgewrought Knell Golem's ATK is halved.
 Enemy activates Gleaner Gust.
 Enemy: Gleaner Foehn attacks Dirgewrought Knell Golem.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 --- Your turn 3 ---
 You draw Dirgewrought Reprise.
@@ -4488,13 +4588,13 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
+Enemy takes 900 damage (4900 LP left).
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (7600 LP left).
-Enemy takes 1000 damage (4800 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (3900 LP left).
+Enemy takes 900 damage (4000 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1000 damage (2900 LP left).
+Enemy takes 1000 damage (3000 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -4515,10 +4615,11 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Khamsin.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 600 damage (2300 LP left).
+Enemy takes 600 damage (2400 LP left).
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 600 damage (1700 LP left).
+Enemy takes 600 damage (1800 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy activates Gleaner Roost.
@@ -4612,13 +4713,17 @@ You set a card.
 --- Enemy turn 1 ---
 Enemy: Gleaner Bise is summoned.
 Enemy activates Gleaner Wind-Tally.
+You use Dirgewrought Unfinished Spire during the enemy's turn.
+You banish Dirgewrought Knell Golem from the graveyard.
+Chain 2: You resolve Dirgewrought Knell Golem.
+Enemy: Gleaner Wind-Tally is destroyed.
+Chain 1: Enemy resolves Gleaner Wind-Tally.
 Enemy: Gleaner Bise attacks Dirgewrought Lullaby Engine.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Bise is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Reprise.
-You banish Dirgewrought Knell Golem from the graveyard.
-Enemy: Gleaner Wind-Tally is destroyed.
 You banish Dirgewrought Downbeat from the graveyard.
 You draw Dirgewrought Clangbone.
 You: Dirgewrought Clangbone is summoned.
@@ -4690,7 +4795,7 @@ You use the power Overture.
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 500 damage (6300 LP left).
+Enemy takes 400 damage (6400 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Roost.
@@ -4708,7 +4813,7 @@ You shuffle 3 banished card(s) into the deck.
 You draw Dirgewrought Knell Golem.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 400 damage (5900 LP left).
+Enemy takes 300 damage (6100 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Chinook is used as material.
@@ -4720,7 +4825,7 @@ Reliquary - Hollow Plate's ATK is halved.
 Enemy activates Gleaner Last Gust.
 Enemy: Gleaner Carrion Sovereign attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 1950 damage (0 LP left).
+You take 2000 damage (0 LP left).
 You lost the fight.
 === seed 36
 Fight against The Gleaners (8000 LP).
@@ -4759,7 +4864,9 @@ You draw Dirgewrought Reprise.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 Enemy sets a card.
@@ -4828,7 +4935,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (6900 LP left).
+Enemy takes 300 damage (7000 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Wind-Tally.
@@ -4849,12 +4956,13 @@ You: Dirgewrought Sexton attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (6300 LP left).
+Enemy takes 500 damage (6500 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy activates Gleaner Wind-Tally.
 Enemy: Gleaner Khamsin attacks Dirgewrought Clangbone.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Khamsin is destroyed.
 --- Your turn 7 ---
 You draw Dirgewrought Reprise.
@@ -4865,11 +4973,11 @@ You activate Dirgewrought Reprise.
 You pick Dirgewrought Knell Golem.
 You shuffle 1 banished card(s) into the deck.
 You: Dirgewrought Clangbone attacks directly.
-Enemy takes 900 damage (5400 LP left).
+Enemy takes 900 damage (5600 LP left).
 You: Dirgewrought Sexton attacks directly.
-Enemy takes 900 damage (4500 LP left).
+Enemy takes 900 damage (4700 LP left).
 You: Reliquary - Hollow Plate attacks directly.
-Enemy takes 2400 damage (2100 LP left).
+Enemy takes 2300 damage (2400 LP left).
 --- Enemy turn 8 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -4881,9 +4989,11 @@ You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 500 damage (1600 LP left).
+Enemy takes 400 damage (2000 LP left).
 You: Dirgewrought Knell Golem attacks directly.
-Enemy takes 1700 damage (0 LP left).
+Enemy takes 1700 damage (300 LP left).
+You: Dirgewrought Sexton attacks directly.
+Enemy takes 900 damage (0 LP left).
 You won the fight!
 === seed 37
 Fight against The Gleaners (8000 LP).
@@ -4922,7 +5032,8 @@ Enemy: Gleaner Foehn is summoned.
 Dirgewrought Sexton's ATK is halved.
 Enemy sets a card.
 Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 --- Your turn 2 ---
 You draw Dirgewrought Clangbone.
@@ -4950,9 +5061,9 @@ Enemy: Gleaner Bise is destroyed.
 Enemy takes 300 damage (7700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (6700 LP left).
+Enemy takes 900 damage (6800 LP left).
 You: Dirgewrought Lullaby Engine attacks directly.
-Enemy takes 300 damage (6400 LP left).
+Enemy takes 300 damage (6500 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Khamsin is summoned.
 Enemy sets a card.
@@ -4992,10 +5103,10 @@ You banish Dirgewrought Clangbone from the graveyard.
 You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (6300 LP left).
+Enemy takes 100 damage (6400 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (5900 LP left).
+Enemy takes 300 damage (6100 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Zonda is summoned.
@@ -5019,7 +5130,7 @@ You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 1000 damage (4900 LP left).
+Enemy takes 900 damage (5200 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Reliquary - Hollow Plate's ATK is halved.
@@ -5030,7 +5141,7 @@ Enemy: Gleaner Ironquill is summoned.
 Enemy sets a card.
 Enemy: Gleaner Ironquill attacks Reliquary - Hollow Plate.
 You: Reliquary - Hollow Plate is destroyed.
-You take 1550 damage (3050 LP left).
+You take 1600 damage (3000 LP left).
 --- Your turn 7 ---
 You draw Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is summoned.
@@ -5042,7 +5153,7 @@ Enemy: Gleaner Harmattan is summoned.
 Enemy activates Gleaner Tailwind.
 Enemy: Gleaner Ironquill attacks Dirgewrought Knell Golem.
 You: Dirgewrought Knell Golem is destroyed.
-You take 1800 damage (1250 LP left).
+You take 1800 damage (1200 LP left).
 Enemy: Gleaner Khamsin attacks Dirgewrought Sexton.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Knell Golem from the graveyard.
@@ -5090,7 +5201,7 @@ You use the power Overture.
 You: Dirgewrought Clangbone is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Bise is summoned.
 Enemy sets a card.
@@ -5110,7 +5221,7 @@ Enemy banishes Gleaner Levanter from the graveyard.
 The attack is negated.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (6000 LP left).
+Enemy takes 900 damage (6200 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Khamsin is summoned.
@@ -5128,7 +5239,7 @@ Enemy: Gleaner Barrier of Feathers is destroyed.
 You: Dirgewrought Sexton is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (5400 LP left).
+Enemy takes 500 damage (5700 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy activates Gleaner Wind-Tally.
@@ -5149,17 +5260,18 @@ You draw Dirgewrought Downbeat.
 You set a card.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (5300 LP left).
+Enemy takes 100 damage (5600 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Harmattan.
 Enemy: Gleaner Harmattan is destroyed.
-Enemy takes 1100 damage (4200 LP left).
+Enemy takes 1000 damage (4600 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
 Enemy: Gleaner Zonda switches to defense position.
 Enemy: Gleaner Foehn attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Foehn is destroyed.
 Enemy: Gleaner Harmattan attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -5175,6 +5287,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Zonda.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 --- Enemy turn 7 ---
 Enemy: Gleaner Foehn is summoned.
 Dirgewrought Clangbone's ATK is halved.
@@ -5199,7 +5312,7 @@ You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Clangbone to the hand.
 You: Dirgewrought Knell Golem attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 200 damage (4000 LP left).
+Enemy takes 200 damage (4400 LP left).
 --- Enemy turn 8 ---
 Enemy: Gleaner Harmattan is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -5249,7 +5362,9 @@ Enemy sets a card.
 You draw Dirgewrought Reprise.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Clangbone is summoned.
 --- Enemy turn 2 ---
 Enemy: Gleaner Foehn is summoned.
@@ -5288,7 +5403,7 @@ You tribute Dirgewrought Lullaby Engine.
 You: Reliquary - Hollow Plate is summoned.
 You: Reliquary - Hollow Plate attacks Gleaner Bise.
 Enemy: Gleaner Bise is destroyed.
-Enemy takes 1000 damage (7000 LP left).
+Enemy takes 900 damage (7100 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -5311,6 +5426,7 @@ Gleaner Falling Wing: same spot as always.
 Enemy tributes Gleaner Zonda.
 You: Reliquary - Hollow Plate is destroyed.
 You: Dirgewrought Unfinished Spire is destroyed.
+It no longer happens.
 --- Enemy turn 5 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy sets a card.
@@ -5324,12 +5440,14 @@ You: Dirgewrought Clangbone is summoned.
 You: Dirgewrought Sexton is summoned.
 You activate Dirgewrought Sexton's effect.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Sexton is negated.
+Chain 1: Dirgewrought Sexton is cancelled.
 You banish Dirgewrought Unfinished Spire from the graveyard.
 You add Dirgewrought Clangbone to the hand.
 You: Dirgewrought Knell Golem attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 400 damage (6600 LP left).
+Enemy takes 400 damage (6700 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy sets a card.
@@ -5343,7 +5461,9 @@ You take 200 damage (5100 LP left).
 You draw Dirgewrought Reprise.
 You banish Dirgewrought Knell Golem from the graveyard.
 Enemy activates Gleaner Murder of Crows.
+Chain 2: Enemy resolves Gleaner Murder of Crows.
 The effect of Dirgewrought Knell Golem is negated.
+Chain 1: Dirgewrought Knell Golem is cancelled.
 You: Dirgewrought Clangbone is summoned.
 You activate Dirgewrought Reprise.
 You pick Dirgewrought Unfinished Spire.
@@ -5383,7 +5503,8 @@ Enemy: Gleaner Foehn is summoned.
 Dirgewrought Sexton's ATK is halved.
 Enemy sets a card.
 Enemy: Gleaner Carrion Sovereign attacks Dirgewrought Sexton.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Carrion Sovereign is destroyed.
 Enemy activates Gleaner Parting Wind.
 You take 400 damage (1300 LP left).
@@ -5449,12 +5570,14 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
 You: Reliquary - Hollow Plate attacks Gleaner Foehn.
 Enemy: Gleaner Foehn is destroyed.
-Enemy takes 1400 damage (6600 LP left).
+Enemy takes 1300 damage (6700 LP left).
 --- Enemy turn 3 ---
 Enemy: Gleaner Levanter is summoned in defense.
 You use Dirgewrought Unfinished Spire during the enemy's turn.
 You banish Dirgewrought Clangbone from the graveyard.
+Chain 2: You resolve Dirgewrought Clangbone.
 You: Dirgewrought Lullaby Engine is summoned.
+Chain 1: Enemy resolves Gleaner Levanter.
 Enemy activates Gleaner Gust.
 Enemy: Gleaner Bise attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.
@@ -5466,7 +5589,7 @@ You activate Dirgewrought Sexton's effect.
 You send Dirgewrought Knell Golem from the deck to the graveyard.
 You: Reliquary - Hollow Plate attacks Gleaner Levanter.
 Enemy: Gleaner Levanter is destroyed.
-Enemy takes 1000 damage (5600 LP left).
+Enemy takes 900 damage (5800 LP left).
 --- Enemy turn 4 ---
 Enemy: Gleaner Zonda is summoned.
 Enemy: Gleaner Chinook is summoned.
@@ -5482,10 +5605,10 @@ You draw Dirgewrought Sexton.
 You: Dirgewrought Sexton is summoned.
 You: Dirgewrought Sexton attacks Gleaner Zonda.
 Enemy: Gleaner Zonda is destroyed.
-Enemy takes 100 damage (5500 LP left).
+Enemy takes 100 damage (5700 LP left).
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (5100 LP left).
+Enemy takes 300 damage (5400 LP left).
 --- Enemy turn 5 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Khamsin is summoned.
@@ -5508,7 +5631,7 @@ You shuffle 2 banished card(s) into the deck.
 You draw Dirgewrought Clangbone.
 You: Reliquary - Hollow Plate attacks Gleaner Khamsin.
 Enemy: Gleaner Khamsin is destroyed.
-Enemy takes 600 damage (4500 LP left).
+Enemy takes 500 damage (4900 LP left).
 --- Enemy turn 6 ---
 Enemy: Gleaner Harmattan is tributed.
 Enemy: Gleaner Chinook is summoned.
@@ -5532,7 +5655,7 @@ You: Dirgewrought Clangbone is summoned.
 You set a card.
 You: Reliquary - Hollow Plate attacks Gleaner Chinook.
 Enemy: Gleaner Chinook is destroyed.
-Enemy takes 400 damage (4100 LP left).
+Enemy takes 300 damage (4600 LP left).
 --- Enemy turn 7 ---
 Enemy: Gleaner Harmattan is summoned.
 Enemy: Gleaner Foehn is summoned.
@@ -5543,7 +5666,8 @@ Enemy accord summons Gleaner Ironquill!
 Enemy: Gleaner Ironquill is summoned.
 Enemy activates Gleaner Last Gust.
 Enemy: Gleaner Ironquill attacks Reliquary - Hollow Plate.
-You activate Dirgewrought Downbeat: the attack is negated.
+You activate Dirgewrought Downbeat.
+The attack is negated.
 Enemy: Gleaner Ironquill is destroyed.
 Enemy: Gleaner Harmattan attacks Dirgewrought Sexton.
 You: Dirgewrought Sexton is destroyed.

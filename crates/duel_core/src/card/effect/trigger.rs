@@ -45,15 +45,15 @@ pub enum Trigger {
     /// Enemy only, once per turn: while this card is in its owner's banished cards, its effect can be activated in
     /// answer to an attack, a monster effect or a special summon, and in its main phase (usually `ReturnBanished`:
     /// it comes back, and its own summon effects happen as it arrives, the herald's Accord among them). It cannot be
-    /// used on the turn the card was banished. It answers by itself, like the enemy's traps.
+    /// used on the turn the card was banished. The enemy chooses when, as for its traps.
     BanishedQuick,
     /// Enemy only, once per turn: when this card goes from the deck (its pool) to the graveyard by a mill: `MillSelf`,
-    /// `MillTopOfDeck`, the cost `Mill`. Not by a draw, a destruction, a discard or a material. It happens at once, in
-    /// the enemy's queue, never in the middle of a battle.
+    /// `MillTopOfDeck`, the cost `Mill`. Not by a draw, a destruction, a discard or a material. It waits
+    /// for the current chain or battle to end.
     WhenMilled,
     /// Enemy only, a face-up monster or spell, once per turn per card name: when a card of the opponent's goes from its
     /// deck to its graveyard by a mill (the enemy's `MillTopOfDeck`, or the opponent's own cost `Mill`). Not by a draw, a
-    /// destruction or a discard. It happens at once, in the enemy's queue, never in the middle of a battle.
+    /// destruction or a discard. It waits for the current chain or battle to end.
     WhenOpponentMilled,
     /// Enemy only, a face-up monster or spell: its effect happens at the start of its owner's turn, once, after the
     /// counters of that turn. A face-down card or one that has left the field does nothing.

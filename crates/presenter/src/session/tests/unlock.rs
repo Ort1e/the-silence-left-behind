@@ -48,11 +48,11 @@ fn win_run(s: &mut Session, seed: u64) {
 fn each_win_unlocks_the_next_power_then_nothing() {
     let dir = Folder::new("unlocks-wins");
     let power = |id: &str| Some(Unlock::Power(id.to_owned()));
-    // Lychgate is playable from the start: no Doctrine to unlock after Finale.
+    // Lychgate is playable from the start: no Doctrine to unlock after Requiem.
     let wanted = [
-        power("requiem"),
-        power("interlude"),
         power("finale"),
+        power("interlude"),
+        power("requiem"),
         None,
         None,
     ];

@@ -1,7 +1,7 @@
 //! What the player may do in a fight: the actions `legal_actions()` lists and `apply()` takes.
 
 use crate::card::{CardId, Trigger};
-use crate::game::{CostPick, Target};
+use crate::game::{CostPick, Target, Who};
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum PlayerAction {
@@ -18,7 +18,7 @@ pub enum PlayerAction {
         hand: usize,
         target: Option<Target>,
     },
-    SetTrap {
+    SetCard {
         hand: usize,
     },
     /// `choice`: what it targets (a graveyard card, an enemy card); `None` when it targets
@@ -61,9 +61,10 @@ pub enum PlayerAction {
         hand: usize,
     },
     EndTurn,
-    /// In a response window: activate the set trap in this spell/trap zone, aimed at `choice` if its effect picks a
+    /// In a response window: activate the set trap in this spell/trap zone, or in your main phase too the quick-play
+    /// spell set there (never the turn it was set), aimed at `choice` if its effect picks a
     /// card (Curtain Call destroys the enemy card chosen).
-    ActivateTrap {
+    ActivateSet {
         zone: usize,
         choice: Option<Target>,
     },
@@ -71,6 +72,8 @@ pub enum PlayerAction {
     Pass,
     /// `Prompt::Trigger`: use your monster's trigger effect (`target`: what it targets).
     ActivateTrigger {
+        /// Which of the prompt's waiting triggers.
+        index: usize,
         target: Option<Target>,
     },
     /// `Prompt::Trigger`: don't use it.
@@ -99,11 +102,12 @@ pub enum PlayerAction {
     StopRecycling,
 }
 
-/// A trigger of yours waiting for the current resolution to end.
+/// A trigger of `who` waiting for the chain to end.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::game) struct Pending {
+pub(crate) struct Pending {
+    pub who: Who,
     pub card: CardId,
     pub trigger: Trigger,
-    /// `None`: it is banished (`OnBanished`).
+    /// `None`: it isn't on the field (banished, milled), or it is a spell.
     pub zone: Option<usize>,
 }

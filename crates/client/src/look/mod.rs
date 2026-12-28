@@ -18,6 +18,28 @@ pub mod message;
 pub mod panel;
 pub mod part;
 pub mod run_bar;
+pub mod scene;
 pub mod shrink;
+pub mod terms;
 pub mod theme;
 pub mod z;
+
+use bevy::asset::RenderAssetUsages;
+use bevy::prelude::*;
+use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
+use cardgen::image::Rgba;
+
+/// A picture as a texture (alpha not premultiplied, as Bevy wants it).
+pub(crate) fn texture(art: Rgba) -> Image {
+    Image::new(
+        Extent3d {
+            width: art.width,
+            height: art.height,
+            depth_or_array_layers: 1,
+        },
+        TextureDimension::D2,
+        art.data,
+        TextureFormat::Rgba8UnormSrgb,
+        RenderAssetUsages::default(),
+    )
+}

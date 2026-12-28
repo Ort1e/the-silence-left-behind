@@ -1,33 +1,36 @@
 //! Battles: damage and what they destroy.
 
-use crate::card::{Action, Trigger};
+use crate::card::Action;
 use crate::content::RelicEffect;
-use crate::game::{Assault, Game, GameEvent, Who};
+use crate::game::{Assault, Game, GameEvent, HeldAttack, Occasion, Who};
 use crate::game::{LogEntry, RelicDid};
 
 impl Game {
-    /// The player attacks: the enemy's traps answer by themselves.
-    pub(in crate::game) fn battle(&mut self, az: usize, target: Option<usize>) {
-        self.declare_attack(Who::Player, az, target);
-        self.pay_attack_toll(Who::Player);
+    /// `who`'s monster in `az` attacks: the attack waits for its answers.
+    pub(in crate::game) fn battle(&mut self, who: Who, az: usize, target: Option<usize>) {
+        self.declare_attack(who, az, target);
+        self.pay_attack_toll(who);
         if self.outcome.is_some() {
             return;
         }
-        if self.when_attacked(Who::Player, az, target) || self.block_attack(Who::Enemy) {
+        if self.when_attacked(who, az, target) || self.block_attack(who.other()) {
             return;
         }
-        let (negated, protected) =
-            self.trap_response(Who::Enemy, Trigger::WhenEnemyAttacks, target);
-        // Then a Quick effect, if the attack still stands (`responses/an_enemy_quick_effect_destroys_the_attacker`).
-        if !negated && !self.attack_changed(Who::Player, az, target) {
-            self.quick_response(Who::Enemy, Some(az));
-        }
         let attack = Assault {
-            who: Who::Player,
+            who,
             zone: az,
             target,
         };
-        self.resolve_battle(attack, negated, protected);
+        self.queue.attack = Some(HeldAttack {
+            attack,
+            negated: false,
+            protected: false,
+        });
+        self.occurs(Occasion::Attack {
+            who,
+            zone: az,
+            target,
+        });
     }
 
     /// Damage and destruction of a declared attack, after the defender's responses.
@@ -54,13 +57,13 @@ impl Game {
             && self.face_down(defender, t)
         {
             self.face_down_attacked(defender, t);
-            // Its effect may have removed either one, or ended the fight.
-            if self.outcome.is_some()
-                || self.side(attacker).monsters[az].is_none()
-                || self.side(defender).monsters[t].is_none()
-            {
-                return;
-            }
+            // Its effect comes before the damage: the attack waits for that chain, and isn't answered again.
+            self.queue.attack = Some(HeldAttack {
+                attack,
+                negated: false,
+                protected,
+            });
+            return;
         }
         self.emit(GameEvent::Strike {
             who: attacker,
@@ -104,11 +107,13 @@ impl Game {
             .as_ref()
             .unwrap()
             .burn_on_destroy;
+        let burn = if self.monster_acts(attacker, az) {
+            burn
+        } else {
+            0
+        };
         let pierce = self.equip_has(attacker, az, |x| matches!(x, Action::Piercing))
-            || self.has_effect(
-                self.side(attacker).monsters[az].as_ref().unwrap().card,
-                |x| matches!(x, Action::Piercing),
-            );
+            || self.monster_has(attacker, az, |x| matches!(x, Action::Piercing));
 
         if a > d {
             if !protected {
@@ -118,25 +123,23 @@ impl Game {
                 }
                 if destroyed {
                     self.damage(defender, burn);
-                    if self.piloted(attacker) {
-                        self.trap_response(attacker, Trigger::WhenOwnMonsterDestroysByBattle, None);
-                    }
+                    self.won_battle(attacker);
                 }
             }
         } else if a < d {
-            if in_attack && self.destroy_monster(attacker, az) && self.piloted(defender) {
-                self.trap_response(defender, Trigger::WhenOwnMonsterDestroysByBattle, None);
+            if in_attack && self.destroy_monster(attacker, az) {
+                self.won_battle(defender);
             }
             // An evade shields its own side only: the losing attacker still takes the difference.
             self.battle_damage(attacker, d - a);
         } else if in_attack {
             // Both destroy each other: each side's trap answers its own monster's win, right after the
             // destruction it answers (Spilled Oath halves the ATK of the monster just destroyed).
-            if self.destroy_monster(attacker, az) && self.piloted(defender) {
-                self.trap_response(defender, Trigger::WhenOwnMonsterDestroysByBattle, None);
+            if self.destroy_monster(attacker, az) {
+                self.won_battle(defender);
             }
-            if !protected && self.destroy_monster(defender, t) && self.piloted(attacker) {
-                self.trap_response(attacker, Trigger::WhenOwnMonsterDestroysByBattle, None);
+            if !protected && self.destroy_monster(defender, t) {
+                self.won_battle(attacker);
             }
         }
         if protected && self.piloted(defender) && self.ai(defender).def.tag_out {

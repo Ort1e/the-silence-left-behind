@@ -167,9 +167,7 @@ impl Session {
             return Vec::new();
         };
         let name = match n.kind {
-            NodeKind::Fight | NodeKind::Boss => c
-                .enemy(&n.enemy)
-                .map_or_else(|| n.enemy.clone(), |e| voice.enemy(e)),
+            NodeKind::Fight | NodeKind::Boss => voice.enemy_of(&n.enemy),
             NodeKind::Chest => self.say(Words::ChestTitle),
             NodeKind::Event => c.event(&n.event).map_or_else(
                 || self.say(Words::EventTitle),

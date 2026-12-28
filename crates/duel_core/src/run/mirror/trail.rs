@@ -1,5 +1,5 @@
 //! A run's trail: what was done in it, in order. Applied again to a new run of the same seed, class and unlocks, it
-//! gives the same run, without playing its fights (`docs/plans/done/mirrored-mode.md`).
+//! gives the same run, without playing its fights (`docs/design/game-design.md`, "Saved progress").
 
 use super::Choice;
 use crate::content::Content;
@@ -52,6 +52,7 @@ impl Choice {
     pub fn apply(&self, c: &Content, run: &mut Run) -> Result<Option<Game>, String> {
         match self {
             Choice::Equip(ids) => run.equip(c, ids)?,
+            Choice::StartOn(id) => run.start_on(id)?,
             &Choice::Node(node) => match run.map.node(node).ok_or("no such node")?.kind {
                 NodeKind::Chest => run.open_chest(c, node)?,
                 NodeKind::Rest => run.open_rest(node)?,

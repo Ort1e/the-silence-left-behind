@@ -1,7 +1,9 @@
 //! The Reminder: its shelves with their prices, the card removal, or the deck to pick the card removed.
 
 use super::cards::{DeckPick, OfferCard, deck_views};
+use super::scene::SceneView;
 use crate::Session;
+use crate::scene::moments;
 use crate::text::Stop;
 use crate::view::relic_text;
 use duel_core::run::{Refusal, Run, RunState, ShopStock};
@@ -15,6 +17,7 @@ pub struct ShopItem {
 
 pub enum ShopView {
     Shelves {
+        scene: SceneView,
         title: String,
         /// What to do, or what is picked.
         line: String,
@@ -97,6 +100,7 @@ fn shelves(s: &Session, run: &Run, stock: &ShopStock, title: String) -> ShopView
         None => (s.say(Stop::ShopHint), String::new()),
     };
     ShopView::Shelves {
+        scene: SceneView::of(s, moments::SHOP),
         title,
         line,
         cards,

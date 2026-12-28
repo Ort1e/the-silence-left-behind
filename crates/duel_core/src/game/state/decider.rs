@@ -6,10 +6,9 @@ use crate::game::{Game, Who};
 /// testing `piloted` again.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(in crate::game) enum Decider {
-    /// A person: a cost with a choice opens a `Prompt`, the enemy's monsters may negate the spell.
+    /// A person: a cost with a choice opens a `Prompt`.
     Prompt,
-    /// The pool AI (the enemy, or the player side in a versus fight): it pays from its pool, and a person facing it
-    /// gets a window to answer.
+    /// The pool AI (the enemy, or the player side in a versus fight): it pays from its pool, and is asked nothing.
     Pilot,
 }
 

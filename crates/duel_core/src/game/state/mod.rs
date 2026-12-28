@@ -7,6 +7,7 @@ mod counters;
 mod decider;
 mod imagine;
 mod life;
+mod modifiers;
 mod names;
 mod piles;
 mod prompt;
@@ -16,8 +17,9 @@ mod types;
 
 pub use action::*;
 pub(in crate::game) use active::Source;
-pub(crate) use calls::{Assault, Paying, TrapCall};
+pub(crate) use calls::{Assault, HeldAttack, Paying};
 pub(in crate::game) use decider::Decider;
+pub use modifiers::{Cause, Influence};
 pub(in crate::game) use piles::{Exit, Pile};
 pub use prompt::*;
 pub use resolution::Resolution;

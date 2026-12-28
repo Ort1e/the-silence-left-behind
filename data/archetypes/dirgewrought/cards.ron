@@ -214,7 +214,7 @@
         archetypes: ["reliquary"],
         race: Some("machine"),
         level: 5,                       // 1 tribute
-        atk: 2100,
+        atk: 2000,
         def: 2000,
         effects: [(trigger: Continuous, action: Piercing)],
     ),
@@ -318,7 +318,7 @@
         effects: [
             (
                 trigger: Continuous,
-                // Every Machine on the field, the enemy's too (user, 2026-11-29).
+                // Every Machine on the field, the enemy's too.
                 action: BoostAllAtk(filter: (race: Some("machine"), monster: true), amount: 300),
             ),
             (
@@ -349,7 +349,7 @@
         effects: [
             (
                 trigger: Continuous,
-                // Every Machine on the field, the enemy's too (user, 2026-11-29).
+                // Every Machine on the field, the enemy's too.
                 action: BoostAllAtk(filter: (race: Some("machine"), monster: true), amount: 700),
             ),
             (
@@ -378,7 +378,7 @@
         effects: [
             (
                 trigger: Continuous,
-                // Every Machine on the field, the enemy's too (user, 2026-11-29).
+                // Every Machine on the field, the enemy's too.
                 action: BoostAllAtk(filter: (race: Some("machine"), monster: true), amount: 500),
             ),
             (

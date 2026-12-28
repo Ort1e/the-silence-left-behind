@@ -13,6 +13,10 @@ fn play_guided(s: &mut Session) -> bool {
         if s.tutorial_finished() {
             return true;
         }
+        if s.tutorial_reading() {
+            s.tutorial_read();
+            continue;
+        }
         if s.bout.busy() {
             s.next();
             continue;
@@ -91,7 +95,7 @@ fn a_first_run_reaches_a_playable_fight_in_few_inputs() {
     inputs += 1;
     assert!(s.tutorialing() && s.screen == Screen::Fight);
     assert!(s.bout.game().is_some(), "a playable fight");
-    assert!(s.demo_move().is_some(), "the first move is known");
+    assert!(s.tutorial_reading(), "it starts by explaining");
     assert!(inputs <= 3, "{inputs} inputs to the tutorial fight");
 
     // Without the tutorial: declined, then a run to its first fight.
@@ -125,6 +129,10 @@ fn the_french_tutorial_translates_every_action() {
         if let Some(hint) = s.demo_hint() {
             hints.push(hint);
         }
+        if s.tutorial_reading() {
+            s.tutorial_read();
+            continue;
+        }
         if s.bout.busy() {
             s.next();
             continue;
@@ -146,6 +154,10 @@ fn a_move_off_the_script_is_refused_and_every_step_has_its_line() {
     let mut s = fresh();
     s.open_new_run();
     s.start_tutorial();
+    while s.tutorial_reading() {
+        assert!(s.demo_move().is_none() && s.demo_hint().is_some_and(|h| !h.is_empty()));
+        s.tutorial_read();
+    }
     let wanted = s.demo_move().unwrap();
     let other = (0..s.bout.game().unwrap().legal_actions().len()).find(|&i| i != wanted);
     if let Some(i) = other {

@@ -72,7 +72,7 @@ impl Game {
             | Action::SendFromDeckToGraveyard(_)
             | Action::SetFromDeck(_) => self.piloted(w) && self.pool_has_none(w, a),
             Action::BanishFromOwnGraveyard(f) => self.find(w, Pile::Graveyard, f, None).is_none(),
-            Action::CannotAttackNextTurn => !self.side(w.other()).has_monsters(),
+            Action::CannotAttackNextTurn => self.strongest(w.other()).is_none(),
             // The opponent would take the option that does nothing.
             Action::OpponentChooses(list) => list.iter().any(|x| self.wasted(w, x)),
             _ => false,

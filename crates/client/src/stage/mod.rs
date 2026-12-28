@@ -5,6 +5,7 @@
 mod apply;
 mod held;
 mod settle;
+mod spotlight;
 mod spots;
 #[cfg(test)]
 mod tests;
@@ -15,6 +16,7 @@ pub use spots::Spots;
 pub use timing::{ENTRANCE_SECONDS, pace, pause, seconds};
 
 use crate::target::{Pile, Target};
+use presenter::LinkMark;
 use presenter::text::Told;
 use presenter::view::{CardView, EventView, SideView, Table};
 use presenter::{Outcome, Who};
@@ -58,11 +60,6 @@ pub enum Effect<L: Spots> {
         id: Option<u32>,
         at: L::Point,
     },
-    /// An activated card that is nowhere on the board.
-    Announce {
-        view: CardView,
-        at: L::Rect,
-    },
     Life {
         who: Who,
         delta: i32,
@@ -73,6 +70,7 @@ pub enum Effect<L: Spots> {
     },
     /// A boss's fight opens: its name, and how many acts it plays.
     Entrance {
+        id: String,
         name: String,
         acts: u32,
     },
@@ -100,6 +98,9 @@ pub struct Stage<L: Spots> {
     /// The phase of that turn, as shown.
     pub phase: Option<Phase>,
     pub outcome: Option<Outcome>,
+    /// The links of the chain as last told (empty: no numbers to show), and whether the last one is resolving.
+    pub chain: Vec<LinkMark>,
+    pub resolving: bool,
     /// Where the screen puts the cards: `born` rects and the effects.
     pub layout: L,
     /// Where the last attack and the last activation came from: what a negation is about (a card id alone
@@ -109,6 +110,8 @@ pub struct Stage<L: Spots> {
     next_id: u32,
     /// Cards on their way to the board, by id: see `held.rs`.
     held: Vec<u32>,
+    /// The copy of a card at work on a played spot, by side and id: see `spotlight.rs`.
+    copy: Option<(Who, u32)>,
 }
 
 impl<L: Spots> Stage<L> {

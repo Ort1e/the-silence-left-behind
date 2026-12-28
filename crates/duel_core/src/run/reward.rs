@@ -12,20 +12,12 @@ pub(crate) const RARITIES: [Rarity; 3] = [Rarity::Common, Rarity::Uncommon, Rari
 /// The cards a reward can offer: the archetype's non-draft cards. Vestiges are left
 /// out once the Vestiges are full (`vestiges_len` cards already in it).
 pub fn reward_pool(c: &Content, archetype: &str, vestiges_len: usize) -> Vec<CardId> {
-    let source = format!("archetypes/{archetype}");
     let extra_full = vestiges_len >= c.rules.deck.vestiges_max;
-    let mut pool: Vec<CardId> = c
-        .card_source
-        .iter()
-        .filter(|(_, s)| **s == source)
-        .map(|(&id, _)| id)
-        .filter(|&id| {
-            let d = c.cards.get(id);
-            !d.draft && d.rarity != Rarity::Unique && !(extra_full && d.kind.is_vestige())
-        })
-        .collect();
-    // card_source is a HashMap: sort so the same seed gives the same offer.
-    pool.sort_unstable();
+    let mut pool = c.cards_from(&format!("archetypes/{archetype}"));
+    pool.retain(|&id| {
+        let d = c.cards.get(id);
+        !d.draft && d.rarity != Rarity::Unique && !(extra_full && d.kind.is_vestige())
+    });
     pool
 }
 
@@ -52,6 +44,17 @@ pub fn reward_offer(
     vestiges_len: usize,
     rng: &mut Rng,
 ) -> Result<Vec<CardId>, String> {
+    reward_offer_of(c, archetype, vestiges_len, c.rules.reward.offered, rng)
+}
+
+/// `reward_offer` with `offered` cards.
+pub(crate) fn reward_offer_of(
+    c: &Content,
+    archetype: &str,
+    vestiges_len: usize,
+    offered: usize,
+    rng: &mut Rng,
+) -> Result<Vec<CardId>, String> {
     if c.archetype(archetype).is_none() {
         return Err(format!("unknown archetype '{archetype}'"));
     }
@@ -64,8 +67,8 @@ pub fn reward_offer(
         return Err("rules.ron: reward rarity weights sum to 0".to_owned());
     }
     let room = c.rules.deck.vestiges_max.saturating_sub(vestiges_len);
-    let mut offer: Vec<CardId> = Vec::with_capacity(rules.offered);
-    for _ in 0..rules.offered {
+    let mut offer: Vec<CardId> = Vec::with_capacity(offered);
+    for _ in 0..offered {
         let extra_room = offer
             .iter()
             .filter(|&&o| c.cards.get(o).kind.is_vestige())

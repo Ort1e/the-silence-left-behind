@@ -111,7 +111,7 @@ pub(super) const CASES: &[Case] = &[
     case("fight", F, map, fight_node, ("Fight", "Fight+tools")),
     case("fight, card held", F, to_fight, held, ("Fight", "Fight")),
     case("fight, pile", F, to_fight, |a| click(a, Target::Pile(Pile::Deck)), ("Fight", "Fight")),
-    case("fight won", F, to_fight, won, ("Fight", "Fight+tools")),
+    case("board", F, to_fight, board, ("Reward+board", "Reward")),
 ];
 
 fn none(_: &mut App) {}
@@ -205,11 +205,7 @@ fn event(app: &mut App, step: EventStep) {
     with(app, |s| {
         let event = s.content.events[0].id.clone();
         let run = s.flow.run_mut().expect("a run");
-        run.state = RunState::Event(EventState {
-            event,
-            step,
-            gains: vec![],
-        });
+        run.state = RunState::Event(EventState::at_step(&event, step));
         s.screen = Screen::Event;
     });
 }
@@ -375,12 +371,15 @@ fn lose(app: &mut App) {
     });
 }
 
-fn won(app: &mut App) {
+/// The fight won, gone on to its reward by itself, then its board looked at.
+fn board(app: &mut App) {
     with(app, |s| {
         if let Some(g) = s.bout.game_mut() {
             g.set_outcome(Some(Outcome::Won));
         }
     });
+    super::settle(app);
+    click(app, Target::Screen(Go::Over(OverGo::Board)));
 }
 
 /// A card of the hand clicked: its verbs asked.

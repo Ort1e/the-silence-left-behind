@@ -1,7 +1,7 @@
 //! What the game waits for, in words and marks: `presenter::view::Asking` says it, from what is held here.
 
 use super::Fight;
-use crate::target::{Go, NavGo, Pile, RunGo, Target};
+use crate::target::{Go, NavGo, OverGo, Pile, RunGo, Target};
 use presenter::view::{Asking, Press, PromptView};
 use presenter::{CardId, Item, Zone};
 
@@ -21,6 +21,8 @@ fn target(p: Press) -> Target {
         Press::Menu => Target::Screen(Go::Nav(NavGo::Menu)),
         Press::NewFight => Target::NewFight,
         Press::Replay => Target::Replay,
+        Press::Read => Target::TutorialRead,
+        Press::Result => Target::Screen(Go::Over(OverGo::Board)),
         Press::Help(id) => Target::Screen(Go::Nav(NavGo::GuideAt(id))),
     }
 }
@@ -89,7 +91,7 @@ impl Fight {
     }
 
     pub fn prompt(&self) -> Prompt {
-        let ended = self.end_dismissed;
+        let ended = self.end_dismissed || self.nav.has(presenter::nav::Sheet::Board);
         let p = self.asked(|a| a.prompt(|| self.telling(), ended));
         p.map(target)
     }

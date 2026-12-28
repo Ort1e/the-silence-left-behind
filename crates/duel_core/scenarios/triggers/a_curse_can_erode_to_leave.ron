@@ -1,0 +1,21 @@
+// Forgotten Line is drawn (the last card listed): summoned, it erodes 3 cards and destroys itself. Sexton, at the bottom,
+// stays in the deck.
+#![enable(implicit_some)]
+(
+    rule: "A curse can erode your deck when it is summoned",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    board: (
+        player: (hand: [], deck: ["sexton", "knight", "knight", "knight", "forgotten_line"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Cannot(EndTurn),
+        Do(Summon(card: "forgotten_line")),
+        Expect((
+            prompt: false,
+            player: (monsters: [], graveyard: ["knight", "knight", "knight", "forgotten_line"], deck_size: 1),
+        )),
+        Can(EndTurn),
+    ],
+)

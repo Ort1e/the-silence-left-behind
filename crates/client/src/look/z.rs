@@ -10,6 +10,8 @@ pub const PREVIEW_PHONE: i32 = 90;
 
 /// The prompt: its bar, then the buttons and panels over the board.
 pub const PROMPT_BAR: i32 = 20;
+/// The chain's numbers: over the cards, played ones included.
+pub const CHAIN_MARK: i32 = 35;
 pub const PROMPT_TAGS: i32 = 60;
 pub const DRAWER: i32 = 60;
 pub const PROMPT_PICKER: i32 = 70;
@@ -48,6 +50,8 @@ pub const CONFIRM: i32 = SCREEN + 41;
 pub const CONFIRM_BUTTONS: i32 = SCREEN + 42;
 /// While the cards of a screen are being built: over everything but the fade.
 pub const LOADING: i32 = SCREEN + 45;
+/// What a term means, over any text that says it.
+pub const TERM: i32 = SCREEN + 48;
 /// The fade between screens, then the pad's cursor on top of everything.
 pub const FADE: i32 = SCREEN + 50;
 pub const CURSOR: i32 = SCREEN + 60;
@@ -87,6 +91,7 @@ mod tests {
             CONFIRM,
             CONFIRM_BUTTONS,
             LOADING,
+            TERM,
             FADE,
             CURSOR,
         ];

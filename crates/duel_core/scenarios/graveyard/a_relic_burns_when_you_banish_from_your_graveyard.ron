@@ -1,0 +1,19 @@
+// A test relic with BurnOnGraveyardBanish (Split Bow's word): the first Vigil banishes from your graveyard and the enemy takes 200; so does the second one.
+// Hinge waits in the graveyard to be banished; the deck (Wick, Sill, Hinge) is only there to be drawn from.
+#![enable(implicit_some)]
+(
+    rule: "A relic can hurt the enemy each time you banish from your graveyard",
+    doc: "docs/design/game-design.md#rewards--powers",
+    against: "lychgate",
+    relics: ["test_bow"],
+    test_relics: [(id: "test_bow", effect: Some(BurnOnGraveyardBanish(amount: 200)))],
+    board: (
+        player: (hand: ["vigil", "vigil"], graveyard: ["hinge", "hinge"], deck: ["wick", "sill", "hinge"]),
+    ),
+    steps: [
+        Do(Spell(card: "vigil")),
+        Expect((enemy: (life: 7800))),
+        Do(Spell(card: "vigil")),
+        Expect((enemy: (life: 7600))),
+    ],
+)

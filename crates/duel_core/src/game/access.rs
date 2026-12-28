@@ -28,11 +28,6 @@ impl Game {
         &self.enemy_ai
     }
 
-    /// Set in a versus fight: the pools of another enemy play the player side.
-    pub fn player_ai(&self) -> Option<&PoolAi> {
-        self.player_ai.as_ref()
-    }
-
     /// The player's turn number (1 = the player's first turn).
     pub fn turn(&self) -> u32 {
         self.turn

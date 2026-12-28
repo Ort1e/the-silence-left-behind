@@ -2,18 +2,15 @@
 
 use super::*;
 use crate::Lang;
+use crate::content::EventOutcome;
 use crate::describe::{choice_text, gain_text};
-use crate::run::{EventState, Gain};
+use crate::run::{EventState, Gain, Risk};
 
 /// A run with the event `id` open.
 pub(super) fn at_event(c: &Content, id: &str, seed: u64) -> Run {
     let mut run = Run::new(c, "dirgewrought", seed).unwrap();
     run.path.push((0, 0));
-    run.state = RunState::Event(EventState {
-        event: id.to_owned(),
-        step: EventStep::Choose,
-        gains: vec![],
-    });
+    run.state = RunState::Event(EventState::open(id));
     run
 }
 
@@ -34,66 +31,65 @@ fn gains(c: &Content, run: &mut Run, choice: usize) -> Vec<Gain> {
 #[test]
 fn every_choice_has_its_text() {
     let c = test_content();
-    let texts: Vec<[String; 2]> = c
-        .events
-        .iter()
-        .map(|e| {
-            [
-                choice_text(c.language(Lang::En), c, &e.choices[0]),
-                choice_text(c.language(Lang::En), c, &e.choices[1]),
-            ]
-        })
-        .collect();
-    let remove = "Remove 1 card from your deck.";
-    let shards = "Gain 15 to 25 memory shards.";
-    let want = [
-        [remove, shards],
-        [
-            "Choose 1 of 3 generic staples to add to your deck.",
-            "Recover 700 Life Points.",
-        ],
-        [
-            "Lose 600 Life Points. Add Black Water to your deck.",
-            "Recover 300 Life Points.",
-        ],
-        ["Add Rust-Eaten Blade to your deck.", remove],
-        [
-            "Gain a random power you have unlocked and don't own yet; if there is none, a card reward.",
-            remove,
-        ],
-        ["Recover 1200 Life Points.", "Gain a random generic relic."],
-        [
-            "Lose 800 Life Points. Gain a random generic relic.",
-            "Recover 800 Life Points.",
-        ],
-        [
-            "Swap 1 card of your deck for 1 of 3 cards of the same rarity and kind.",
-            shards,
-        ],
-        [
-            "Lose 1000 Life Points. Choose 1 of 3 Rare cards of your class to add to your deck.",
-            remove,
-        ],
-        [
-            "A curse joins your deck. Choose 1 of 3 Rare cards of your class to add to your deck.",
-            "Nothing happens.",
-        ],
-        ["Choose 1 of 3 generic staples to add to your deck.", remove],
-        [
-            "Lose 700 Life Points. Swap 1 card of your deck for 1 of 3 cards of the same rarity and kind.",
-            shards,
-        ],
-    ];
-    assert_eq!(texts, want);
+    for lang in [Lang::En, Lang::Fr] {
+        for choice in c.events.iter().flat_map(|e| e.every_choice()) {
+            assert!(!choice_text(c.language(lang), c, choice).is_empty());
+        }
+    }
+    let text = |id: &str, i: usize| {
+        let e = c.event(id).unwrap();
+        choice_text(c.language(Lang::En), c, &e.choices[i])
+    };
+    assert_eq!(
+        text("forgotten_offering", 0),
+        "Lose 800 Life Points. Remove 1 card from your deck."
+    );
+    assert_eq!(text("root_bargain", 2), "Nothing happens.");
+}
+
+/// Answers choices and card questions until the event is over or the run lost.
+fn play_out(c: &Content, run: &mut Run, mut way: usize) {
+    while let RunState::Event(e) = &run.state {
+        let card = match e.step.clone() {
+            EventStep::Done => return,
+            EventStep::Choose => {
+                let safe = run.safe_event_choices(c);
+                let i = safe[way % safe.len()];
+                way /= safe.len();
+                run.choose_event(c, i).unwrap();
+                continue;
+            }
+            EventStep::Remove => run.removable(c)[0],
+            EventStep::Swap => run.swappable(c)[0],
+            EventStep::Copy => run.copyable(c)[0],
+            EventStep::Staple(o) | EventStep::Rare(o) => o[0],
+            EventStep::SwapOffer { cards, .. } => cards[0],
+        };
+        run.event_card(c, card).unwrap();
+    }
+}
+
+#[test]
+fn every_way_through_every_event_ends() {
+    let c = test_content();
+    for e in &c.events {
+        for way in 0..36 {
+            let mut run = at_event(c, &e.id, way as u64);
+            run.shards = 100;
+            play_out(c, &mut run, way);
+            if run.state != RunState::Lost {
+                run.leave_event(c).unwrap();
+            }
+        }
+    }
 }
 
 #[test]
 fn life_comes_back_up_to_the_maximum() {
     let c = test_content();
     let cases = [
-        ("last_campsite", 1, 700),
-        ("hollow_well", 1, 300),
-        ("verdant_spring", 0, 1200),
+        ("last_campsite", 1, 500),
+        ("verdant_spring", 0, 1000),
         ("ghost_light", 1, 800),
     ];
     for (id, choice, n) in cases {
@@ -107,9 +103,9 @@ fn life_comes_back_up_to_the_maximum() {
 }
 
 #[test]
-fn three_events_pay_shards_from_the_run_seed() {
+fn events_pay_shards_from_the_run_seed() {
     let c = test_content();
-    for id in ["forgotten_offering", "dressing_room", "orchestra_stand"] {
+    for id in ["forgotten_blade", "orchestra_stand"] {
         let mut run = at_event(c, id, 1);
         let before = (run.shards, run.start_life);
         let got = gains(c, &mut run, 1);
@@ -126,11 +122,12 @@ fn the_well_gives_black_water_for_life() {
     let c = test_content();
     let mut run = at_event(c, "hollow_well", 1);
     let water = c.cards.id("black_water");
+    run.choose_event(c, 0).unwrap();
     let got = gains(c, &mut run, 0);
-    assert_eq!(got, [Gain::Life(-600), Gain::Card(water)]);
+    assert_eq!(got, [Gain::Life(-300), Gain::Card(water)]);
     assert_eq!(
         (run.start_life, run.cards.as_slice()),
-        (7400, &["black_water".to_owned()][..])
+        (7700, &["black_water".to_owned()][..])
     );
     assert!(run.deck(c).contains(&water));
     assert!(!run.removable(c).contains(&water), "Unique cards stay");
@@ -140,13 +137,13 @@ fn the_well_gives_black_water_for_life() {
 fn a_choice_that_takes_the_last_life_loses_the_run() {
     let c = test_content();
     let reach = &c.event("hollow_well").unwrap().choices[0];
-    for (life, lost) in [(601, false), (600, true), (1, true)] {
+    for (life, lost) in [(301, false), (300, true), (1, true)] {
         let mut run = at_event(c, "hollow_well", 1);
         run.start_life = life;
-        assert_eq!(run.choice_kills(c, reach), lost);
+        assert_eq!(run.choice_risk(c, reach) == Risk::Sure, lost);
         run.choose_event(c, 0).unwrap();
         assert_eq!(run.state == RunState::Lost, lost);
-        assert_eq!(run.cards.is_empty(), lost, "nothing more when it loses");
+        assert!(run.cards.is_empty(), "nothing more yet");
         if lost {
             assert_eq!((run.start_life, run.floors_cleared()), (0, 0));
             assert!(run.choices().is_empty() && run.leave_event(c).is_err());
@@ -156,13 +153,17 @@ fn a_choice_that_takes_the_last_life_loses_the_run() {
 
 #[test]
 fn a_removal_can_be_taken_back_until_a_card_is_picked() {
-    let c = test_content();
-    for (id, choice) in [
-        ("forgotten_offering", 0),
-        ("forgotten_blade", 1),
-        ("old_passage", 1),
-    ] {
-        let mut run = at_event(c, id, 1);
+    // No event removes a card for free: the same one without its price.
+    let mut free = test_content().clone();
+    let e = free
+        .events
+        .iter_mut()
+        .find(|e| e.id == "forgotten_offering");
+    e.expect("the offering").choices[0].outcomes = vec![EventOutcome::RemoveCard];
+    let c = &free;
+    for seed in 0..3 {
+        let mut run = at_event(c, "forgotten_offering", seed);
+        let choice = 0;
         let deck = run.deck(c).len();
         run.choose_event(c, choice).unwrap();
         assert!(run.leave_event(c).is_err());
@@ -199,7 +200,7 @@ fn the_campsite_shows_three_different_staples() {
         run.leave_event(c).unwrap();
         seen.extend(offer);
     }
-    assert_eq!(seen.len(), 7);
+    assert_eq!(seen.len(), 9);
 }
 
 #[test]
@@ -219,9 +220,10 @@ fn the_blade_a_power_a_relic() {
         gain_text(c.language(Lang::En), c, &run.archetype, &got[0])
             .starts_with("You unlock the power ")
     );
-    let mut run = at_event(c, "verdant_spring", 1);
-    let got = gains(c, &mut run, 1);
-    assert_eq!(got, [Gain::Relic(run.relics.last().cloned())]);
+    let mut run = at_event(c, "ghost_light", 1);
+    let got = gains(c, &mut run, 0);
+    let relic = Gain::Relic(run.relics.last().cloned());
+    assert_eq!(got, [Gain::Life(-800), relic]);
     assert!(c.relics.iter().any(|r| Some(&r.id) == run.relics.last()));
 }
 

@@ -4,11 +4,14 @@
 mod bar;
 mod cards;
 mod challenge;
+mod effects;
 mod end;
+mod event;
 mod guide;
 mod map;
 mod menu;
 mod offers;
+mod scene;
 mod setup;
 mod shop;
 mod single_fight;
@@ -17,15 +20,18 @@ mod stops;
 pub use bar::RunBarView;
 pub use cards::{CardAbout, DeckPick, OfferCard, card_view, deck_views};
 pub use challenge::{ChallengeOverView, RecordRow, RecordsView, ResetRecordsView, WatchView};
+pub use effects::{EffectCard, EffectRole, EffectRow};
 pub use end::{Revealed, RunOverView};
+pub use event::{ChoiceOption, EventStopView, OddsView};
 pub use guide::{GuideLine, GuidePage, GuideView};
-pub use map::{MapView, NodeAbout, enemy_name, node_about};
+pub use map::{MapView, NodeAbout, node_about};
 pub use menu::{ErrorView, MenuView};
 pub use offers::{RewardView, UpgradeView};
+pub use scene::SceneView;
 pub use setup::{ClassSeedView, InventoryPower, InventoryView, NewRunView};
 pub use shop::{ShopItem, ShopView};
 pub use single_fight::{About, SingleFightView, power_about};
-pub use stops::{ChestView, ChoiceOption, EventStopView, RelicFound, RestView, StopView};
+pub use stops::{ChestView, RelicFound, RestView, StopView};
 
 use crate::Session;
 use duel_core::run::{EventStep, NodeRef, RestStep, RunState};
@@ -37,9 +43,11 @@ pub struct ScreenView {
     pub nodes: Vec<NodeRef>,
     /// Cards offered as a reward or an upgrade, or slots on the Reminder's shelves.
     pub offered: usize,
-    /// The choices of the event, while one is to be made.
-    pub event_choices: usize,
+    /// The choices of the event, while one is to be made: can each be taken?
+    pub event_choices: Vec<bool>,
     pub event_over: bool,
+    /// How many rolls the event made.
+    pub event_rolls: Vec<bool>,
     /// The rest site waits for rest or swap.
     pub resting: bool,
     pub rest_over: bool,
@@ -72,8 +80,10 @@ impl ScreenView {
             }
             RunState::Event(e) => {
                 v.event_over = e.step == EventStep::Done;
+                v.event_rolls.clone_from(&e.rolls);
                 if e.step == EventStep::Choose {
-                    v.event_choices = run.event(&s.content).map_or(0, |e| e.choices.len());
+                    let choices = run.event_choices(&s.content).iter();
+                    v.event_choices = choices.map(|x| run.shards_missing(x).is_none()).collect();
                 }
             }
             RunState::Rest(step) => {

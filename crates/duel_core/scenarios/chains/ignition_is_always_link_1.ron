@@ -1,0 +1,40 @@
+// Ringborn Tollhound (1400 ATK) attacks one of your two test monsters. In the window the Quick effect can answer, the
+// Ignition one can't: it only starts a chain, in your own main phase.
+#![enable(implicit_some)]
+(
+    rule: "An Ignition effect only starts a chain, it never answers",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_igniter",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: Ignition, action: GainLife(100), once_per_turn: true)],
+        ),
+        (
+            id: "test_quick",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: Quick, action: GainLife(300), once_per_turn: true)],
+        ),
+    ],
+    board: (
+        player: (life: 5000, defense: ["test_igniter", "test_quick"]),
+    ),
+    enemy_turn: (monsters: ["rb_tollhound"], spells: [], traps: []),
+    steps: [
+        Can(Effect(card: "test_igniter")),
+        Do(EndTurn),
+        Expect((window: true)),
+        Can(Effect(card: "test_quick")),
+        Cannot(Effect(card: "test_igniter")),
+        Do(Effect(card: "test_quick")),
+        Expect((window: false, player: (life: 5300))),
+    ],
+)

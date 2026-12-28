@@ -7,8 +7,8 @@ use crate::run::playable_doctrines;
 fn the_unlocks_come_in_order_then_stop() {
     let c = test_content();
     let all = every_unlock(c);
-    let ids = ["requiem", "interlude", "finale"].map(|id| Unlock::Power(id.to_owned()));
-    // Lychgate is playable from the start: nothing after Finale.
+    let ids = ["finale", "interlude", "requiem"].map(|id| Unlock::Power(id.to_owned()));
+    // Lychgate is playable from the start: nothing after Requiem.
     assert_eq!(all, ids.to_vec());
     assert_eq!(
         next_unlock(c, "dirgewrought", &ids[1..]),
@@ -47,7 +47,7 @@ fn events_give_the_unlocked_powers_then_run_out() {
         run.unlock_power(c).unwrap();
         assert_eq!(run.unlock_power(c), None);
         assert_eq!(run.powers.len(), 4);
-        assert!(!run.powers.contains(&"finale".to_owned()), "not unlocked");
+        assert!(!run.powers.contains(&"requiem".to_owned()), "not unlocked");
     }
     assert_eq!(firsts.len(), 3, "any unlocked power can come, Cadenza too");
 }
@@ -189,4 +189,27 @@ fn the_power_you_end_a_fight_on_starts_the_next_fight() {
         .restore(c)
         .unwrap();
     assert_eq!(back.last_power.as_deref(), Some(other.as_str()));
+}
+
+#[test]
+fn a_fight_starts_on_the_marked_power_else_on_the_basic_one() {
+    let c = test_content();
+    for seed in 0..8 {
+        let mut run = unlocked_run(c, seed);
+        run.unlock_power(c).unwrap();
+        let owned = run.powers.clone();
+        // The order brought doesn't count: unmarked, the basic one starts.
+        let other_first = [owned[1].clone(), owned[0].clone()];
+        run.equip(c, &other_first).unwrap();
+        assert_eq!(run.starting_power(c), Some(owned[0].clone()));
+        run.start_on(&owned[1]).unwrap();
+        let node = next_fight(c, &mut run);
+        let g = run.clone().enter(c, node, false).unwrap();
+        assert_eq!(g.current_power().unwrap().id, owned[1]);
+        // The marked one left out: the basic one again.
+        run.equip(c, &owned[..1]).unwrap();
+        assert!(run.start_on(&owned[1]).is_err(), "not equipped");
+        let g = run.enter(c, node, false).unwrap();
+        assert_eq!(g.current_power().unwrap().id, owned[0]);
+    }
 }

@@ -8,10 +8,10 @@ Run(
     steps: [
         ClimbTo(Reminder),
         Go(Reminder),
-        Expect((at: Shop, shards: 68, deck_size: 13)),
+        Expect((at: Shop, shards: 123, deck_size: 13)),
         Cannot(BuyRelic),
         BuyCard(0),
-        Expect((at: Shop, shards: 28, deck_size: 14)),
+        Expect((at: Shop, shards: 83, deck_size: 14)),
         // A card off its shelf is gone, and what is left does not buy the relic.
         Cannot(BuyRelic),
         Leave,

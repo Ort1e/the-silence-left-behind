@@ -24,8 +24,11 @@ fn lullaby_engine_setup(hand: &[&str]) -> Game {
 #[test]
 fn lullaby_engine_discards_then_searches_spire_or_a_reliquary() {
     let mut g = lullaby_engine_setup(&["sexton", "viol_shade"]);
-    g.apply(PlayerAction::ActivateTrigger { target: None })
-        .unwrap();
+    g.apply(PlayerAction::ActivateTrigger {
+        index: 0,
+        target: None,
+    })
+    .unwrap();
     assert!(matches!(g.queue.prompt, Some(Prompt::DiscardCost { .. })));
     assert_eq!(g.legal_actions().len(), 2, "one answer per hand card");
     let viol_shade = id(&g, "viol_shade");
@@ -65,18 +68,19 @@ fn bot_discards_its_weakest_card() {
 #[test]
 fn hollow_plate_pierces_defense() {
     let mut g = quiet(22, false);
-    g.board.player.monsters[0] = monster(id(&g, "hollow_plate"));
+    let plate = id(&g, "hollow_plate");
+    g.board.player.monsters[0] = monster(plate);
     let gb = id(&g, "rb_toothbearer");
     g.board.enemy.monsters[0] = Some(FieldMonster::new(gb, false));
     let lp = g.board.enemy.life_points;
-    let def = g.reg.get(gb).def;
+    let pierced = g.reg.get(plate).atk - g.reg.get(gb).def;
     g.apply(PlayerAction::Attack {
         attacker: 0,
         target: Some(0),
     })
     .unwrap();
     assert!(g.board.enemy.monsters[0].is_none());
-    assert_eq!(g.board.enemy.life_points, lp - (2100 - def));
+    assert_eq!(g.board.enemy.life_points, lp - pierced);
 }
 
 #[test]
@@ -132,7 +136,10 @@ fn brass_lament_summoned(deck: &[&str]) -> Game {
     g
 }
 
-const USE: PlayerAction = PlayerAction::ActivateTrigger { target: None };
+const USE: PlayerAction = PlayerAction::ActivateTrigger {
+    index: 0,
+    target: None,
+};
 
 #[test]
 fn a_mill_is_paid_when_the_effect_is_used_not_by_the_summon() {

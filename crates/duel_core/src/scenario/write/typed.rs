@@ -38,6 +38,8 @@ fn side(s: &Seen) -> Option<String> {
     put(&mut f, "hand_size", s.hand_size);
     put(&mut f, "monsters", list(&s.monsters));
     put(&mut f, "defense", list(&s.defense));
+    put(&mut f, "face_down", list(&s.face_down));
+    put(&mut f, "negated", list(&s.negated));
     put(&mut f, "atk", stats(&s.atk));
     put(&mut f, "def", stats(&s.def));
     put(&mut f, "spell_traps", list(&s.spell_traps));
@@ -56,6 +58,7 @@ pub(crate) fn ron_expect(e: &Expect) -> String {
     put(&mut f, "turn", e.turn);
     put(&mut f, "phase", e.phase.map(|p| format!("{p:?}")));
     put(&mut f, "window", e.window);
+    put(&mut f, "links", e.links);
     put(&mut f, "prompt", e.prompt);
     put(&mut f, "power", e.power.as_ref().map(|p| format!("{p:?}")));
     put(&mut f, "outcome", e.outcome.map(|o| format!("{o:?}")));

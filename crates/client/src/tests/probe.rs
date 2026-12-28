@@ -1,8 +1,9 @@
 //! What the device pass reads of a frame (`crate::probe`).
 
+use super::event::rolling;
 use super::kit::go;
 use super::pad::{frames, laid_out_in, wait_for_cards};
-use super::test_content;
+use super::{fight, test_content};
 use crate::Playing;
 use crate::input::Hover;
 use crate::look::icons::Icons;
@@ -43,4 +44,14 @@ fn the_snapshot_names_the_screen_its_targets_and_the_next_nodes() {
     let map = read(&mut app);
     assert!(map.contains("\"screen\":\"Map\",\"run\":\"Map\""), "{map}");
     assert!(map.contains("\"next\":[\"Screen(Run(Node("), "{map}");
+}
+
+#[test]
+fn the_game_is_busy_until_an_events_roll_ends() {
+    let mut app = rolling();
+    let during = read(&mut app);
+    assert!(during.contains("\"busy\":true"), "{during}");
+    fight(&mut app).end_roll();
+    let after = read(&mut app);
+    assert!(after.contains("\"busy\":false"), "{after}");
 }

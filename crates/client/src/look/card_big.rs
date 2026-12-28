@@ -4,6 +4,7 @@
 use crate::layout::Layout;
 use crate::layout::sizes;
 use crate::look::icons::Icons;
+use crate::look::shrink::Shrink;
 use crate::look::{card, card_face, theme};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
@@ -27,6 +28,8 @@ pub fn holder(l: Layout) -> impl Bundle + use<> {
             column_gap: px(sizes::SPACE_M),
             row_gap: px(sizes::SPACE_M),
             overflow: Overflow::clip(),
+            // `clip` keeps its content's height as its least: the box's height wins.
+            min_height: px(0.0),
             ..default()
         },
         Pickable::IGNORE,
@@ -41,7 +44,7 @@ pub fn spawn(c: &mut ChildSpawnerCommands, icons: &Icons, voice: Voice, v: &Card
 }
 
 /// The node for the card's text: it fills what the card leaves.
-pub fn words(l: Layout) -> impl Bundle + use<> {
+pub fn words() -> impl Bundle + use<> {
     (
         Node {
             flex_direction: FlexDirection::Column,
@@ -49,9 +52,12 @@ pub fn words(l: Layout) -> impl Bundle + use<> {
             flex_grow: 1.0,
             flex_basis: px(0.0),
             min_width: px(0.0),
-            align_self: l.pick(AlignSelf::Stretch, AlignSelf::FlexStart),
+            // A phone's box is low: the words take its height, and shrink if they are longer.
+            align_self: AlignSelf::Stretch,
+            min_height: px(0.0),
             ..default()
         },
+        Shrink,
         Pickable::IGNORE,
     )
 }

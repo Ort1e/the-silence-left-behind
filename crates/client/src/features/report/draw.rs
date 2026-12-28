@@ -58,8 +58,9 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
                 flex_direction: FlexDirection::Column,
                 ..default()
             };
-            c.spawn((cell, Pickable::IGNORE))
-                .with_children(|c| big(c, &s.say(label), Target::Screen(go)));
+            c.spawn((cell, Pickable::IGNORE)).with_children(|c| {
+                big(c, &s.say(label), Target::Screen(go));
+            });
         }
     });
     if let Some((line, failed)) = f.export_line() {

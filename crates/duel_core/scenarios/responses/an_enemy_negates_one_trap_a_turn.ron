@@ -26,6 +26,8 @@
         Expect((window: true, enemy: (monsters: ["rb_twinblade", "test_negator"]))),
         // Negated by the test monster: the first attack hits.
         Do(Trap("downbeat")),
+        // Its negation is link 2: you could answer it with a Quick effect, not with this second Downbeat, which waits.
+        Do(Pass),
         Expect((player: (life: 6400, graveyard: ["downbeat", "lyre_wraith", "lyre_wraith"]))),
         // Twinblade's second attack: this Downbeat resolves.
         Do(Trap("downbeat")),

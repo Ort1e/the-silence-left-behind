@@ -76,6 +76,9 @@ pub enum Action {
     AddBanishedToHand(Filter),
     /// Set 1 matching spell or trap from your deck.
     SetFromDeck(Filter),
+    /// Set 1 matching spell or trap from your deck or your graveyard, chosen when the effect resolves: the
+    /// graveyard's copy first. A player's power: nothing for a piloted side.
+    SetFromDeckOrGraveyard(Filter),
     /// Destroy `count` of the opponent's cards in `zones` (the player picks 1, the enemy aims).
     DestroyCards {
         #[serde(default)]
@@ -217,6 +220,13 @@ pub enum Action {
     /// tributes it needs). Waits while your normal summon is used; dropped if no monster zone is free when your main
     /// phase starts or when it is drawn. One normal summon a turn: two such cards are summoned in two turns.
     MustNormalSummon,
+    /// Turn 1 face-up monster of either side face-down in defense position (never a Cortege, which has none). It loses all that
+    /// affects it: ATK and DEF changes, holds, its equips, `NegateMonster`. It isn't a negation: what it activated still
+    /// resolves, and removal aimed at it still hits it. It turns up again by its position change. The player's only.
+    FlipFaceDown,
+    /// Trap (`WhenEnemyMonsterEffect`): that monster's effects are negated while it stays face-up on the field, the one it
+    /// activated included if it is still negated when that effect resolves.
+    NegateMonster,
     /// Destroy this monster (it goes to the graveyard; a `WouldBeDestroyed` effect can replace it).
     DestroySelf,
 }
@@ -224,7 +234,7 @@ pub enum Action {
 impl Action {
     /// True if the action only acts where the engine reads it (continuous, replacement and trap actions, through
     /// `Game::active_effects` and the card's own effects): resolving it does nothing.
-    pub fn is_passive(&self) -> bool {
+    pub(crate) fn is_passive(&self) -> bool {
         // No wildcard: a new variant must be put on one side, and `resolve_action` must then handle it or not.
         match self {
             Action::NegateAttack
@@ -254,6 +264,7 @@ impl Action {
             | Action::HoldSummoned
             | Action::DestroyNegated
             | Action::NegateSpellTrap
+            | Action::NegateMonster
             | Action::BlockAttack
             | Action::BurnEachTurn(..)
             | Action::AttackToll(..)
@@ -277,6 +288,7 @@ impl Action {
             | Action::DestroyCards { .. }
             | Action::DestroySelf
             | Action::Draw(..)
+            | Action::FlipFaceDown
             | Action::GainLife(..)
             | Action::HalveAttackerAtk
             | Action::HalveOpponentAtk
@@ -295,6 +307,7 @@ impl Action {
             | Action::SetAtk(..)
             | Action::SetDef(..)
             | Action::SetFromDeck(..)
+            | Action::SetFromDeckOrGraveyard(..)
             | Action::ShuffleBanishedIntoDeck { .. }
             | Action::SpecialSummonFromDeck(..)
             | Action::SpecialSummonFromGraveyard(..)
@@ -315,6 +328,7 @@ impl Action {
             Action::QuickGraveyardEffects(f)
             | Action::AddBanishedToHand(f)
             | Action::SetFromDeck(f)
+            | Action::SetFromDeckOrGraveyard(f)
             | Action::AttachBanished(f)
             | Action::ProtectAllies(f)
             | Action::SummonFromPool(f)

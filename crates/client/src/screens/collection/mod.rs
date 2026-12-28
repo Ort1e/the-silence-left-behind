@@ -2,24 +2,21 @@
 //! enemy), the page's cards by rarity (face down until seen), the card or power pointed at with its flavor.
 //! What is seen is the presenter's (`presenter::view::collection`).
 
+mod entries;
 mod grid;
 
-use super::setup::label;
 use super::{column, detail_box, fit_detail, frame};
-use crate::input::Clickable;
 use crate::input::scroll::Memory;
-use crate::layout::collection::{GRID, HEAD, PHONE, TABS, detail};
+use crate::layout::collection::{HEAD, PHONE, TABS, detail};
 use crate::look::button::button_node;
-use crate::look::hit_box;
 use crate::look::icons::Icons;
-use crate::look::panel;
 use crate::look::theme::{self, centered, text};
 use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, NavGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
-use presenter::view::{self, CollectionView, Entry, Page};
+use presenter::view::{self, CollectionView};
 
 pub(super) const GAP: f32 = crate::input::scroll::GAP;
 
@@ -51,7 +48,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     tabs(c, f, &all);
     if let Some(page) = all.pages.get(all.at) {
         match page.rows.is_empty() {
-            true => entries(c, f, &all, page),
+            true => entries::list(c, f, &all, (all.at, page), at),
             false => grid::cards(c, f, icons, (all.at, page), at),
         }
     }
@@ -115,66 +112,6 @@ fn tab(c: &mut ChildSpawnerCommands, name: &str, i: usize, (width, height): (f32
         n.padding = UiRect::horizontal(px(3.0));
     });
     b.with_child(centered(name, theme::LABEL, theme::TEXT));
-}
-
-/// The powers, then the relics.
-fn entries(c: &mut ChildSpawnerCommands, f: &Fight, v: &CollectionView, page: &Page) {
-    let width = f.layout.pick(334.0, 238.0);
-    c.spawn(panel::padded(f.layout.pick(GRID, PHONE.grid)))
-        .with_children(|c| {
-            label(c, v.powers.clone());
-            grid(c, |c| {
-                for (i, e) in page.powers.iter().enumerate() {
-                    entry(c, e, i, width);
-                }
-            });
-            label(c, v.relics.clone());
-            let first = page.powers.len();
-            grid(c, |c| {
-                for (i, e) in page.relics.iter().enumerate() {
-                    entry(c, e, first + i, width);
-                }
-            });
-        });
-}
-
-fn grid(c: &mut ChildSpawnerCommands, fill: impl FnOnce(&mut ChildSpawnerCommands)) {
-    c.spawn((
-        Node {
-            flex_wrap: FlexWrap::Wrap,
-            column_gap: px(10.0),
-            row_gap: px(10.0),
-            margin: UiRect::bottom(px(14.0)),
-            ..default()
-        },
-        Pickable::IGNORE,
-    ))
-    .with_children(fill);
-}
-
-/// A power or relic: its name and whether it is had; pointed at, its text.
-fn entry(c: &mut ChildSpawnerCommands, e: &Entry, i: usize, width: f32) {
-    let color = if e.on { theme::TEXT } else { theme::MUTED };
-    c.spawn((
-        Node {
-            width: px(width),
-            min_height: px(70.0),
-            flex_direction: FlexDirection::Column,
-            justify_content: JustifyContent::Center,
-            padding: UiRect::axes(px(12.0), px(6.0)),
-            border: px(2.0).all(),
-            border_radius: BorderRadius::all(px(8.0)),
-            ..default()
-        },
-        BackgroundColor(if e.on { theme::CARD } else { theme::CARD_DIM }),
-        BorderColor::all(theme::PANEL_EDGE),
-        hit_box::Edge(theme::PANEL_EDGE),
-        Clickable(Target::Screen(Go::Nav(NavGo::Entry(i)))),
-    ))
-    .with_children(|c| {
-        c.spawn(text(e.name.clone(), theme::BODY, color));
-        c.spawn(text(e.line.clone(), theme::NOTE, theme::MUTED));
-    });
 }
 
 /// Title, small line, text of a power or relic.

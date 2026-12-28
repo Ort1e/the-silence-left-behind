@@ -1,8 +1,9 @@
-//! Face-down monsters (docs/design/game-design.md, "Enemy design"): set, then emerging or turned up.
+//! Face-down monsters (docs/design/game-design.md, "Enemy design" and "Turned face-down"): set or turned so, then
+//! emerging or turned up.
 
-use crate::card::{CardId, CounterSource, Emerge, Trigger};
+use crate::card::{CardId, CounterSource, Emerge, Kind, Trigger};
 use crate::game::{Fate, LogEntry, Public};
-use crate::game::{FieldMonster, Game, GameEvent, Spot, Who, Zone};
+use crate::game::{FieldMonster, Game, GameEvent, Spot, Target, Who, Zone};
 
 impl Game {
     /// Puts `c` face-down in defense position in the empty `zone`. It isn't a summon: nothing answers it.
@@ -15,6 +16,73 @@ impl Game {
         self.emit_move_down(w, c, from, Spot::Monster(zone));
         self.focus = Some((w, Zone::Monster(zone)));
         self.note(LogEntry::SetsMonster { who: w });
+    }
+
+    /// `FlipFaceDown`: the monster picked, of either side.
+    pub(in crate::game) fn flip_face_down(&mut self, w: Who, pick: Option<Target>) {
+        match pick {
+            Some(Target::OwnMonster(z)) => self.flip_down(w, z),
+            Some(Target::EnemyMonster(z)) => self.flip_down(w.other(), z),
+            _ => {}
+        }
+    }
+
+    /// True if the monster in `zone` can be turned face-down.
+    pub(in crate::game) fn can_flip_down(&self, w: Who, zone: usize) -> bool {
+        let m = self.side(w).monsters[zone].as_ref();
+        m.is_some_and(|m| !m.face_down && self.card(m.card).kind != Kind::Cortege)
+    }
+
+    /// The monster in `zone` is turned face-down, in defense position. It stays the same monster (`serial`), with its
+    /// materials and what it did this turn; all the rest is as if it had just been set.
+    fn flip_down(&mut self, w: Who, zone: usize) {
+        if !self.can_flip_down(w, zone) {
+            return;
+        }
+        self.send_equips_to_graveyard(w, zone);
+        let (half_turn, boosts) = (self.half_turn, self.side(w).turn_boosts.len());
+        let Some(m) = self.side_mut(w).monsters[zone].as_mut() else {
+            return;
+        };
+        let card = m.card;
+        *m = FieldMonster {
+            face_down: true,
+            serial: m.serial,
+            set_half_turn: half_turn,
+            materials: std::mem::take(&mut m.materials),
+            attacked: m.attacked,
+            battled: m.battled,
+            extra_attack_used: m.extra_attack_used,
+            fresh: m.fresh,
+            position_fixed: m.position_fixed,
+            lost_boosts: boosts,
+            ..FieldMonster::new(card, false)
+        };
+        self.focus = Some((w, Zone::Monster(zone)));
+        self.told_printed(w, zone, card);
+        self.emit(GameEvent::TurnedDown { who: w, zone, card });
+        self.note(LogEntry::Side {
+            who: w,
+            fate: Fate::TurnedDown,
+            card,
+        });
+    }
+
+    /// The face-down monster in `zone` turns up by its position change: to attack position, unless it can only defend.
+    /// It isn't a summon: none of its effects happens.
+    pub(in crate::game) fn turn_up_by_hand(&mut self, w: Who, zone: usize) {
+        let Some(m) = self.side_mut(w).monsters[zone].as_mut() else {
+            return;
+        };
+        m.position_fixed = true;
+        let card = m.card;
+        let attack = !self.card(card).defense_position;
+        self.turn_up(w, zone, attack);
+        self.note(LogEntry::Side {
+            who: w,
+            fate: Fate::TurnsUp,
+            card,
+        });
     }
 
     /// True if the monster in `zone` is face-down.

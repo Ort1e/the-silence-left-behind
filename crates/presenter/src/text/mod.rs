@@ -98,8 +98,20 @@ impl<'a> Voice<'a> {
         self.content.archetype_name(self.lang, a).to_owned()
     }
 
+    /// The archetype of this id, or the id if it is unknown.
+    pub fn archetype_of(self, id: &str) -> String {
+        let found = self.content.archetype(id);
+        found.map_or_else(|| id.to_owned(), |a| self.archetype(a))
+    }
+
     pub fn enemy(self, e: &EnemyDef) -> String {
         self.content.enemy_name(self.lang, e).to_owned()
+    }
+
+    /// The enemy of this id, or the id if it is unknown.
+    pub fn enemy_of(self, id: &str) -> String {
+        let found = self.content.enemy(id);
+        found.map_or_else(|| id.to_owned(), |e| self.enemy(e))
     }
 
     pub fn power(self, p: &PowerDef) -> String {

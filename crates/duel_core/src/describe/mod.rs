@@ -28,13 +28,13 @@ mod sentence;
 pub use action::action_text;
 pub(crate) use action::option_text;
 pub use cost::cost_text;
-pub use event::{choice_text, gain_text};
+pub use event::{choice_text, gain_text, goes_on_text, outcome_text};
 #[cfg(test)]
 use filter::filter_text;
 pub use hint::{Hint, hint, hint_text};
-pub use keyword::{Keyword, keyword_text, keywords, relic_keywords};
+pub use keyword::{Keyword, Segment, keyword_text, segments};
 pub use kind::kind_text;
-pub use sentence::effect_text;
+pub use sentence::{effect_text, one_line};
 
 pub use crate::lang::Noun;
 pub use crate::util::capitalize;
@@ -70,6 +70,7 @@ pub fn card_text(l: &Language, d: &CardDef, enemy: bool) -> String {
         parts.push(l.say(CardPhrase::InDefense));
     }
     parts.extend(d.burrow.map(|e| l.say(kind::burrow(e))));
+    let mut blocks = Vec::new();
     let mut i = 0;
     while i < d.effects.len() {
         let e = &d.effects[i];
@@ -79,24 +80,22 @@ pub fn card_text(l: &Language, d: &CardDef, enemy: bool) -> String {
             .count();
         if run > 1 && !d.kind.is_monster() {
             let group: Vec<&Effect> = d.effects[i..i + run].iter().collect();
-            parts.push(sentence::joined(l, &group, enemy));
+            blocks.push(sentence::joined(l, &group, enemy));
             i += run;
             continue;
         }
         i += 1;
-        let own = d
-            .kind
-            .is_monster()
-            .then(|| action::monster_text(l, &e.action));
-        parts.push(
-            own.flatten()
-                .unwrap_or_else(|| sentence::sentence(l, e, enemy || e.mandatory, enemy)),
-        );
+        let always = enemy || e.mandatory;
+        blocks.push(sentence::block(l, e, always, enemy, d.kind.is_monster()));
+    }
+    let numbered = blocks.len() > 1;
+    for (n, block) in (1..).zip(blocks) {
+        parts.push(block.lines(l, numbered.then_some(n)));
     }
     if parts.is_empty() {
         return l.say(CardPhrase::NoEffect);
     }
-    parts.join(" ")
+    parts.join("\n")
 }
 
 /// A race as the player reads it; `data/` holds its id.

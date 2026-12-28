@@ -99,9 +99,8 @@ impl Session {
         self.close_journal(&super::journal::End::GivenUp);
         if let Some(run) = self.flow.run() {
             let lost = RunResult::lost(run);
-            self.record_race(lost);
+            self.record_race(lost, "abandoned");
         }
-        self.emit_analytics("abandoned");
         self.forget_run();
         self.open_menu();
     }

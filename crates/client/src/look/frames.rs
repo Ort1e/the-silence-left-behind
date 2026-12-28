@@ -1,9 +1,8 @@
 //! The card frames drawn by hand: one PNG per kind of card, embedded in the program, decoded once at
 //! startup (with the icons) and stretched as a 9-slice, so a corner stays sharp at any card size.
 
-use bevy::asset::RenderAssetUsages;
+use crate::look::texture;
 use bevy::prelude::*;
-use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
 use bevy::ui::widget::NodeImageMode;
 use presenter::view::CardKind;
 
@@ -171,20 +170,6 @@ fn decode_open(bytes: &[u8]) -> Option<Image> {
 /// An RGBA PNG (8 bits) as a texture; `None` if it is not one.
 fn decode(bytes: &[u8]) -> Option<Image> {
     cardgen::image::Rgba::from_png(bytes).map(texture)
-}
-
-fn texture(art: cardgen::image::Rgba) -> Image {
-    Image::new(
-        Extent3d {
-            width: art.width,
-            height: art.height,
-            depth_or_array_layers: 1,
-        },
-        TextureDimension::D2,
-        art.data,
-        TextureFormat::Rgba8UnormSrgb,
-        RenderAssetUsages::default(),
-    )
 }
 
 #[cfg(test)]

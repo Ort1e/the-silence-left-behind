@@ -3,7 +3,7 @@
 #![enable(implicit_some)]
 (
     rule: "A boost for low life lasts exactly while your life is low",
-    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    doc: "docs/design/class-lychgate.md#subset-the-watch",
     board: (player: (hand: ["watch_hourglass", "watch_dawn"], monsters: ["watch_elder"], life: 4500)),
     steps: [
         Expect((player: (atk: [("watch_elder", 2100)]))),

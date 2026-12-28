@@ -2,8 +2,10 @@
 
 pub mod badge;
 pub mod board;
+pub mod chain_mark;
 pub mod hand;
 pub mod hud;
+mod outcome_scene;
 pub mod phases;
 pub mod piles;
 pub(crate) mod prompt;

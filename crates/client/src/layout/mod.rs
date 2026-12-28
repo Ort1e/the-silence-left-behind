@@ -10,6 +10,7 @@ pub mod collection;
 pub mod confirm_dialog;
 pub mod credits;
 pub mod detail_box;
+pub mod event;
 pub mod frame;
 pub mod guide;
 pub mod help;

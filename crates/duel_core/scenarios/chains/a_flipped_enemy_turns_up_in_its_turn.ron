@@ -1,0 +1,17 @@
+// You turn Ringborn Toothbearer face-down with New Moon. In its turn, facing no monster, it turns up in attack position and
+// attacks.
+#![enable(implicit_some)]
+(
+    rule: "The enemy turns its face-down monster up in its own turn, to attack with it",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["new_moon"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "new_moon", target: Enemy("rb_toothbearer"))),
+        Expect((enemy: (face_down: ["rb_toothbearer"]))),
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 6900))),
+    ],
+)

@@ -25,7 +25,6 @@ fn the_news_show_once_and_closing_records_the_version() {
                 .iter()
                 .all(|r| r.version == "1.0.0")
     );
-    assert!(!s.pages.notes().pages().is_empty());
     s.close_notes();
     assert_eq!(s.screen, Screen::Menu);
     let mut s = open(&dir);

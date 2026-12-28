@@ -8,8 +8,6 @@ use crate::{Playing, Step, changed};
 use bevy::prelude::*;
 use presenter::Screen;
 
-/// Under the board.
-
 #[derive(Component)]
 pub(crate) struct Backdrop;
 
@@ -88,10 +86,8 @@ fn tint(f: &Fight) -> Color {
         }
         s => s,
     };
-    let run = f.session.flow.run();
-    let biome = run.and_then(|r| f.session.content.biome(r.biome));
     let boss = f.session.bout.table().is_some_and(|g| g.boss());
-    let lights = theme::lights(biome.and_then(|b| b.lights.as_ref()));
+    let lights = theme::run_lights(&f.session);
     match screen {
         None if boss => lights.boss,
         None => lights.fight,

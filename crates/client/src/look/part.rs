@@ -1,5 +1,5 @@
 //! What every part of a screen shares (`docs/design/ui/system.md` section 2): its five states with the marks that
-//! show them by more than color; `node` puts a part at its rect (`layout/`) and `paint` colors it.
+//! show them by more than color; `paint` colors it, `crate::place` puts it at its rect (`layout/`).
 
 use crate::look::button::Role;
 use crate::look::theme;
@@ -98,18 +98,6 @@ impl Marks {
     pub fn shape(&self) -> (u32, u32, bool, bool) {
         let ring = self.ring.map_or(0, |(_, w)| w as u32);
         (ring, self.lift as u32, self.dashed, self.check)
-    }
-}
-
-/// The node of a part placed at its design rect, over the screen.
-pub fn node(r: Rect) -> Node {
-    Node {
-        position_type: PositionType::Absolute,
-        left: px(r.min.x),
-        top: px(r.min.y),
-        width: px(r.width()),
-        height: px(r.height()),
-        ..default()
     }
 }
 

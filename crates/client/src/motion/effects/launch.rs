@@ -34,7 +34,7 @@ pub fn start(
         | Effect::Act { .. }
         | Effect::Entrance { .. }
         | Effect::SameSpot { .. } => words(commands, acts, (icons, voice, layout), e, pace),
-        Effect::Fly { .. } | Effect::Announce { .. } => {
+        Effect::Fly { .. } => {
             flight(commands, (icons, voice, layout), e, pace);
         }
     }
@@ -115,7 +115,7 @@ fn words(
                 (middle, 0.9 * pace),
             );
         }
-        Effect::Entrance { name, acts } => {
+        Effect::Entrance { name, acts, .. } => {
             let s = match acts {
                 1 => Hud::BossName { name },
                 _ => Hud::BossEntrance { name, acts },
@@ -124,7 +124,11 @@ fn words(
                 commands,
                 (icons, voice),
                 (Who::Enemy, s, Some(Icon::CrownedSkull)),
-                (middle, ENTRANCE_SECONDS * pace),
+                // Under the subject of its scene.
+                (
+                    crate::layout::event::foot(layout).center(),
+                    ENTRANCE_SECONDS * pace,
+                ),
             );
         }
         Effect::Act { who, act } => {
@@ -154,35 +158,24 @@ fn flight(
     e: Effect,
     pace: f32,
 ) {
-    match e {
-        Effect::Fly {
-            view,
-            from,
-            to,
-            fade,
-        } => {
-            let size = from.size();
-            let start = Pose {
-                angle: card::turn(&view, layout),
-                ..pose(from, size)
-            };
-            let end = pose(to, size);
-            ghost(
-                commands,
-                (icons, voice, layout),
-                &view,
-                Passing::new((start, end), size, 0.35 * pace, fade),
-            );
-        }
-        Effect::Announce { view, at } => {
-            let p = pose(at, at.size());
-            ghost(
-                commands,
-                (icons, voice, layout),
-                &view,
-                Passing::new((p, p), at.size(), 0.8 * pace, true),
-            );
-        }
-        _ => {}
+    if let Effect::Fly {
+        view,
+        from,
+        to,
+        fade,
+    } = e
+    {
+        let size = from.size();
+        let start = Pose {
+            angle: card::turn(&view, layout),
+            ..pose(from, size)
+        };
+        let end = pose(to, size);
+        ghost(
+            commands,
+            (icons, voice, layout),
+            &view,
+            Passing::new((start, end), size, 0.35 * pace, fade),
+        );
     }
 }

@@ -7,6 +7,7 @@
 //! That's enough to compare cards and enemies against each other; it isn't a
 //! measure of how a good human would do.
 
+mod flip;
 mod planner;
 mod play;
 mod trade;
@@ -16,10 +17,10 @@ pub use planner::{Limits, Planner, Weights};
 pub use play::{Beat, LONGEST, MAX_STEPS, pick, play_out};
 
 /// Bump after a change of how a bot plays: the fights kept by devtools are then played again.
-pub const VERSION: u32 = 5;
+pub const VERSION: u32 = 6;
 
 use crate::card::{Action, CardId, Cost, Kind, Trigger};
-use crate::game::{Game, PlayerAction, Prompt, Target, Who};
+use crate::game::{Game, PlayerAction, Prompt, Target, Who, Window};
 
 /// The DEF the bot expects of a face-down monster: it can't see the real one.
 const HIDDEN_DEF: i32 = 1500;
@@ -41,7 +42,7 @@ impl Pilot for Greedy {
 /// What an attack on the enemy monster in this zone has to beat.
 fn wall(g: &Game, zone: usize) -> i32 {
     match &g.board.enemy.monsters[zone] {
-        Some(m) if m.face_down => HIDDEN_DEF,
+        Some(m) if m.face_down && g.card(m.card).burrow.is_some() => HIDDEN_DEF,
         Some(m) if m.attack_position => g.atk(Who::Enemy, zone),
         _ => g.def(Who::Enemy, zone),
     }
@@ -139,12 +140,12 @@ fn recycles(a: &Action) -> bool {
 }
 
 fn spell_value(g: &Game, card: CardId, target: &Option<Target>) -> i32 {
-    let base = if g.card(card).kind == Kind::Spell {
+    let base = if matches!(g.card(card).kind, Kind::Spell | Kind::QuickSpell) {
         30
     } else {
         35
     };
-    base + target_value(g, target)
+    base + flip::value(g, card, target).unwrap_or_else(|| target_value(g, target))
 }
 
 fn attack_value(g: &Game, attacker: usize, target: Option<usize>) -> i32 {
@@ -168,6 +169,10 @@ fn score(g: &Game, a: &PlayerAction) -> i32 {
     if wasted_recycle(g, a) {
         return -1;
     }
+    // What it wanted to answer has its answer: a second one would be spent for nothing.
+    if matches!(g.queue.window, Some(Window::OwnLink { .. })) && *a != PlayerAction::Pass {
+        return -1;
+    }
     let p = &g.board.player;
     match a {
         PlayerAction::GraveyardEffect { choice, .. } => 50 + target_value(g, choice),
@@ -188,8 +193,10 @@ fn score(g: &Game, a: &PlayerAction) -> i32 {
         }
         // Use a trigger, unless its life cost would leave too little life: the bot doesn't weigh keeping a card in
         // the deck.
-        PlayerAction::ActivateTrigger { .. } if trigger_life_left(g) < LOW_LIFE => -1,
-        PlayerAction::ActivateTrigger { target } => 80 + target_value(g, target),
+        PlayerAction::ActivateTrigger { index, .. } if trigger_life_left(g, *index) < LOW_LIFE => {
+            -1
+        }
+        PlayerAction::ActivateTrigger { target, .. } => 80 + target_value(g, target),
         PlayerAction::DeclineTrigger => 0,
         PlayerAction::Pick { card } => pick_value(g, *card),
         PlayerAction::Choose { option } => choose_value(g, *option),
@@ -209,7 +216,7 @@ fn score(g: &Game, a: &PlayerAction) -> i32 {
         PlayerAction::UsePower { choice } => 52 + target_value(g, choice),
         PlayerAction::ChoosePower { .. } => 0,
         PlayerAction::ActivateSpell { hand, target } => spell_value(g, p.hand[*hand], target),
-        PlayerAction::SetTrap { .. } => 30,
+        PlayerAction::SetCard { .. } => 30,
         PlayerAction::Attack { attacker, target } => attack_value(g, *attacker, *target),
         // Only to attack with what sits in defense and would win; never to defend (the greedy bot attacks).
         PlayerAction::ChangePosition { zone } => match &p.monsters[*zone] {
@@ -223,8 +230,12 @@ fn score(g: &Game, a: &PlayerAction) -> i32 {
         PlayerAction::Discard { .. } => 1,
         PlayerAction::EndTurn | PlayerAction::Pass => 0,
         // Answer a real threat (`trap.rs`): a trap spent on a harmless one is a trap missing from the next.
-        PlayerAction::ActivateTrap { zone, choice } => {
-            trap::score(g, *zone, target_value(g, choice))
+        PlayerAction::ActivateSet { zone, choice } => {
+            let set = p.spell_traps[*zone].as_ref();
+            match set.and_then(|st| flip::value(g, st.card, choice)) {
+                Some(worth) => 70 + worth,
+                None => trap::score(g, *zone, target_value(g, choice)),
+            }
         }
     }
 }
@@ -254,14 +265,19 @@ fn worth_recycling(g: &Game, a: &Action) -> bool {
     }
 }
 
-/// The life the open trigger's life cost would leave (no limit without one).
-fn trigger_life_left(g: &Game) -> i32 {
+/// The life the life cost of your waiting trigger `index` would leave (no limit without one).
+fn trigger_life_left(g: &Game, index: usize) -> i32 {
     let life = g.board.player.life_points;
-    let Some(Prompt::Trigger { card, trigger, .. }) = &g.queue.prompt else {
+    let Some(Prompt::Trigger { waiting }) = &g.queue.prompt else {
         return i32::MAX;
     };
-    let mut effects = g.card(*card).effects.iter();
-    let cost = effects.find_map(|e| (e.trigger == *trigger).then_some(e.cost.as_ref()).flatten());
+    let w = &waiting[index];
+    let mut effects = g.card(w.card).effects.iter();
+    let cost = effects.find_map(|e| {
+        (e.trigger == w.trigger)
+            .then_some(e.cost.as_ref())
+            .flatten()
+    });
     match cost {
         Some(Cost::Life(n)) => life - g.life_cost(Who::Player, *n),
         _ => i32::MAX,

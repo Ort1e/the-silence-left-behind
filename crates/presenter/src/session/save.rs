@@ -97,10 +97,9 @@ impl Session {
         let closed = self.close_journal(&if won { End::Won } else { End::Lost });
         // A cheated run (the console) records, reveals and unlocks nothing.
         let honest = self.flow.run().is_some_and(|r| !r.cheated);
-        if let Some(result) = self.flow.run().filter(|_| honest).and_then(RunResult::of) {
-            self.record_race(result);
+        if let Some(result) = self.flow.run().and_then(RunResult::of) {
+            self.record_race(result, if won { "won" } else { "lost" });
         }
-        self.emit_analytics(if won { "won" } else { "lost" });
         let won = self
             .flow
             .run()
@@ -109,7 +108,9 @@ impl Session {
         let revealed = won.map_or(vec![], |r| r.reveal(&self.content, &progress.revealed));
         let cards = &self.content.cards;
         let ids = revealed.iter().map(|&c| cards.get(c).id.clone());
-        progress.revealed.extend(ids);
+        progress.revealed.extend(ids.clone());
+        // The story may tell of a card never met: the collection turns it up, or its text couldn't be read.
+        progress.seen.extend(ids);
         let unlocked =
             won.and_then(|r| unlock::next_unlock(&self.content, &r.archetype, &progress.unlocked));
         progress.unlocked.extend(unlocked.clone());

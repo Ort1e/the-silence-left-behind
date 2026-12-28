@@ -158,3 +158,42 @@ fn reprise_with_two_cards_is_played() {
     let mut g = quiet(31, true);
     assert!(plays_reprise(&mut g, 20, &["sexton", "sexton"]));
 }
+
+/// Our Sexton (600 ATK) in zone 0, New Moon in hand, against an enemy monster with these stats.
+fn with_new_moon(atk: i32, def: i32) -> Game {
+    let mut g = quiet(34, true);
+    g.board.player.monsters[0] = monster(id(&g, "sexton"));
+    g.board.player.normal_summoned = true;
+    let foe = with_atk(&mut g, "rb_toothbearer", atk);
+    g.reg.edit(foe).def = def;
+    g.board.enemy.monsters[0] = monster(foe);
+    g
+}
+
+fn flips(a: &PlayerAction, target: Target) -> bool {
+    matches!(a, PlayerAction::ActivateSpell { target: Some(t), .. } if *t == target)
+}
+
+#[test]
+fn new_moon_turns_a_threat_it_can_then_beat() {
+    let mut g = with_new_moon(2000, 100);
+    let a = choice(&mut g, &["knight"], &["new_moon"]);
+    assert!(flips(&a, Target::EnemyMonster(0)), "{a:?}");
+}
+
+#[test]
+fn new_moon_waits_when_it_changes_nothing() {
+    for (atk, def) in [(100, 100), (2000, 2000)] {
+        let mut g = with_new_moon(atk, def);
+        let a = choice(&mut g, &["knight"], &["new_moon"]);
+        assert!(!matches!(a, PlayerAction::ActivateSpell { .. }), "{a:?}");
+    }
+}
+
+#[test]
+fn new_moon_frees_its_own_negated_monster() {
+    let mut g = with_new_moon(100, 100);
+    g.board.player.monsters[0].as_mut().unwrap().negated = true;
+    let a = choice(&mut g, &["knight"], &["new_moon"]);
+    assert!(flips(&a, Target::OwnMonster(0)), "{a:?}");
+}

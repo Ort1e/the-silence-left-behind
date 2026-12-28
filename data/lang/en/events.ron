@@ -1,63 +1,129 @@
-// English words of data/events.ron, by id; the choices' labels in their order.
+// English words of data/events.ron, by id; the choices' labels in their order; `pages`: those of the other pages, by id.
 {
     "forgotten_offering": (
         name: "The Forgotten Offering",
         text: "An old stone altar stands beneath the roots of a massive tree. Its offerings have long since rotted away, but something remains.",
-        choices: ["Leave something behind", "Take what remains"],
+        choices: ["Leave something behind", "Take what remains", "Pry up the stone"],
     ),
     "last_campsite": (
         name: "The Last Campsite",
-        text: "A cold fire pit, a few scattered belongings, and signs of a hurried departure.",
-        choices: ["Search the belongings", "Rest briefly"],
+        text: "A cold fire pit, a few scattered belongings, and signs of a hurried departure. A candle was left to burn down to its last finger.",
+        choices: ["Search the belongings", "Rest briefly", "Follow the tracks"],
+        pages: {
+            "tracks": (text: "The tracks lead into thorns. Something was dropped on the far side.", choices: ["Push through the thorns", "Turn back"]),
+        },
     ),
     "hollow_well": (
         name: "The Hollow Well",
         text: "A well stands in a clearing. The water is black, and something glimmers far below.",
-        choices: ["Reach into the well", "Leave it alone"],
+        choices: ["Reach into the well", "Drop an offering", "Leave it alone"],
+        pages: {
+            "deep": (text: "Cold to the elbow. The water stirs, and the glimmer lies a little deeper.", choices: ["Take the water", "Reach deeper"]),
+        },
     ),
     "forgotten_blade": (
         name: "A Forgotten Blade",
         text: "A rusted weapon is embedded in a tree trunk. The wood has grown around it.",
-        choices: ["Take the blade", "Leave it behind"],
+        choices: ["Take the blade", "Break it up", "Leave it to the tree"],
     ),
     "old_passage": (
         name: "The Old Passage",
         text: "An old passage opens where none should be. Its stones bear symbols that feel strangely familiar.",
-        choices: ["Follow the markings", "Turn away"],
+        choices: ["Follow the markings", "Trace your own mark", "Turn away"],
     ),
     "root_bargain": (
         name: "The Root's Bargain",
         text: "A tree split open from the inside, and in the split, something bright. The roots around it are drawn tight, as if holding a debt.",
-        choices: ["Take what shines", "Leave it to the roots"],
+        choices: ["Take what shines", "Dig among the roots", "Leave it to the roots"],
     ),
     "verdant_spring": (
         name: "The Verdant Spring",
         text: "Clear water flows between the roots. For a moment, the forest seems almost welcoming.",
-        choices: ["Drink from the spring", "Gather what grows nearby"],
+        choices: ["Drink from the spring", "Gather what grows nearby", "Follow it upstream"],
+        pages: {
+            "upstream": (text: "The water comes out of a cleft in the moss, clear on one side and thick with mud on the other.", choices: ["Drink at the source", "Go back"]),
+        },
+    ),
+    "the_snare": (
+        name: "The Snare",
+        text: "A wire snare, drawn tight. What it holds is still breathing, and watches you.",
+        choices: ["Free the animal", "Take the catch", "Walk on"],
+    ),
+    "open_burrow": (
+        name: "The Open Burrow",
+        text: "A burrow wide enough to crawl into. Small bright things line the walls, more of them further down.",
+        choices: ["Crawl in", "Walk past"],
+        pages: {
+            "deeper": (text: "The tunnel narrows. Below, the walls shine brighter.", choices: ["Go deeper", "Climb out"]),
+            "deepest": (text: "The earth creaks overhead. A whole hoard lies just past your reach.", choices: ["Reach the bottom", "Climb out"]),
+            "caved_in": (text: "The roof gives way. You drag yourself back to the light."),
+        },
+    ),
+    "toll_stone": (
+        name: "The Toll Stone",
+        text: "A flat stone across the path, scored with tallies. Someone still counts who goes by.",
+        choices: ["Pay the toll", "Sign the stone", "Refuse"],
+    ),
+    "shed_antlers": (
+        name: "The Shed Antlers",
+        text: "Two antlers lie in the moss, matched to the last point. The one who shed them has not gone far.",
+        choices: ["Take one", "Follow the stag", "Leave them"],
+        pages: {
+            "stag": (text: "It waits in a clearing, then lowers its head, as if offering a trade.", choices: ["Offer a trade", "Rest beside it"]),
+        },
     ),
     "ghost_light": (
         name: "The Ghost Light",
         text: "One lamp is left burning on the empty stage. Nothing else moves, and yet it does not feel unattended.",
-        choices: ["Step into the light", "Sit beside it"],
+        choices: ["Step into the light", "Sit beside it", "Put it out"],
     ),
     "dressing_room": (
         name: "The Dressing Room",
         text: "A mirror ringed with dead bulbs, a chair still warm, and a costume laid out for someone who has not arrived.",
-        choices: ["Try on the costume", "Sit for a while"],
+        choices: ["Try on the costume", "Search the drawers", "Wait for the knock"],
+        pages: {
+            "knock": (text: "Three knocks. \"Your turn,\" says a voice through the door.", choices: ["Answer", "Stay silent"]),
+        },
     ),
     "ticket_booth": (
         name: "The Ticket Booth",
         text: "Behind the glass, one ticket is left. It bears a seat number, but no date.",
-        choices: ["Pay for the ticket", "Leave something at the window"],
+        choices: ["Trade your breath for it", "Pay at the window", "Slip in unpaid"],
     ),
     "prompt_box": (
         name: "The Prompt Box",
         text: "Under the stage, a script worn soft with handling. Every line is annotated in a hand that feels familiar.",
-        choices: ["Read the margins", "Burn the script"],
+        choices: ["Burn a page", "Read the margins", "Learn the part"],
     ),
     "orchestra_stand": (
         name: "The Orchestra Stand",
-        text: "A score lies open at its last written bar. Whoever wrote it did not stop on purpose.",
-        choices: ["Play the last bar", "Close the score"],
+        text: "A score lies open at its last written bar. Whoever wrote it meant to come back.",
+        choices: ["Rewrite a bar", "Close the score", "Play on"],
+    ),
+    "trapdoor": (
+        name: "The Trapdoor",
+        text: "A square cut in the boards, its ring polished by use. Voices rise from below, rehearsing.",
+        choices: ["Climb down", "Listen under the boards", "Nail it shut"],
+    ),
+    "understudy": (
+        name: "The Understudy",
+        text: "Someone waits in the wings, mouthing your lines. They have learned them better than you would like.",
+        choices: ["Teach them your part", "Trade places", "Send them on"],
+    ),
+    "lost_property": (
+        name: "Lost Property",
+        text: "Shelves of gloves, masks and keys, each with a paper tag. Some tags are blank.",
+        choices: ["Claim something", "Claim what isn't yours", "Leave a coin"],
+    ),
+    "full_house": (
+        name: "The Full House",
+        text: "Every seat is taken and no one makes a sound. The boards are yours, if you want them.",
+        choices: ["Play the first act", "Leave the stage"],
+        pages: {
+            "second_act": (text: "A murmur of approval. Coins land at your feet.", choices: ["Play the second act", "Bow out"]),
+            "last_act": (text: "They lean forward. No one has ever finished this scene.", choices: ["Play the last act", "Bow out"]),
+            "ovation": (text: "The house rises. For once, the play ends."),
+            "booed": (text: "A line slips. The silence turns against you, and the curtain falls."),
+        },
     ),
 }

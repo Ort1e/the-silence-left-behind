@@ -2,7 +2,7 @@
 //! Mirrors `export/`: the same non-blocking pattern, but posts gzipped JSON bytes instead of
 //! a text report. Nothing is sent unless the player accepted analytics in Options or the
 //! one-time consent prompt. A failed send stays in the save's queue and is retried on the next
-//! change of the queue or the next launch. Only the real program has it, not the tests nor the pictures.
+//! change of the queue or the next launch; a run the server refuses for good is dropped. Only the real program has it, not the tests nor the pictures.
 
 #[cfg(not(target_arch = "wasm32"))]
 #[path = "native.rs"]
@@ -13,36 +13,54 @@ mod system;
 
 use crate::{Playing, Step};
 use bevy::prelude::*;
-use presenter::analytics::encode_gzip_jsonl;
+use presenter::analytics::{AnalyticsRun, encode_gzip_jsonl};
 use std::sync::{Arc, Mutex, PoisonError};
 
 /// Where analytics are posted: the web version's own server, for every build.
 const ANALYTICS_URL: &str = "https://lahoche.com/the_silence_left_behind/analytics.php";
 
+/// How a sending went.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Reply {
+    Sent,
+    /// The server will never take this run: it is dropped, or it would hold back the next ones.
+    Refused,
+    /// No network, a busy or full server: kept for later.
+    Later,
+}
+
+impl Reply {
+    fn of(status: u16) -> Reply {
+        match status {
+            200..=299 => Reply::Sent,
+            400 | 413 => Reply::Refused,
+            _ => Reply::Later,
+        }
+    }
+}
+
 /// Where the sending leaves its answer, once it has one.
-type Answer = Arc<Mutex<Option<Result<(), String>>>>;
+type Answer = Arc<Mutex<Option<Reply>>>;
 
 /// The analytics being sent: one at a time.
 #[derive(Resource, Default)]
 struct Outbox {
-    /// The sending in the air.
-    in_flight: Option<Answer>,
+    /// The run in the air.
+    in_flight: Option<(AnalyticsRun, Answer)>,
     /// The queue revision last attempted: a failed send waits for the next change of the queue,
     /// not every frame; a new launch attempts the kept runs once again.
     tried: u64,
 }
 
 impl Outbox {
-    /// The answer, once it is there: whether the send succeeded. A failure is told once too;
-    /// the run stays queued on the presenter's side.
-    fn take_answer(&mut self) -> Option<bool> {
-        let answer = self.in_flight.as_ref()?;
-        let result = answer
+    /// The run and its answer, once it is there.
+    fn take_answer(&mut self) -> Option<(AnalyticsRun, Reply)> {
+        let (_, answer) = self.in_flight.as_ref()?;
+        let reply = answer
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .take()?;
-        self.in_flight = None;
-        Some(result.is_ok())
+        self.in_flight.take().map(|(run, _)| (run, reply))
     }
 }
 
@@ -53,10 +71,10 @@ pub fn plugin(app: &mut App) {
 
 fn answer(mut fight: ResMut<Playing>, mut outbox: ResMut<Outbox>) {
     // The answer is consumed silently: analytics have no UI of their own.
-    if outbox.take_answer() == Some(true) {
-        fight.session.queued_analytics_sent();
+    if let Some((run, Reply::Sent | Reply::Refused)) = outbox.take_answer() {
+        fight.session.analytics_done(&run);
     }
-    // A failed send stays queued: the next change of the queue or the next launch retries it.
+    // Any other stays queued: the next change of the queue or the next launch retries it.
 }
 
 fn send(mut fight: ResMut<Playing>, mut outbox: ResMut<Outbox>) {
@@ -73,13 +91,13 @@ fn send(mut fight: ResMut<Playing>, mut outbox: ResMut<Outbox>) {
     };
     let Ok(bytes) = encode_gzip_jsonl(&run) else {
         // A run that cannot be encoded is dropped: analytics must never block play.
-        fight.session.queued_analytics_sent();
+        fight.session.analytics_done(&run);
         outbox.tried = fight.session.analytics_revision();
         return;
     };
     let answer = Answer::default();
     system::send(ANALYTICS_URL, bytes, answer.clone());
-    outbox.in_flight = Some(answer);
+    outbox.in_flight = Some((run, answer));
     outbox.tried = revision;
 }
 
@@ -87,29 +105,45 @@ fn send(mut fight: ResMut<Playing>, mut outbox: ResMut<Outbox>) {
 mod tests {
     use super::*;
 
+    fn run() -> AnalyticsRun {
+        AnalyticsRun {
+            v: "1.0.0".to_owned(),
+            data_hash: 1,
+            archetype: "dirgewrought".to_owned(),
+            outcome: "won".to_owned(),
+            floors: 1,
+            player_runs: 1,
+            player_wins: 1,
+            player: String::new(),
+            offers: vec![],
+            relics: vec![],
+            deck: vec![],
+            fights: vec![],
+        }
+    }
+
     #[test]
     fn an_answer_is_told_once_then_another_run_can_go() {
         let answer = Answer::default();
         let mut outbox = Outbox {
-            in_flight: Some(answer.clone()),
+            in_flight: Some((run(), answer.clone())),
             tried: 0,
         };
         assert_eq!(outbox.take_answer(), None, "still on its way");
-        *answer.lock().unwrap_or_else(PoisonError::into_inner) = Some(Ok(()));
-        assert_eq!(outbox.take_answer(), Some(true));
+        *answer.lock().unwrap_or_else(PoisonError::into_inner) = Some(Reply::Later);
+        assert_eq!(outbox.take_answer(), Some((run(), Reply::Later)));
         assert_eq!(outbox.take_answer(), None, "told once");
         assert!(outbox.in_flight.is_none(), "the next run can go");
     }
 
     #[test]
-    fn a_failure_is_told_once_too() {
-        let answer = Answer::default();
-        let mut outbox = Outbox {
-            in_flight: Some(answer.clone()),
-            tried: 0,
-        };
-        *answer.lock().unwrap_or_else(PoisonError::into_inner) = Some(Err("offline".to_owned()));
-        assert_eq!(outbox.take_answer(), Some(false));
-        assert!(outbox.in_flight.is_none(), "the next run can go");
+    fn only_a_refusal_for_good_drops_a_run() {
+        assert_eq!(Reply::of(201), Reply::Sent);
+        for status in [400, 413] {
+            assert_eq!(Reply::of(status), Reply::Refused, "{status}");
+        }
+        for status in [404, 405, 429, 500, 507] {
+            assert_eq!(Reply::of(status), Reply::Later, "{status}");
+        }
     }
 }

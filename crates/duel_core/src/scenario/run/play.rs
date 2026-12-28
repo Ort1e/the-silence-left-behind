@@ -37,7 +37,10 @@ pub fn play_seed(c: &Content, s: &RunScenario, seed: u64) -> Played {
             return out;
         }
         Err(_) if s.refused => return out,
-        Ok(r) => r,
+        Ok(mut r) => {
+            r.relics.extend(s.relics.iter().cloned());
+            r
+        }
         Err(e) => {
             out.steps.push(Err(format!("no run: {e}")));
             return out;
@@ -165,21 +168,24 @@ fn plainly(c: &Content, run: &mut Run) -> Result<(), String> {
             }
             RunState::Event(e) => match e.step {
                 EventStep::Choose => {
-                    let ev = run.event(c).ok_or("no event")?.clone();
+                    let choices = run.event_choices(c);
                     let plain = |o: &EventOutcome| {
                         matches!(o, EventOutcome::Life(n) if *n >= 0)
                             || matches!(o, EventOutcome::Shards(..))
                     };
-                    let i = (0..ev.choices.len())
-                        .find(|&i| ev.choices[i].outcomes.iter().all(plain))
-                        .or_else(|| {
-                            (0..ev.choices.len()).find(|&i| !run.choice_kills(c, &ev.choices[i]))
-                        })
+                    let safe = run.safe_event_choices(c);
+                    let i = (safe.iter().copied())
+                        .find(|&i| choices[i].every_outcome().all(plain))
+                        .or_else(|| safe.first().copied())
                         .ok_or("every choice ends the run")?;
                     run.choose_event(c, i)?;
                 }
                 EventStep::Remove => {
                     let first = *run.removable(c).first().ok_or("nothing to remove")?;
+                    run.event_card(c, first)?;
+                }
+                EventStep::Copy => {
+                    let first = *run.copyable(c).first().ok_or("nothing to copy")?;
                     run.event_card(c, first)?;
                 }
                 EventStep::Swap => {
@@ -281,6 +287,7 @@ pub(crate) fn run_step(
         },
         RunStep::Upgrade(id) => upgrade(c, run, id),
         RunStep::Equip(p) => run.equip(c, p),
+        RunStep::StartOn(p) => run.start_on(p),
         RunStep::Reload => {
             let save = run.save().ok_or("only a run on the map is saved")?;
             *run = reload(c, &save)?;

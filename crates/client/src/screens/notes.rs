@@ -1,8 +1,8 @@
 //! The patch notes, over the menu: once after an update (what changed since), or every release from the version
-//! button; a page at a time. The notes are the presenter's (`presenter::changelog`), in English.
+//! button; one list, scrolled. The notes are the presenter's (`presenter::changelog`), in English.
 
 use super::{column, frame};
-use crate::input::scroll::{self, Scrollable};
+use crate::input::scroll::{self, Memory, Scrollable};
 use crate::layout::notes::{PAGE, PHONE_PAGE};
 use crate::look::icons::Icons;
 use crate::look::panel;
@@ -11,11 +11,11 @@ use crate::state::Fight;
 use crate::target::{Go, NavGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
-use presenter::Lang;
-use presenter::changelog::{Line, label, releases};
+use presenter::changelog::{Line, Release, label, releases};
 use presenter::text::Notes;
+use presenter::{Lang, Screen};
 
-pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
+pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
     frame::base(c, f);
     let s = &f.session;
     let notes = &s.pages.notes();
@@ -38,40 +38,12 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             c.spawn(text(s.say(Notes::InEnglish), theme::BODY, theme::MUTED));
         }
     });
-    let pages = notes.pages();
-    let at = notes.page.min(pages.len().saturating_sub(1));
-    if let Some(page) = pages.get(at) {
-        scroll_page(c, f, page);
-    }
-    let (older, newer) = if pages.len() > 1 {
-        let before = (at > 0).then(|| {
-            (
-                s.say(Notes::Previous),
-                Target::Screen(Go::Nav(NavGo::NotesPage(at - 1))),
-            )
-        });
-        let after = (at + 1 < pages.len()).then(|| {
-            (
-                s.say(Notes::Next),
-                Target::Screen(Go::Nav(NavGo::NotesPage(at + 1))),
-            )
-        });
-        (before, after)
-    } else {
-        (None, None)
-    };
+    scroll_notes(c, f, &notes.releases, at);
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), None);
-    if pages.len() > 1 {
-        let n = Notes::Page {
-            n: at + 1,
-            all: pages.len(),
-        };
-        frame::pager(c, f, icons, (older, newer), &s.say(n));
-    }
 }
 
-/// One release's page: a panel that scrolls, with its bar beside it.
-fn scroll_page(c: &mut ChildSpawnerCommands, f: &Fight, page: &presenter::changelog::Page) {
+/// Every release listed, one under the other: a panel that scrolls, with its bar beside it.
+fn scroll_notes(c: &mut ChildSpawnerCommands, f: &Fight, releases: &[&Release], at: &Memory) {
     let (s, layout) = (&f.session, f.layout);
     let full = layout.pick(PAGE, PHONE_PAGE);
     let area = Rect::new(
@@ -80,33 +52,46 @@ fn scroll_page(c: &mut ChildSpawnerCommands, f: &Fight, page: &presenter::change
         full.max.x - scroll::BAR - scroll::GAP,
         full.max.y,
     );
-    // A page that doesn't fit (a narrow window, a long line) scrolls: wheel or finger.
-    let mut panel = c.spawn((panel::padded(area), Scrollable, ScrollPosition::default()));
-    panel
-        .entry::<Node>()
-        .and_modify(|mut n| n.overflow = Overflow::scroll_y());
+    let key = scroll::screen_key(Screen::Notes);
+    let top = if at.0 == key { at.1 } else { 0.0 };
+    let mut panel = c.spawn((
+        panel::scrolling(area),
+        Scrollable,
+        ScrollPosition(Vec2::new(0.0, top)),
+    ));
     let panel_id = panel.id();
     panel.with_children(|c| {
-        c.spawn(text(
-            s.voice().release_title(page.release),
-            theme::HEADING,
-            theme::TEXT,
-        ));
-        for line in page.lines {
-            // A category stands out, an item is indented and bright, a paragraph muted.
-            let (indent, color) = match line {
-                Line::Heading(_) => (0.0, theme::selected()),
-                Line::Item(_) => (24.0, theme::TEXT),
-                Line::Text(_) => (0.0, theme::MUTED),
-            };
-            let node = Node {
-                padding: UiRect::left(px(indent)),
+        for (i, release) in releases.iter().enumerate() {
+            let apart = Node {
+                margin: UiRect::top(px(if i == 0 { 0.0 } else { 32.0 })),
                 flex_shrink: 0.0,
                 ..default()
             };
-            c.spawn((node, Pickable::IGNORE))
-                .with_child(text(line.text(), theme::BODY, color));
+            c.spawn((apart, Pickable::IGNORE)).with_child(text(
+                s.voice().release_title(release),
+                theme::HEADING,
+                theme::TEXT,
+            ));
+            for line in &release.lines {
+                lines(c, line);
+            }
         }
     });
     scroll::bar(c, area, panel_id);
+}
+
+/// A category stands out, an item is indented and bright, a paragraph muted.
+fn lines(c: &mut ChildSpawnerCommands, line: &Line) {
+    let (indent, color) = match line {
+        Line::Heading(_) => (0.0, theme::selected()),
+        Line::Item(_) => (24.0, theme::TEXT),
+        Line::Text(_) => (0.0, theme::MUTED),
+    };
+    let node = Node {
+        padding: UiRect::left(px(indent)),
+        flex_shrink: 0.0,
+        ..default()
+    };
+    c.spawn((node, Pickable::IGNORE))
+        .with_child(text(line.text(), theme::BODY, color));
 }

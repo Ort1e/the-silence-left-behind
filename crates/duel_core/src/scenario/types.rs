@@ -205,14 +205,17 @@ pub enum ScenarioMove {
     Discard(String),
     /// End your turn.
     EndTurn,
-    /// In a response window: activate your set trap.
+    /// Activate your set trap (in a response window) or quick-play spell.
     Trap(String),
-    /// In a response window: activate your set trap aimed at a card (Curtain Call destroys the one chosen).
+    /// The same, aimed at a card (Curtain Call destroys the one chosen).
     TrapAt { card: String, target: Aim },
     /// In a response window: let it go on.
     Pass,
     /// A trigger question: use it (with its target), or not.
     Use {
+        /// Which one, when several wait.
+        #[serde(default)]
+        card: Option<String>,
         #[serde(default)]
         target: Option<Aim>,
     },
@@ -272,6 +275,8 @@ pub struct Expect {
     pub phase: Option<PhaseName>,
     /// A response window is open (`true`) or not.
     pub window: Option<bool>,
+    /// How many links the chain has.
+    pub links: Option<usize>,
     /// A question is open (`true`) or not.
     pub prompt: Option<bool>,
     /// The id of the current power.
@@ -312,6 +317,10 @@ pub struct Seen {
     pub monsters: Option<Vec<String>>,
     /// The monsters in defense position (face-up or face-down).
     pub defense: Option<Vec<String>>,
+    /// The face-down monsters.
+    pub face_down: Option<Vec<String>>,
+    /// The monsters whose effects are negated.
+    pub negated: Option<Vec<String>>,
     /// The ATK of these monsters on the field, with every bonus (the first one of that id).
     pub atk: Vec<(String, i32)>,
     /// The DEF of these monsters on the field (the first one of that id).

@@ -51,7 +51,16 @@ pub(crate) struct GenericWords {
 pub(crate) struct EventWords {
     pub(crate) name: String,
     pub(crate) text: String,
-    /// The choices' labels, in their order.
+    /// The labels of the first page's choices, in their order.
+    pub(crate) choices: Vec<String>,
+    /// The other pages, by id.
+    pub(crate) pages: BTreeMap<String, PageWords>,
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default, deny_unknown_fields)]
+pub(crate) struct PageWords {
+    pub(crate) text: String,
     pub(crate) choices: Vec<String>,
 }
 

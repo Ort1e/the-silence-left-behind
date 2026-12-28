@@ -4,7 +4,7 @@
 #![enable(implicit_some)]
 (
     rule: "Paying life makes your cards that wait for it act, each once per turn",
-    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    doc: "docs/design/class-lychgate.md#subset-the-watch",
     board: (
         player: (hand: ["watch_hourglass", "watch_hourglass", "watch_dawn"], monsters: ["watch_candle"], spells: ["watch_lamp"]),
         enemy: (life: 8000),

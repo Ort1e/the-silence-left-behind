@@ -1,4 +1,4 @@
-//! Racing Mirror Bot (`docs/plans/done/mirrored-mode.md`): the bot plays every run beside the player (`racer.rs`), and its
+//! Racing Mirror Bot (`docs/design/game-design.md`): the bot plays every run beside the player (`racer.rs`), and its
 //! end adds a record. The records and their comparison, the bot's part shown only if the options say so.
 
 use super::{Screen, Session};
@@ -25,15 +25,18 @@ impl Session {
         self.keeper.save.challenge.racing.is_some()
     }
 
-    /// The run ended with `player`: its record, once.
-    pub(super) fn record_race(&mut self, player: RunResult) {
+    /// The run ended with `player`: its record and its analytics (`outcome`), once. A cheated run has neither.
+    pub(super) fn record_race(&mut self, player: RunResult, outcome: &'static str) {
         let Some((challenge, trail)) = self.flow.take_race() else {
             return;
         };
         let save = &mut self.keeper.save.challenge;
         save.racing = None;
         save.trail.clear();
-        save.records.push(challenge.finish(player, trail));
+        if let Some(run) = self.flow.run().filter(|r| !r.cheated).cloned() {
+            save.records.push(challenge.finish(player, trail));
+            self.emit_analytics(&run, outcome);
+        }
         self.keeper.write();
     }
 
@@ -44,9 +47,11 @@ impl Session {
         };
         let trail = std::mem::take(&mut self.keeper.save.challenge.trail);
         let saved = self.keeper.save.run.as_ref();
-        if let Some(Ok(run)) = saved.map(|r| r.restore(&self.content)) {
+        let run = saved.and_then(|r| r.restore(&self.content).ok());
+        if let Some(run) = run.filter(|r| !r.cheated) {
             let record = racing.finish(RunResult::lost(&run), trail);
             self.keeper.save.challenge.records.push(record);
+            self.emit_analytics(&run, "abandoned");
         }
     }
 
@@ -137,9 +142,7 @@ impl Session {
 
     /// A record's class and seed.
     pub fn record_head(&self, record: &Record) -> String {
-        let id = &record.archetype;
-        let class = self.content.archetype(id);
-        let class = class.map_or_else(|| id.clone(), |a| self.voice().archetype(a));
+        let class = self.voice().archetype_of(&record.archetype);
         let seed = record.seed;
         self.say(Text::RecordHead { class, seed })
     }
@@ -157,9 +160,7 @@ impl Session {
     /// The line of a daily run to copy (the version, the day, the class, the results), `None` for any other run.
     pub fn daily_line(&self, record: &Record, version: &str) -> Option<String> {
         let day = record.day.clone()?;
-        let id = &record.archetype;
-        let class = self.content.archetype(id);
-        let class = class.map_or_else(|| id.clone(), |a| self.voice().archetype(a));
+        let class = self.voice().archetype_of(&record.archetype);
         let result = self.result_lines(record).join(" / ");
         let version = version.to_owned();
         Some(self.say(Text::DailyResult {

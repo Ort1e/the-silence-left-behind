@@ -18,6 +18,8 @@ pub enum CardWord {
     Counters { n: u32 },
     Materials { n: usize },
     CannotAttack,
+    /// A monster whose effects are negated.
+    Negated,
     Level { n: u8 },
     /// What kind of card it is, then one more thing about it.
     TypeLine { line: String, more: String },
@@ -26,6 +28,24 @@ pub enum CardWord {
     /// A flavor text, once revealed; before, `Hidden`.
     Flavor { text: String },
     Hidden,
+    /// A monster's ATK or DEF, `value` alone or with its printed one.
+    Atk { value: String },
+    Def { value: String },
+    ChangedFrom { now: i32, printed: i32 },
+    CortegeRating { n: u8 },
+    /// The heading over what acts on a monster.
+    Effects,
+    /// One thing acting on it: `what` it changes, and where from.
+    FromCard { name: String, what: String },
+    ThisTurn { what: String },
+    SetByEffect { what: String },
+    PoolsLooped { what: String },
+    FromRelics { what: String },
+    AtkChange { n: String },
+    DefChange { n: String },
+    Equipped { name: String },
+    NoAttackTurns { n: u8 },
+    Burns { n: i32 },
 }}
 
 impl CardWord {

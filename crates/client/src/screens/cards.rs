@@ -9,6 +9,7 @@ use crate::look::card;
 use crate::look::card_face;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
+use crate::look::terms;
 use crate::look::theme::{self, centered, text};
 use crate::place;
 use crate::state::Fight;
@@ -51,7 +52,8 @@ pub fn draw_offer(
         return;
     }
     let screen = layout.screen().x;
-    let step = COLUMN;
+    // Narrower columns for an offer longer than usual (`MoreOffered`).
+    let step = COLUMN.min(screen / offer.len().max(1) as f32);
     let (top, under) = (220.0, (520.0, 900.0));
     let left = (screen - step * offer.len() as f32) / 2.0;
     for (i, offered) in offer.iter().enumerate() {
@@ -78,7 +80,8 @@ pub fn draw_offer(
             ));
             card::rarity_line(c, f, rarity);
             c.spawn(centered(about.line.clone(), theme::NOTE, theme::MUTED));
-            c.spawn(text(about.text.clone(), theme::BODY_S, theme::TEXT));
+            let size = (theme::BODY_S, theme::TEXT);
+            terms::rules(c, f.session.voice(), &about.text, false, size);
             if let Some(flavor) = offered.flavor.clone() {
                 c.spawn(text(flavor, theme::BODY_S, theme::MUTED));
             }

@@ -1,10 +1,11 @@
 //! The Reminder, a shop (docs/design/game-design.md, "Memory shards & the Reminder"): cards, a relic and a
 //! card removal for memory shards. The shelves are drawn from the node's own rng, so a resumed save shows the same ones.
 
+use super::chest::relics_to_find;
 use super::reward::reward_pool;
 use super::{NodeKind, NodeRef, Run, RunState};
 use crate::card::{CardId, Rarity};
-use crate::content::{Content, RelicDef};
+use crate::content::Content;
 
 /// A card for sale.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -65,25 +66,19 @@ impl Run {
             self.rng.shuffle(&mut pool);
             cards.extend(pool.into_iter().take(count).map(|card| Shelf {
                 card,
-                price: card_price(c, card),
+                price: self.reminder_price(c, card_price(c, card)),
                 neutral: is_neutral,
             }));
         }
-        let mut relics: Vec<RelicDef> = a
-            .relics
-            .iter()
-            .filter(|r| r.id != a.starter_relic)
-            .cloned()
-            .collect();
-        relics.extend(c.relics.iter().cloned());
-        let relic = self.pick_relic(&relics).map(|id| (id, rules.relic_price));
+        let price = self.reminder_price(c, rules.relic_price);
+        let relic = self.pick_relic(&relics_to_find(c, a)).map(|id| (id, price));
         Ok(ShopStock { cards, relic })
     }
 
     /// What removing a card costs now: the first price, plus the rise for each card removed already.
     pub fn removal_price(&self, c: &Content) -> u32 {
         let (first, rise) = c.rules.shop.removal_price;
-        first + rise * self.removals_paid
+        self.reminder_price(c, first + rise * self.removals_paid)
     }
 
     fn pay(&mut self, price: u32) -> Result<(), String> {
@@ -108,7 +103,7 @@ impl Run {
             Some(Refusal::VestigesFull) => return Err("the Vestiges are full".to_owned()),
             Some(Refusal::Shards) | None => self.pay(shelf.price)?,
         }
-        self.cards.push(c.cards.get(shelf.card).id.clone());
+        self.gain_card(c, shelf.card);
         if let RunState::Shop(s) = &mut self.state {
             s.cards.remove(i);
         }

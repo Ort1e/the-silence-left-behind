@@ -3,7 +3,7 @@
 
 use crate::card::{Action, CardId, Filter, Kind, Trigger};
 use crate::game::{Deed, LogEntry};
-use crate::game::{Game, How, Pile, QueuedStep, Spot, Who, Zone};
+use crate::game::{Game, How, Pile, QueuedStep, Resolution, Spot, Who, Zone};
 
 impl Game {
     /// The cards of `w`'s current pool that match, without those it has on the field.
@@ -137,7 +137,7 @@ impl Game {
     /// One Ignition, banished-pile or graveyard effect, each card once a turn; then it looks for the next.
     pub(in crate::game) fn pool_ability(&mut self, w: Who) {
         let ignition = (0..self.rules.zones).find_map(|z| {
-            let m = self.side(w).monsters[z].as_ref().filter(|m| !m.face_down)?;
+            let m = self.side(w).monsters[z].as_ref().filter(|m| m.acts())?;
             self.ability_usable(w, m.card, Trigger::Ignition)
                 .then_some((z, m.card))
         });
@@ -169,17 +169,7 @@ impl Game {
             card,
         });
         self.queue.steps.push_front(QueuedStep::Ability(w));
-        // Only a monster's effect can be answered.
-        if self.card(card).kind.is_monster() {
-            self.queue.steps.push_front(QueuedStep::Effect {
-                who: w,
-                card,
-                trigger,
-                zone,
-            });
-        } else {
-            self.resolve_pool_effect(w, card, trigger, zone);
-        }
+        self.pilot_activates(trigger, Resolution::new(w, Some(card), None, zone), None);
         // `BanishFromGraveyard` only: its cost just banished the card, so its banish effects and the relic wait.
         if trigger == Trigger::BanishFromGraveyard {
             self.graveyard_banished(w, &[card]);

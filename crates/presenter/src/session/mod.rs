@@ -1,5 +1,5 @@
 //! The game being played: setup, run, fight, and what happened in the last update. The run
-//! glue is in `run.rs`, the choices before a run or a fight in `setup.rs`, the fight in progress in `fight.rs`.
+//! glue is in `run/`, the choices before a run or a fight in `setup.rs`, the fight in progress in `fight.rs`.
 
 use crate::save::{Keeper, Store};
 use crate::text::Notice;
@@ -89,6 +89,8 @@ pub struct Session {
     /// The queue's revision, bumped on every change: the front end retries a failed send
     /// on the next change, not every frame. Starts at 1 so a queue loaded from the save is sent once.
     analytics_revision: u64,
+    /// The game's version (`set_game_version`), for the analytics.
+    game_version: String,
     /// Tests: drawn seeds count up from this instead of following the clock.
     steady: Option<u64>,
 }
@@ -152,6 +154,7 @@ impl Session {
             record: journal::Record::default(),
             console: ConsoleState::default(),
             analytics_revision: 1,
+            game_version: String::new(),
             steady: None,
         };
         // No clock, no thread in a test: the seeds count, the bot moves when asked.

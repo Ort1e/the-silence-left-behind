@@ -1,0 +1,17 @@
+// A test relic with RaiseMillCost: your mill costs are 1 higher. Regalia Clash costs "mill 1", so it mills both
+// Clangbones (placed only to be milled).
+#![enable(implicit_some)]
+(
+    rule: "A relic can raise your mill costs",
+    doc: "docs/design/class-lychgate.md#relics",
+    relics: ["test_mill"],
+    test_relics: [(id: "test_mill", effect: Some(RaiseMillCost(amount: 1)))],
+    board: (
+        player: (hand: ["regalia_clash"], deck: ["clangbone", "clangbone"]),
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "regalia_clash", target: Enemy("rb_toothbearer"))),
+        Expect((player: (graveyard: ["clangbone", "clangbone", "regalia_clash"]), enemy: (monsters: [], graveyard: ["rb_toothbearer"]))),
+    ],
+)

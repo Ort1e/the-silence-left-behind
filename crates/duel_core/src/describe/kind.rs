@@ -10,6 +10,7 @@ pub fn kind_text(l: &Language, d: &CardDef) -> String {
         Kind::Monster if d.herald => KindPhrase::Herald,
         Kind::Monster => KindPhrase::Monster,
         Kind::Spell => KindPhrase::Spell,
+        Kind::QuickSpell => KindPhrase::QuickSpell,
         Kind::ContinuousSpell => KindPhrase::ContinuousSpell,
         Kind::FieldSpell => KindPhrase::FieldSpell,
         Kind::EquipSpell => KindPhrase::EquipSpell,

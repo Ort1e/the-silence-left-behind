@@ -140,22 +140,11 @@ impl Fight {
 
     /// Is the bot's run on screen, with nothing over it?
     pub fn replay_shown(&self) -> bool {
-        let stop = matches!(
-            self.session.screen,
-            Screen::Map
-                | Screen::Fight
-                | Screen::Reward
-                | Screen::Chest
-                | Screen::Rest
-                | Screen::Event
-                | Screen::Shop
-                | Screen::Upgrade
-        );
         let over = self.deck_over()
             || self.log_over()
             || self.relics_over()
             || self.nav.has(Sheet::Report);
-        self.session.mirror.watching() && stop && !over
+        self.session.mirror.watching() && self.session.screen.in_run() && !over
     }
 
     pub(super) fn replay_action(&self, w: Watch) -> Option<Act> {

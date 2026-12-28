@@ -45,6 +45,31 @@ impl Game {
         }
     }
 
+    /// `SetFromDeckOrGraveyard`: the graveyard's copy of the chosen card if it has one, else the deck's.
+    pub(super) fn set_from_deck_or_graveyard(
+        &mut self,
+        w: Who,
+        f: &Filter,
+        choice: Option<CardId>,
+    ) {
+        let graveyard = self.find(w, Pile::Graveyard, f, choice);
+        let Some(i) = graveyard.filter(|&i| choice.is_none_or(|c| self.side(w).graveyard[i] == c))
+        else {
+            self.set_from_deck(w, f, choice);
+            return;
+        };
+        if let Some(z) = self.side(w).free_spell_trap_zone() {
+            let (c, from) = self.take(w, Pile::Graveyard, i);
+            self.set_spell_trap(w, z, c, from);
+            self.focus = Some((w, Zone::SpellTrap(z)));
+            self.note(LogEntry::Card {
+                who: w,
+                deed: Deed::SetFromGraveyard,
+                card: c,
+            });
+        }
+    }
+
     /// `SendFromDeckToGraveyard`: the matching deck card goes to the graveyard.
     pub(super) fn send_from_deck_to_graveyard(
         &mut self,

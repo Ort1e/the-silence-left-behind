@@ -2,13 +2,13 @@
 // `map` in rules.ron, drawn from the run's seed, with its own enemies, boss and events; beating its boss leads
 // to the next biome (full life on arrival: `life.biome_heal_percent`), and the last boss wins the run.
 // The life point ranges (checked) apply to the enemies first listed there.
-// An enemy or an event can be in several biomes (the Old Passage, which gives a power, is in every one).
+// An enemy or an event can be in several biomes. Each biome has its own event that gives a power.
 [
     (
         id: "deep_forest",
         enemies: ["burrowers", "gleaners", "lychgate", "mire", "old_stag", "ringborn", "symbiotes", "thornledger"],
         bosses: ["verdant_verdict"],
-        events: ["forgotten_blade", "forgotten_offering", "hollow_well", "last_campsite", "old_passage", "root_bargain", "verdant_spring"],
+        events: ["forgotten_blade", "forgotten_offering", "hollow_well", "last_campsite", "old_passage", "open_burrow", "root_bargain", "shed_antlers", "the_snare", "toll_stone", "verdant_spring"],
         enemy_life_points: (4000, 8000),
         boss_life_points: (8000, 12000),
         // Enemy life by floor of the map (percent): a gentler start, full life from the chest floor.
@@ -22,7 +22,7 @@
         id: "old_theater",
         enemies: ["dirgewrought", "veiled", "headliners", "pit", "rivals", "collector", "laments", "prompters"],
         bosses: ["tragedy"],
-        events: ["dressing_room", "ghost_light", "old_passage", "orchestra_stand", "prompt_box", "ticket_booth"],
+        events: ["dressing_room", "full_house", "ghost_light", "lost_property", "orchestra_stand", "prompt_box", "ticket_booth", "trapdoor", "understudy"],
         enemy_life_points: (6000, 10000),
         boss_life_points: (10000, 14000),
         enemy_life_curve: [(from_floor: 0, percent: 80), (from_floor: 5, percent: 100)],

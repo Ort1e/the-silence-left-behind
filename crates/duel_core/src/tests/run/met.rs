@@ -21,6 +21,32 @@ fn written() -> Content {
     c
 }
 
+/// Every card has a text, and the class's own story is left out: what is revealed was met.
+fn met_only() -> Content {
+    let mut c = written();
+    c.rules.flavor.class_reveals = 0;
+    c
+}
+
+/// The story of each class comes in its order, a few texts a won run, then no more.
+#[test]
+fn a_won_run_tells_the_next_of_the_story() {
+    let c = written();
+    let n = c.rules.flavor.class_reveals;
+    for class in &c.archetypes {
+        let run = Run::new(&c, &class.id, 5).unwrap();
+        assert!(run.met.is_empty(), "the story needs no card met");
+        let mut revealed = BTreeSet::new();
+        for part in class.story.chunks(n) {
+            let new = run.reveal(&c, &revealed);
+            let ids: Vec<&str> = new.iter().map(|&i| c.cards.get(i).id.as_str()).collect();
+            assert_eq!(ids, part, "{}", class.id);
+            revealed.extend(part.iter().cloned());
+        }
+        assert!(run.reveal(&c, &revealed).is_empty(), "{}", class.id);
+    }
+}
+
 fn enemy_cards(c: &Content, enemy: &str) -> Vec<CardId> {
     c.cards_from(&format!("enemies/{enemy}"))
 }
@@ -63,7 +89,7 @@ fn only_what_the_player_saw_is_met() {
 /// Neither met nor revealed: their texts stay hidden.
 #[test]
 fn a_doctrines_enemy_cards_are_left_out() {
-    let c = written();
+    let c = met_only();
     let doctrines: Vec<&str> = c
         .enemies
         .iter()
@@ -113,7 +139,7 @@ fn the_bosss_first_field_spell_is_met() {
 
 #[test]
 fn a_won_run_reveals_texts_not_known_yet() {
-    let c = written();
+    let c = met_only();
     let n = c.rules.flavor.boss_reveals;
     let mut run = Run::new(&c, "dirgewrought", 5).unwrap();
     for card in enemy_cards(&c, "thornledger") {

@@ -113,7 +113,7 @@ impl Game {
             return false;
         };
         let card = m.card;
-        let destroys = !m.face_down
+        let destroys = m.acts()
             && !m.answered
             && self.card(card).effects.iter().any(|e| {
                 e.trigger == Trigger::WhenAttacked && matches!(e.action, Action::DestroyAttacker)
@@ -167,7 +167,8 @@ impl Game {
         self.serials
     }
 
-    /// The declared attacker or its target left its zone, or another monster took the zone, since the declaration.
+    /// The declared attacker or its target left its zone, or another monster took the zone, since the declaration; or the
+    /// attacker was turned face-down (a target so turned is still attacked).
     pub(in crate::game) fn attack_changed(
         &self,
         attacker: Who,
@@ -176,6 +177,8 @@ impl Game {
     ) -> bool {
         let serial = |w: Who, z: usize| self.side(w).monsters[z].as_ref().map(|m| m.serial);
         let (a, t) = self.attack_serials;
-        serial(attacker, az) != Some(a) || target.is_some_and(|z| serial(attacker.other(), z) != t)
+        serial(attacker, az) != Some(a)
+            || self.face_down(attacker, az)
+            || target.is_some_and(|z| serial(attacker.other(), z) != t)
     }
 }

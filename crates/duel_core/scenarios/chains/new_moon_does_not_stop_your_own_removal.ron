@@ -1,0 +1,18 @@
+// You activate Felling Season (discard 1: destroy all monsters of the opponent), then answer your own link with New Moon
+// on Ringborn Sandwarden. It is face-down when Felling Season resolves, and destroyed all the same.
+#![enable(implicit_some)]
+(
+    rule: "A face-down monster is destroyed with the others by an effect that destroys them all",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["felling_season", "knight", "new_moon"]),
+        enemy: (monsters: ["rb_sandwarden", "rb_toothbearer"]),
+    ),
+    steps: [
+        Do(Spell(card: "felling_season")),
+        Do(Pay("knight")),
+        Expect((window: true, links: 1)),
+        Do(Spell(card: "new_moon", target: Enemy("rb_sandwarden"))),
+        Expect((enemy: (monsters: [], graveyard: ["rb_sandwarden", "rb_toothbearer"]))),
+    ],
+)

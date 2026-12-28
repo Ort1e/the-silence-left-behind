@@ -4,7 +4,7 @@
 Run(
     rule: "An event can add a curse to the deck and offer Rare cards of your class in exchange",
     doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
-    seed: 2,
+    seed: 7,
     steps: [
         Go(Named("root_bargain")),
         Choose(0),

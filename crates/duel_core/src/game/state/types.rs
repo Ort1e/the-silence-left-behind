@@ -40,9 +40,9 @@ pub struct FieldMonster {
     /// into its zone (even the same card) aren't the same monster.
     pub serial: u32,
     pub attack_position: bool,
-    /// Set face-down (the Burrowers): hidden from the opponent, no effect until it turns up.
+    /// Set face-down (the Burrowers) or turned so (`FlipFaceDown`): no effect until it turns up.
     pub face_down: bool,
-    /// Half-turn when it was set face-down.
+    /// Half-turn when it was set or turned face-down.
     pub set_half_turn: u32,
     pub atk_override: Option<i32>,
     pub def_override: Option<i32>,
@@ -65,6 +65,10 @@ pub struct FieldMonster {
     pub fresh: bool,
     /// Can't change its battle position this turn: it was normal summoned or set, or has changed it already.
     pub position_fixed: bool,
+    /// How many of its side's `turn_boosts` it no longer gets: those given before it was turned face-down.
+    pub lost_boosts: usize,
+    /// Its effects are negated (`NegateMonster`), until it leaves or is turned face-down.
+    pub negated: bool,
     /// Its `WhenAttacked` effect has happened: once while it is face up.
     pub answered: bool,
 }
@@ -89,8 +93,15 @@ impl FieldMonster {
             turn_boost: 0,
             fresh: false,
             position_fixed: false,
+            lost_boosts: 0,
+            negated: false,
             answered: false,
         }
+    }
+
+    /// Its effects work: the one test before reading them from a monster on the field.
+    pub(in crate::game) fn acts(&self) -> bool {
+        !self.face_down && !self.negated
     }
 }
 
@@ -102,6 +113,8 @@ pub struct FieldSpellTrap {
     pub set_half_turn: u32,
     pub equipped_to: Option<usize>,
     pub counters: u32,
+    /// Just activated, its link hasn't resolved: it isn't in force yet.
+    pub waiting: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -131,6 +144,8 @@ pub struct Side {
     pub(in crate::game) used_once_per_turn: Vec<CardId>,
     /// `OnLifePaid` and `OnLifeRegained` effects used this turn: each card name has one of each.
     pub(in crate::game) used_life_triggers: Vec<(CardId, Trigger)>,
+    /// Once-per-turn relics used since either turn began.
+    pub(in crate::game) used_relics_this_turn: Vec<String>,
     /// Cards whose once-per-fight effect was used.
     pub(in crate::game) used_once_per_fight: Vec<CardId>,
     /// A Cortege summon happened since your turn began: what "the first Cortege summon each turn" counts.
@@ -174,6 +189,13 @@ impl Side {
             .filter(|s| !s.face_down)
             .chain(&self.field_spell)
     }
+    /// The end of the turn they were given in: `turn_boosts` go.
+    pub(in crate::game) fn clear_turn_boosts(&mut self) {
+        self.turn_boosts.clear();
+        for m in self.monsters.iter_mut().flatten() {
+            m.lost_boosts = 0;
+        }
+    }
     pub(in crate::game) fn has_monsters(&self) -> bool {
         self.monsters.iter().any(Option::is_some)
     }
@@ -212,7 +234,7 @@ pub enum Zone {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(in crate::game) enum How {
     Normal,
-    /// A normal summon in defense position (beta testers, 2026-11-28).
+    /// A normal summon in defense position.
     NormalDefense,
     Special,
     TagIn,
@@ -241,8 +263,8 @@ pub struct PlayerSetup {
     pub pool_turns: Option<u32>,
 }
 
-/// A moment where the player may respond before the game goes on: the enemy's play, or one of your monsters
-/// destroyed, or an enemy monster special summoned.
+/// What you are asked to answer: the last link of the chain, or what happened before it has any (an attack, one of
+/// your monsters destroyed, an enemy monster special summoned).
 /// While one is open, `legal_actions()` lists only the responses and `Pass`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Window {
@@ -251,7 +273,7 @@ pub enum Window {
         attacker: usize,
         target: Option<usize>,
     },
-    /// An enemy monster effect is about to resolve.
+    /// The enemy's effect of `card` is the last link.
     MonsterEffect {
         card: CardId,
         trigger: Trigger,
@@ -259,11 +281,13 @@ pub enum Window {
         zone: Option<usize>,
     },
     /// Your monster `card` was just destroyed (in battle or by an effect): a trap that answers it may (Curtain Call).
-    /// Opens only when such a trap is set; nothing waits on it.
+    /// Opens only when such a trap is set.
     OwnDestroyed { card: CardId },
     /// The enemy just special summoned `card` in `zone` (never a normal summon, a tag-in or a set): a set trap or a
-    /// Quick effect may answer, before the monster's own summon effects. Nothing waits on it.
+    /// Quick effect may answer. With a summon effect on the chain, you are asked about that link instead.
     OpponentSpecialSummoned { card: CardId, zone: usize },
+    /// The last link is yours (`None`: your power) and the enemy passed: you may answer it yourself.
+    OwnLink { card: Option<CardId> },
 }
 
 /// One step of enemy play the engine runs by itself (its turn, its monster effects). Steps wait
@@ -282,9 +306,9 @@ pub(in crate::game) enum QueuedStep {
     Cortege(Who),
     /// An Effigy summon, if the materials are on the field (after the Cortege, so a new one can be used).
     Effigy(Who),
-    /// A Quick effect of its monsters, if one is usable (it waits as an `Effect`, so the opponent can answer it).
+    /// A Quick effect of its monsters, if one is usable (the opponent can answer it).
     Quick(Who),
-    /// One spell or trap from the pool (beta testers, 2026-11-28: not one of each).
+    /// One spell or trap from the pool, not one of each.
     SpellOrTrap(Who),
     /// The monster in this zone changes battle position, if that serves it (before the attacks).
     Position(Who, usize),
@@ -300,31 +324,4 @@ pub(in crate::game) enum QueuedStep {
     /// The spell or trap of that act (its opening card).
     ActCard(Who),
     ActEnd(Who),
-    Effect {
-        who: Who,
-        card: CardId,
-        trigger: Trigger,
-        /// `None`: it is banished (`OnBanished`).
-        zone: Option<usize>,
-    },
-}
-
-impl Window {
-    /// The trigger of the traps that answer this window, and the zone they aim at: the attacked monster, or the
-    /// summoned one.
-    pub(crate) fn trigger(&self) -> (Trigger, Option<usize>) {
-        match self {
-            Window::Attack { target, .. } => (Trigger::WhenEnemyAttacks, *target),
-            // An enemy spell waits as a `MonsterEffect` window of its `OnActivate`.
-            Window::MonsterEffect {
-                trigger: Trigger::OnActivate,
-                ..
-            } => (Trigger::WhenEnemySpell, None),
-            Window::MonsterEffect { zone, .. } => (Trigger::WhenEnemyMonsterEffect, *zone),
-            Window::OwnDestroyed { .. } => (Trigger::WhenOwnMonsterDestroyed, None),
-            Window::OpponentSpecialSummoned { zone, .. } => {
-                (Trigger::WhenOpponentSpecialSummons, Some(*zone))
-            }
-        }
-    }
 }

@@ -3,8 +3,10 @@
 
 mod banner;
 mod launch;
+mod scene;
 
 pub use launch::start;
+pub use scene::{EntranceScene, entrance};
 
 use crate::layout::Layout;
 use crate::look::card;

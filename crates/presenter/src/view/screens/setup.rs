@@ -62,6 +62,8 @@ impl NewRunView {
 pub struct InventoryPower {
     pub name: String,
     pub text: String,
+    /// The words of its start mark, and whether it has it; `None` when there is no choice to make.
+    pub start: Option<(String, bool)>,
 }
 
 pub struct InventoryView {
@@ -79,14 +81,23 @@ impl InventoryView {
         let powers = s.power_choices();
         let max = s.content.rules.energy.loadout.min(powers.len());
         let picked = powers.iter().filter(|p| p.on).count();
-        let power = |p: &crate::session::PowerChoice| InventoryPower {
-            name: s.voice().power_of(&p.id),
-            text: p.text(s.voice().language()),
+        let starting = s.starting_choice();
+        let power = |(i, p): (usize, &crate::session::PowerChoice)| {
+            let marked = starting == Some(i);
+            let words = match marked {
+                true => Route::Starts,
+                false => Route::StartWith,
+            };
+            InventoryPower {
+                name: s.voice().power_of(&p.id),
+                text: p.text(s.voice().language()),
+                start: (p.on && picked > 1).then(|| (s.say(words), marked)),
+            }
         };
         Some(InventoryView {
             title: s.say(Route::Inventory),
             equip: s.say(Route::Equip { max, picked }),
-            powers: powers.iter().map(power).collect(),
+            powers: powers.iter().enumerate().map(power).collect(),
             done: s.say(Route::InventoryDone),
         })
     }

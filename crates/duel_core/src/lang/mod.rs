@@ -8,6 +8,7 @@ pub(crate) mod nouns;
 pub(crate) mod phrases;
 pub mod releases;
 mod texts;
+pub(crate) mod tutorial;
 pub(crate) mod words;
 pub(crate) mod written;
 
@@ -15,6 +16,7 @@ pub use help::{HelpSectionWords, HelpWords};
 pub use language::{Language, Languages};
 pub use nouns::Noun;
 pub use texts::Texts;
+pub use tutorial::TutorialWords;
 
 use serde::{Deserialize, Serialize};
 

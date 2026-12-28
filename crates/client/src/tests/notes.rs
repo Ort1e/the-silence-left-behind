@@ -34,17 +34,11 @@ fn the_news_show_once_then_the_version_opens_every_release() {
     assert_eq!(screen(&mut app), Screen::Menu, "once");
     go(&mut app, Go::Nav(NavGo::Notes));
     assert_eq!(screen(&mut app), Screen::Notes);
-    let pages = fight(&mut app).session.pages.notes().pages().len();
-    assert!(pages >= 1, "the notes have a page");
-    assert!(
-        !fight(&mut app).can(Go::Nav(NavGo::NotesPage(0))),
-        "on it already"
+    assert_eq!(
+        fight(&mut app).session.pages.notes().releases.len(),
+        presenter::changelog::releases().len(),
+        "all of them, on one scrolled page"
     );
-    if pages > 1 {
-        go(&mut app, Go::Nav(NavGo::NotesPage(1)));
-        assert_eq!(fight(&mut app).session.pages.notes().page, 1);
-    }
-    assert!(!fight(&mut app).can(Go::Nav(NavGo::NotesPage(pages))));
     go(&mut app, Go::Nav(NavGo::Back));
     assert_eq!(screen(&mut app), Screen::Menu);
 }

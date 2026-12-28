@@ -50,7 +50,8 @@ impl Book {
         self.text.push('\n');
         for lang in Lang::ALL {
             let said = say(self.content.language(lang));
-            assert!(!said.contains('\n'), "{name}");
+            // A line a phrase: the card's own line breaks are written out.
+            let said = said.replace('\n', "\\n");
             // Writing to a String can't fail.
             let _ = writeln!(self.text, "  {}: {said}", lang.code());
         }

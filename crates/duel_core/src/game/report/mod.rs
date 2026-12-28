@@ -4,5 +4,5 @@ mod events;
 mod log;
 
 pub(in crate::game) use events::Recorder;
-pub use events::{GameEvent, Place, Spot};
+pub use events::{GameEvent, LinkMark, Place, Spot};
 pub(crate) use log::{Back, Deed, Fate, LogEntry, Note, Noted, Public, RelicDid, Shortage};

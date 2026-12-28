@@ -2,7 +2,7 @@
 
 use super::kit::{go, layers, run, walk_to_fight};
 use super::*;
-use crate::target::{Key, NavGo, RunGo, SetupGo};
+use crate::target::{Key, NavGo, SetupGo};
 use presenter::Screen;
 
 /// Under a screen the board answers nothing: it keeps the last fight.
@@ -11,7 +11,8 @@ fn a_screen_freezes_the_fight() {
     let mut app = run(20);
     walk_to_fight(&mut app, 0);
     play(&mut app, false, "frozen");
-    go(&mut app, Go::Run(RunGo::Continue));
+    // The finished fight goes on by itself.
+    app.update();
     let mut f = fight(&mut app);
     let (screen, log) = (f.session.screen, f.playback.stage().log);
     for t in [

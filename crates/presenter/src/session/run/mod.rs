@@ -112,6 +112,16 @@ impl Session {
         }
     }
 
+    /// Does the finished fight on screen go on by itself to its result screen? A run's own fights do; a single
+    /// fight, a practice one, a watched one and a demonstration wait for a button.
+    pub fn ends_by_itself(&self) -> bool {
+        self.screen == Screen::Fight
+            && self.flow.run().is_some()
+            && !self.mirror.practicing()
+            && !self.mirror.watching()
+            && !self.demoing()
+    }
+
     /// End of a run fight: the reward (the upgrade after a boss), or the end of the run.
     pub fn continue_run(&mut self) {
         if let Some((outcome, life)) = self.bout.ended() {

@@ -36,6 +36,30 @@ impl Run {
         Ok(())
     }
 
+    /// Marks the equipped power the next fights start on. Like the power a fight ended on, it is `last_power`.
+    pub fn start_on(&mut self, id: &str) -> Result<(), String> {
+        if self.state != RunState::Map {
+            return Err("powers are chosen between fights".to_owned());
+        }
+        if !self.equipped.iter().any(|p| p == id) {
+            return Err(format!("power '{id}' isn't equipped"));
+        }
+        self.last_power = Some(id.to_owned());
+        Ok(())
+    }
+
+    /// The power the next fight starts on (`crate::starting_power`).
+    pub fn starting_power(&self, c: &Content) -> Option<String> {
+        let powers = c.archetype(&self.archetype).map(|a| &a.powers);
+        let basic = |id: &str| powers.is_some_and(|p| p.iter().any(|x| x.id == id && x.basic));
+        let loadout: Vec<(&str, bool)> = self
+            .equipped
+            .iter()
+            .map(|id| (id.as_str(), basic(id)))
+            .collect();
+        crate::starting_power(&loadout, self.last_power.as_deref()).map(str::to_owned)
+    }
+
     /// Gives one of `locked_powers` at random for the rest of the run, not equipped; `None` if there is none.
     pub fn unlock_power(&mut self, c: &Content) -> Option<String> {
         let mut left = self.locked_powers(c);

@@ -3,7 +3,7 @@
 #![enable(implicit_some)]
 (
     rule: "An effect for low life reads your life as it is used, before it does anything",
-    doc: "docs/design/class-lychgate.md#subset-the-watch-approved-by-the-user-2026-12-08",
+    doc: "docs/design/class-lychgate.md#subset-the-watch",
     board: (
         player: (hand: ["watch_dawn"], life: 4000),
         enemy: (monsters: ["rb_tollhound"]),

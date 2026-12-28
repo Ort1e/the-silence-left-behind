@@ -21,6 +21,19 @@
     // The 5 archetype powers (docs/design/class-lychgate.md). Energy numbers: data/rules.ron.
     unlocked_at_start: ["lantern"],
     unlocks: ["ferry", "unbar", "dusk"],
+    // The order in which won runs reveal the flavor texts of the class's cards, the starter deck's left out
+    // (docs/lore/narrative.md, "Flavor text"): the traveler's past, from the loss to what they lay down.
+    story: [
+        "latch", "hinge", "passing_bell", // The gate.
+        "watch_candle", "watch_lamp", "watch_hourglass", // The watch.
+        "bearer", "ossuary", "procession", // Too many to bury.
+        "watch_elder", "watch_sleepless", "watch_last_hour", // Those who stayed up.
+        "lock", "latchfall", "key", // What was shut.
+        "opening", "usher", "last_key", // The night it was opened.
+        "keeper", "watcher", "watch_vesper", // Who came through.
+        "lit_threshold", "worn_threshold", "gatewarden", // Left open.
+        "watch_dawn", // Morning.
+    ],
     powers: [
         (id: "knock", basic: true, action: BanishFromDeck((archetype: Some("lychgate"), monster: true))),
         (id: "lantern", action: GainLife(1000)),
@@ -28,14 +41,17 @@
         (id: "unbar", action: DestroyCards(zones: SpellTrap)),
         (id: "dusk", action: Draw(2)),
     ],
-    // Class relics: passive, one found in the run's chest. `draft: true`: designed, not implemented, never drops.
+    // Class relics: passive, one found in the run's chest.
     relics: [
         (id: "coffin_nail", effect: Some(LowerLifeCost(amount: 100))),
         (
             id: "lych_lantern",
             effect: Some(StartBanished(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
         ),
-        (id: "gate_moss", draft: true),
+        (id: "gate_moss", effect: Some(HealOnLifePaid(amount: 100))),
+        (id: "blood_key", effect: Some(DrawOnFirstLifePaid(count: 1))),
+        (id: "worn_shroud", effect: Some(AtkBoost(amount: 400, life_at_most: Some(4000)))),
+        (id: "threshold_knell", effect: Some(BurnOnLifePaid(amount: 300))),
         // The starter relic: owned from the first fight, never in a chest.
         (id: "ferryman_obol", effect: Some(HealAfterWin(amount: 300))),
     ],

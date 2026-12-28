@@ -4,7 +4,7 @@
 Run(
     rule: "A curse can be removed from the deck: at a rest site it is swapped for a Common card",
     doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
-    seed: 6,
+    seed: 7,
     steps: [
         Go(Named("root_bargain")),
         Choose(0),

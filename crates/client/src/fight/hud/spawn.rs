@@ -9,6 +9,7 @@ use crate::layout::sizes;
 use crate::look::button::button_node;
 use crate::look::card;
 use crate::look::icons::Icons;
+use crate::look::panel;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, text};
 use crate::look::z;
@@ -46,16 +47,16 @@ pub(super) fn spawn(
             flex_direction: FlexDirection::Column,
             row_gap: px(layout.pick(10.0, 6.0)),
             padding: px(layout.pick(16.0, 12.0)).all(),
-            border: px(theme::EDGE).all(),
-            border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
             overflow: Overflow::clip(),
-            ..place(layout.preview(false))
+            ..panel::node(layout.preview(false))
         },
         BackgroundColor(theme::PANEL),
         BorderColor::all(theme::PANEL_EDGE),
         GlobalZIndex(layout.pick(z::PREVIEW_WIDE, z::PREVIEW_PHONE)),
         Visibility::Hidden,
         Pickable::IGNORE,
+        // A long card with many effects on it shrinks to fit.
+        Shrink,
     ));
 }
 

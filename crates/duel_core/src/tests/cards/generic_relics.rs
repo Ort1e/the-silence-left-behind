@@ -32,16 +32,17 @@ fn strong(g: &Game, id_: &str, atk: i32) -> Option<FieldMonster> {
 }
 
 #[test]
-fn all_six_are_found_once_each() {
+fn every_neutral_relic_is_found_once_and_no_event_one() {
     let c = test_content();
+    let neutral = c.relics.iter().filter(|r| !r.event_only).count();
     let mut run = crate::run::Run::new(c, "dirgewrought", 8).unwrap();
     run.relics.clear();
-    for _ in 0..6 {
+    for _ in 0..neutral {
         assert!(run.find_generic_relic(c).is_some());
     }
     assert_eq!(run.find_generic_relic(c), None);
     let all: std::collections::HashSet<_> = run.relics.iter().collect();
-    assert_eq!(all.len(), 6);
+    assert_eq!(all.len(), neutral);
 }
 
 #[test]
@@ -76,10 +77,10 @@ fn thorn_lowers_the_first_battle_damage_only() {
     let mut g = quiet_with("iron_thorn", true);
     g.board.enemy.monsters[0] = strong(&g, "rb_toothbearer", 1200);
     g.apply(PlayerAction::EndTurn).unwrap();
-    assert_eq!(g.board.player.life_points, 8000 - 700);
+    assert_eq!(g.board.player.life_points, 8000 - 200);
     g.apply(PlayerAction::EndTurn).unwrap();
     let after = g.board.player.life_points;
-    assert_eq!(after, 8000 - 700 - 1200);
+    assert_eq!(after, 8000 - 200 - 1200);
 }
 
 #[test]
@@ -137,7 +138,7 @@ fn coin_heals_on_the_first_loss_only() {
     let mut g = quiet_with("ashen_coin", false);
     g.board.player.life_points = 5000;
     g.board.enemy.monsters[0] = strong(&g, "rb_toothbearer", 3000);
-    for (zone, want) in [(0, 5000 + 400 - 1000), (1, 5400 - 2000)] {
+    for (zone, want) in [(0, 5000 + 800 - 1000), (1, 4800 - 1000)] {
         g.board.player.monsters[zone] = strong(&g, "sexton", 2000);
         g.apply(PlayerAction::Attack {
             attacker: zone,
@@ -153,13 +154,13 @@ fn bell_weakens_enemies_until_the_end_of_their_first_turn() {
     let mut g = opening(&["quiet_bell"], 8000, true);
     g.enemy_ai.def_mut().pools = Default::default();
     g.enemy_ai.def_mut().tag_out = false;
-    g.board.enemy.monsters[0] = strong(&g, "rb_toothbearer", 1000);
+    g.board.enemy.monsters[0] = strong(&g, "rb_toothbearer", 1500);
     g.board.enemy.monsters[1] = strong(&g, "rb_toothbearer", 100);
-    assert_eq!(g.atk(Who::Enemy, 0), 800);
+    assert_eq!(g.atk(Who::Enemy, 0), 500);
     assert_eq!(g.atk(Who::Enemy, 1), 0, "never under 0");
     let lp = g.board.player.life_points;
     g.apply(PlayerAction::EndTurn).unwrap();
     run_out_windows(&mut g);
-    assert_eq!(g.board.player.life_points, lp - 800);
-    assert_eq!(g.atk(Who::Enemy, 0), 1000);
+    assert_eq!(g.board.player.life_points, lp - 500);
+    assert_eq!(g.atk(Who::Enemy, 0), 1500);
 }

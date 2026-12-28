@@ -11,14 +11,15 @@ impl Game {
         }
         let side = self.side(w);
         let monsters = side.monsters.iter().enumerate().filter_map(|(z, m)| {
-            let m = m.as_ref().filter(|m| !m.face_down)?;
+            let m = m.as_ref().filter(|m| m.acts())?;
             Some((m.card, Zone::Monster(z)))
         });
         let spell_traps = side.spell_traps.iter().enumerate().filter_map(|(z, st)| {
-            let st = st.as_ref().filter(|st| !st.face_down)?;
+            let st = st.as_ref().filter(|st| !st.face_down && !st.waiting)?;
             Some((st.card, Zone::SpellTrap(z)))
         });
-        let field = side.field_spell.iter().map(|st| (st.card, Zone::Field));
+        let field = side.field_spell.iter().filter(|st| !st.waiting);
+        let field = field.map(|st| (st.card, Zone::Field));
         let cards: Vec<(CardId, Zone)> = monsters.chain(spell_traps).chain(field).collect();
         for (c, zone) in cards {
             if self.outcome.is_some() || self.side(w).used_life_triggers.contains(&(c, t)) {

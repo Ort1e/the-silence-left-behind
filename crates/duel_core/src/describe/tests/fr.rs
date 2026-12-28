@@ -1,4 +1,4 @@
-use crate::card::{CardDef, Filter, Trigger};
+use crate::card::Filter;
 use crate::describe::*;
 use crate::test_support::test_content;
 use crate::{Content, Lang};
@@ -13,48 +13,51 @@ fn text(id: &str) -> String {
 fn player_cards() {
     assert_eq!(
         text("lyre_wraith"),
-        "Cimetière : bannissez cette carte ; invoquez spécialement 1 monstre Forgeglas depuis votre deck. Une fois par tour."
+        "Cimetière · une fois par tour\nCoût : bannissez cette carte.\nEffet : invoquez spécialement 1 monstre Forgeglas depuis votre deck."
     );
     assert_eq!(
         text("brass_lament"),
-        "À l'invocation : vous pouvez éroder 2 ; ajouter 1 carte Forgeglas de votre deck à votre main."
+        "À l'invocation (facultatif)\nCoût : érodez 2.\nEffet : ajoutez 1 carte Forgeglas de votre deck à votre main."
     );
     assert_eq!(
         text("lullaby_engine"),
-        "1 monstre Forgeglas (hors Cortège). Ne peut pas servir de matériau Effigie. À l'invocation : vous pouvez défausser 1 carte ; ajouter 1 magie de terrain Forgeglas ou monstre Reliquaire de votre deck à votre main."
+        "1 monstre Forgeglas (hors Cortège).\nNe peut pas servir de matériau Effigie.\nÀ l'invocation (facultatif)\nCoût : défaussez 1 carte.\nEffet : ajoutez 1 magie de terrain Forgeglas ou monstre Reliquaire de votre deck à votre main."
     );
     assert_eq!(
         text("downbeat"),
-        "Quand l'adversaire attaque : détruisez le monstre attaquant. Cimetière : bannissez cette carte ; piochez 1 carte."
+        "1. Quand l'adversaire attaque\n   Effet : détruisez le monstre attaquant.\n2. Cimetière\n   Coût : bannissez cette carte.\n   Effet : piochez 1 carte."
     );
     assert_eq!(
         text("reprise"),
-        "Mélangez dans votre deck jusqu'à 3 monstres Machine ou magies de terrain Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte."
+        "Effet : mélangez dans votre deck jusqu'à 3 monstres Machine ou magies de terrain Forgeglas parmi vos cartes bannies, puis, si au moins 2 cartes ont été mélangées, piochez 1 carte."
     );
     assert_eq!(
         text("swell"),
-        "Quand l'adversaire active un effet de monstre : annulez cet effet ; détruisez le monstre dont l'effet est annulé. Quand l'adversaire active une carte magie : annulez cet effet. Cimetière : bannissez cette carte ; piochez 1 carte."
+        "1. Quand l'adversaire active un effet de monstre\n   Effet : annulez cet effet ; détruisez le monstre dont l'effet est annulé.\n2. Quand l'adversaire active une carte magie\n   Effet : annulez cet effet.\n3. Cimetière\n   Coût : bannissez cette carte.\n   Effet : piochez 1 carte."
     );
 }
 
 #[test]
 fn enemy_cards() {
-    assert_eq!(text("rb_toothbearer"), "Relais : son ATK devient 1400.");
+    assert_eq!(
+        text("rb_toothbearer"),
+        "Relais\nEffet : son ATK devient 1400."
+    );
     assert_eq!(
         text("rb_sandwarden"),
-        "Arrive en position de défense : il protège, mais n'attaque pas. Relais : sa DEF devient 1400."
+        "Arrive en position de défense et ne peut pas passer en position d'attaque.\nRelais\nEffet : sa DEF devient 1400."
     );
     assert_eq!(
         text("rb_overgrown_ring"),
-        "Chaque relais ajoute 1 compteur (max 4). Les monstres Arénides gagnent 200 ATK par compteur."
+        "Permanent\nEffet : chaque relais ajoute 1 compteur (max 4). Les monstres Arénides gagnent 200 ATK par compteur."
     );
     assert_eq!(
         text("gl_levanter"),
-        "Arrive en position de défense : il protège, mais n'attaque pas. À l'invocation : les monstres Glaneurs que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour."
+        "Arrive en position de défense et ne peut pas passer en position d'attaque.\nÀ l'invocation\nEffet : les monstres Glaneurs que vous contrôlez gagnent 300 ATK jusqu'à la fin de ce tour."
     );
     assert_eq!(
         text("rb_last_toll"),
-        "Infligez 1000 dégâts si l'adversaire ne contrôle aucun monstre."
+        "Effet : infligez 1000 dégâts si l'adversaire ne contrôle aucun monstre."
     );
 }
 
@@ -71,16 +74,20 @@ fn some_card_says(fr: &str) {
 
 #[test]
 fn materials_choices_and_burrowers() {
+    some_card_says("2 monstres Machine de même niveau, ou 1 monstre Cortège Forgeglas.");
     some_card_says(
-        "2 monstres Machine de même niveau, ou 1 monstre Cortège Forgeglas. À l'invocation : vous pouvez détacher 1 matériau ; bannir 1 carte contrôlée par l'adversaire, ou attacher à ce monstre, comme matériau, 1 monstre Machine parmi vos cartes bannies.",
+        "Effet : bannissez 1 carte contrôlée par l'adversaire, ou attachez à ce monstre, comme matériau, 1 monstre Machine parmi vos cartes bannies.",
     );
-    some_card_says("Annulez la première attaque déclarée contre vous, une fois par tour.");
+    some_card_says(
+        "Permanent · une fois par tour\nEffet : annulez la première attaque de l'adversaire (contre vous ou vos monstres).",
+    );
     some_card_says("3 monstres dont 1 monstre Cortège.");
     some_card_says(
         "1 héraut et au moins 1 monstre Glaneur non héraut, pour un total d'exactement 8 niveaux.",
     );
+    some_card_says("Se pose face cachée. Émerge quand un autre de vos monstres est détruit.");
     some_card_says(
-        "Se pose face cachée. Émerge quand un autre de vos monstres est détruit. À l'émergence : divisez par deux l'ATK du monstre de l'adversaire qui a la plus haute ATK.",
+        "À l'émergence\nEffet : divisez par deux l'ATK du monstre de l'adversaire qui a la plus haute ATK.",
     );
 }
 
@@ -131,7 +138,7 @@ fn every_text(c: &Content) -> Vec<(String, String)> {
     let relics = c.archetypes.iter().flat_map(|a| &a.relics);
     let relics = relics.chain(&c.relics).filter(|r| r.implemented());
     out.extend(relics.map(|r| both(&|l| c.relic_text(l, r))));
-    let choices = c.events.iter().flat_map(|e| &e.choices);
+    let choices = c.events.iter().flat_map(|e| e.every_choice());
     out.extend(choices.map(|x| both(&|l| choice_text(c.language(l), c, x))));
     out
 }
@@ -145,45 +152,8 @@ fn every_text_is_in_french() {
         assert_eq!(en.is_empty(), fr.is_empty(), "{en} / {fr}");
         assert!(en.is_empty() || en != fr, "{fr}");
         let padded = format!(" {} ", fr.to_lowercase());
-        let twice = fr.contains("Une fois par tour, annulez") && fr.ends_with("Une fois par tour.");
-        assert!(!twice, "{fr}");
         for word in [" the ", " your ", " you ", "monster", " card ", "spell"] {
             assert!(!padded.contains(word), "{word}: {fr}");
-        }
-    }
-}
-
-/// After "vous pouvez", every verb of the sentence is an infinitive.
-fn check_moods(text: &str) {
-    for part in text.split("vous pouvez ").skip(1) {
-        let sentence = part.split('.').next().unwrap_or_default();
-        for word in sentence.split(|c: char| !c.is_alphabetic()) {
-            let imperative = word.ends_with("ez") && word != "contrôlez";
-            assert!(!imperative, "{word}: {text}");
-        }
-    }
-}
-
-#[test]
-fn you_can_takes_an_infinitive() {
-    for (_, fr) in every_text(test_content()) {
-        check_moods(&fr);
-    }
-}
-
-/// Also for the actions no "you can" uses today.
-#[test]
-fn an_optional_summon_effect_reads_well() {
-    let c = test_content();
-    let cards: Vec<&CardDef> = c.cards.cards.iter().filter(|d| !d.draft).collect();
-    for e in cards.iter().flat_map(|d| &d.effects) {
-        let mut e = e.clone();
-        e.trigger = Trigger::OnSummon;
-        e.mandatory = false;
-        let text = effect_text(c.language(Lang::Fr), &e);
-        // A lasting fact is quoted as it is.
-        if !text.contains("appliquer cet effet") {
-            check_moods(&text);
         }
     }
 }
@@ -193,7 +163,7 @@ fn an_enemy_never_chooses() {
     let c = test_content();
     for d in c.cards.cards.iter().filter(|d| d.enemy) {
         let text = c.display_text(Lang::Fr, d, d.enemy);
-        let choice = text.to_lowercase().contains("vous pouvez");
+        let choice = text.contains("(facultatif)");
         assert!(!choice, "{}: {text}", d.id);
     }
 }

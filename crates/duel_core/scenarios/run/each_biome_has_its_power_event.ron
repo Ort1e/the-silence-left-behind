@@ -1,0 +1,21 @@
+// Each biome has its own event that gives a power: the Old Passage in the Deep Forest, the Trapdoor in the Old
+// Theater. (The Passage is turned away from, so no power is gained.)
+#![enable(implicit_some)]
+Run(
+    seed: 4,
+    rule: "Each biome has its own power event",
+    doc: "docs/design/biome-old-theater.md#events",
+    steps: [
+        ClimbTo(Named("old_passage")),
+        Go(Named("old_passage")),
+        Choose(2),
+        Leave,
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Upgrade("soaring_spire"),
+        ClimbTo(Named("trapdoor")),
+        Go(Named("trapdoor")),
+        Expect((at: Event, biome: "old_theater")),
+    ],
+)

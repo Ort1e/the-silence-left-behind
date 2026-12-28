@@ -2,7 +2,7 @@
 //! among the legal actions by comparing names, so copies, hand order and zones never matter.
 
 use crate::scenario::{Aim, ScenarioMove};
-use crate::{CardId, CostPick, Game, PlayerAction, Target, Who};
+use crate::{CardId, CostPick, Game, PlayerAction, Prompt, Target, Who};
 
 fn id(g: &Game, c: CardId) -> String {
     g.reg.get(c).id.clone()
@@ -58,7 +58,7 @@ pub fn name(g: &Game, a: &PlayerAction) -> ScenarioMove {
             card: id(g, p.hand[*hand]),
             target: aim(g, *target),
         },
-        PlayerAction::SetTrap { hand } => ScenarioMove::Set(id(g, p.hand[*hand])),
+        PlayerAction::SetCard { hand } => ScenarioMove::Set(id(g, p.hand[*hand])),
         PlayerAction::GraveyardEffect { graveyard, choice } => ScenarioMove::Graveyard {
             card: id(g, p.graveyard[*graveyard]),
             target: aim(g, *choice),
@@ -88,7 +88,7 @@ pub fn name(g: &Game, a: &PlayerAction) -> ScenarioMove {
         }
         PlayerAction::Discard { hand } => ScenarioMove::Discard(id(g, p.hand[*hand])),
         PlayerAction::EndTurn => ScenarioMove::EndTurn,
-        PlayerAction::ActivateTrap { zone, choice } => {
+        PlayerAction::ActivateSet { zone, choice } => {
             let card = spell_trap_at(g, Who::Player, *zone);
             match aim(g, *choice) {
                 None => ScenarioMove::Trap(card),
@@ -96,7 +96,13 @@ pub fn name(g: &Game, a: &PlayerAction) -> ScenarioMove {
             }
         }
         PlayerAction::Pass => ScenarioMove::Pass,
-        PlayerAction::ActivateTrigger { target } => ScenarioMove::Use {
+        PlayerAction::ActivateTrigger { index, target } => ScenarioMove::Use {
+            card: match &g.queue.prompt {
+                Some(Prompt::Trigger { waiting }) if waiting.len() > 1 => {
+                    Some(id(g, waiting[*index].card))
+                }
+                _ => None,
+            },
             target: aim(g, *target),
         },
         PlayerAction::DeclineTrigger => ScenarioMove::Decline,
@@ -169,7 +175,12 @@ pub fn ids(m: &ScenarioMove) -> Vec<&str> {
             v.extend(aim_id(target));
             v
         }
-        ScenarioMove::Power { target } | ScenarioMove::Use { target } => aim_id(target),
+        ScenarioMove::Power { target } => aim_id(target),
+        ScenarioMove::Use { card, target } => {
+            let mut v: Vec<&str> = card.as_deref().into_iter().collect();
+            v.extend(aim_id(target));
+            v
+        }
         ScenarioMove::Attack { attacker, target } => {
             let mut v = vec![attacker.as_str()];
             v.extend(target.as_deref());

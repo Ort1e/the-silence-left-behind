@@ -14,7 +14,7 @@ impl Game {
         let (card, trigger) = match a {
             PlayerAction::ActivateSpell { hand, .. } => {
                 let c = p.hand[*hand];
-                if self.card(c).kind != Kind::Spell {
+                if !matches!(self.card(c).kind, Kind::Spell | Kind::QuickSpell) {
                     return None;
                 }
                 (c, Trigger::OnActivate)
@@ -29,18 +29,19 @@ impl Game {
                     effects.find(|e| matches!(e.trigger, Trigger::Quick | Trigger::Ignition))?;
                 (c, e.trigger)
             }
-            PlayerAction::ActivateTrigger { .. } => match &self.queue.prompt {
-                Some(Prompt::Trigger { card, trigger, .. }) => (*card, *trigger),
+            PlayerAction::ActivateTrigger { index, .. } => match &self.queue.prompt {
+                Some(Prompt::Trigger { waiting }) => {
+                    (waiting[*index].card, waiting[*index].trigger)
+                }
                 _ => return None,
             },
-            PlayerAction::ActivateTrap { zone, .. } => {
+            PlayerAction::ActivateSet { zone, .. } => {
                 let c = p.spell_traps[*zone].as_ref()?.card;
-                let t = self
-                    .queue
-                    .window
-                    .as_ref()
-                    .map_or(Trigger::WhenEnemyMonsterEffect, |w| w.trigger().0);
-                (c, t)
+                let trigger = match self.ready_quick_spell(*zone) {
+                    Some(_) => Trigger::OnActivate,
+                    None => self.trap_answers(*zone)?,
+                };
+                (c, trigger)
             }
             _ => return None,
         };
@@ -199,17 +200,10 @@ impl Game {
 
     /// Index in `pile` of the next card of a cost: the one you picked, else `cost_pick`'s.
     pub(in crate::game) fn paid_index(&mut self, w: Who, pile: Pile, f: &Filter) -> Option<usize> {
-        let cards = match pile {
-            Pile::Graveyard => &self.side(w).graveyard,
-            _ => &self.side(w).banished,
-        };
-        let usual = self.cost_pick(cards, f);
+        let usual = self.cost_pick(self.side(w).pile(pile), f);
         match self.next_paid(w) {
             Some(CostPick::Card(c)) => {
-                let cards = match pile {
-                    Pile::Graveyard => &self.side(w).graveyard,
-                    _ => &self.side(w).banished,
-                };
+                let cards = self.side(w).pile(pile);
                 cards.iter().position(|&x| x == c).or(usual)
             }
             _ => usual,

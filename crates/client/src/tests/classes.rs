@@ -57,8 +57,8 @@ fn the_new_run_lists_the_classes_the_save_can_play() {
 #[test]
 fn a_won_run_tells_the_doctrine_it_unlocked() {
     for (french, wanted) in [
-        (false, "New class unlocked: Lychgate"),
-        (true, "Nouvelle classe débloquée : "),
+        (false, "New Doctrine unlocked: Lychgate"),
+        (true, "Nouvelle Doctrine débloquée : "),
     ] {
         for compact in [false, true] {
             let mut f = Fight::open(test_content().clone(), true).instant();

@@ -1,5 +1,5 @@
 // Tribute summons, level 5–6: one monster you control goes to the graveyard first.
-// Hollow Plate: level 5, 2100 ATK, no summon effect. Knight and Lyre Wraith (level 4) are on the field: no tribute
+// Hollow Plate: level 5, 2000 ATK, no summon effect. Knight and Lyre Wraith (level 4) are on the field: no tribute
 // or two tributes are refused, one is enough. Knight is tributed.
 #![enable(implicit_some)]
 (

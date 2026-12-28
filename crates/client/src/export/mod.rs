@@ -18,6 +18,9 @@ use presenter::session::{ReportMeta, report_name};
 use std::sync::{Arc, Mutex, PoisonError};
 use web_time::{SystemTime, UNIX_EPOCH};
 
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) use system::agent;
+
 /// Where Send posts the report: the web version's own server, for every build.
 const REPORT_URL: &str = "https://lahoche.com/the_silence_left_behind/report.php";
 

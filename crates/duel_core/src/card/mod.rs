@@ -13,6 +13,8 @@ pub use effect::*;
 pub enum Kind {
     Monster,
     Spell,
+    /// Played from the hand in your turn, in answer too; set, from the next turn on, in either turn. The player's only.
+    QuickSpell,
     ContinuousSpell,
     /// Stays in its side's field zone.
     FieldSpell,
@@ -40,7 +42,11 @@ impl Kind {
     pub fn is_spell(self) -> bool {
         matches!(
             self,
-            Kind::Spell | Kind::ContinuousSpell | Kind::FieldSpell | Kind::EquipSpell
+            Kind::Spell
+                | Kind::QuickSpell
+                | Kind::ContinuousSpell
+                | Kind::FieldSpell
+                | Kind::EquipSpell
         )
     }
 }
@@ -138,7 +144,7 @@ pub struct Materials {
 
 impl CardDef {
     /// True if one of this card's effects is limited to once per fight.
-    pub fn once_per_fight(&self) -> bool {
+    pub(crate) fn once_per_fight(&self) -> bool {
         self.effects.iter().any(|e| e.once_per_fight)
     }
 
@@ -171,7 +177,7 @@ pub enum Role {
     Answer,
     /// High DEF, low ATK; may stop attacks.
     Wall,
-    /// A trap that stops an attack.
+    /// A trap, or a quick-play spell, that stops an attack.
     Protection,
     /// Field, continuous or equip spell: makes the deck's plan work.
     Enabler,

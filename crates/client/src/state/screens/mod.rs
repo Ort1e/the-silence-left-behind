@@ -58,6 +58,7 @@ impl Fight {
                 .is_some_and(|e| e.id == s.setup.enemy),
             Go::Setup(SetupGo::AddCard(i)) => s.setup.rewards.get(i).is_some_and(|(_, on)| *on),
             Go::Setup(SetupGo::Power(i)) => s.power_choices().get(i).is_some_and(|p| p.on),
+            Go::Setup(SetupGo::StartPower(i)) => s.starting_choice() == Some(i),
             Go::Route(r) => self.route_chosen(r),
             Go::Set(OptionGo::Volume(v)) => v > 0 && v <= s.settings().volume,
             Go::Set(OptionGo::MusicVolume(v)) => v > 0 && v <= s.settings().music,
@@ -81,6 +82,15 @@ impl Fight {
 
     /// Keys of the other screens.
     pub(super) fn screen_key(&mut self, k: Key) {
+        // Looking at the board: the keys only come back from it.
+        if self.nav.has(Sheet::Board) {
+            match k {
+                Key::Cancel | Key::Enter => self.go(Go::Over(OverGo::Board)),
+                Key::Mute => self.toggle_mute(),
+                _ => {}
+            }
+            return self.touched();
+        }
         match (k, self.session.screen) {
             (Key::Mute, _) => self.toggle_mute(),
             (Key::Deck, _) => self.go(Go::Over(OverGo::Deck)),
@@ -138,11 +148,12 @@ impl Fight {
         self.touched();
     }
 
-    /// The collection's, the patch notes' page before, or after, if there is one.
+    /// The collection's, the records' page before, or after, if there is one.
     fn turn_page(&mut self, k: Key) {
         let s = &self.session;
         let (page, go): (usize, fn(usize) -> Go) = match s.screen {
-            Screen::Notes => (s.pages.notes().page, |p| Go::Nav(NavGo::NotesPage(p))),
+            // The notes are one page, scrolled.
+            Screen::Notes => return,
             Screen::ChallengeRecords => (s.pages.records_page(), |p| {
                 Go::Challenge(ChallengeGo::RecordsPage(p))
             }),

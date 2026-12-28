@@ -14,9 +14,8 @@
         "lych_lantern": "Lych Lantern",
         "gate_moss": "Gate Moss",
         "ferryman_obol": "Ferryman's Obol",
-    },
-    // The text of the draft relics.
-    drafts: {
-        "gate_moss": "A third relic, written later.",
+        "blood_key": "Blood Key",
+        "worn_shroud": "Worn Shroud",
+        "threshold_knell": "Threshold Knell",
     },
 )

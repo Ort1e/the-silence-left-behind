@@ -9,6 +9,16 @@ use presenter::Screen;
 use presenter::nav::{Overlay, Sheet};
 
 impl Fight {
+    /// Is there a finished fight to look at behind this screen? None after a saved run is resumed.
+    pub fn board_at_hand(&self) -> bool {
+        let result = matches!(
+            self.session.screen,
+            Screen::Reward | Screen::Upgrade | Screen::RunOver
+        );
+        let table = self.session.bout.table();
+        result && table.is_some_and(|g| g.outcome().is_some())
+    }
+
     pub(super) fn over_action(&self, go: OverGo) -> Option<Act> {
         let s = &self.session;
         let asked = self.nav.has(Sheet::Abandon);
@@ -26,6 +36,7 @@ impl Fight {
             OverGo::LogPage(p) => when(self.log_over(), move |f| f.nav.open(Overlay::Log(Some(p)))),
             OverGo::Relics => when(self.relics_at_hand(), |f| f.toggle_relics()),
             OverGo::Look(_) => None,
+            OverGo::Board => when(self.board_at_hand(), |f| f.nav.toggle(Overlay::Board)),
             OverGo::Report => when(self.report_at_hand(), |f| f.toggle_report()),
             OverGo::CopyReport => self.export_action(Export::Copy),
             OverGo::SaveReport => self.export_action(Export::Save),

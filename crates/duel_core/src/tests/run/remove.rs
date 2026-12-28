@@ -58,3 +58,47 @@ fn the_unique_card_stays_and_a_vestige_frees_its_slot() {
     let g = run.enter(c, node, false).unwrap();
     assert_eq!(g.board.player.vestiges.len(), c.rules.deck.vestiges_max - 1);
 }
+
+#[test]
+fn a_removed_vestige_leaves_room_for_the_copy_of_a_new_one() {
+    let c = test_content();
+    let mut run = Run::new(c, "dirgewrought", 1).unwrap();
+    run.relics.push("twin_mirror".into());
+    let lullaby = c.cards.id("lullaby_engine");
+    let vestiges = |run: &Run| {
+        let deck = run.deck(c);
+        let held = deck.iter().filter(|&&id| c.cards.get(id).kind.is_vestige());
+        held.count()
+    };
+    let max = c.rules.deck.vestiges_max;
+    // Two places left once a starter one is removed: the new one and its copy.
+    run.remove_card(c, lullaby).unwrap();
+    while vestiges(&run) < max - 2 {
+        run.cards.push("wound_lullaby".into());
+    }
+    assert_eq!(run.gain_card(c, lullaby), 2);
+    assert_eq!(vestiges(&run), max);
+}
+
+#[test]
+fn the_copy_never_takes_the_place_of_another_card_picked() {
+    let c = test_content();
+    let mut run = Run::new(c, "dirgewrought", 1).unwrap();
+    run.relics.push("twin_mirror".into());
+    let (lullaby, wound) = (c.cards.id("lullaby_engine"), c.cards.id("wound_lullaby"));
+    let vestiges = |run: &Run| {
+        let deck = run.deck(c);
+        let held = deck.iter().filter(|&&id| c.cards.get(id).kind.is_vestige());
+        held.count()
+    };
+    let max = c.rules.deck.vestiges_max;
+    while vestiges(&run) < max - 2 {
+        run.cards.push("wound_lullaby".into());
+    }
+    // Two places left, two Vestiges picked: both join, neither is copied.
+    let before = run.deck(c).len();
+    run.state = RunState::Reward(vec![lullaby, wound]);
+    run.take(c, &[0, 1]).unwrap();
+    assert_eq!(run.deck(c).len(), before + 2);
+    assert_eq!(vestiges(&run), max);
+}

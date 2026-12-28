@@ -1,0 +1,17 @@
+// Ringborn Toothbearer attacks you directly. The set New Moon turns it face-down: a monster in defense doesn't attack, you keep
+// your life.
+#![enable(implicit_some)]
+(
+    rule: "An attacker turned face-down no longer attacks",
+    doc: "docs/design/game-design.md#turned-face-down",
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    board: (
+        player: (set: ["new_moon"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((window: true)),
+        Do(TrapAt(card: "new_moon", target: Enemy("rb_toothbearer"))),
+        Expect((turn: 2, player: (life: 8000), enemy: (monsters: ["rb_toothbearer"], face_down: ["rb_toothbearer"]))),
+    ],
+)

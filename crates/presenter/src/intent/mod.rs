@@ -130,7 +130,7 @@ impl Intent {
             PlayerAction::ActivateSpell { hand: i, target } => {
                 (hand(*i), Verb::Activate, Item::target(*target))
             }
-            PlayerAction::SetTrap { hand: i } => (hand(*i), Verb::Set, vec![]),
+            PlayerAction::SetCard { hand: i } => (hand(*i), Verb::Set, vec![]),
             PlayerAction::GraveyardEffect { graveyard, choice } => (
                 Item::Graveyard(p.graveyard[*graveyard]),
                 Verb::Activate,
@@ -162,14 +162,14 @@ impl Intent {
                 (hand(*i), Verb::Discard, vec![])
             }
             PlayerAction::EndTurn => (Item::Button(Button::EndTurn), Verb::EndTurn, vec![]),
-            PlayerAction::ActivateTrap { zone: z, choice } => (
+            PlayerAction::ActivateSet { zone: z, choice } => (
                 Item::SpellTrap(Who::Player, *z),
                 Verb::Activate,
                 Item::target(*choice),
             ),
             PlayerAction::Pass => (Item::Button(Button::Pass), Verb::Pass, vec![]),
-            PlayerAction::ActivateTrigger { target } => {
-                (triggering(g), Verb::Activate, Item::target(*target))
+            PlayerAction::ActivateTrigger { index, target } => {
+                (triggering(g, *index), Verb::Activate, Item::target(*target))
             }
             PlayerAction::DeclineTrigger => (Item::Button(Button::Decline), Verb::Decline, vec![]),
             PlayerAction::Pick { card } => (Item::Card(*card), Verb::Take, vec![]),
@@ -188,16 +188,17 @@ impl Intent {
     }
 }
 
-/// Whose trigger the open prompt asks about: legal only while it is open.
-fn triggering(g: &Game) -> Item {
+/// The card of the trigger `index` of the open prompt: legal only while it is open.
+fn triggering(g: &Game, index: usize) -> Item {
     let zone = |z: usize| Item::Monster(Who::Player, z);
+    let Some(Prompt::Trigger { waiting }) = &g.prompt() else {
+        return zone(0);
+    };
     // A banished card's (`OnBanished`) is that card.
-    match &g.prompt() {
-        Some(Prompt::Trigger {
-            card, zone: None, ..
-        }) => Item::Banished(*card),
-        Some(Prompt::Trigger { zone: Some(z), .. }) => zone(*z),
-        _ => zone(0),
+    let w = &waiting[index];
+    match w.zone {
+        None => Item::Banished(w.card),
+        Some(z) => zone(z),
     }
 }
 

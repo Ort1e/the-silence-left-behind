@@ -80,6 +80,7 @@ pub fn told(g: &Game, e: &EventView) -> Option<Told> {
             target: target.map(|_| defender.map_or(Attacked::FaceDown, Attacked::Monster)),
         },
         EventView::TurnedUp { who, card, .. } => Told::TurnsUp { who, card },
+        EventView::TurnedDown { who, card, .. } => Told::TurnsDown { who, card },
         EventView::Negated { card, by } => Told::Negated { card, by },
         EventView::LifeChanged {
             who,

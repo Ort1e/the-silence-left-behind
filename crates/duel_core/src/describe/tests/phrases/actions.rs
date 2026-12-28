@@ -99,10 +99,12 @@ fn choice() -> Action {
     ])
 }
 
+/// What a boost gives.
+const AMOUNT: i32 = 300;
+
 fn actions() -> Vec<Action> {
     use Action::*;
-    let amount = 300;
-    let lists = every!(Action:
+    every!(Action:
         SpecialSummonFromDeck(_) => [with(SpecialSummonFromDeck)],
         SpecialSummonFromGraveyard(_) => [with(SpecialSummonFromGraveyard)],
         SearchDeck(_) => [with(SearchDeck)],
@@ -111,9 +113,9 @@ fn actions() -> Vec<Action> {
         NegateAttack => [vec![NegateAttack]],
         SetAtk(_) => [vec![SetAtk(2100)]],
         SetDef(_) => [vec![SetDef(2300)]],
-        BoostAtk { .. } => [with(|filter| BoostAtk { filter, amount })],
-        BoostAllAtk { .. } => [with(|filter| BoostAllAtk { filter, amount })],
-        BoostDef { .. } => [with(|filter| BoostDef { filter, amount })],
+        BoostAtk { .. } => [with(|filter| BoostAtk { filter, amount: AMOUNT })],
+        BoostAllAtk { .. } => [with(|filter| BoostAllAtk { filter, amount: AMOUNT })],
+        BoostDef { .. } => [with(|filter| BoostDef { filter, amount: AMOUNT })],
         EquipAtk(_) => [vec![EquipAtk(500)]],
         CounterBoost { .. } => [counters()],
         NextPoolEarly => [vec![NextPoolEarly]],
@@ -124,6 +126,7 @@ fn actions() -> Vec<Action> {
         QuickGraveyardEffects(_) => [with(QuickGraveyardEffects)],
         AddBanishedToHand(_) => [with(AddBanishedToHand)],
         SetFromDeck(_) => [with(SetFromDeck)],
+        SetFromDeckOrGraveyard(_) => [with(SetFromDeckOrGraveyard)],
         DestroyCards { .. } => [hits(0), hits(1), hits(2)],
         DestroyAll { .. } => [wipes()],
         BanishCards { .. } => [banishes()],
@@ -142,12 +145,14 @@ fn actions() -> Vec<Action> {
         BurnIfOpponentNoMonsters(_) => [vec![BurnIfOpponentNoMonsters(1000)]],
         BurnHalfDestroyedAtk => [vec![BurnHalfDestroyedAtk]],
         Piercing => [vec![Piercing]],
-        TurnBoostAtk { .. } => [with(|filter| TurnBoostAtk { filter, amount })],
+        TurnBoostAtk { .. } => [with(|filter| TurnBoostAtk { filter, amount: AMOUNT })],
         ExtraAttack => [vec![ExtraAttack]],
         OneAttacker => [vec![OneAttacker]],
         CannotAttackThisTurn => [vec![CannotAttackThisTurn]],
         HoldSummoned => [vec![HoldSummoned]],
         DestroyNegated => [vec![DestroyNegated]],
+        FlipFaceDown => [vec![FlipFaceDown]],
+        NegateMonster => [vec![NegateMonster]],
         NegateSpellTrap => [vec![NegateSpellTrap]],
         BlockAttack => [vec![BlockAttack]],
         SummonFromPool(_) => [with(SummonFromPool)],
@@ -161,7 +166,7 @@ fn actions() -> Vec<Action> {
         MustNormalSummon => [vec![MustNormalSummon]],
         DestroySelf => [vec![DestroySelf]],
         Unearth(_) => [vec![Unearth(1), Unearth(2)]],
-        BoostPerAlly { .. } => [with(|filter| BoostPerAlly { filter, amount })],
+        BoostPerAlly { .. } => [with(|filter| BoostPerAlly { filter, amount: AMOUNT })],
         // A card's gender shows in French.
         ProtectAllies(_) => [with(ProtectAllies)],
         GainLife(_) => [vec![GainLife(500)]],
@@ -178,8 +183,7 @@ fn actions() -> Vec<Action> {
         AddCounter { .. } => [vec![AddCounter { max: 3 }]],
         BurnCounters(_) => [vec![BurnCounters(300)]],
         DestroyAttacker => [vec![DestroyAttacker]],
-    );
-    lists.into_iter().flatten().collect()
+    ).concat()
 }
 
 fn costs() -> Vec<Cost> {

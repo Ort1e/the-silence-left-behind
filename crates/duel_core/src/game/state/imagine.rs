@@ -3,7 +3,7 @@
 
 use crate::card::CardId;
 use crate::content::Pool;
-use crate::game::{Game, Recorder, Who};
+use crate::game::{FieldMonster, Game, Recorder, Who};
 use crate::rng::Rng;
 use std::sync::Arc;
 
@@ -31,7 +31,8 @@ impl Game {
     /// The enemy's face-down cards become others it could have set.
     fn redraw_hidden(&mut self, rng: &mut Rng) {
         let side = &self.board.enemy;
-        let monsters = side.monsters.iter().flatten().filter(|m| !m.face_down);
+        let known = |m: &&FieldMonster| !m.face_down || self.card(m.card).burrow.is_none();
+        let monsters = side.monsters.iter().flatten().filter(known);
         let spells = side.face_up_spells();
         // On the field, so not set again (`pool_ids`).
         let mut taken: Vec<CardId> = monsters.map(|m| m.card).collect();
@@ -39,7 +40,8 @@ impl Game {
         for z in 0..self.rules.zones {
             if let Some(set) = self.board.enemy.monsters[z]
                 .as_ref()
-                .filter(|m| m.face_down)
+                // One turned face-down was seen: only a card that is set is hidden.
+                .filter(|m| m.face_down && self.card(m.card).burrow.is_some())
                 .map(|m| m.set_half_turn)
                 && let Some(c) = self.could_be_set(set, &taken, true, rng)
             {

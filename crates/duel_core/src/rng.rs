@@ -20,7 +20,7 @@ impl Rng {
     }
 
     /// False only for a state no seed gives (a damaged save): it would draw 0 forever.
-    pub fn is_valid(&self) -> bool {
+    pub(crate) fn is_valid(&self) -> bool {
         self.0 != 0
     }
 

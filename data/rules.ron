@@ -37,8 +37,9 @@
     doctrines_at_start: ["dirgewrought", "lychgate"],
 
     // Flavor texts that beating the boss reveals, among the cards met in the run that belong to no Doctrine.
-    // No Doctrine flavor text is ever revealed for now (outside the starter deck, they stay hidden).
-    flavor: (boss_reveals: 3),
+    // And those of the class played, in the order of its `story` (archetype.ron). The texts of a Doctrine met only as an
+    // enemy stay hidden.
+    flavor: (boss_reveals: 3, class_reveals: 3),
 
     // Memory shards, the run's currency (spent at the Reminder): won with every fight, more with a boss.
     // Each is (min, max), both included; the amount is drawn from the run's seed (the same seed, the same amounts).
@@ -61,7 +62,7 @@
     // middle and one rest site right before the boss. The other floors mix fights and events: every
     // path meets between `events` (min, max) events and `reminders` shops: 4 to 6 fights.
     // Fights below the chest floor play only the first `pools_before_chest` of the enemy's 3 pools: no pool 3
-    // early in the run (beta testers, 2026-11-28: the early game was too punishing).
+    // early in the run, where it was too punishing.
     // Enemy life by floor is the biome's `enemy_life_curve` (data/biomes.ron).
     map: (
         floors: 12, width: 4, paths: 3, chest_floor: Some(5), rest_floor: Some(11), events: (3, 4), reminders: (1, 2),

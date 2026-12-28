@@ -7,6 +7,8 @@ use presenter::nav::Overlay;
 /// The one thing covering the board.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Covering {
+    /// Nothing drawn: the finished fight\'s board is looked at.
+    Board,
     Report,
     Log,
     Relics,
@@ -24,6 +26,7 @@ impl Fight {
             Overlay::Log(_) => self.log_over().then_some(Covering::Log),
             Overlay::Relics => self.relics_over().then_some(Covering::Relics),
             Overlay::Deck => self.deck_over().then_some(Covering::Deck),
+            Overlay::Board => Some(Covering::Board),
             Overlay::Abandon
             | Overlay::RunMenu
             | Overlay::OptionsPick(_)

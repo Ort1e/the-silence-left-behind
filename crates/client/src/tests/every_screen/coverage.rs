@@ -46,6 +46,7 @@ fn overlay(o: Covering) -> &'static str {
         Covering::Log => "journal",
         Covering::Relics => "relics",
         Covering::Deck => "deck",
+        Covering::Board => "board",
         Covering::Screen(s) => screen(s),
     }
 }
@@ -86,6 +87,7 @@ fn every_screen_and_overlay_has_a_case() {
         Covering::Log,
         Covering::Relics,
         Covering::Deck,
+        Covering::Board,
     ];
     let screens = ALL
         .into_iter()

@@ -36,7 +36,8 @@ impl Asking<'_> {
         if self.playing {
             return vec![];
         }
-        self.selection.map_or(vec![], Selection::next_picks)
+        let picks = self.selection.map_or(vec![], Selection::next_picks);
+        self.session.tutorial_narrows(picks)
     }
 
     /// A response window waits, and no card is taken for it yet.

@@ -332,3 +332,51 @@ fn a_normal_spell_is_shown_on_the_played_spot() {
         PlayerAction::ActivateSpell { hand: i, .. } if hand[*i] == Kind::Spell
     )));
 }
+
+/// A spell, or the copy of a trap or of an effect at work, stays on the played spot long enough to be read.
+#[test]
+fn a_card_at_work_stays_on_the_played_spot() {
+    let c = test_content();
+    let mut shown = 0;
+    let mut copies = 0;
+    for (n, enemy) in c.enemies.iter().map(|e| e.id.clone()).enumerate() {
+        let mut app = timed(c, &enemy, n as u64, Speed::Normal);
+        let mut since: Vec<(u32, u32)> = Vec::new();
+        let mut frame = 0;
+        for _ in 0..40 {
+            loop {
+                app.update();
+                frame += 1;
+                let f = fight(&mut app);
+                let now = f.playback.stage().on_show();
+                copies += u32::from(f.playback.stage().has_copy());
+                for &(id, at) in since.iter().filter(|(id, _)| !now.contains(id)) {
+                    // 1.2 s is 72 frames; the clock may run a few behind.
+                    let frames = frame - at;
+                    assert!(
+                        frames >= 62,
+                        "{enemy}: card {id} left after {frames} frames"
+                    );
+                }
+                since.retain(|(id, _)| now.contains(id));
+                for id in now {
+                    if !since.iter().any(|&(i, _)| i == id) {
+                        since.push((id, frame));
+                        shown += 1;
+                    }
+                }
+                let idle = !f.playback.playing() && (f.over() || !f.session.bout.busy());
+                if idle {
+                    break;
+                }
+                assert!(frame < 40_000, "the queue never drains");
+            }
+            if fight(&mut app).over() {
+                break;
+            }
+            let (_, i) = choice(&mut app);
+            fight(&mut app).play(Step::Act(i));
+        }
+    }
+    assert!(shown > 10 && copies > 0, "{shown} {copies}");
+}

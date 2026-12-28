@@ -38,6 +38,14 @@ pub fn reading(pointer: PointerId, duration: Duration, f: &Fight, t: Target, det
     pointer.is_touch() && duration >= HOLD && told()
 }
 
+/// Is there a text to read on `t`: a card of the fight, or a screen's target that a detail box tells.
+pub fn readable(f: &Fight, t: Target) -> bool {
+    match t {
+        Target::Screen(go) => screens::about(f, go).is_some(),
+        t => preview_text(f, t).is_some(),
+    }
+}
+
 /// The fingers that went too far to be tapping, and where each one came down. Kept until the finger's
 /// next touch: picking clicks after the finger is lifted.
 #[derive(Resource, Default)]

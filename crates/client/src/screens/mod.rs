@@ -25,6 +25,7 @@ pub(crate) mod options;
 mod reset;
 mod reward;
 mod run_over;
+pub(crate) mod scene;
 mod setup;
 mod shop;
 mod tutorial;
@@ -39,6 +40,7 @@ use crate::input::{Hover, PointerAt};
 use crate::layout::Layout;
 use crate::look::card_big as big;
 use crate::look::icons::Icons;
+use crate::look::terms;
 use crate::look::theme::{self, text};
 use crate::look::z;
 use crate::look::{card, detail_box};
@@ -52,9 +54,16 @@ use presenter::Screen;
 use presenter::view;
 use presenter::{CardId, Rarity};
 
+#[cfg(test)]
+pub use event::Choice as EventChoiceCard;
+
 /// The root of the screen shown.
 #[derive(Component)]
 pub struct Layer;
+
+/// A detail box that is there only while it tells something, on the wide screen too.
+#[derive(Component)]
+pub struct Floating;
 
 /// The box that tells about what the pointer is on.
 #[derive(Component)]
@@ -68,6 +77,17 @@ pub struct Sides {
     pub right: f32,
 }
 
+impl Sides {
+    /// The DetailBox part's two places.
+    fn of(l: Layout) -> Sides {
+        let left = |on_left| crate::layout::detail_box::area(l, on_left).min.x;
+        Sides {
+            left: left(false),
+            right: left(true),
+        }
+    }
+}
+
 pub fn plugin(app: &mut App) {
     app.add_plugins((
         fade::plugin,
@@ -76,6 +96,7 @@ pub fn plugin(app: &mut App) {
         run_menu::plugin,
         confirm::plugin,
         challenge::plugin,
+        event::plugin,
     ))
     .add_systems(
         Update,
@@ -84,6 +105,7 @@ pub fn plugin(app: &mut App) {
             crate::look::hit_box::edges,
             detail,
             float,
+            map::nodes::beat,
         )
             .chain()
             .in_set(Draw::Screens),
@@ -101,7 +123,7 @@ fn draw(
         commands.entity(e).despawn();
     }
     let cover = fight.cover();
-    if cover.is_none() && !fight.broken() {
+    if cover == Some(Covering::Board) || cover.is_none() && !fight.broken() {
         return;
     }
     commands
@@ -116,7 +138,7 @@ fn draw(
                 Some(Covering::Log) => journal::draw(c, &fight, &icons),
                 Some(Covering::Relics) => relics::draw(c, &fight, &icons),
                 Some(Covering::Deck) => deck::draw(c, &fight, &icons, &scrolled),
-                Some(Covering::Screen(Screen::Map)) => map::draw(c, &fight, &icons),
+                Some(Covering::Screen(Screen::Map)) => map::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Inventory)) => inventory::draw(c, &fight, &icons),
                 Some(Covering::Screen(Screen::Reward)) => {
                     reward::draw(c, &fight, &icons, &scrolled)
@@ -148,7 +170,7 @@ fn draw(
                 Some(Covering::Screen(Screen::Collection)) => {
                     collection::draw(c, &fight, &icons, &scrolled)
                 }
-                Some(Covering::Screen(Screen::Notes)) => notes::draw(c, &fight, &icons),
+                Some(Covering::Screen(Screen::Notes)) => notes::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Credits)) => credits::draw(c, &fight, &icons),
                 _ => error::draw(c, &fight),
             }
@@ -187,10 +209,7 @@ fn detail_box<'a>(c: &'a mut ChildSpawnerCommands, l: Layout) -> EntityCommands<
         crate::look::detail_box::bundle(crate::layout::detail_box::area(l, false)),
     ));
     if l.compact() {
-        e.insert(Sides {
-            left: crate::layout::detail_box::area(l, false).min.x,
-            right: crate::layout::detail_box::area(l, true).min.x,
-        });
+        e.insert(Sides::of(l));
     }
     e
 }
@@ -205,6 +224,9 @@ fn fit_detail(mut e: EntityCommands, r: Rect) {
 
 fn float(pointer: Res<PointerAt>, fight: Res<Playing>, mut sides: Query<(&Sides, &mut Node)>) {
     let Some(at) = pointer.0 else { return };
+    if fight.picking.pinned().is_some() {
+        return;
+    }
     let on_left = at.x < fight.layout.screen().x / 2.0;
     for (side, mut node) in &mut sides {
         let left = px(if on_left { side.right } else { side.left });
@@ -217,6 +239,14 @@ fn float(pointer: Res<PointerAt>, fight: Res<Playing>, mut sides: Query<(&Sides,
 /// Title, small line and text; the flavor and the rarity if it is a card.
 type About = ([String; 3], Option<String>, Option<Rarity>, Option<CardId>);
 
+/// A detail box: what it holds, and whether it goes away when it has nothing to say.
+type Told = (
+    Entity,
+    Option<&'static Children>,
+    &'static mut Visibility,
+    Has<Floating>,
+);
+
 /// The fight and what of it is pointed at.
 #[derive(SystemParam)]
 struct Pointed<'w> {
@@ -228,11 +258,11 @@ fn detail(
     pointed: Pointed,
     icons: Res<Icons>,
     mut commands: Commands,
-    mut boxes: Query<(Entity, Option<&Children>, &mut Visibility), With<Detail>>,
+    mut boxes: Query<Told, With<Detail>>,
     mut shown: Local<Option<About>>,
 ) {
     let Pointed { fight, hover } = pointed;
-    let wanted = match hover.0 {
+    let wanted = match fight.picking.pinned().or(hover.0) {
         Some(Target::Screen(go)) => about(&fight, go).map(|x| {
             (
                 x,
@@ -243,11 +273,11 @@ fn detail(
         }),
         _ => None,
     };
-    for (e, children, mut visibility) in &mut boxes {
+    for (e, children, mut visibility, floating) in &mut boxes {
         // A new box is empty.
         let empty = children.is_none_or(|c| c.is_empty());
         // A phone's floats over the screen: there only while it tells something.
-        if fight.layout.compact() {
+        if fight.layout.compact() || floating {
             let there = match wanted {
                 Some(_) => Visibility::Inherited,
                 None => Visibility::Hidden,
@@ -270,9 +300,14 @@ fn detail(
                     let view = view::card_view(&fight.session, *id);
                     c.spawn(big::holder(l)).with_children(|c| {
                         big::spawn(c, &icons, voice, &view, l);
-                        c.spawn(big::words(l)).with_children(|c| {
+                        c.spawn(big::words()).with_children(|c| {
                             c.spawn(text(line.clone(), theme::NOTE, theme::MUTED));
-                            c.spawn(text(body.clone(), theme::BODY_S, theme::TEXT));
+                            let enemy = fight.session.content.cards.get(*id).enemy;
+                            let size = (theme::BODY_S, theme::TEXT);
+                            terms::rules(c, voice, body, enemy, size);
+                            if fight.controller && fight.picking.pinned().is_some() {
+                                terms::listed(c, voice, &[body], enemy);
+                            }
                             if let Some(flavor) = flavor {
                                 c.spawn(text(flavor.clone(), theme::NOTE, theme::MUTED));
                             }
@@ -284,7 +319,7 @@ fn detail(
                 c.spawn(text(title.clone(), theme::TITLE, color));
                 card::rarity_line(c, &fight, *rarity);
                 c.spawn(text(line.clone(), theme::NOTE, theme::MUTED));
-                c.spawn(text(body.clone(), theme::BODY, theme::TEXT));
+                terms::rules(c, voice, body, false, (theme::BODY, theme::TEXT));
                 if let Some(flavor) = flavor {
                     c.spawn(text(flavor.clone(), theme::BODY, theme::MUTED));
                 }
@@ -303,6 +338,7 @@ fn card_of(f: &Fight, go: Go) -> Option<CardId> {
         Go::Run(RunGo::Reward(i)) => view::RewardView::of(s)?.offer.get(i).map(|c| c.id),
         Go::Run(RunGo::Upgrade(i)) => view::UpgradeView::of(s)?.offer.get(i).map(|c| c.id),
         Go::Run(RunGo::Shelf(i)) => shelf_card(s, i),
+        Go::Run(RunGo::EventChoice(i)) => event::named_card(f, i),
         Go::Setup(SetupGo::AddCard(i)) => s.content.cards.find(&s.setup.rewards.get(i)?.0.id),
         _ => None,
     }
@@ -345,6 +381,7 @@ pub fn about(f: &Fight, go: Go) -> Option<[String; 3]> {
         // A phone's offer has no text under its cards: read here.
         Go::Run(RunGo::Reward(_) | RunGo::Upgrade(_)) => card_of(f, go).map(|c| cards::about(f, c)),
         Go::Run(RunGo::Shelf(i)) => about_shelf(f, i),
+        Go::Run(RunGo::EventChoice(i)) => event::named_card(f, i).map(|c| cards::about(f, c)),
         Go::Nav(NavGo::Entry(i)) => collection::about(f, i),
         go => setup::about(f, go),
     }

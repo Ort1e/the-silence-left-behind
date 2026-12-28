@@ -39,14 +39,13 @@ pub fn side_by_side<const N: usize>(c: &mut ChildSpawnerCommands, items: [(Strin
     };
     c.spawn((row, Pickable::IGNORE)).with_children(|c| {
         for (label, go) in items {
-            let cell = Node {
-                flex_grow: 1.0,
-                flex_basis: px(0.0),
-                flex_direction: FlexDirection::Column,
-                ..default()
-            };
-            c.spawn((cell, Pickable::IGNORE))
-                .with_children(|c| big(c, &label, Target::Screen(go)));
+            // The row stretches them all to its tallest: a label on two lines raises the others too.
+            big(c, &label, Target::Screen(go))
+                .entry::<Node>()
+                .and_modify(|mut n| {
+                    n.flex_grow = 1.0;
+                    n.flex_basis = px(0.0);
+                });
         }
     });
 }
@@ -103,8 +102,9 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         });
     } else {
         buttons(c, area(layout), |c| {
-            let item =
-                |c: &mut ChildSpawnerCommands, s: &str, go: Go| big(c, s, Target::Screen(go));
+            let item = |c: &mut ChildSpawnerCommands, s: &str, go: Go| {
+                big(c, s, Target::Screen(go));
+            };
             if let Some(resume) = &v.resume {
                 item(c, resume, Go::Run(RunGo::ContinueRun));
             }

@@ -81,6 +81,10 @@ impl Session {
             };
             return run.is_some_and(|r| can(r).contains(&card));
         }
+        if self.flow.event_step() == Some(&EventStep::Copy) {
+            let run = self.flow.run();
+            return run.is_some_and(|r| r.copyable(&self.content).contains(&card));
+        }
         matches!(self.flow.event_step(), Some(EventStep::Staple(offer) | EventStep::Rare(offer)) if offer.contains(&card))
     }
 

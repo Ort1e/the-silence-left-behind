@@ -21,10 +21,11 @@ pub(in crate::tests) fn visit_reminder(c: &Content, run: &mut Run, node: NodeRef
 
 pub(in crate::tests) fn visit_event(c: &Content, run: &mut Run, node: NodeRef) {
     run.open_event(node).unwrap();
-    let choices = &run.event(c).unwrap().choices;
-    let i = choices.iter().position(|x| !run.choice_kills(c, x));
-    run.choose_event(c, i.unwrap()).unwrap();
-    answer_event(c, run);
+    while matches!(&run.state, RunState::Event(e) if e.step != EventStep::Done) {
+        let i = run.safe_event_choices(c)[0];
+        run.choose_event(c, i).unwrap();
+        answer_event(c, run);
+    }
     run.leave_event(c).unwrap();
     if matches!(run.state, RunState::Reward(_)) {
         run.take(c, &[]).unwrap();
@@ -45,6 +46,7 @@ pub(in crate::tests) fn answer_event(c: &Content, run: &mut Run) {
         let card = match &e.step {
             EventStep::Remove => run.removable(c)[0],
             EventStep::Swap => run.swappable(c)[0],
+            EventStep::Copy => run.copyable(c)[0],
             EventStep::Staple(offer) | EventStep::Rare(offer) => offer[0],
             EventStep::SwapOffer { cards, .. } => cards[0],
             EventStep::Choose | EventStep::Done => return,

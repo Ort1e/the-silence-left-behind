@@ -67,8 +67,8 @@ fn lose(app: &mut App) {
 fn start_recorded(app: &mut App) {
     fight(app).session.set_show_mirror(true);
     go(app, Go::Nav(NavGo::NewRun));
-    // Seed 2: the watched bot wins its first fight and picks a card (the map length and card changes move it).
-    fight(app).session.setup.seed = "2".to_owned();
+    // Seed 4: the watched bot wins its first fight and picks a card (the map length and card changes move it).
+    fight(app).session.setup.seed = "4".to_owned();
     go(app, Go::Setup(SetupGo::StartRun));
     assert_eq!(screen(app), Screen::Map);
 }
@@ -314,9 +314,10 @@ fn the_daily_run_starts_from_the_menu_and_its_line_is_copied() {
     fight(&mut app).session.set_show_mirror(true);
     go(&mut app, Go::Challenge(ChallengeGo::Daily));
     assert_eq!(screen(&mut app), Screen::Map);
-    lose(&mut app);
+    // Given up, not lost in a fight: the day's map may open on none.
+    go(&mut app, Go::Over(OverGo::Abandon));
+    go(&mut app, Go::Over(OverGo::AbandonYes));
     wait(&mut app);
-    go(&mut app, Go::Nav(NavGo::Menu));
     go(&mut app, Go::Challenge(ChallengeGo::Records));
     go(&mut app, Go::Challenge(ChallengeGo::Record(0)));
     assert!(!fight(&mut app).session.pages.wants_copy());

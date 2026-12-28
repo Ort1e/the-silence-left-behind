@@ -1,8 +1,10 @@
 //! The question bar's words and answers.
 
 use super::Asking;
+use crate::Screen;
 use crate::intent::Button;
-use crate::text::{Ask, Challenge, Choice, Route, Stop};
+use crate::text::Hud;
+use crate::text::{Ask, Challenge, Choice, Guide, Route, Stop};
 use crate::{Item, Verb};
 use duel_core::game::Window;
 use duel_core::{CardId, Outcome, Prompt as Asked};
@@ -71,6 +73,10 @@ pub enum Press {
     Menu,
     NewFight,
     Replay,
+    /// "Got it" on a step of the tutorial that is only read.
+    Read,
+    /// Back from the board to the result screen.
+    Result,
     /// The `?`: the help, on the section with this id.
     Help(&'static str),
 }
@@ -122,8 +128,11 @@ impl Asking<'_> {
                 Outcome::Won => Ask::Victory,
                 Outcome::Lost => Ask::Defeat,
             });
-            // The end panel is closed.
-            if ended {
+            // The tutorial has a last word over the won board.
+            if let Some(hint) = session.demo_hint().filter(|_| session.tutorialing()) {
+                p.detail = hint;
+                p.buttons = self.read_button();
+            } else if ended {
                 p.buttons = self.end_buttons();
             }
             return p;
@@ -141,8 +150,17 @@ impl Asking<'_> {
         if let Some(hint) = session.demo_hint() {
             p.detail = hint;
         }
-        p.buttons = self.question_buttons(&answers);
+        p.buttons = match session.tutorial_reading() {
+            true => self.read_button(),
+            false => self.question_buttons(&answers),
+        };
         p
+    }
+
+    fn read_button(&self) -> Vec<(String, Press)> {
+        let reading = self.session.tutorial_reading();
+        let label = reading.then(|| (self.session.say(Guide::TutorialRead), Press::Read));
+        label.into_iter().collect()
     }
 
     /// The question and its detail, with `answers` answers to the open window.
@@ -214,11 +232,14 @@ impl Asking<'_> {
             out.push((label, Press::Answer(Button::Choice(i))));
         }
         // The card glows, but the question is here.
-        if let (Some(Asked::Trigger { zone, card, .. }), false) = (&g.prompt(), self.holding) {
+        // With several waiting, the card itself says which one.
+        if let (Some(Asked::Trigger { waiting }), false) = (&g.prompt(), self.holding)
+            && let [only] = waiting.as_slice()
+        {
             // A banished card's (`OnBanished`) is in the banished pile.
-            let source = match zone {
-                Some(z) => Press::Monster(*z),
-                None => Press::Banished(*card),
+            let source = match only.zone {
+                Some(z) => Press::Monster(z),
+                None => Press::Banished(only.card),
             };
             out.push((session.say(Ask::UseIt), source));
         }
@@ -257,6 +278,13 @@ impl Asking<'_> {
     /// What comes after the fight.
     pub fn end_buttons(&self) -> Vec<(String, Press)> {
         let session = self.session;
+        // The board is looked at from a result screen.
+        if session.screen != Screen::Fight {
+            return vec![(session.say(Hud::BackToResult), Press::Result)];
+        }
+        if session.ends_by_itself() {
+            return Vec::new();
+        }
         if session.flow.run().is_some() {
             return vec![(session.say(Stop::Continue), Press::Continue)];
         }

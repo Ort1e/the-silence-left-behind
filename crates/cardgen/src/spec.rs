@@ -18,7 +18,7 @@ pub fn kind_tint(kind: CardKind) -> [u8; 3] {
 }
 
 /// The level (or the cortege rating) shown on a card, with its icon; `None` for a card without.
-pub fn level_of(v: &CardView) -> Option<(Icon, u8)> {
+fn level_of(v: &CardView) -> Option<(Icon, u8)> {
     match (v.cortege_rating, v.level) {
         (0, 0) => None,
         (0, n) => Some((Icon::FlatStar, n)),

@@ -1,0 +1,13 @@
+// A Cortege monster has no defense position: New Moon can turn Sexton, not the Cortege monster beside it.
+#![enable(implicit_some)]
+(
+    rule: "A Cortege monster can't be turned face-down",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (set: ["new_moon"], monsters: ["sexton", "lullaby_engine"]),
+    ),
+    steps: [
+        Can(TrapAt(card: "new_moon", target: Own("sexton"))),
+        Cannot(TrapAt(card: "new_moon", target: Own("lullaby_engine"))),
+    ],
+)

@@ -1,5 +1,5 @@
 // The enemy's field spell Threshold banishes only Lychgate monsters: Netcaster (1700 ATK), a Ringborn, destroyed
-// under it by Hollow Plate (2100 ATK), goes to the graveyard.
+// under it by Hollow Plate (2000 ATK), goes to the graveyard.
 #![enable(implicit_some)]
 (
     rule: "The Threshold banishes only destroyed Lychgate monsters",

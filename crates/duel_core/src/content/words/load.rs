@@ -98,9 +98,20 @@ impl Words {
             let Some(e) = c.event(&id) else {
                 return Err(format!("{at} isn't in events.ron"));
             };
-            let (has, wants) = (words.choices.len(), e.choices.len());
-            if has != 0 && has != wants {
-                return Err(format!("{at} has {has} choices, not {wants}"));
+            let count = |at: &str, labels: &[String], page: Option<&str>| {
+                let (has, wants) = (labels.len(), e.choices_on(page).len());
+                match has == 0 || has == wants {
+                    true => Ok(()),
+                    false => Err(format!("{at} has {has} choices, not {wants}")),
+                }
+            };
+            count(&at, &words.choices, None)?;
+            for (page, w) in &words.pages {
+                let at = format!("{at}, page '{page}'");
+                if !e.pages.iter().any(|p| p.id == *page) {
+                    return Err(format!("{at} isn't in events.ron"));
+                }
+                count(&at, &w.choices, Some(page))?;
             }
             self.events.insert(id, words);
         }

@@ -1,5 +1,5 @@
-// The Old Stag keeps one monster at a time. While its stag lives, it may tribute it for a higher-level form
-// (user, 2026-11-28): Antlered Yearling (level 4, on its field) is tributed and becomes Antlered Buck (level 6, from
+// The Old Stag keeps one monster at a time. While its stag lives, it may tribute it for a higher-level form:
+// Antlered Yearling (level 4, on its field) is tributed and becomes Antlered Buck (level 6, from
 // its pool). One tribute, whatever the level: it has one monster.
 #![enable(implicit_some)]
 (

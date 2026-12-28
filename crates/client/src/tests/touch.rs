@@ -147,11 +147,7 @@ fn held_at(step: EventStep) -> bool {
     let mut app = crate::tests::kit::run(20);
     let mut f = fight(&mut app);
     let event = f.session.content.events[0].id.clone();
-    let state = EventState {
-        event,
-        step,
-        gains: vec![],
-    };
+    let state = EventState::at_step(&event, step);
     f.session.flow.run_mut().expect("a run").state = RunState::Event(state);
     f.session.screen = Screen::Event;
     f.touched();

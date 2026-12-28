@@ -10,4 +10,4 @@ mod spec;
 mod text;
 
 pub use compose::{CardSpec, compose};
-pub use spec::{kind_tint, level_of};
+pub use spec::kind_tint;

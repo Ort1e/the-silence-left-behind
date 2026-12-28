@@ -71,13 +71,34 @@ impl Content {
         self.languages().event_name(lang, &e.id)
     }
 
-    pub fn event_text(&self, lang: Lang, e: &EventDef) -> &str {
-        let text = |w| Some(&Words::event(w, &e.id)?.text);
+    /// The text of a page of the event (`None`: the first one).
+    pub fn event_text(&self, lang: Lang, e: &EventDef, page: Option<&str>) -> &str {
+        let text = |w| {
+            let words = Words::event(w, &e.id)?;
+            Some(match page {
+                None => &words.text,
+                Some(p) => &words.pages.get(p)?.text,
+            })
+        };
         self.languages().text(lang, text).unwrap_or_default()
     }
 
-    pub fn choice_label(&self, lang: Lang, e: &EventDef, choice: usize) -> &str {
-        let label = |w| Words::event(w, &e.id)?.choices.get(choice);
+    /// The label of a choice of that page.
+    pub fn choice_label(
+        &self,
+        lang: Lang,
+        e: &EventDef,
+        page: Option<&str>,
+        choice: usize,
+    ) -> &str {
+        let label = |w| {
+            let words = Words::event(w, &e.id)?;
+            let labels = match page {
+                None => &words.choices,
+                Some(p) => &words.pages.get(p)?.choices,
+            };
+            labels.get(choice)
+        };
         self.languages().text(lang, label).unwrap_or_default()
     }
 

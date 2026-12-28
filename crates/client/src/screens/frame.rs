@@ -5,11 +5,12 @@
 use crate::layout::run_bar::{self, Action, Info};
 use crate::layout::sizes;
 use crate::layout::{action_bar, pager};
-use crate::look::button::{Role, Roled, button_node};
+use crate::look::button::{Role, Roled, button, button_node};
 use crate::look::icons::Icons;
+use crate::look::panel;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, text};
-use crate::look::{panel, part};
+use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, NavGo, OverGo, RunGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -38,7 +39,13 @@ pub fn base(c: &mut ChildSpawnerCommands, f: &Fight) {
         panel::bundle(crate::layout::panel::area(l)),
         Pickable::IGNORE,
     ));
-    c.spawn((ActionBar, strip(action_bar::bar(l), 0.0), Pickable::IGNORE));
+    bar_strip(c, f);
+}
+
+/// The strip of the ActionBar alone, over a scene.
+pub fn bar_strip(c: &mut ChildSpawnerCommands, f: &Fight) {
+    let bar = action_bar::bar(f.layout);
+    c.spawn((ActionBar, strip(bar, 0.0), Pickable::IGNORE));
 }
 
 /// The column of a stop of the run: centered in the Panel, between the bars.
@@ -50,7 +57,7 @@ pub fn column<'a>(c: &'a mut ChildSpawnerCommands, f: &Fight) -> EntityCommands<
         justify_content: JustifyContent::Center,
         row_gap: px(l.pick(sizes::SPACE_L, sizes::SPACE_S)),
         overflow: Overflow::clip(),
-        ..part::node(crate::layout::panel::inner(l))
+        ..place(crate::layout::panel::inner(l))
     };
     c.spawn((node, Shrink, Pickable::IGNORE))
 }
@@ -69,7 +76,7 @@ fn strip(r: Rect, radius: f32) -> impl Bundle {
         Node {
             border: px(theme::EDGE).all(),
             border_radius: BorderRadius::all(px(radius)),
-            ..part::node(r)
+            ..place(r)
         },
         BackgroundColor(theme::PANEL),
         BorderColor::all(theme::PANEL_EDGE),
@@ -87,7 +94,7 @@ fn button_at(
     let color = role.text();
     let mut e = c.spawn((button_node(target), Roled(role), Shrink));
     e.entry::<Node>().and_modify(move |mut n| {
-        let at = part::node(r);
+        let at = place(r);
         (n.position_type, n.left, n.top) = (at.position_type, at.left, at.top);
         (n.width, n.height, n.min_height) = (at.width, at.height, px(0.0));
         n.column_gap = px(sizes::SPACE_S);
@@ -143,6 +150,22 @@ pub fn action_bar_as(
         let at = action_bar::main(l);
         button_at(c, (at, target), Role::Main, icon, Some((&label, size)));
     }
+}
+
+/// On a result screen, between Back and the main action: the finished fight's board again.
+pub fn look_at_board(c: &mut ChildSpawnerCommands, f: &Fight) {
+    if !f.board_at_hand() {
+        return;
+    }
+    let label = f.session.say(Hud::LookAtBoard);
+    let target = Target::Screen(Go::Over(OverGo::Board));
+    let node = Node {
+        justify_content: JustifyContent::Center,
+        align_items: AlignItems::Center,
+        ..place(action_bar::middle(f.layout))
+    };
+    c.spawn((node, Pickable::IGNORE))
+        .with_children(|c| button(c, &label, target, theme::BODY));
 }
 
 /// A screen with nothing to go back to (the start menu): its own buttons in the places of Back and the main action.
@@ -297,7 +320,7 @@ fn plain(
         column_gap: px(sizes::SPACE_S),
         padding: UiRect::horizontal(px(sizes::SPACE_S)),
         overflow: Overflow::clip(),
-        ..part::node(r)
+        ..place(r)
     };
     c.spawn((node, Shrink, Pickable::IGNORE))
         .with_children(|c| {

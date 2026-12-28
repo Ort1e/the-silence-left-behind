@@ -1,0 +1,14 @@
+// A test relic with CopyAddedCards (Twin Mirror's word): 13 cards, one reward card taken, 15.
+#![enable(implicit_some)]
+Run(
+    rule: "A relic can add a copy of every card you add to your deck",
+    doc: "docs/design/game-design.md#rewards--powers",
+    relics: ["test_mirror"],
+    test_relics: [(id: "test_mirror", event_only: true, effect: Some(CopyAddedCards))],
+    steps: [
+        Go(Fight),
+        Win,
+        TakeFirst(1),
+        Expect((deck_size: 15)),
+    ],
+)

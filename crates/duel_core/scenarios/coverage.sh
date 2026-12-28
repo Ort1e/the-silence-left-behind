@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# What the rule scenarios reach of the engine (docs/plans/done/rules-spec.md): engine code no scenario runs is behavior
+# What the rule scenarios reach of the engine (docs/SCENARIOS.md): engine code no scenario runs is behavior
 # that no written rule describes yet. Plays the scenarios alone (not the other tests), then prints the coverage of each
 # file of crates/duel_core/src/game/ and writes an HTML report of the lines no scenario reached.
 #

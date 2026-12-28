@@ -26,12 +26,16 @@ fn seen(g: &Game, w: Who) -> Seen {
         }
     }
     let defense = monsters().filter(|(_, m)| !m.attack_position);
+    let face_down = monsters().filter(|(_, m)| m.face_down);
+    let negated = monsters().filter(|(_, m)| m.negated);
     let spell_traps = s.spell_traps.iter().flatten().chain(&s.field_spell);
     Seen {
         hand: Some(ids(g, s.hand.iter().copied())),
         hand_size: Some(s.hand.len()),
         monsters: Some(ids(g, monsters().map(|(_, m)| m.card))),
         defense: Some(ids(g, defense.map(|(_, m)| m.card))),
+        face_down: Some(ids(g, face_down.map(|(_, m)| m.card))),
+        negated: Some(ids(g, negated.map(|(_, m)| m.card))),
         atk,
         def,
         spell_traps: Some(ids(g, spell_traps.map(|s| s.card))),
@@ -57,6 +61,7 @@ pub fn observe(g: &Game) -> Expect {
             Phase::Battle => PhaseName::Battle,
         }),
         window: Some(g.queue.window.is_some()),
+        links: g.links(),
         prompt: Some(g.queue.prompt.is_some()),
         power: g.current_power().map(|p| p.id.clone()),
         outcome: Some(match g.outcome {

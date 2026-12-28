@@ -2,7 +2,7 @@
 
 use crate::card::{Action, CardId, CounterSource, Effect, Filter, Trigger};
 use crate::game::{Deed, LogEntry, Note, Shortage};
-use crate::game::{Game, How, Pile, QueuedStep, Source, Spot, Who};
+use crate::game::{Game, How, Pile, Source, Spot, Who};
 
 impl Game {
     pub(in crate::game) fn has_trigger(&self, c: CardId, t: Trigger) -> bool {
@@ -29,8 +29,7 @@ impl Game {
     }
 
     /// `c` of `w` was just banished. Its effect waits for the current resolution to end, in both turns: it never
-    /// comes back in the middle of a battle. Its banished-pile return effects also wait until the next turn. The
-    /// enemy's effect waits in its step queue, yours is asked for (`Prompt::Trigger`).
+    /// comes back in the middle of a battle. Its banished-pile return effects also wait until the next turn.
     pub(in crate::game) fn was_banished(&mut self, w: Who, c: CardId) {
         if self.outcome.is_some() {
             return;
@@ -43,16 +42,7 @@ impl Game {
             return;
         }
         self.side_mut(w).used_once_per_turn.push(c);
-        if !self.piloted(w) {
-            self.queue_pending(c, Trigger::OnBanished, None);
-            return;
-        }
-        self.queue.steps.push_front(QueuedStep::Effect {
-            who: w,
-            card: c,
-            trigger: Trigger::OnBanished,
-            zone: None,
-        });
+        self.queue_trigger(w, c, Trigger::OnBanished, None);
     }
 
     /// Whether `c`'s banished-pile return effect is locked by a banish earlier this turn.
@@ -174,9 +164,8 @@ impl Game {
             self.side_mut(o).taken += 1;
             self.was_banished(o, c);
             self.add_counters(w, CounterSource::Banished);
-            let clock = u64::from(self.turn) * u64::from(self.rules.pool_clock_percent);
-            if from_pool && u64::from(self.side(o).taken) * 100 >= clock {
-                self.fatigue(o, Shortage::OutOfTime);
+            if from_pool {
+                self.pool_clock(o);
             }
         }
     }

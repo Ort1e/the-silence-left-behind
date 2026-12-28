@@ -26,7 +26,7 @@ pub use game::{
 pub use lang::Lang;
 pub use run::challenge::RunResult;
 pub use run::{RunState, mirror};
-pub use setup::{Setup, fight, fight_with, versus};
+pub use setup::{Setup, fight, fight_with, starting_power, versus};
 
 #[cfg(any(test, feature = "test-support"))]
 pub mod test_support;

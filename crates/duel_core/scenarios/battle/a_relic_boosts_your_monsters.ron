@@ -1,0 +1,15 @@
+// A test relic with AtkBoost and a life threshold (Worn Shroud's word): Knight has 400 more ATK once you are at 4000 LP or less, not before.
+#![enable(implicit_some)]
+(
+    rule: "A relic can raise your monsters' ATK, even only while your life is low",
+    doc: "docs/design/game-design.md#rewards--powers",
+    relics: ["test_shroud", "test_plate"],
+    test_relics: [
+        (id: "test_shroud", effect: Some(AtkBoost(amount: 400, life_at_most: Some(4000)))),
+        (id: "test_plate", effect: Some(AtkBoost(amount: 300, filter: (archetype: Some("reliquary"))))),
+    ],
+    board: (player: (life: 4000, monsters: ["knight", "hollow_plate"])),
+    steps: [
+        Expect((player: (atk: [("knight", 1400), ("hollow_plate", 2700)]))),
+    ],
+)

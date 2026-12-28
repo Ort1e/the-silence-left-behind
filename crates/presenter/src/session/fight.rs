@@ -55,9 +55,8 @@ impl Session {
                 self.trace(TrailStep::fought(outcome, life, None));
                 if let Some(run) = self.flow.run() {
                     let lost = RunResult::lost(run);
-                    self.record_race(lost);
+                    self.record_race(lost, "lost");
                 }
-                self.emit_analytics("lost");
                 self.forget_run();
             }
         }

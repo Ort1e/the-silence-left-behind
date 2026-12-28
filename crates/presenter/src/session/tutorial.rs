@@ -3,13 +3,29 @@
 //! "New run", can be skipped at any step, and is replayed from the menu or the help.
 
 use super::{Screen, Session};
+use crate::intent::{Intent, Item};
+use duel_core::content::Focus;
 
 /// The tutorial on screen.
 pub struct Tutorial {
-    /// The help line said at each move, in the player's language; the first one is led by the intro line.
-    lines: Vec<String>,
+    /// Its steps, their words in the player's language.
+    steps: Vec<Step>,
+    /// The step the player is at.
+    at: usize,
     /// The screen it goes on to when it ends.
     then: Screen,
+}
+
+struct Step {
+    line: String,
+    moves: bool,
+    focus: Option<Focus>,
+}
+
+impl Tutorial {
+    fn step(&self) -> Option<&Step> {
+        self.steps.get(self.at)
+    }
 }
 
 impl Session {
@@ -28,9 +44,54 @@ impl Session {
         self.screen == Screen::TutorialOffer
     }
 
-    /// Has every move been made (the fight is won)?
+    /// Has every move been made (the fight is won) and the last step read?
     pub fn tutorial_finished(&self) -> bool {
-        self.tutorialing() && self.demo_done()
+        self.tutorialing() && self.demo_done() && !self.tutorial_reading()
+    }
+
+    /// Is the step on screen one to read, then "Got it"?
+    pub fn tutorial_reading(&self) -> bool {
+        let step = self.tutorial_under_way().and_then(Tutorial::step);
+        step.is_some_and(|s| !s.moves)
+    }
+
+    /// The part of the board the step is about.
+    pub fn tutorial_focus(&self) -> Option<Focus> {
+        self.tutorial_under_way()?.step()?.focus
+    }
+
+    /// Of the cards that could be clicked, the tutorial leaves those of its move (none while a step is read).
+    pub(crate) fn tutorial_narrows(&self, mut picks: Vec<Item>) -> Vec<Item> {
+        if !self.tutorialing() || self.demo_done() {
+            return picks;
+        }
+        let game = self.bout.game();
+        let wanted = game.zip(self.demo_move()).and_then(|(g, i)| {
+            let action = g.legal_actions().into_iter().nth(i)?;
+            Some(Intent::of(g, &action))
+        });
+        picks.retain(|p| {
+            wanted
+                .as_ref()
+                .is_some_and(|w| w.source == *p || w.picks.contains(p))
+        });
+        picks
+    }
+
+    /// "Got it": on to the next step.
+    pub fn tutorial_read(&mut self) {
+        if self.tutorial_reading() {
+            self.tutorial_advance();
+        }
+    }
+
+    /// The step on screen is done.
+    pub(super) fn tutorial_advance(&mut self) {
+        let demo = self.pages.demo.as_mut();
+        if let Some(t) = demo.and_then(|d| d.tutorial.as_mut()) {
+            t.at += 1;
+            self.error = None;
+        }
     }
 
     /// Plays the tutorial, whatever the flag says. When it ends the game goes to "New run" from the offer, and back
@@ -40,40 +101,25 @@ impl Session {
             Screen::TutorialOffer => Screen::NewRun,
             other => other,
         };
-        let def = self.content.help.tutorial.clone();
-        let said = |rule: &str| self.help_sentence(rule).unwrap_or_default();
-        let mut lines: Vec<String> = def.moves.iter().map(|m| said(m)).collect();
-        if let Some(first) = lines.first_mut() {
-            let intro = said(&def.intro);
-            *first = intro + " " + first;
-        }
-        self.begin_demo(
-            &def.scenario,
-            String::new(),
-            String::new(),
-            Some(Tutorial { lines, then }),
-        );
-    }
-
-    /// The sentence of the help line proven by the scenario `rule`.
-    fn help_sentence(&self, rule: &str) -> Option<String> {
-        (self.content.help_sections(self.lang()).into_iter())
-            .flat_map(|s| s.lines)
-            .find(|l| l.rule == rule)
-            .map(|l| l.text)
-    }
-
-    /// What the step to make says.
-    pub(super) fn tutorial_line(&self) -> String {
-        let Some(t) = self.tutorial_under_way() else {
-            return String::new();
+        let def = &self.content.help.tutorial;
+        let steps = def.steps.iter().map(|step| Step {
+            line: self.content.tutorial_sentence(self.lang(), &step.id),
+            moves: step.moves,
+            focus: step.focus,
+        });
+        let tutorial = Tutorial {
+            steps: steps.collect(),
+            at: 0,
+            then,
         };
-        let at = t.lines.len().saturating_sub(self.demo_moves_left());
-        t.lines
-            .get(at)
-            .or(t.lines.last())
-            .cloned()
-            .unwrap_or_default()
+        let scenario = def.scenario.clone();
+        self.begin_demo(&scenario, String::new(), String::new(), Some(tutorial));
+    }
+
+    /// What the step on screen says.
+    pub(super) fn tutorial_line(&self) -> String {
+        let step = self.tutorial_under_way().and_then(Tutorial::step);
+        step.map(|s| s.line.clone()).unwrap_or_default()
     }
 
     /// Ends the tutorial, finished or skipped: the flag is kept, and the game goes on.

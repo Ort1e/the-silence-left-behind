@@ -26,10 +26,20 @@ impl<L: Spots> Stage<L> {
             | EventView::Strike { .. }
             | EventView::Activated { .. }
             | EventView::Negated { .. } => self.clash(g, e),
+            EventView::Chain {
+                resolving: true,
+                links,
+            } => {
+                if let Some(link) = links.last() {
+                    self.resolving_link(g, link);
+                }
+                self.progress(e)
+            }
             EventView::LifeChanged { .. }
             | EventView::Counters { .. }
             | EventView::StatsChanged { .. }
             | EventView::TurnedUp { .. }
+            | EventView::TurnedDown { .. }
             | EventView::PositionChanged { .. } => self.changed(g, e),
             _ => self.progress(e),
         }
@@ -42,6 +52,9 @@ impl<L: Spots> Stage<L> {
         (from, to): (Place, Place),
         face_down: bool,
     ) -> Vec<Effect<L>> {
+        if to.spot == Spot::Played {
+            self.unfeature();
+        }
         let start = self.rect(from);
         let taken = self.take(from, card);
         self.count(from, -1);
@@ -212,6 +225,7 @@ impl<L: Spots> Stage<L> {
                 atk,
                 def,
                 cannot_attack,
+                negated,
             } => {
                 let Some(m) = self.monster(who, Spot::Monster(zone)) else {
                     return vec![];
@@ -219,6 +233,7 @@ impl<L: Spots> Stage<L> {
                 m.view.atk = Some(atk);
                 m.view.def = m.view.def.map(|_| def);
                 m.view.cannot_attack = cannot_attack;
+                m.view.negated = negated;
                 vec![]
             }
             EventView::TurnedUp {
@@ -232,8 +247,17 @@ impl<L: Spots> Stage<L> {
                 };
                 m.view = CardView {
                     attack_position,
+                    // A monster turned face-down kept them.
+                    materials: m.view.materials,
                     ..g.card_view(card)
                 };
+                vec![Effect::Pulse { id: m.id }]
+            }
+            EventView::TurnedDown { who, zone, card } => {
+                let Some(m) = self.monster(who, Spot::Monster(zone)) else {
+                    return vec![];
+                };
+                m.view = g.turned_down_view(card, who, m.view.materials);
                 vec![Effect::Pulse { id: m.id }]
             }
             EventView::PositionChanged {
@@ -268,34 +292,20 @@ impl<L: Spots> Stage<L> {
                 vec![]
             }
             EventView::SameSpot { who } => vec![Effect::SameSpot { who }],
+            EventView::Chain {
+                ref links,
+                resolving,
+            } => {
+                self.chain.clone_from(links);
+                self.resolving = resolving;
+                vec![]
+            }
             EventView::Ended(o) => {
                 self.outcome = Some(o);
                 vec![]
             }
             _ => vec![],
         }
-    }
-
-    fn activated(&mut self, g: Table, card: CardId, p: Place) -> Vec<Effect<L>> {
-        let s = self.side_mut(p.who);
-        let shown = match p.spot {
-            Spot::Monster(z) => s.monsters.get_mut(z).and_then(Option::as_mut),
-            Spot::SpellTrap(z) => s.spell_traps.get_mut(z).and_then(Option::as_mut),
-            Spot::Field => s.field_spell.as_mut(),
-            Spot::Played => s.played.last_mut(),
-            _ => None,
-        };
-        let Some(c) = shown else {
-            return vec![Effect::Announce {
-                view: g.card_view(card),
-                at: self.layout.played_rect(p.who),
-            }];
-        };
-        if c.view.face_down {
-            // An activated trap turns up.
-            c.view = g.card_view(card);
-        }
-        vec![Effect::Pulse { id: c.id }]
     }
 
     /// The card of an attacker, and how far its target is.

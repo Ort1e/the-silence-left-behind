@@ -71,6 +71,7 @@ pub enum Hud {
     PileCount { name: String, n: i32 },
     PileCloses { title: String },
     LookAtBoard,
+    BackToResult,
     Negated,
     YourTurnBanner { turn: u32 },
     EnemyTurnBanner { turn: u32 },

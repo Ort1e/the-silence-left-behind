@@ -10,15 +10,16 @@ pub mod icon;
 pub mod intent;
 pub mod nav;
 pub mod save;
+pub mod scene;
 pub mod session;
 pub mod text;
 pub mod view;
 
-pub use duel_core::content::HelpLine;
 /// The engine types a front end names: plain ids and values. What is read from a fight or a run
 /// comes as a view (`view`).
 pub use duel_core::content::{BiomeLights, RelicDef};
-pub use duel_core::game::{Phase, Place, Spot, Window};
+pub use duel_core::content::{Focus, HelpLine};
+pub use duel_core::game::{LinkMark, Phase, Place, Spot, Window};
 pub use duel_core::run::challenge::Stamp;
 pub use duel_core::run::{Map, NodeKind, NodeRef, Unlock};
 pub use duel_core::{CardId, Content, Lang, Outcome, Rarity, Setup, Who, Zone};

@@ -2,6 +2,7 @@
 // bottom of a map of its own, shaped as the first one.
 #![enable(implicit_some)]
 Run(
+    seed: 2,
     rule: "A boss leads to the next biome's map, with full life on arrival",
     doc: "docs/design/game-design.md#run-structure",
     steps: [

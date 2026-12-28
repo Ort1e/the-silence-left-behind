@@ -71,6 +71,20 @@
                 (trigger: OnActivate, cost: Some(Discard(count: 1, filter: ())), action: DestroyCards(zones: Any)),
             ],
         ),
+        (
+            id: "new_moon",
+            kind: QuickSpell,
+            role: Some(Protection),
+            rarity: Uncommon,
+            effects: [(trigger: OnActivate, action: FlipFaceDown)],
+        ),
+        (
+            id: "struck_name",
+            kind: Trap,
+            role: Some(Answer),
+            rarity: Uncommon,
+            effects: [(trigger: WhenEnemyMonsterEffect, action: NegateMonster)],
+        ),
         // Event card: A Forgotten Blade.
         (
             id: "rust_eaten_blade",
@@ -108,7 +122,8 @@
                 (trigger: BanishFromGraveyard, action: DestroyCards(count: 1, zones: Monster)),
             ],
         ),
-        // Curse: the Root's Bargain gives it. Never a reward, a shop or a pick; a rest site or an event removes it.
+        // Curses: events give them. Never a reward, a shop or a pick; a rest site, the Reminder or an event removes them.
+        // Each is summoned when drawn and pays its cost to go (unpaid, it stays on the field), or has no effect (Silt).
         (
             id: "rotting_burden",
             kind: Monster,
@@ -119,6 +134,50 @@
             effects: [
                 (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
                 (trigger: OnSummon, action: DestroySelf, mandatory: true),
+            ],
+        ),
+        (
+            id: "thorned_debt",
+            kind: Monster,
+            role: Some(Beater),
+            rarity: Unique,
+            curse: true,
+            level: 1,
+            effects: [
+                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: OnSummon, cost: Some(Life(500)), action: DestroySelf, mandatory: true),
+            ],
+        ),
+        (
+            id: "silt",
+            kind: Monster,
+            role: Some(Beater),
+            rarity: Unique,
+            curse: true,
+            level: 8,
+        ),
+        (
+            id: "forgotten_line",
+            kind: Monster,
+            role: Some(Beater),
+            rarity: Unique,
+            curse: true,
+            level: 1,
+            effects: [
+                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: OnSummon, cost: Some(Mill(count: 3)), action: DestroySelf, mandatory: true),
+            ],
+        ),
+        (
+            id: "stage_fright",
+            kind: Monster,
+            role: Some(Beater),
+            rarity: Unique,
+            curse: true,
+            level: 1,
+            effects: [
+                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: OnSummon, cost: Some(Discard(count: 1, filter: ())), action: DestroySelf, mandatory: true),
             ],
         ),
         // Event card: The Hollow Well.
@@ -154,13 +213,22 @@
         ),
     ],
 
-    // Passive for the whole run; from events only.
+    // Passive for the whole run. Neutral: chest, Reminder and "random relic" events. `event_only`: from the one
+    // event that names it (data/events.ron).
     relics: [
         (id: "travelers_flask", effect: Some(HealAtStart(amount: 500))),
-        (id: "iron_thorn", effect: Some(ReduceFirstBattleDamage(amount: 500))),
+        (id: "iron_thorn", effect: Some(ReduceFirstBattleDamage(amount: 1000))),
         (id: "hunters_charm", effect: Some(BoostFirstSummon(amount: 300))),
         (id: "worn_compass", effect: Some(DrawOnFirstTurn(count: 1))),
-        (id: "ashen_coin", effect: Some(HealOnFirstLoss(amount: 400))),
-        (id: "quiet_bell", effect: Some(WeakenEnemies(amount: 200))),
+        (id: "ashen_coin", effect: Some(HealOnFirstLoss(amount: 800))),
+        (id: "quiet_bell", effect: Some(WeakenEnemies(amount: 1000))),
+        (id: "peddler_purse", effect: Some(MoreShards(percent: 50))),
+        (id: "opera_glasses", effect: Some(MoreOffered(count: 1))),
+        (id: "cracked_hourglass", effect: Some(EnemyLessLife(percent: 10))),
+        (id: "empty_throne", effect: Some(FewerTributes(count: 1))),
+        (id: "twin_mirror", event_only: true, effect: Some(CopyAddedCards)),
+        (id: "pact_root", event_only: true, effect: Some(LifeCarried(percent: 10))),
+        (id: "annotated_libretto", event_only: true, effect: Some(MorePicks(count: 1))),
+        (id: "reminder_seal", event_only: true, effect: Some(ReminderDiscount(percent: 50))),
     ],
 )

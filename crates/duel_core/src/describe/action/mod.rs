@@ -98,6 +98,7 @@ pub(super) fn text_as(l: &Language, a: &Action, mood: Mood, enemy: bool) -> Stri
         Action::QuickGraveyardEffects(f) => P::QuickGraveyardEffects { card: Cards(f) },
         Action::AddBanishedToHand(f) => P::AddBanishedToHand { card: Cards(f) },
         Action::SetFromDeck(f) => P::SetFromDeck { card: Cards(f) },
+        Action::SetFromDeckOrGraveyard(f) => P::SetFromDeckOrGraveyard { card: Cards(f) },
         Action::DestroyCards {
             zones,
             count: 0 | 1,
@@ -163,6 +164,8 @@ pub(super) fn text_as(l: &Language, a: &Action, mood: Mood, enemy: bool) -> Stri
         Action::ReflectAttack => P::ReflectAttack,
         Action::MustNormalSummon => P::MustNormalSummon,
         Action::DestroySelf => P::DestroySelf,
+        Action::FlipFaceDown => P::FlipFaceDown,
+        Action::NegateMonster => P::NegateMonster,
         Action::Unearth(1) => P::Unearth,
         Action::Unearth(n) => P::UnearthMany { n: *n },
         Action::BoostPerAlly { filter, amount } => P::BoostPerAlly {
@@ -244,6 +247,5 @@ pub(super) fn monster_text(l: &Language, a: &Action) -> Option<String> {
         },
         _ => return None,
     };
-    let text = l.say(phrase);
-    Some(l.say(SentencePhrase::End { text }))
+    Some(l.say(phrase))
 }

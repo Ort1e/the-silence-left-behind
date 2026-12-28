@@ -1,23 +1,35 @@
-// The first-fight tutorial: the player makes these moves, guided, one help line per move
-// (`tutorial` in data/help.ron). Knight is summoned (nobody attacks on the first turn, you go first); the enemy's
-// Ringborn Toothbearer attacks it, the set Downbeat answers and destroys it; next turn Knight attacks directly and
-// takes the last 1000 life points. Starter cards only. You go first so that the board is the same stepped or not.
+// The first-fight tutorial: the player makes these moves, guided, each explained (`tutorial` in data/help.ron). The
+// class's main line on starter cards: Sexton fills the graveyard (Clangbone goes there from the deck) and pays the
+// Lullaby Engine, a Cortege, which fetches the key card, Unfinished Spire; the set Downbeat stops the enemy's
+// attack; next turn the Engine is the tribute for the beater, Hollow Plate (2000 ATK, 2300 with the Spire), which
+// attacks directly. You go first so that the board is the same stepped or not.
 #![enable(implicit_some)]
 (
-    rule: "The first fight: summon, end the turn, answer an attack, win",
+    rule: "The first fight: a Cortege fetches the key card, a trap answers, the beater wins",
     doc: "docs/DECISIONS.md",
     board: (
-        player: (hand: ["knight"], set: ["downbeat"]),
-        enemy: (life: 1000),
+        player: (
+            hand: ["sexton", "hollow_plate", "reprise"],
+            set: ["downbeat"],
+            extra: ["lullaby_engine"],
+            deck: ["unfinished_spire", "clangbone"],
+        ),
+        enemy: (life: 2300),
     ),
     enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
     steps: [
-        Do(Summon(card: "knight")),
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Do(Cortege(card: "lullaby_engine", materials: ["sexton"])),
+        Do(Use()),
+        Do(Pay("reprise")),
+        Do(Spell(card: "unfinished_spire")),
         Do(EndTurn),
-        Expect((window: true, player: (spell_traps: ["downbeat"]))),
         Do(Trap("downbeat")),
-        Expect((window: false, turn: 2, player: (monsters: ["knight"], life: 8000))),
-        Do(Attack(attacker: "knight")),
+        // The Spire lets a graveyard effect answer in the enemy turn: not needed here.
+        Do(Pass),
+        Do(Summon(card: "hollow_plate", tributes: ["lullaby_engine"])),
+        Do(Attack(attacker: "hollow_plate")),
         Expect((outcome: Won, enemy: (life: 0))),
     ],
 )

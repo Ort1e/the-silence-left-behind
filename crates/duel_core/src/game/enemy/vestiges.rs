@@ -53,10 +53,7 @@ impl Game {
         (2..=zones.len())
             .flat_map(|k| combinations(&zones, k))
             .filter(|combo| {
-                let cards: Vec<CardId> = combo
-                    .iter()
-                    .filter_map(|&z| self.side(w).monsters[z].as_ref().map(|m| m.card))
-                    .collect();
+                let cards = self.zone_cards(w, combo);
                 self.accord_materials_ok(&cards, accord)
             })
             .min_by_key(|combo| combo.iter().map(|&z| self.atk(w, z)).sum::<i32>())
@@ -81,26 +78,27 @@ impl Game {
         self.summon(w, c, How::Special, Spot::Outside);
     }
 
-    /// The lowest-ATK materials (fewest first on a tie) for this Cortege monster, if they are on the field. A Cortege
-    /// on the field can be a material too, counting as its rating.
-    fn cortege_zones(&self, w: Who, cortege: CardId) -> Option<Vec<usize>> {
-        let m = self.card(cortege).materials.as_ref()?;
-        let mut zones: Vec<usize> = (0..self.rules.zones)
+    /// Zones of `w`'s face-up monsters that a Cortege or an Effigy can use: from the main deck, or a Cortege.
+    fn zones_with_corteges(&self, w: Who) -> Vec<usize> {
+        (0..self.rules.zones)
             .filter(|&z| {
                 self.side(w).monsters[z].as_ref().is_some_and(|x| {
                     let d = self.card(x.card);
                     !x.face_down && (!d.kind.is_vestige() || d.kind == Kind::Cortege)
                 })
             })
-            .collect();
-        zones.sort_unstable();
+            .collect()
+    }
+
+    /// The lowest-ATK materials (fewest first on a tie) for this Cortege monster, if they are on the field. A Cortege
+    /// on the field can be a material too, counting as its rating.
+    fn cortege_zones(&self, w: Who, cortege: CardId) -> Option<Vec<usize>> {
+        let m = self.card(cortege).materials.as_ref()?;
+        let zones = self.zones_with_corteges(w);
         (1..=zones.len().min(usize::from(m.count)))
             .flat_map(|k| combinations(&zones, k))
             .filter(|combo| {
-                let cards: Vec<CardId> = combo
-                    .iter()
-                    .filter_map(|&z| self.side(w).monsters[z].as_ref().map(|x| x.card))
-                    .collect();
+                let cards = self.zone_cards(w, combo);
                 self.cortege_materials_ok(&cards, m)
             })
             .min_by_key(|combo| combo.iter().map(|&z| self.atk(w, z)).sum::<i32>())
@@ -129,23 +127,12 @@ impl Game {
     /// player's Effigy summon. A Cortege on the field can be a material (the `or` set).
     fn effigy_zones(&self, w: Who, effigy: CardId) -> Option<Vec<usize>> {
         let m = self.card(effigy).materials.as_ref()?;
-        let mut zones: Vec<usize> = (0..self.rules.zones)
-            .filter(|&z| {
-                self.side(w).monsters[z].as_ref().is_some_and(|x| {
-                    let d = self.card(x.card);
-                    !x.face_down && (!d.kind.is_vestige() || d.kind == Kind::Cortege)
-                })
-            })
-            .collect();
-        zones.sort_unstable();
+        let zones = self.zones_with_corteges(w);
         let sizes = std::iter::once(m.count).chain(m.or.as_ref().map(|o| o.count));
         sizes
             .flat_map(|k| combinations(&zones, usize::from(k)))
             .filter(|combo| {
-                let cards: Vec<CardId> = combo
-                    .iter()
-                    .filter_map(|&z| self.side(w).monsters[z].as_ref().map(|x| x.card))
-                    .collect();
+                let cards = self.zone_cards(w, combo);
                 self.effigy_materials_ok(&cards, m)
             })
             .min_by_key(|combo| combo.iter().map(|&z| self.atk(w, z)).sum::<i32>())

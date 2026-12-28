@@ -1,0 +1,22 @@
+// Ringborn Oath Trial brings pool 2 one turn early, for the tag-ins too. Pool 1 holds Ringborn Toothbearer and Oath
+// Trial, pool 2 only Ringborn Tollhound. On its first turn the enemy plays both cards of pool 1; Toothbearer attacks
+// you directly and tags out, with no other monster to take its place. On its second turn Tollhound, from pool 2, does
+// the same: Toothbearer, of pool 1, doesn't come back in its place.
+#![enable(implicit_some)]
+(
+    rule: "When its next pool comes early, an enemy's tag-ins come from that pool",
+    doc: "docs/design/enemies.md#ringborn",
+    enemy_pools: (
+        (monsters: ["rb_toothbearer"], spells: ["rb_oath_trial"], traps: []),
+        (monsters: ["rb_tollhound"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        // Toothbearer attacks for 1100.
+        Do(EndTurn),
+        Expect((turn: 2, player: (life: 6900), enemy: (monsters: []))),
+        // Tollhound attacks for 1400.
+        Do(EndTurn),
+        Expect((turn: 3, player: (life: 5500), enemy: (monsters: []))),
+    ],
+)

@@ -2,7 +2,7 @@
 
 use crate::card::{Action, CardId, CounterSource, Kind, Trigger};
 use crate::game::LogEntry;
-use crate::game::{Decider, Game, GameEvent, Phase, QueuedStep, Resolution, Spot, Who, Zone};
+use crate::game::{Game, GameEvent, Phase, QueuedStep, Spot, Who, Zone};
 
 /// Half-turns after which a versus fight is stopped as unfinished.
 const VERSUS_HALF_TURN_LIMIT: u32 = 100;
@@ -110,14 +110,13 @@ impl Game {
             QueuedStep::Accord(w) => self.pool_accord(w),
             QueuedStep::Cortege(w) => self.pool_cortege(w),
             QueuedStep::Effigy(w) => self.pool_effigy(w),
-            QueuedStep::Quick(w) => self.pool_quick(w),
+            QueuedStep::Quick(w) => {
+                self.use_quick(w, None, None);
+            }
             QueuedStep::SpellOrTrap(w) => self.pool_spell_or_trap(w),
             QueuedStep::Position(w, z) => self.pool_position(w, z),
             QueuedStep::Attack(w, z) => {
-                if self.side(w).monsters[z]
-                    .as_ref()
-                    .is_some_and(|m| self.has_effect(m.card, |a| matches!(a, Action::ExtraAttack)))
-                {
+                if self.monster_has(w, z, |a| matches!(a, Action::ExtraAttack)) {
                     self.queue.steps.push_front(QueuedStep::ExtraAttack(w, z));
                 }
                 self.pool_attack(w, z);
@@ -145,7 +144,7 @@ impl Game {
                     m.extra_attack_used = false;
                     m.cannot_attack = false;
                 }
-                self.side_mut(w).turn_boosts.clear();
+                self.side_mut(w).clear_turn_boosts();
                 self.side_mut(w).attack_declared = false;
                 self.clear_monster_boosts();
                 self.ai_mut(w).active = false;
@@ -156,32 +155,9 @@ impl Game {
                     self.start_player_turn();
                 }
             }
-            QueuedStep::Effect {
-                who,
-                card,
-                trigger,
-                zone,
-            } => self.effect_step(who, card, trigger, zone),
         }
-        self.next_prompt();
+        self.settle();
         self.sync_stats();
-    }
-
-    /// `QueuedStep::Effect`: a monster effect of `who` activates, unless wasted or unpaid, and waits for an answer.
-    fn effect_step(&mut self, who: Who, card: CardId, trigger: Trigger, zone: Option<usize>) {
-        if self.only_wasted(who, card, trigger) || !self.effect_payable(who, card, trigger) {
-            return;
-        }
-        // Activated and paid before anyone answers it.
-        let here = self.spot_of(who, card, zone);
-        if let Some(spot) = here.filter(|_| !self.spent(who, card)) {
-            self.emit_activated(who, card, spot);
-            let r = Resolution::new(who, Some(card), None, zone);
-            self.pay_effect_cost(Decider::Pilot, trigger, &r);
-        }
-        if !self.person_answers(who, card, trigger, zone) {
-            self.resolve_pool_effect(who, card, trigger, zone);
-        }
     }
 
     fn begin_turn(&mut self, w: Who) {
@@ -216,12 +192,7 @@ impl Game {
         }
         self.enter_phase(w, Phase::Start);
         // Once-per-turn effects (Unfinished Spire's quick effect) work again in the piloted side's turn.
-        self.board.player.used_once_per_turn.clear();
-        self.board.enemy.used_once_per_turn.clear();
-        self.board.player.banished_this_turn.clear();
-        self.board.enemy.banished_this_turn.clear();
-        self.board.player.used_life_triggers.clear();
-        self.board.player.summoned_this_turn = false;
+        self.clear_turn_marks();
         for m in self.side_mut(w).monsters.iter_mut().flatten() {
             m.fresh = false;
             m.position_fixed = false;

@@ -19,8 +19,6 @@ impl Fight {
             self.layout = layout;
             crate::look::theme::set_phone(layout.compact());
             self.playback.set_layout(layout);
-            // The notes and the help are cut for the screen: from the first page again.
-            self.session.pages.set_small(layout.compact());
             self.touched();
         }
     }

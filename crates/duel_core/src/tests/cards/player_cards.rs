@@ -70,6 +70,7 @@ fn evening_verse_effigy_summon_and_detach_instead_of_destruction() {
         .expect("Evening Verse from 2 level-4 Machines");
     g.apply(effigy).unwrap();
     let banish = PlayerAction::ActivateTrigger {
+        index: 0,
         target: Some(Target::EnemySpellTrap(0)),
     };
     assert!(g.legal_actions().contains(&banish), "banish the set card");

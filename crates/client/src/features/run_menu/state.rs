@@ -64,15 +64,20 @@ impl Fight {
                 Target::Screen(Go::Over(OverGo::Abandon)),
             ),
         ];
-        // On the wide screen the run bar already has Deck, Log and Help: not twice.
+        // On the wide screen the run bar already has Deck, Log and Help, and out of a fight the relics
+        // and the powers: not twice.
         let on_bar = |t: Target| {
+            let Target::Screen(go) = t else {
+                return false;
+            };
             self.layout == Layout::Wide
-                && matches!(
-                    t,
-                    Target::Screen(
-                        Go::Over(OverGo::Deck) | Go::Over(OverGo::Log) | Go::Nav(NavGo::Guide)
-                    )
-                )
+                && match go {
+                    Go::Over(OverGo::Deck | OverGo::Log) | Go::Nav(NavGo::Guide) => true,
+                    Go::Over(OverGo::Relics) | Go::Run(RunGo::Inventory) => {
+                        s.screen != Screen::Fight
+                    }
+                    _ => false,
+                }
         };
         let items = all
             .into_iter()

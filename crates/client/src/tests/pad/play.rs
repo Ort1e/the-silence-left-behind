@@ -136,8 +136,11 @@ fn stop(app: &mut App, pad: Entity, seed: u64) {
         }
         Screen::Fight => {
             fast_forward(app);
-            all_reached(app, "run fight, over");
-            go(app, pad, Go::Run(RunGo::Continue));
+            assert_ne!(
+                fight(app).session.screen,
+                Screen::Fight,
+                "it goes on by itself"
+            );
         }
         Screen::Reward => {
             go(app, pad, Go::Run(RunGo::Reward(0)));

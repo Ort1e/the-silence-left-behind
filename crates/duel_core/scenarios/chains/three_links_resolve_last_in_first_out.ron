@@ -1,0 +1,50 @@
+// You summon Sexton and use its effect: link 1. The test Warden ("Quick, banish 1 Lychgate monster from your graveyard:
+// destroy 1 monster") answers it: link 2. You have priority again: your set Veto negates the Warden's effect: link 3. It
+// resolves first, so Sexton stays; the Warden's cost stays paid. Then Sexton's effect asks which monster to send,
+// Dirgewrought Knight or Dirgewrought Lyre Wraith.
+#![enable(implicit_some)]
+(
+    rule: "After an answer you have priority again: three links, the last one resolves first",
+    doc: "docs/design/game-design.md#chain--responses",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [
+                (
+                    trigger: Quick,
+                    cost: Some(Banish(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+                    action: DestroyCards(zones: Monster),
+                    once_per_turn: true,
+                ),
+            ],
+        ),
+        (
+            id: "test_veto",
+            kind: Trap,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: WhenEnemyMonsterEffect, action: NegateEffect)],
+        ),
+    ],
+    board: (
+        player: (hand: ["sexton"], set: ["test_veto"], deck: ["knight", "lyre_wraith"]),
+        enemy: (monsters: ["test_warden"], graveyard: ["sill"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Expect((window: true, links: 2, player: (monsters: ["sexton"]), enemy: (graveyard: [], banished: ["sill"]))),
+        Legal([Trap("test_veto"), Pass]),
+        Do(Trap("test_veto")),
+        Expect((prompt: true, window: false, player: (monsters: ["sexton"], graveyard: ["test_veto"], deck_size: 2))),
+        Do(Pick("knight")),
+        Expect((player: (monsters: ["sexton"], graveyard: ["knight", "test_veto"]), enemy: (monsters: ["test_warden"], banished: ["sill"]))),
+    ],
+)

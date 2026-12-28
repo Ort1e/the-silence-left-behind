@@ -91,7 +91,6 @@ pub(crate) enum LogEntry {
     Trap {
         who: Who,
         card: CardId,
-        negates_attack: bool,
     },
     Equips {
         who: Who,
@@ -154,6 +153,13 @@ pub(crate) enum LogEntry {
     },
     AttackNegated,
     NoLongerHappens,
+    /// The link numbered `number`, in a chain of two or more, resolves (`card: None`: your power).
+    Resolves {
+        number: usize,
+        who: Who,
+        card: Option<CardId>,
+        negated: bool,
+    },
     Relic {
         relic: String,
         did: RelicDid,
@@ -174,6 +180,7 @@ pub(crate) enum Deed {
     AddToHand,
     AddBanishedToHand,
     SetFromDeck,
+    SetFromGraveyard,
     SendFromDeck,
     SendFromPool,
     Keep,
@@ -193,6 +200,7 @@ pub(crate) enum Fate {
     Switches { attack: bool },
     Emerges,
     TurnsUp,
+    TurnedDown,
     Destroyed { banished: bool },
     Banished,
     TagsOut,
@@ -226,6 +234,8 @@ pub(crate) enum Note {
     LeftGraveyard,
     SameSpot,
     EffectNegated,
+    /// Its effects are negated while it is face-up.
+    Negated,
     NegatesActivation,
     UsedInEnemyTurn,
     NotUsed,
@@ -244,6 +254,9 @@ pub(crate) enum RelicDid {
     Heals { gain: i32, left: i32 },
     LessDamage(i32),
     Draws(i32),
+    Burns(i32),
+    Sets(CardId),
+    LessLife(i32),
     Boosts { card: CardId, amount: i32 },
     Energizes { amount: u32, energy: u32, max: u32 },
 }

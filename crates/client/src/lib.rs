@@ -30,8 +30,6 @@ pub const NAME: &str = "The Silence Left Behind";
 
 /// The game's version: the patch notes show what changed since the save's.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
-/// Where the project lives: shown on the report's screen, and opened for an issue.
-pub const REPOSITORY: &str = env!("CARGO_PKG_REPOSITORY");
 
 /// The fight being played.
 #[derive(Resource, Deref, DerefMut)]
@@ -109,6 +107,7 @@ impl Plugin for FightScreen {
                 fight::sync::plugin,
                 fight::board::plugin,
                 fight::piles::plugin,
+                fight::chain_mark::plugin,
                 fight::hud::plugin,
                 fight::phases::plugin,
                 fight::prompt::plugin,
@@ -116,8 +115,10 @@ impl Plugin for FightScreen {
                 screens::plugin,
                 (
                     look::backdrop::plugin,
+                    look::scene::plugin,
                     look::button::plugin,
                     look::shrink::plugin,
+                    look::terms::plugin,
                     input::hover::plugin,
                 ),
             ))

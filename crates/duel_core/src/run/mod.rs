@@ -13,6 +13,7 @@ pub mod matchup;
 mod met;
 pub mod mirror;
 mod power;
+mod relics;
 mod remove;
 mod rest;
 pub mod reward;
@@ -24,7 +25,7 @@ mod swap;
 pub mod unlock;
 mod upgrade;
 
-pub use event::{EventState, EventStep, Gain};
+pub use event::{EventState, EventStep, Gain, Risk};
 pub use map::{Map, Node, NodeKind, NodeRef};
 pub use rest::RestStep;
 pub use save::RunSave;
@@ -33,10 +34,10 @@ pub use unlock::{Unlock, next_unlock, playable_doctrines};
 
 use crate::Setup;
 use crate::card::CardId;
-use crate::content::{Content, RelicEffect};
+use crate::content::Content;
 use crate::game::{Game, Outcome};
 use crate::rng::{Rng, mix};
-use reward::{reward_offer, take_rewards};
+use reward::{reward_offer_of, take_rewards};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
@@ -91,7 +92,8 @@ pub struct Run {
     pub unlockable: Vec<String>,
     /// The owned powers brought to the next fight (`Run::equip`), kept from fight to fight.
     pub equipped: Vec<String>,
-    /// The power that was active when the last fight ended: the next fight starts on it (if still equipped).
+    /// The power that was active when the last fight ended, or marked since (`start_on`): the next fight starts on
+    /// it (if still equipped).
     #[serde(default)]
     pub last_power: Option<String>,
     /// Memory shards held: won by fights and events, spent at the Reminder.
@@ -102,6 +104,9 @@ pub struct Run {
     pub removals_paid: u32,
     /// Owned relic ids, in the order found.
     pub relics: Vec<String>,
+    /// What events did to the next enemy's life, in percent (`EventOutcome::NextFight`). The next fight uses it up.
+    #[serde(default)]
+    pub next_enemy_life: i32,
     /// The next fight's starting life points (`rules.player_life_points` at the start).
     pub start_life: i32,
     /// Ids of the cards of no Doctrine the player saw on the enemy's side (`Run::meet`).
@@ -167,6 +172,7 @@ impl Run {
                 .into_iter()
                 .collect(),
             shards: 0,
+            next_enemy_life: 0,
             removals_paid: 0,
             start_life: c.rules.player_life_points,
             cheated: false,
@@ -223,7 +229,7 @@ impl Run {
             remove: self.removed.clone(),
             powers: self.equipped.clone(),
             relics: self.relics.clone(),
-            first_power: self.last_power.clone(),
+            first_power: self.starting_power(c),
             // The fight seed decides, so the fights before don't change who starts.
             player_first: None,
             player_life: Some(self.start_life),
@@ -234,10 +240,13 @@ impl Run {
         }
     }
 
-    /// The percent of its life points the enemy of `node` starts with: the current biome's curve at that floor
-    /// (`None` = 100%).
+    /// The percent of its life points the enemy of `node` starts with: the current biome's curve at that floor, then
+    /// what events did to it (`None` = 100%).
     pub fn enemy_life_percent(&self, c: &Content, node: NodeRef) -> Option<u32> {
-        let pct = c.biome(self.biome)?.enemy_life_percent(node.0);
+        let curve = c.biome(self.biome)?.enemy_life_percent(node.0);
+        // An enemy always has some life.
+        let events = (100 + self.next_enemy_life).max(10).unsigned_abs();
+        let pct = curve * events / 100;
         (pct != 100).then_some(pct)
     }
 
@@ -283,20 +292,22 @@ impl Run {
         if self.state != RunState::Fight {
             return Err("no fight to finish".to_owned());
         }
+        self.next_enemy_life = 0;
         let boss = self
             .at()
             .and_then(|at| self.map.node(at))
             .is_some_and(|n| n.kind == NodeKind::Boss);
         if outcome == Outcome::Won {
             let s = &c.rules.shards;
-            self.shards += self.roll_shards(if boss { s.per_boss } else { s.per_fight });
+            let found = self.roll_shards(if boss { s.per_boss } else { s.per_fight });
+            self.gain_shards(c, found);
         }
         self.state = match outcome {
             Outcome::Lost => RunState::Lost,
             Outcome::Won if boss => self.upgrade_offer(c)?,
             Outcome::Won => {
                 let damage = (self.start_life - life_left.max(0)).max(0);
-                let loss = damage * c.rules.life.loss_percent as i32 / 100;
+                let loss = damage * self.loss_percent(c) as i32 / 100;
                 self.start_life -= loss;
                 self.start_life =
                     (self.start_life + self.heal_after_win(c)).min(c.rules.player_life_points);
@@ -306,23 +317,11 @@ impl Run {
         Ok(())
     }
 
-    /// The life the owned relics give back after a won fight (`HealAfterWin`).
-    fn heal_after_win(&self, c: &Content) -> i32 {
-        let defs = self
-            .relics
-            .iter()
-            .filter_map(|id| c.relic(&self.archetype, id));
-        defs.filter_map(|r| match r.effect {
-            Some(RelicEffect::HealAfterWin { amount }) => Some(amount),
-            _ => None,
-        })
-        .sum()
-    }
-
     /// A card reward offer, drawn now.
     fn reward_state(&mut self, c: &Content) -> Result<RunState, String> {
         let extra = self.vestiges_len(c);
-        let offer = reward_offer(c, &self.archetype, extra, &mut self.rng)?;
+        let offered = self.reward_offered(c);
+        let offer = reward_offer_of(c, &self.archetype, extra, offered, &mut self.rng)?;
         Ok(RunState::Reward(offer))
     }
 
@@ -331,9 +330,8 @@ impl Run {
         let RunState::Reward(offer) = &self.state else {
             return Err("no reward to take".to_owned());
         };
-        for id in take_rewards(offer, slots, &c.rules.reward)? {
-            self.cards.push(c.cards.get(id).id.clone());
-        }
+        let taken = take_rewards(offer, slots, &self.reward_rules(c))?;
+        self.gain_cards(c, &taken);
         self.state = RunState::Map;
         Ok(())
     }

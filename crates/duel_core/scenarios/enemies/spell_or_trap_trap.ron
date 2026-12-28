@@ -1,4 +1,4 @@
-// The enemy's card advantage was frustrating (beta testers, 2026-11-28): each turn it now plays 1 monster and
+// The enemy's card advantage was frustrating: each turn it now plays 1 monster and
 // 1 spell or trap, drawn at random among the spells and traps of its pool it can play, not one of each.
 // Its pool here holds a field spell, Ringborn Overgrown Ring, and a trap, Ringborn Yield (no monster); with seed 4 it
 // sets the trap, and plays no spell.

@@ -1,4 +1,4 @@
-//! Relics: the fight hooks (`game/effects/relics.rs`) and the fight setup.
+//! Relics: the fight hooks (`game/effects/relics/`) and the fight setup.
 
 use super::*;
 use crate::card::Filter;
@@ -34,13 +34,9 @@ fn cortege_wound_lullaby(g: &mut Game, zone: usize) {
 }
 
 #[test]
-fn setup_rejects_unknown_draft_and_twice_picked_relics() {
+fn setup_rejects_unknown_and_twice_picked_relics() {
     let c = test_content();
-    for bad in [
-        &["nope"][..],
-        &["silent_score"],
-        &["tuning_fork", "tuning_fork"],
-    ] {
+    for bad in [&["nope"][..], &["tuning_fork", "tuning_fork"]] {
         let setup = Setup {
             relics: bad.iter().map(|s| (*s).to_owned()).collect(),
             ..Setup::default()
@@ -104,15 +100,17 @@ fn metronome_gives_energy_on_the_first_cortege_of_the_turn_only() {
 }
 
 #[test]
-fn tuning_fork_lowers_mill_costs() {
+fn tuning_fork_raises_mill_costs() {
     let mut g = quiet(5, true);
     let brass_lament = id(&g, "brass_lament");
     assert_eq!(g.mill_amount(Who::Player, 2), 2);
     g.relics = vec![relic(test_content(), "tuning_fork")];
-    assert_eq!(g.mill_amount(Who::Player, 2), 1);
+    assert_eq!(g.mill_amount(Who::Player, 2), 3);
     assert_eq!(g.mill_amount(Who::Enemy, 2), 2);
     g.board.player.hand = vec![brass_lament];
     g.board.player.deck.push(id(&g, "reprise"));
+    g.board.player.deck.push(id(&g, "sexton"));
+    g.board.player.deck.push(id(&g, "sexton"));
     g.board.player.deck.push(id(&g, "sexton"));
     let summon = g
         .legal_actions()
@@ -120,12 +118,15 @@ fn tuning_fork_lowers_mill_costs() {
         .find(|a| matches!(a, PlayerAction::NormalSummon { .. }))
         .expect("Brass Lament can be summoned");
     g.apply(summon).unwrap();
-    let search = PlayerAction::ActivateTrigger { target: None };
-    assert!(g.describe(&search).contains("(erode 1)"));
+    let search = PlayerAction::ActivateTrigger {
+        index: 0,
+        target: None,
+    };
+    assert!(g.describe(&search).contains("(erode 3)"));
     g.apply(search).unwrap();
     assert_eq!(
         g.board.player.graveyard,
-        vec![id(&g, "sexton")],
-        "eroded 1, not 2"
+        vec![id(&g, "sexton"), id(&g, "sexton"), id(&g, "sexton")],
+        "eroded 3, not 2"
     );
 }

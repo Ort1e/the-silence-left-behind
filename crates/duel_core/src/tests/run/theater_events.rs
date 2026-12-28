@@ -126,12 +126,14 @@ fn the_ticket_booth_gives_nothing_without_a_rare_card() {
 }
 
 #[test]
-fn the_ticket_booth_can_remove_a_card_instead() {
+fn the_ticket_booth_sells_a_relic_for_shards() {
     let c = test_content();
     let mut run = at_event(c, "ticket_booth", 1);
+    run.shards = 39;
+    assert!(run.choose_event(c, 1).is_err());
+    run.shards = 40;
     run.choose_event(c, 1).unwrap();
-    assert_eq!(state(&run).step, EventStep::Remove);
-    let sexton = c.cards.id("sexton");
-    run.event_card(c, sexton).unwrap();
-    assert_eq!(state(&run).gains, [Gain::Removed(sexton)]);
+    let relic = Gain::Relic(run.relics.last().cloned());
+    assert_eq!(state(&run).gains, [Gain::ShardsPaid(40), relic]);
+    assert_eq!(run.shards, 0);
 }

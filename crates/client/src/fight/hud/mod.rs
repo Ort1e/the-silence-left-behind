@@ -1,6 +1,7 @@
 //! Bars, power, card preview and the fixed buttons. Spawned once, then only their text changes
 //! (a button replaced between press and release would lose its click).
 
+mod focus;
 mod preview;
 mod spawn;
 
@@ -70,6 +71,7 @@ pub fn plugin(app: &mut App) {
                 relics::chips,
                 button::paint,
                 preview::preview,
+                focus::focus,
             )
                 .chain()
                 .in_set(Step::Draw),

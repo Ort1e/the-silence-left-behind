@@ -1,11 +1,11 @@
 //! What the pools play: summons, spells, tag-outs, effects and attacks.
 
-use crate::card::{CardId, CounterSource, Filter, Kind, Trigger};
-use crate::game::{Assault, Exit, Game, How, Pile, Resolution, Spot, Who, Window, Zone};
+use crate::card::{CardId, CounterSource, Filter, Kind};
 use crate::game::{Deed, Fate, LogEntry};
+use crate::game::{Exit, Game, How, Pile, Spot, Who, Zone};
 
 impl Game {
-    /// The monster in `zone` returns to the pool and a different one tags in (never a vestige).
+    /// The monster in `zone` returns to the pool and a different one of the current pool tags in (never a vestige).
     pub(in crate::game) fn tag_out(&mut self, w: Who, zone: usize) {
         let Some(m) = self.leave_field(w, zone, Exit::ToPool) else {
             return;
@@ -16,13 +16,7 @@ impl Game {
             card: m.card,
         });
         self.add_counters(w, CounterSource::TagOut);
-        let ai = self.ai(w);
-        let pool = ai
-            .def
-            .rotation
-            .at(ai.turns, ai.acts_passed, ai.pool_turns)
-            .0;
-        let list = self.ai(w).def.pools[pool].monsters.clone();
+        let list = self.ai(w).def.pools[self.ai(w).pool].monsters.clone();
         let candidates: Vec<CardId> = self
             .pool_ids(w, &list)
             .into_iter()
@@ -36,6 +30,8 @@ impl Game {
     pub(in crate::game) fn pool_play_spell(&mut self, w: Who, c: CardId) {
         let kind = self.card(c).kind;
         match kind {
+            // Never in a pool (`devtools check`).
+            Kind::QuickSpell => {}
             Kind::Spell => self.activate_normal_spell(w, c, Spot::Outside, None),
             Kind::ContinuousSpell => {
                 if let Some(z) = self.pool_spell_trap_zone(w, c) {
@@ -47,6 +43,7 @@ impl Game {
                     self.focus = Some((w, Zone::SpellTrap(z)));
                     self.place_spell_trap(w, z, c, Spot::Outside);
                     self.emit_activated(w, c, Spot::SpellTrap(z));
+                    self.add_placed_link(w, c, z, None);
                 }
             }
             Kind::FieldSpell => {
@@ -55,27 +52,11 @@ impl Game {
                     deed: Deed::Activate,
                     card: c,
                 });
-                self.focus = Some((w, Zone::Field));
-                self.place_field_spell(w, c, Spot::Outside);
-                self.emit_activated(w, c, Spot::Field);
-                // Enemy only: a field spell can also act once, as it comes into play (The Tragedy's finale).
-                if self
-                    .card(c)
-                    .effects
-                    .iter()
-                    .any(|e| e.trigger == Trigger::OnActivate)
-                {
-                    self.resolve_trigger(
-                        Trigger::OnActivate,
-                        Resolution::new(w, Some(c), None, None),
-                    );
-                }
+                self.emit_activated(w, c, Spot::Outside);
+                self.add_field_link(w, c);
             }
             Kind::EquipSpell => {
-                let target = (0..self.rules.zones)
-                    .filter(|&z| self.side(w).monsters[z].is_some() && !self.face_down(w, z))
-                    .max_by_key(|&z| self.atk(w, z));
-                if let (Some(t), Some(z)) = (target, self.pool_spell_trap_zone(w, c)) {
+                if let (Some(t), Some(z)) = (self.strongest(w), self.pool_spell_trap_zone(w, c)) {
                     let wearer = self.side(w).monsters[t].as_ref().unwrap().card;
                     self.note(LogEntry::Equips {
                         who: w,
@@ -85,7 +66,7 @@ impl Game {
                     self.focus = Some((w, Zone::Monster(t)));
                     self.place_spell_trap(w, z, c, Spot::Outside);
                     self.emit_activated(w, c, Spot::SpellTrap(z));
-                    self.equip(w, z, t);
+                    self.add_placed_link(w, c, z, Some(t));
                 }
             }
             _ => {}
@@ -150,21 +131,6 @@ impl Game {
         }
     }
 
-    /// Resolves a piloted side's monster effect, if the monster is still where it was (no zone: banished).
-    pub(in crate::game) fn resolve_pool_effect(
-        &mut self,
-        w: Who,
-        card: CardId,
-        trigger: Trigger,
-        zone: Option<usize>,
-    ) {
-        // A spell played from the hand is not on the field.
-        let milled = trigger == Trigger::WhenMilled && self.side(w).graveyard.contains(&card);
-        if trigger == Trigger::OnActivate || milled || self.still_at(w, card, zone) {
-            self.resolve_trigger(trigger, Resolution::new(w, Some(card), None, zone));
-        }
-    }
-
     /// What the monster of `w` in zone `z` would attack: the strongest monster it beats, or directly (`Some(None)`)
     /// if the opponent has none.
     fn pool_target(&self, w: Who, z: usize) -> Option<Option<usize>> {
@@ -179,14 +145,7 @@ impl Game {
         zones
             .iter()
             .copied()
-            .filter(|&t| {
-                let m = self.side(d).monsters[t].as_ref().unwrap();
-                a > if m.attack_position {
-                    self.atk(d, t)
-                } else {
-                    self.def(d, t)
-                }
-            })
+            .filter(|&t| self.beaten_by(a, d, t))
             .max_by_key(|&t| self.atk(d, t))
             .map(Some)
     }
@@ -208,7 +167,6 @@ impl Game {
         if !self.battle_phase_allowed() {
             return;
         }
-        let d = w.other();
         if !self.may_attack(w, z) || self.leaves_the_attack(w, z) {
             return;
         }
@@ -216,42 +174,7 @@ impl Game {
             return;
         };
         self.side_mut(w).monsters[z].as_mut().unwrap().attacked = true;
-        self.declare_attack(w, z, target);
-        self.pay_attack_toll(w);
-        if self.outcome.is_some() {
-            return;
-        }
-        if self.when_attacked(w, z, target) || self.block_attack(d) {
-            return;
-        }
-        if self.piloted(d) {
-            // Nobody to answer in a window: the defender's traps fire by themselves.
-            let (negated, protected) = self.trap_response(d, Trigger::WhenEnemyAttacks, target);
-            if !negated && !self.attack_changed(w, z, target) {
-                self.quick_response(d, Some(z));
-            }
-            let attack = Assault {
-                who: w,
-                zone: z,
-                target,
-            };
-            self.resolve_battle(attack, negated, protected);
-            return;
-        }
-        let win = Window::Attack {
-            attacker: z,
-            target,
-        };
-        if self.has_responses(&win) {
-            self.queue.window = Some(win);
-        } else {
-            let attack = Assault {
-                who: w,
-                zone: z,
-                target,
-            };
-            self.resolve_battle(attack, false, false);
-        }
+        self.battle(w, z, target);
     }
 
     /// The enemy's swarm: if it controls another matching monster (not the one in `zone`), a

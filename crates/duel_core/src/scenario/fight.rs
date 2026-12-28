@@ -4,7 +4,7 @@
 use super::board::{card, start};
 use super::name::{ids, name, normal};
 use super::write::ron_move;
-use crate::game::Phase;
+use crate::game::{FieldMonster, Phase};
 use crate::scenario::{End, Expect, PhaseName, Scenario, ScenarioMove, ScenarioStep, Seen};
 use crate::{CardId, Content, Game, Outcome, PlayerAction, Who};
 
@@ -141,7 +141,7 @@ fn attempt(g: &Game, m: &ScenarioMove) -> Option<PlayerAction> {
             hand: hand(card)?,
             target: None,
         },
-        ScenarioMove::Set(card) => PlayerAction::SetTrap { hand: hand(card)? },
+        ScenarioMove::Set(card) => PlayerAction::SetCard { hand: hand(card)? },
         ScenarioMove::Summon { card, defense, .. } => PlayerAction::NormalSummon {
             hand: hand(card)?,
             tributes: vec![],
@@ -259,6 +259,11 @@ fn expect(g: &Game, e: &Expect) -> Result<(), String> {
     {
         return Err(format!("window {:?}", g.queue.window));
     }
+    if let Some(n) = e.links
+        && g.links().unwrap_or(0) != n
+    {
+        return Err(format!("{:?} links instead of {n}", g.links()));
+    }
     if let Some(p) = e.prompt
         && g.queue.prompt.is_some() != p
     {
@@ -322,29 +327,36 @@ fn seen(g: &Game, w: Who, s: &Seen) -> Result<(), String> {
     number("hand size", w, side.hand.len(), s.hand_size)?;
     let monsters = side.monsters.iter().flatten().map(|m| m.card);
     same("monsters", w, sorted(g, monsters), &s.monsters)?;
-    let defense = side
-        .monsters
-        .iter()
-        .flatten()
-        .filter(|m| !m.attack_position)
-        .map(|m| m.card);
-    same("monsters in defense", w, sorted(g, defense), &s.defense)?;
-    for (id, want) in &s.atk {
+    let those = |f: fn(&FieldMonster) -> bool| {
+        let found = side.monsters.iter().flatten().filter(|m| f(m));
+        sorted(g, found.map(|m| m.card))
+    };
+    same(
+        "monsters in defense",
+        w,
+        those(|m| !m.attack_position),
+        &s.defense,
+    )?;
+    same(
+        "face-down monsters",
+        w,
+        those(|m| m.face_down),
+        &s.face_down,
+    )?;
+    same("negated monsters", w, those(|m| m.negated), &s.negated)?;
+    let zone_of = |id: &str| {
         let c = card(g, id)?;
-        let z = side
-            .monsters
-            .iter()
+        let mut zones = side.monsters.iter();
+        zones
             .position(|m| m.as_ref().is_some_and(|m| m.card == c))
-            .ok_or_else(|| format!("no `{id}` on the {w:?}'s field"))?;
+            .ok_or_else(|| format!("no `{id}` on the {w:?}'s field"))
+    };
+    for (id, want) in &s.atk {
+        let z = zone_of(id)?;
         number(&format!("{id} ATK"), w, g.atk(w, z), Some(*want))?;
     }
     for (id, want) in &s.def {
-        let c = card(g, id)?;
-        let z = side
-            .monsters
-            .iter()
-            .position(|m| m.as_ref().is_some_and(|m| m.card == c))
-            .ok_or_else(|| format!("no `{id}` on the {w:?}'s field"))?;
+        let z = zone_of(id)?;
         number(&format!("{id} DEF"), w, g.def(w, z), Some(*want))?;
     }
     let spell_traps = side.spell_traps.iter().flatten().chain(&side.field_spell);

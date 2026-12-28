@@ -1,0 +1,17 @@
+// Stage Fright wants a card discarded, and the hand is empty once it is summoned: it isn't destroyed, and it holds a
+// monster zone. The turn can go on.
+#![enable(implicit_some)]
+(
+    rule: "A curse whose cost can't be paid stays on the field",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    board: (
+        player: (hand: [], deck: ["stage_fright"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(Summon(card: "stage_fright")),
+        Expect((prompt: false, player: (monsters: ["stage_fright"], graveyard: []))),
+        Can(EndTurn),
+    ],
+)

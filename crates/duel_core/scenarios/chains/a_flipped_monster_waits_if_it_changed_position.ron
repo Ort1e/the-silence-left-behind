@@ -1,0 +1,18 @@
+// Sexton switches to defense position, then you turn it face-down with New Moon. Its position change of this turn is used, so
+// it stays face-down until your next turn.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down turns up by its position change: once a turn, like any other",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["new_moon"], monsters: ["sexton"]),
+    ),
+    steps: [
+        Do(Position("sexton")),
+        Do(Spell(card: "new_moon", target: Own("sexton"))),
+        Cannot(Position("sexton")),
+        Do(EndTurn),
+        Do(Position("sexton")),
+        Expect((turn: 2, player: (monsters: ["sexton"], face_down: [], defense: []))),
+    ],
+)

@@ -50,3 +50,20 @@ pub enum Screen {
     /// Who made the game and what it uses: one page, from the menu.
     Credits,
 }
+
+impl Screen {
+    /// The map, a fight or a stop of a run under way: where a run watched moves on.
+    pub fn in_run(self) -> bool {
+        matches!(
+            self,
+            Screen::Map
+                | Screen::Fight
+                | Screen::Reward
+                | Screen::Chest
+                | Screen::Rest
+                | Screen::Event
+                | Screen::Shop
+                | Screen::Upgrade
+        )
+    }
+}

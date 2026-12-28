@@ -4,6 +4,7 @@
 
 use crate::input::Clickable;
 use crate::look::button::button;
+use crate::look::panel;
 use crate::look::theme::{self, text};
 use crate::look::z;
 use crate::target::{Go, OptionGo, OptionPick, OverGo, Target};
@@ -45,9 +46,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pic
                 flex_direction: FlexDirection::Column,
                 row_gap: px(8.0),
                 padding: px(14.0).all(),
-                border: px(theme::EDGE).all(),
-                border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
-                ..place(crate::layout::confirm_dialog::area(l))
+                ..panel::node(crate::layout::confirm_dialog::area(l))
             },
             BackgroundColor(theme::PANEL),
             BorderColor::all(theme::PANEL_EDGE),

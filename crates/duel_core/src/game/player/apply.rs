@@ -1,7 +1,6 @@
 //! Applying a player action.
 
-use crate::card::{Action, CardId};
-use crate::game::{Game, GameEvent, Paying, Pile, PlayerAction, QueuedStep, Source, Spot, Who};
+use crate::game::{Game, Paying, Pile, PlayerAction, QueuedStep, Who};
 use crate::game::{LogEntry, Note};
 
 impl Game {
@@ -16,17 +15,8 @@ impl Game {
     /// `apply` for a copy that plays its own `legal_actions()`: it doesn't list them again.
     pub(crate) fn apply_legal(&mut self, a: PlayerAction) {
         self.perform(a);
-        // Your queued triggers are asked for before the game goes on.
-        self.next_prompt();
-        if self.queue.prompt.is_none() {
-            self.close_stale_window();
-            if let Some(w) = &self.queue.window
-                && !self.has_responses(w)
-            {
-                self.pass_window();
-            }
-            self.run_steps();
-        }
+        self.settle();
+        self.run_steps();
         self.sync_stats();
     }
 
@@ -34,7 +24,7 @@ impl Game {
     fn end_turn(&mut self) {
         // A boost "until the end of this turn" ends here, not at your next turn (Gilded Visor in your main phase
         // doesn't defend in the enemy's turn): the general rule, the same as the enemy's at the end of its turn.
-        self.board.player.turn_boosts.clear();
+        self.board.player.clear_turn_boosts();
         self.clear_monster_boosts();
         for m in self.board.player.monsters.iter_mut().flatten() {
             m.cannot_attack = false;
@@ -95,7 +85,7 @@ impl Game {
                 defense,
             } => self.normal_summon(hand, tributes, defense),
             PlayerAction::ActivateSpell { hand, target } => self.activate_spell(hand, target),
-            PlayerAction::SetTrap { hand } => self.set_trap(hand),
+            PlayerAction::SetCard { hand } => self.set_card(hand),
             PlayerAction::GraveyardEffect { graveyard, choice } => {
                 self.graveyard_effect(graveyard, choice);
             }
@@ -114,13 +104,13 @@ impl Game {
                     .as_mut()
                     .unwrap()
                     .attacked = true;
-                self.battle(attacker, target);
+                self.battle(Who::Player, attacker, target);
             }
             PlayerAction::ChangePosition { zone } => self.change_position(Who::Player, zone),
             PlayerAction::Discard { hand } => self.discard_from_hand(hand),
             PlayerAction::EndTurn => self.end_turn_or_discard(),
-            PlayerAction::ActivateTrap { zone, choice } => self.answer_with_trap(zone, choice),
-            PlayerAction::Pass => self.pass_window(),
+            PlayerAction::ActivateSet { zone, choice } => self.activate_set(zone, choice),
+            PlayerAction::Pass => self.pass_priority(),
             PlayerAction::ActivateTrigger { .. }
             | PlayerAction::DeclineTrigger
             | PlayerAction::Pick { .. }
@@ -130,38 +120,5 @@ impl Game {
             | PlayerAction::Recycle { .. }
             | PlayerAction::StopRecycling => self.answer_prompt(&a),
         }
-    }
-
-    /// Sovereign of the Ring-like enemy monsters: once per turn, negate your activation of the spell or
-    /// trap `activated`. `at`: where it is, if its activation isn't recorded yet.
-    pub(in crate::game) fn enemy_negates_spell_trap(
-        &mut self,
-        activated: CardId,
-        at: Option<Spot>,
-    ) -> bool {
-        let used = &self.board.enemy.used_once_per_turn;
-        let found = self
-            .active_effects(Who::Enemy)
-            .find_map(|(src, e)| match (src, &e.action) {
-                (Source::Monster(_, m), Action::NegateSpellTrap) if !used.contains(&m.card) => {
-                    Some(m.card)
-                }
-                _ => None,
-            });
-        let Some(c) = found else { return false };
-        self.board.enemy.used_once_per_turn.push(c);
-        crate::used::named(&self.reg, c, "Action", "NegateSpellTrap");
-        if let Some(spot) = at {
-            self.emit_activated(Who::Player, activated, spot);
-        }
-        self.emit(GameEvent::Negated {
-            card: activated,
-            by: Some(c),
-        });
-        self.note(LogEntry::About {
-            card: c,
-            note: Note::NegatesActivation,
-        });
-        true
     }
 }

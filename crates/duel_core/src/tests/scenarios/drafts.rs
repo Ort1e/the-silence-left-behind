@@ -1,4 +1,4 @@
-//! Scenario drafts (docs/plans/done/rules-spec.md, step 1): random games played to find, for each move of each player
+//! Scenario drafts (docs/SCENARIOS.md): random games played to find, for each move of each player
 //! card that no scenario plays yet, a real board where it is legal. Each one is written as a scenario that already
 //! replays: the board, the move, and an `Expect` of what happened. A person then trims the board, writes the rule,
 //! and checks the `Expect` against it: it says what the engine does today, not what the rule says.

@@ -28,7 +28,7 @@ fn attacked_with(trap: &str) -> (Game, i32, i32) {
     g.board.enemy.monsters[0] = monster(id(&g, "rb_toothbearer"));
     g.apply(PlayerAction::EndTurn).unwrap();
     let (you, it) = (g.board.player.life_points, g.board.enemy.life_points);
-    g.apply(PlayerAction::ActivateTrap {
+    g.apply(PlayerAction::ActivateSet {
         zone: 0,
         choice: None,
     })

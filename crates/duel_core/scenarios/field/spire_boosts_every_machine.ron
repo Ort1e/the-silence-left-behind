@@ -1,6 +1,6 @@
-// Unfinished Spire raises every Machine on the field by 300 ATK, the enemy's too (user, 2026-11-29): the Reliquary
+// Unfinished Spire raises every Machine on the field by 300 ATK, the enemy's too: the Reliquary
 // and the Masque, which are Machines, gain from it, and so does an enemy that plays Machines (Dirgewrought in the Old
-// Theater). Your Sexton (600 -> 900) and Hollow Plate (2100 -> 2400) and the enemy's Understudy (1000 -> 1300)
+// Theater). Your Sexton (600 -> 900) and Hollow Plate (2000 -> 2300) and the enemy's Understudy (1000 -> 1300)
 // gain; the enemy's Toothbearer, a Beast-Warrior, keeps its 1100.
 #![enable(implicit_some)]
 (
@@ -12,7 +12,7 @@
     ),
     steps: [
         Expect((
-            player: (spell_traps: ["unfinished_spire"], atk: [("sexton", 900), ("hollow_plate", 2400)]),
+            player: (spell_traps: ["unfinished_spire"], atk: [("sexton", 900), ("hollow_plate", 2300)]),
             enemy: (atk: [("masque_understudy", 1300), ("rb_toothbearer", 1100)]),
         )),
     ],

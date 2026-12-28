@@ -1,14 +1,14 @@
-//! A piloted side's Quick effects: in its main phase, and in answer in the other side's turn, by itself like its traps.
+//! A piloted side's Quick effects: in its main phase, and as answers (`answer.rs`).
 
 use crate::card::{Action, CardId, Effect, Trigger};
-use crate::game::{Decider, Game, QueuedStep, Resolution, Spot, Target, Who, Zone};
+use crate::game::{Answered, Game, Resolution, Target, Who, Zone};
 use crate::game::{Deed, LogEntry};
 
 impl Game {
     /// The zone and card of `w`'s first face-up monster, in zone order, whose Quick effect it would use now.
     fn quick_monster(&self, w: Who) -> Option<(usize, CardId)> {
         (0..self.rules.zones).find_map(|z| {
-            let m = self.side(w).monsters[z].as_ref().filter(|m| !m.face_down)?;
+            let m = self.side(w).monsters[z].as_ref().filter(|m| m.acts())?;
             self.quick_usable(w, m.card).then_some((z, m.card))
         })
     }
@@ -84,81 +84,32 @@ impl Game {
         }
     }
 
-    /// In the other side's turn, a piloted side answers an attack, a monster effect or a special summon by itself with
-    /// its first usable Quick effect (after its traps), aimed at the opponent's monster in `about` when it can hit it.
-    /// No window opens on it. True if one was used.
-    pub(in crate::game) fn quick_response(&mut self, w: Who, about: Option<usize>) -> bool {
-        if self.outcome.is_some() || self.ai(w).active {
-            return false;
-        }
-        if let Some((z, c)) = self.quick_monster(w) {
-            self.mark_quick_used(w, c, Trigger::Quick);
+    /// `w` uses its first usable Quick effect, a field monster's, then one of a banished card (the Pit's herald comes back
+    /// and Accords). `about`: the opponent's monster it aims at when it can hit it; `answers`: what it answers. False if
+    /// it has none.
+    pub(in crate::game) fn use_quick(
+        &mut self,
+        w: Who,
+        about: Option<usize>,
+        answers: Option<Answered>,
+    ) -> bool {
+        let field = self.quick_monster(w);
+        let (c, trigger, zone) = if let Some((z, c)) = field {
             self.focus = Some((w, Zone::Monster(z)));
-            self.emit_activated(w, c, Spot::Monster(z));
-            self.note(LogEntry::Card {
-                who: w,
-                deed: Deed::ActivateEffect,
-                card: c,
-            });
-            let aim = about.map(Target::EnemyMonster);
-            let r = Resolution::new(w, Some(c), aim, Some(z));
-            self.pay_effect_cost(Decider::Pilot, Trigger::Quick, &r);
-            self.resolve_trigger(Trigger::Quick, r);
-            return true;
-        }
-        // A card of the banished cards answers too (`BanishedQuick`: the Pit's herald comes back and Accords).
-        let Some(c) = self.banished_quick(w) else {
+            (c, Trigger::Quick, Some(z))
+        } else if let Some(c) = self.banished_quick(w) {
+            (c, Trigger::BanishedQuick, None)
+        } else {
             return false;
         };
-        self.mark_quick_used(w, c, Trigger::BanishedQuick);
-        if let Some(spot) = self.spot_of(w, c, None) {
-            self.emit_activated(w, c, spot);
-        }
+        self.mark_quick_used(w, c, trigger);
         self.note(LogEntry::Card {
             who: w,
             deed: Deed::ActivateEffect,
             card: c,
         });
-        let aim = about.map(Target::EnemyMonster);
-        let r = Resolution::new(w, Some(c), aim, None);
-        self.pay_effect_cost(Decider::Pilot, Trigger::BanishedQuick, &r);
-        self.resolve_trigger(Trigger::BanishedQuick, r);
+        let r = Resolution::new(w, Some(c), about.map(Target::EnemyMonster), zone);
+        self.pilot_activates(trigger, r, answers);
         true
-    }
-
-    /// In its main phase, before the attacks: a usable Quick effect waits in the queue like its other monster effects,
-    /// so the opponent can answer it.
-    pub(in crate::game) fn pool_quick(&mut self, w: Who) {
-        if let Some((z, c)) = self.quick_monster(w) {
-            self.mark_quick_used(w, c, Trigger::Quick);
-            self.note(LogEntry::Card {
-                who: w,
-                deed: Deed::ActivateEffect,
-                card: c,
-            });
-            self.queue.steps.push_front(QueuedStep::Effect {
-                who: w,
-                card: c,
-                trigger: Trigger::Quick,
-                zone: Some(z),
-            });
-            return;
-        }
-        // A card of the banished cards (`BanishedQuick`) waits in the queue the same way, so the opponent can answer.
-        let Some(c) = self.banished_quick(w) else {
-            return;
-        };
-        self.mark_quick_used(w, c, Trigger::BanishedQuick);
-        self.note(LogEntry::Card {
-            who: w,
-            deed: Deed::ActivateEffect,
-            card: c,
-        });
-        self.queue.steps.push_front(QueuedStep::Effect {
-            who: w,
-            card: c,
-            trigger: Trigger::BanishedQuick,
-            zone: None,
-        });
     }
 }

@@ -359,3 +359,18 @@ fn table_fatigue_reads_correctly() {
     // Next damage may or may not be set depending on fatigue rules
     let _ = next_damage;
 }
+
+/// The enemy's face-down monster hides what it is only if it hid itself.
+#[test]
+fn only_a_burrower_hides_when_turned_face_down() {
+    let g = game(1);
+    let content = Content::load_default().expect("data/ loads");
+    let burrower = content.cards.cards.iter().position(|d| d.burrow.is_some());
+    let id = &content.cards.cards[burrower.expect("a burrower")].id;
+    let (seen, hidden) = (content.cards.id("knight"), content.cards.id(id));
+    let down = |c, who| CardView::turned_down(&g, c, who, 0);
+    assert_eq!(down(seen, Who::Enemy).card, Some(seen));
+    assert_eq!(down(hidden, Who::Enemy).card, None);
+    assert_eq!(down(hidden, Who::Player).card, Some(hidden));
+    assert!(down(seen, Who::Enemy).face_down);
+}

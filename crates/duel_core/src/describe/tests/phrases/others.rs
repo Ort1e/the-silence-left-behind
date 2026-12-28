@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::card::Action;
-use crate::content::{EventChoice, EventOutcome, RelicEffect};
+use crate::content::{Branch, EventChoice, EventOutcome, Odds, RelicEffect};
 use crate::describe::relic::relic_text;
 use crate::describe::*;
 use crate::run::{Gain, Run};
@@ -15,7 +15,7 @@ fn relics() -> Vec<RelicEffect> {
     every!(RelicEffect:
         StartInGraveyard { .. } => [start(1, filter()), start(2, filter()), start(1, any())],
         EnergyOnCortegeSummon { .. } => [EnergyOnCortegeSummon { amount: 1 }],
-        LowerMillCost { .. } => [LowerMillCost { amount: 1 }],
+        RaiseMillCost { .. } => [RaiseMillCost { amount: 1 }],
         HealAtStart { .. } => [HealAtStart { amount }],
         ReduceFirstBattleDamage { .. } => [ReduceFirstBattleDamage { amount }],
         BoostFirstSummon { .. } => [BoostFirstSummon { amount }],
@@ -29,6 +29,24 @@ fn relics() -> Vec<RelicEffect> {
             StartBanished { count: 1, filter: filter() },
             StartBanished { count: 2, filter: filter() },
         ],
+        FewerTributes { .. } => [FewerTributes { count: 1 }, FewerTributes { count: 2 }],
+        StartSet { .. } => [StartSet { count: 1, filter: any() }, StartSet { count: 2, filter: filter() }],
+        SendOnFirstLoss { .. } => [SendOnFirstLoss { count: 1, filter: filter() }],
+        AtkBoost { .. } => [
+            AtkBoost { amount, filter: filter(), life_at_most: None },
+            AtkBoost { amount, filter: any(), life_at_most: Some(4000) },
+        ],
+        BurnOnGraveyardBanish { .. } => [BurnOnGraveyardBanish { amount }],
+        HealOnLifePaid { .. } => [HealOnLifePaid { amount }],
+        BurnOnLifePaid { .. } => [BurnOnLifePaid { amount }],
+        DrawOnFirstLifePaid { .. } => [DrawOnFirstLifePaid { count: 1 }],
+        EnemyLessLife { .. } => [EnemyLessLife { percent: 10 }],
+        CopyAddedCards => [CopyAddedCards],
+        MoreShards { .. } => [MoreShards { percent: 50 }],
+        MoreOffered { .. } => [MoreOffered { count: 1 }, MoreOffered { count: 2 }],
+        MorePicks { .. } => [MorePicks { count: 1 }],
+        ReminderDiscount { .. } => [ReminderDiscount { percent: 50 }],
+        LifeCarried { .. } => [LifeCarried { percent: 10 }],
     )
 }
 
@@ -44,6 +62,19 @@ fn keywords() -> Vec<Keyword> {
         Herald => [Herald],
         Vestiges => [Vestiges],
         Pool => [Pool],
+        Set => [Set],
+        Tribute => [Tribute],
+        SpecialSummon => [SpecialSummon],
+        Banish => [Banish],
+        Mill => [Mill],
+        Negate => [Negate],
+        Material => [Material],
+        Counter => [Counter],
+        DefensePosition => [DefensePosition],
+        Cortege => [Cortege],
+        Effigy => [Effigy],
+        Accord => [Accord],
+        Amalgam => [Amalgam],
     )
 }
 
@@ -58,9 +89,13 @@ fn outcomes(card: &str) -> Vec<EventOutcome> {
         PickStaple(_) => [PickStaple(3)],
         UnlockPower => [UnlockPower],
         GenericRelic => [GenericRelic],
+        Relic(_) => [Relic("unknown".to_owned())],
         SwapCard => [SwapCard],
         PickRare(_) => [PickRare(3)],
-        GainCurse => [GainCurse],
+        GainCurse(_) => [GainCurse(card.to_owned())],
+        PayShards(_) => [PayShards(30)],
+        CopyCard => [CopyCard],
+        NextFight(_) => [NextFight(-20), NextFight(15)],
         Shards(..) => [Shards(5, 9)],
         Nothing => [Nothing],
     )
@@ -81,6 +116,8 @@ fn gains(card: usize, power: &str, relic: &str) -> Vec<Gain> {
             Gain::Relic(Some(unknown())),
         ],
         Gain::Shards(_) => [Gain::Shards(5)],
+        Gain::ShardsPaid(_) => [Gain::ShardsPaid(30)],
+        Gain::NextFight(_) => [Gain::NextFight(-20), Gain::NextFight(15)],
         Gain::Nothing => [Gain::Nothing],
     )
 }
@@ -107,7 +144,10 @@ pub(super) fn add(book: &mut Book) {
             .replace(c.power_name(lang, power), "{power}")
             .replace(c.relic_name(lang, relic), "{relic}")
     };
-    let choice = |outcomes| EventChoice { outcomes };
+    let choice = |outcomes| EventChoice {
+        outcomes,
+        ..EventChoice::default()
+    };
     for o in outcomes("sexton") {
         let name = book.name("Outcome", &o);
         let one = choice(vec![o]);
@@ -117,6 +157,23 @@ pub(super) fn add(book: &mut Book) {
     book.add("Outcome.two", |l| choice_text(l, &c, &two));
     let none = choice(Vec::new());
     book.add("Outcome.none", |l| choice_text(l, &c, &none));
+    let on = EventChoice {
+        then: Some("deeper".to_owned()),
+        ..EventChoice::default()
+    };
+    book.add("Outcome.GoesOn", |l| choice_text(l, &c, &on));
+    let rolled = EventChoice {
+        odds: Some(Odds {
+            percent: 60,
+            good: Branch {
+                outcomes: vec![EventOutcome::GenericRelic],
+                then: None,
+            },
+            bad: Branch::default(),
+        }),
+        ..EventChoice::default()
+    };
+    book.add("Outcome.Chance", |l| choice_text(l, &c, &rolled));
 
     let run = Run::new(&c, &class.id, 1).expect("a run");
     for gain in gains(sexton, &power.id, &relic.id) {

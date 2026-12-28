@@ -91,7 +91,7 @@ fn is_three(n: &u32) -> bool {
 }
 
 /// Enemy turns per pool when no biome says otherwise.
-pub const DEFAULT_POOL_TURNS: u32 = 3;
+pub(crate) const DEFAULT_POOL_TURNS: u32 = 3;
 
 impl Content {
     /// The enemy turns each pool of `enemy` lasts outside a run: the first biome that lists it, else 3.

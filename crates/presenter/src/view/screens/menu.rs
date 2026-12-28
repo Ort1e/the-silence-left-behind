@@ -39,9 +39,7 @@ impl MenuView {
     pub fn of(s: &Session, version: &str) -> MenuView {
         let say = |m: Menu| s.say(m);
         let resume = s.saved_run().map(|run| {
-            let class = s.content.archetype(run.archetype());
-            let class =
-                class.map_or_else(|| run.archetype().to_owned(), |a| s.voice().archetype(a));
+            let class = s.voice().archetype_of(run.archetype());
             let (cleared, all) = run.floors();
             say(Menu::Continue {
                 class,

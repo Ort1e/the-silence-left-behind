@@ -1,4 +1,4 @@
-//! Mirror Bot: plays a whole `Run` to its end alone, to race the player (`docs/plans/done/mirrored-mode.md`).
+//! Mirror Bot: plays a whole `Run` to its end alone, to race the player (`docs/design/game-design.md`, "Saved progress").
 //!
 //! The fights are the planner's and the choices are the sensible [`Chooser`]'s (as in `devtools runs`). Same run, same data, same limits: same result, on any machine.
 
@@ -16,7 +16,7 @@ use crate::game::Game;
 use crate::record::Move;
 
 /// Bumped when the bot plays differently: results against another version don't compare.
-pub const VERSION: u32 = 2;
+pub const VERSION: u32 = 4;
 
 /// Plays `run` (new, on the map) to `Won` or `Lost`, picking by its Doctrine's `c.mirror_scores`.
 pub fn play(c: &Content, run: Run, limits: Limits) -> Result<(Run, RunResult), String> {

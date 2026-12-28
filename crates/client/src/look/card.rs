@@ -7,6 +7,7 @@ use crate::place;
 use crate::state::Fight;
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
+use presenter::Icon;
 use presenter::Rarity;
 use presenter::Voice;
 use presenter::text::CardWord;
@@ -115,10 +116,23 @@ pub fn status(v: &CardView, voice: Voice) -> Vec<String> {
     if v.materials > 0 {
         out.push(say(CardWord::Materials { n: v.materials }));
     }
+    if v.negated {
+        out.push(say(CardWord::Negated));
+    }
     if v.cannot_attack {
         out.push(say(CardWord::CannotAttack));
     }
     out
+}
+
+/// What a monster's own picture doesn't show: it is face-down, or negated. Each by a shape and a word.
+pub fn marks(v: &CardView, voice: Voice) -> Vec<(Icon, String)> {
+    let set = v.face_down && v.card.is_some() && v.atk.is_some();
+    let set = set.then(|| (Icon::TwoShadows, voice.say(CardWord::Set)));
+    let negated = v
+        .negated
+        .then(|| (Icon::Interdiction, voice.say(CardWord::Negated)));
+    set.into_iter().chain(negated).collect()
 }
 
 /// The rarity, readable without its color: 1, 2 or 3 small diamonds, a big one for Unique.

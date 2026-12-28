@@ -16,6 +16,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Choice {
     Equip(Vec<String>),
+    /// The power the next fights start on. The player's only: Mirror Bot keeps the default.
+    StartOn(String),
     /// Goes to this node of the map.
     Node(NodeRef),
     /// The reward slots to take.
@@ -96,7 +98,7 @@ impl Brain {
             }
             RunState::Reward(offer) => {
                 self.rounds += 1;
-                Choice::Take(chooser.reward(c, offer))
+                Choice::Take(chooser.reward(c, run, offer))
             }
             RunState::Chest(Some(_)) => Choice::TakeRelic,
             RunState::Chest(None) => Choice::LeaveChest,
@@ -153,18 +155,25 @@ impl Brain {
     ) -> Result<Choice, String> {
         Ok(match step {
             EventStep::Choose => {
-                let def = run.event(c).ok_or("no event there")?;
-                let choice = (0..def.choices.len())
-                    .find(|&i| !run.choice_kills(c, &def.choices[i]))
-                    .ok_or(format!("event '{}': every choice ends the run", def.id))?;
+                let choice = chooser
+                    .event_choice(c, run, &run.safe_event_choices(c))
+                    .ok_or("an event where every choice ends the run")?;
                 Choice::EventChoice(choice)
             }
             EventStep::Remove => {
                 let cards = run.removable(c);
                 match cards.is_empty() {
                     true => Choice::LeaveEvent,
-                    false => Choice::EventCard(cards[chooser.worst(&cards)]),
+                    false => Choice::EventCard(
+                        chooser
+                            .removal(c, &cards)
+                            .unwrap_or_else(|| cards[chooser.worst(&cards)]),
+                    ),
                 }
+            }
+            EventStep::Copy => {
+                let cards = run.copyable(c);
+                Choice::EventCard(cards[chooser.best(&cards)])
             }
             // Taken back, the swap would be chosen again: the worst card goes if none is worth it.
             EventStep::Swap => {

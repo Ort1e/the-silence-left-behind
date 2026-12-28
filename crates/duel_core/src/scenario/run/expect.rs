@@ -204,6 +204,12 @@ fn expect_owned(c: &Content, run: &Run, e: &RunExpect) -> Result<(), String> {
     {
         return Err(format!("equipped {:?} instead of {p:?}", run.equipped));
     }
+    if let Some(want) = &e.starts_on {
+        let got = run.starting_power(c);
+        if got.as_ref() != Some(want) {
+            return Err(format!("starts on {got:?} instead of {want:?}"));
+        }
+    }
     Ok(())
 }
 

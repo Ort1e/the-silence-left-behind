@@ -1,0 +1,20 @@
+// Ce que dit le tutoriel du premier combat, par étape (data/help.ron). {card:id} est le nom d'une carte.
+{
+    "goal": "Pour gagner, amenez les PV de l'ennemi (en haut de l'écran) à 0. Ils sont bas pour commencer.",
+    "hand": "En bas, votre main : les cartes que vous pouvez jouer. Survolez une carte pour la lire à gauche.",
+    "stats": "Un monstre a une ATK (sa force d'attaque) et une DEF (sa résistance en défense). Son niveau dit s'il est difficile à invoquer.",
+    "summon": "On n'invoque ainsi qu'un monstre par tour. Commencez par le {card:sexton} : il est petit, mais c'est du combustible.",
+    "sexton_effect": "Utilisez son effet : il envoie un monstre de votre deck au cimetière, la défausse. Vos cartes se servent de ce qui s'y trouve.",
+    "vestiges": "Les monstres Cortège ne se piochent jamais : ils attendent à part, dans vos Vestiges. On en invoque un en donnant des monstres à soi.",
+    "cortege": "Invoquez la {card:lullaby_engine} depuis vos Vestiges avec le Fossoyeur. Il va au cimetière, et vous gardez votre invocation normale.",
+    "engine_effect": "Voilà à quoi sert la Berceuse : elle va chercher ce qui vous manque, votre carte clé ou un gros attaquant. Utilisez-la.",
+    "discard": "Chercher coûte une carte de votre main. Défaussez la {card:reprise}.",
+    "key_card": "{card:unfinished_spire} est votre carte clé : +300 ATK à toutes les Machines. Perdue, le cimetière ou {card:reprise} aident à la retrouver.",
+    "play_spire": "Jouez {card:unfinished_spire}. Elle reste en jeu.",
+    "end_turn": "Personne n'attaque au premier tour. Terminez le vôtre. Le piège déjà posé de votre côté attendra l'ennemi.",
+    "trap": "Un ennemi attaque votre Berceuse, qui a 0 ATK. Votre piège peut répondre : activez-le pour détruire l'attaquant.",
+    "let_pass": "{card:unfinished_spire} permet aussi à votre cimetière de répondre au tour ennemi. Inutile ici : laissez faire.",
+    "tribute": "{card:hollow_plate} est votre gros attaquant. De niveau 5, il demande un tribut : invoquez-le en donnant la Berceuse, qui a fait son travail.",
+    "attack": "L'ennemi n'a plus de monstre. Attaquez avec {card:hollow_plate} pour frapper directement ses PV.",
+    "done": "Gagné ! Retenez le chemin : un monstre Cortège va chercher ce qu'il vous faut, puis paie votre gros attaquant. Le bouton Aide explique le reste.",
+}

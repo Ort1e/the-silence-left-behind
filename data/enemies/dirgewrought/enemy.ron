@@ -25,7 +25,7 @@
             // The full dirge.
             monsters: ["lyre_wraith", "clangbone", "knell_golem", "knight"],
             spells: ["unfinished_spire", "reprise", "staccato"],
-            traps: ["downbeat", "swell", "fermata"],
+            traps: ["downbeat", "swell", "fermata", "struck_name"],
             vestiges: ["wound_lullaby", "maestro_of_dust", "evening_verse"],
         ),
     ),

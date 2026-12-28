@@ -30,10 +30,10 @@ impl Game {
         self.summon(Who::Player, c, how, Spot::Played);
     }
 
-    /// `ActivateSpell`: a spell resolves; an equip, continuous or field spell is placed.
+    /// `ActivateSpell`: a spell goes on the chain; an equip or continuous spell is placed first.
     pub(super) fn activate_spell(&mut self, hand: usize, target: Option<Target>) {
         let c = self.play_from_hand(Who::Player, hand);
-        if self.card(c).kind == Kind::Spell {
+        if matches!(self.card(c).kind, Kind::Spell | Kind::QuickSpell) {
             return self.activate_normal_spell(Who::Player, c, Spot::Played, target);
         }
         self.emit_activated(Who::Player, c, Spot::Played);
@@ -42,21 +42,20 @@ impl Game {
             deed: Deed::Activate,
             card: c,
         });
-        if self.enemy_negates_spell_trap(c, None) {
-            self.land(Who::Player, c, Spot::Played, Pile::Graveyard);
-        } else if self.card(c).kind == Kind::FieldSpell {
-            self.place_field_spell(Who::Player, c, Spot::Played);
-        } else {
-            let z = self.board.player.free_spell_trap_zone().unwrap();
-            self.place_spell_trap(Who::Player, z, c, Spot::Played);
-            if let Some(Target::OwnMonster(m)) = target {
-                self.equip(Who::Player, z, m);
-            }
+        if self.card(c).kind == Kind::FieldSpell {
+            return self.add_field_link(Who::Player, c);
         }
+        let zone = self.board.player.free_spell_trap_zone().unwrap();
+        self.place_spell_trap(Who::Player, zone, c, Spot::Played);
+        let wearer = match target {
+            Some(Target::OwnMonster(m)) => Some(m),
+            _ => None,
+        };
+        self.add_placed_link(Who::Player, c, zone, wearer);
     }
 
-    /// `SetTrap`: the hand trap is set face down.
-    pub(super) fn set_trap(&mut self, hand: usize) {
+    /// `SetCard`: the hand card is set face down.
+    pub(super) fn set_card(&mut self, hand: usize) {
         let z = self.board.player.free_spell_trap_zone().unwrap();
         let (c, from) = self.take(Who::Player, Pile::Hand, hand);
         self.set_spell_trap(Who::Player, z, c, from);

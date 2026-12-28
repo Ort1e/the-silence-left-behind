@@ -2,6 +2,7 @@
 
 use super::{start, test_content};
 use crate::layout::Effect;
+use crate::motion::effects::EntranceScene;
 use crate::motion::effects::Passing;
 use crate::state::Fight;
 use bevy::prelude::*;
@@ -148,7 +149,8 @@ fn boss_banner_text_stays_inside_its_content() {
                 let (inner, text) = {
                     let w = app.world_mut();
                     let banners: Vec<Entity> = {
-                        let mut q = w.query_filtered::<Entity, With<Passing>>();
+                        let mut q =
+                            w.query_filtered::<Entity, (With<Passing>, Without<EntranceScene>)>();
                         q.iter(w).collect()
                     };
                     assert_eq!(banners.len(), 1, "{window:?} {lang:?} {enemy}");

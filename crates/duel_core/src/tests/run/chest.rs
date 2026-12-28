@@ -35,7 +35,6 @@ fn run_to_chest(c: &Content, seed: u64) -> Run {
 #[test]
 fn a_chest_gives_one_real_relic_then_the_map() {
     let c = test_content();
-    let dirgewrought = c.archetype("dirgewrought").unwrap();
     for seed in 0..20 {
         let mut run = run_to_chest(c, seed);
         let node = run.choices()[0];
@@ -45,7 +44,7 @@ fn a_chest_gives_one_real_relic_then_the_map() {
         let RunState::Chest(Some(id)) = run.state.clone() else {
             panic!("seed {seed}: the chest gives a relic");
         };
-        let r = dirgewrought.relics.iter().find(|r| r.id == id).unwrap();
+        let r = c.relic("dirgewrought", &id).unwrap();
         assert!(
             !r.draft && r.effect.is_some(),
             "seed {seed}: {id} is a draft"
@@ -94,7 +93,8 @@ fn a_chest_never_repeats_a_relic() {
         .unwrap()
         .relics
         .iter()
-        .filter(|r| !r.draft && r.id != "mourners_bell")
+        .chain(&c.relics)
+        .filter(|r| r.implemented() && !r.event_only && r.id != "mourners_bell")
         .count();
     let mut run = run_to_chest(c, 1);
     let node = run.choices()[0];

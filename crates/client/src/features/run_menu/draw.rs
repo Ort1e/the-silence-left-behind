@@ -5,6 +5,7 @@
 use crate::input::Clickable;
 use crate::layout::run_menu::{PANEL, PHONE_PANEL};
 use crate::look::button::button;
+use crate::look::panel;
 use crate::look::theme;
 use crate::look::z;
 use crate::target::{Go, OverGo, Target};
@@ -41,12 +42,10 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pan
                 flex_direction: FlexDirection::Column,
                 row_gap: px(fight.layout.pick(10.0, 6.0)),
                 padding: px(fight.layout.pick(14.0, 10.0)).all(),
-                border: px(theme::EDGE).all(),
-                border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
                 // As tall as its buttons; a phone's wraps into columns.
                 flex_wrap: fight.layout.pick(FlexWrap::NoWrap, FlexWrap::Wrap),
                 height: fight.layout.pick(Val::Auto, px(PHONE_PANEL.height())),
-                ..place(fight.layout.pick(PANEL, PHONE_PANEL))
+                ..panel::node(fight.layout.pick(PANEL, PHONE_PANEL))
             },
             BackgroundColor(theme::PANEL),
             BorderColor::all(theme::PANEL_EDGE),

@@ -30,6 +30,7 @@ pub(in crate::tests) fn set_card(
         set_half_turn: 0,
         equipped_to: None,
         counters,
+        waiting: false,
     })
 }
 

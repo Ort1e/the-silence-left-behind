@@ -19,7 +19,7 @@ fn with_french(french: &[(&str, &str)]) -> Result<Content, String> {
 fn a_translated_name_is_read_in_its_language_only() {
     let cards = r#"{ "sexton": (name: "Fossoyeur") }"#;
     let class = r#"(name: "Airain", powers: { "overture": "Ouverture" })"#;
-    let event = r#"{ "forgotten_offering": (choices: ["Laisser", "Prendre"]) }"#;
+    let event = r#"{ "forgotten_offering": (choices: ["Laisser", "Prendre", "Prier"]) }"#;
     let c = with_french(&[
         ("lang/fr/archetypes/dirgewrought/cards.ron", cards),
         ("lang/fr/archetypes/dirgewrought/archetype.ron", class),
@@ -38,7 +38,7 @@ fn a_translated_name_is_read_in_its_language_only() {
             c.archetype_name(l, a),
             c.power_name(l, overture),
             c.enemy_name(l, ringborn),
-            c.choice_label(l, e, 1),
+            c.choice_label(l, e, None, 1),
         ]
     };
     let french = ["Fossoyeur", "Airain", "Ouverture", "Annelés", "Prendre"];
@@ -48,7 +48,7 @@ fn a_translated_name_is_read_in_its_language_only() {
     let rest = |l| {
         [
             c.card_flavor(l, sexton),
-            Some(c.event_text(l, e)),
+            Some(c.event_text(l, e, None)),
             c.archetype_intro(l, a),
         ]
     };
@@ -116,7 +116,6 @@ fn english_has_everything() {
     let class = "lang/en/archetypes/dirgewrought/archetype.ron";
     let (generic, events) = ("lang/en/generic.ron", "lang/en/events.ron");
     let ringborn = "lang/en/enemies/ringborn/enemy.ron";
-    let draft = "\"silent_score\": \"The first time";
     let wrong = [
         (
             cards,
@@ -138,19 +137,11 @@ fn english_has_everything() {
             "\"\"",
             "'tuning_fork' has no name",
         ),
-        // A draft has a name and a text.
         (
             class,
             "\"Silent Score\"",
             "\"\"",
             "'silent_score' has no name",
-        ),
-        (class, draft, "// ", "'silent_score' has no text"),
-        (
-            class,
-            draft,
-            "\"tuning_fork\": \"",
-            "'tuning_fork' isn't a draft relic",
         ),
         (
             generic,
@@ -178,7 +169,7 @@ fn english_has_everything() {
             "\"\"",
             "'old_passage' has no label",
         ),
-        (events, ", \"Turn away\"", "", "'old_passage' has 1 choices"),
+        (events, ", \"Turn away\"", "", "'old_passage' has 2 choices"),
         (events, "\"hollow_well\"", "\"hollow\"", "'hollow' isn't in"),
     ];
     for (path, from, to, why) in wrong {

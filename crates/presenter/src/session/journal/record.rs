@@ -146,7 +146,14 @@ impl Session {
         else {
             return;
         };
-        let label = self.content.choice_label(Lang::En, event, i).to_owned();
+        let page = match &run.state {
+            duel_core::RunState::Event(e) => e.page.as_deref(),
+            _ => None,
+        };
+        let label = self
+            .content
+            .choice_label(Lang::En, event, page, i)
+            .to_owned();
         self.record.journal.line(format!("Chose: {label}"));
     }
 

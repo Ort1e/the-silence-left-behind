@@ -73,6 +73,8 @@ icons! {
     Vortex => "vortex",
     CrossedSwords => "crossed-swords",
     CrownedSkull => "crowned-skull",
+    LockedChest => "locked-chest",
+    Hourglass => "hourglass",
     // The parts of every screen (`docs/design/ui/system.md` section 5).
     ReturnArrow => "return-arrow",
     CheckMark => "check-mark",
@@ -86,6 +88,35 @@ icons! {
     Gems => "gems",
     StarSwirl => "star-swirl",
     CheckedShield => "checked-shield",
+    // The event scenes (`scene/`).
+    Ticket => "ticket",
+    Well => "well",
+    TheaterCurtains => "theater-curtains",
+    DungeonGate => "dungeon-gate",
+    CampingTent => "camping-tent",
+    WaterFountain => "water-fountain",
+    OldLantern => "old-lantern",
+    Hanger => "hanger",
+    MusicalScore => "musical-score",
+    Campfire => "campfire",
+    FireBowl => "fire-bowl",
+    StonePile => "stone-pile",
+    SwordInStone => "sword-in-stone",
+    EvilTree => "evil-tree",
+    MirrorMirror => "mirror-mirror",
+    OpenBook => "open-book",
+    CandleHolder => "candle-holder",
+    PineTree => "pine-tree",
+    Violin => "violin",
+    Rabbit => "rabbit",
+    DigHole => "dig-hole",
+    RuneStone => "rune-stone",
+    StagHead => "stag-head",
+    FloorHatch => "floor-hatch",
+    DualityMask => "duality-mask",
+    Gloves => "gloves",
+    DominoMask => "domino-mask",
+    Person => "person",
 }
 
 impl Icon {
@@ -106,7 +137,9 @@ impl Icon {
             (_, Some("beast_warrior")) => Icon::SpartanHelmet,
             (Kind::Monster, _) => Icon::Fist,
             (Kind::FieldSpell, _) => Icon::for_zone(Zone::Field),
-            (Kind::Spell | Kind::ContinuousSpell | Kind::EquipSpell, _) => Icon::MagicSwirl,
+            (Kind::Spell | Kind::QuickSpell | Kind::ContinuousSpell | Kind::EquipSpell, _) => {
+                Icon::MagicSwirl
+            }
             (Kind::Trap, _) => Icon::WolfTrap,
             (Kind::Cortege | Kind::Effigy | Kind::Accord | Kind::Amalgam, _) => Icon::Portal,
         }
@@ -136,10 +169,10 @@ impl Icon {
     pub fn for_node(k: NodeKind) -> Icon {
         match k {
             NodeKind::Fight => Icon::CrossedSwords,
-            NodeKind::Chest => Icon::Key,
+            NodeKind::Chest => Icon::LockedChest,
             NodeKind::Event => Icon::Uncertainty,
             NodeKind::Rest => Icon::Hearts,
-            NodeKind::Reminder => Icon::Gems,
+            NodeKind::Reminder => Icon::Hourglass,
             NodeKind::Boss => Icon::CrownedSkull,
         }
     }

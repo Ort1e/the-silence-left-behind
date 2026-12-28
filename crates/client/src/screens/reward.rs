@@ -1,6 +1,6 @@
 //! The cards offered after a run fight, or the run's deck in their place.
 
-use super::{cards, frame};
+use super::{cards, frame, scene};
 use crate::input::scroll::Memory;
 use crate::look::icons::Icons;
 use crate::state::Fight;
@@ -15,7 +15,13 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     };
     let over = f.nav.has(Sheet::Deck);
     let line = if over { &view.deck_line } else { &view.line };
-    frame::base(c, f);
+    // The deck is read on the plain Panel, the offer over its scene.
+    if over {
+        frame::base(c, f);
+    } else {
+        scene::behind(c, f, &view.scene);
+        frame::bar_strip(c, f);
+    }
     frame::heading(c, f, &view.title, line);
     if over {
         cards::draw_deck(
@@ -29,6 +35,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
         cards::draw_offer(c, f, icons, &view.offer, |i, _| Go::Run(RunGo::Reward(i)));
     }
     frame::run_bar(c, f, icons);
+    frame::look_at_board(c, f);
     // The deck is open over the cards: Back shuts it.
     let back = Target::Screen(if over {
         Go::Over(OverGo::Deck)

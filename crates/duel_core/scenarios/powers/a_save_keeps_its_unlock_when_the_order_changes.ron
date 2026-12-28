@@ -1,0 +1,10 @@
+// A save that won Requiem under an earlier order keeps it: the next win gives the first power of the order it lacks.
+#![enable(implicit_some)]
+Run(
+    rule: "A win unlocks the first power of the order that the save doesn't have",
+    doc: "docs/design/game-design.md#saved-progress",
+    unlocked: ["requiem"],
+    steps: [
+        Expect((unlocks: "finale")),
+    ],
+)

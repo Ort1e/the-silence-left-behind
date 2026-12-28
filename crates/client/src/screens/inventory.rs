@@ -2,6 +2,7 @@
 
 use super::frame;
 use crate::input::Clickable;
+use crate::look::button::button;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
@@ -53,11 +54,26 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), main);
 }
 
-/// The whole box is clickable.
+/// The whole box is clickable; its start mark is a button below, not inside: a click would reach both.
 fn power(c: &mut ChildSpawnerCommands, (i, width): (usize, f32), p: &InventoryPower) {
+    let column = Node {
+        width: px(width),
+        flex_direction: FlexDirection::Column,
+        row_gap: px(4.0),
+        ..default()
+    };
+    c.spawn((column, Pickable::IGNORE)).with_children(|c| {
+        power_box(c, i, p);
+        if let Some((words, _)) = &p.start {
+            let go = Go::Setup(SetupGo::StartPower(i));
+            button(c, words, Target::Screen(go), theme::BODY_S);
+        }
+    });
+}
+
+fn power_box(c: &mut ChildSpawnerCommands, i: usize, p: &InventoryPower) {
     c.spawn((
         Node {
-            width: px(width),
             flex_direction: FlexDirection::Column,
             row_gap: px(6.0),
             padding: px(14.0).all(),

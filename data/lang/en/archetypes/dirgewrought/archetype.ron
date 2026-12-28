@@ -16,10 +16,7 @@
         "silent_score": "Silent Score",
         "tuning_fork": "Tuning Fork",
         "spare_gears": "Spare Gears",
-    },
-    // The text of the draft relics.
-    drafts: {
-        "silent_score": "The first time each turn you banish a card from your graveyard, erode 1.",
-        "spare_gears": "Once per fight, when your fatigue counter would go up, shuffle 1 banished card into your deck instead.",
+        "reliquary_plate": "Reliquary Plaque",
+        "split_bow": "Split Bow",
     },
 )

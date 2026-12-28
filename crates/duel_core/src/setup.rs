@@ -18,7 +18,8 @@ pub struct Setup {
     pub powers: Vec<String>,
     /// Relic ids (the run's relics).
     pub relics: Vec<String>,
-    /// The power that starts active (the run's `last_power`); `None`, or one not in `powers`, decides at random.
+    /// The power that starts active (`starting_power`); `None` (sims, tests), or one not in `powers`, decides at
+    /// random.
     pub first_power: Option<String>,
     /// `None` decides at random from the seed.
     pub player_first: Option<bool>,
@@ -33,6 +34,14 @@ pub struct Setup {
     /// The percent of its life points the enemy starts with (the biome's `enemy_life_curve`, `Run::enemy_life_percent`);
     /// `None` = 100%.
     pub enemy_life_percent: Option<u32>,
+}
+
+/// The power a fight starts on: the `marked` one if it is brought, else the basic one, else the first. `loadout`:
+/// the powers brought, each with whether it is the basic one.
+pub fn starting_power<'a>(loadout: &[(&'a str, bool)], marked: Option<&str>) -> Option<&'a str> {
+    let marked = loadout.iter().find(|(id, _)| Some(*id) == marked);
+    let basic = loadout.iter().find(|(_, basic)| *basic);
+    marked.or(basic).or(loadout.first()).map(|(id, _)| *id)
 }
 
 /// A fight with an archetype's starter deck against an enemy.

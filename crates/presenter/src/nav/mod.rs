@@ -16,6 +16,8 @@ pub enum Overlay {
     BackToMenu,
     /// A pile of the board.
     Drawer(Pile),
+    /// The finished fight's board, looked at from a result screen.
+    Board,
     RunMenu,
     /// Options: the choice list of one setting, over the options screen.
     OptionsPick(OptionPick),
@@ -34,6 +36,7 @@ pub enum Overlay {
 pub enum Sheet {
     BackToMenu,
     Drawer,
+    Board,
     RunMenu,
     OptionsPick,
     Deck,
@@ -48,6 +51,7 @@ impl Overlay {
         match self {
             Overlay::BackToMenu => Sheet::BackToMenu,
             Overlay::Drawer(_) => Sheet::Drawer,
+            Overlay::Board => Sheet::Board,
             Overlay::RunMenu => Sheet::RunMenu,
             Overlay::OptionsPick(_) => Sheet::OptionsPick,
             Overlay::Deck => Sheet::Deck,

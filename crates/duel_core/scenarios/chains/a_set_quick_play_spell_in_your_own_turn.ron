@@ -1,0 +1,22 @@
+// The test Flash ("Quick-play: destroy 1 monster") was set before this turn: you can also use it in your main phase.
+#![enable(implicit_some)]
+(
+    rule: "A quick-play spell set in an earlier turn can be used in your main phase",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_flash",
+            kind: QuickSpell,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: OnActivate, action: DestroyCards(zones: Monster))],
+        ),
+    ],
+    board: (
+        player: (set: ["test_flash"]),
+        enemy: (monsters: ["rb_sandwarden"]),
+    ),
+    steps: [
+        Do(TrapAt(card: "test_flash", target: Enemy("rb_sandwarden"))),
+        Expect((player: (spell_traps: [], graveyard: ["test_flash"]), enemy: (monsters: [], graveyard: ["rb_sandwarden"]))),
+    ],
+)

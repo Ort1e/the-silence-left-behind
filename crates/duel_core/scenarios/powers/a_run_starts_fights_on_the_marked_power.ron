@@ -1,0 +1,10 @@
+// The player marks the power a fight starts on. Unmarked, or marked but left out, it is the basic one.
+#![enable(implicit_some)]
+Run(
+    rule: "A run's fight starts on the marked power, else on the basic one",
+    doc: "docs/design/game-design.md#rewards--powers",
+    steps: [
+        Expect((starts_on: "overture")),
+        Cannot(StartOn("cadenza")),
+    ],
+)

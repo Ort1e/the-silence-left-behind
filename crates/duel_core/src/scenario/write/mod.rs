@@ -71,7 +71,11 @@ pub fn ron_move(m: &ScenarioMove) -> String {
             format!("TrapAt({})", with(format!("card: {card:?}"), &target))
         }
         ScenarioMove::Pass => "Pass".into(),
-        ScenarioMove::Use { target } => format!("Use({})", aim(target)),
+        ScenarioMove::Use { card: None, target } => format!("Use({})", aim(target)),
+        ScenarioMove::Use {
+            card: Some(card),
+            target,
+        } => format!("Use({})", with(format!("card: {card:?}"), target)),
         ScenarioMove::Decline => "Decline".into(),
         ScenarioMove::Pick(c) => format!("Pick({c:?})"),
         ScenarioMove::Pay(c) => format!("Pay({c:?})"),

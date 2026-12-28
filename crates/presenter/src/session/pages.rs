@@ -76,10 +76,6 @@ impl Pages {
         &self.notes
     }
 
-    pub fn show_notes_page(&mut self, page: usize) {
-        self.notes.page = page;
-    }
-
     pub fn guide(&self) -> &Guide {
         &self.guide
     }
@@ -87,12 +83,6 @@ impl Pages {
     /// Shows another section of the help.
     pub fn show_guide_section(&mut self, section: usize) {
         self.guide.section = section;
-    }
-
-    /// A screen size that cuts the notes into smaller pages, or not: from the first page again.
-    pub fn set_small(&mut self, small: bool) {
-        self.notes.small = small;
-        self.notes.page = 0;
     }
 
     pub fn inventory(&self) -> Option<&Inventory> {
@@ -132,8 +122,6 @@ impl Pages {
             current: current.to_owned(),
             news,
             releases,
-            page: 0,
-            small: self.notes.small,
         };
     }
 

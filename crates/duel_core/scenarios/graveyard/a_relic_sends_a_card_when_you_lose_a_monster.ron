@@ -1,0 +1,17 @@
+// A test relic with SendOnFirstLoss (Spare Gears' word): Sexton attacks into a stronger Hollow Plate and is destroyed; a Knight of your deck follows it to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A relic can send a card of your deck to the graveyard the first time you lose a monster",
+    doc: "docs/design/game-design.md#rewards--powers",
+    first: Enemy,
+    relics: ["test_gears"],
+    test_relics: [(id: "test_gears", effect: Some(SendOnFirstLoss(count: 1, filter: (monster: true))))],
+    board: (
+        player: (monsters: ["sexton"], deck: ["knight"]),
+        enemy: (monsters: ["hollow_plate"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "hollow_plate")),
+        Expect((player: (graveyard: ["sexton", "knight"], deck_size: 0))),
+    ],
+)

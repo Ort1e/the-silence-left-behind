@@ -23,7 +23,21 @@
     // A run starts with the basic one; a fight uses at most 3 of the owned ones. A new save has those of
     // `unlocked_at_start` unlocked, and each win unlocks the next of `unlocks`; an event gives one of them during a run.
     unlocked_at_start: ["cadenza"],
-    unlocks: ["requiem", "interlude", "finale"],
+    unlocks: ["finale", "interlude", "requiem"],
+    // The order in which won runs reveal the flavor texts of the class's cards, the starter deck's left out
+    // (docs/lore/narrative.md, "Flavor text"): the traveler's past, from the loss to what they lay down.
+    story: [
+        "viol_shade", "pipewraith", "brass_lament", // What is missing.
+        "crown_of_ash", "heirs_of_ash", "regalia_clash", // Those who left before.
+        "masque_empty_stage", "masque_hollow_lead", "masque_gilded_visor", // The stage.
+        "scepter_of_silence", "aegis_of_hush", "chalice_of_hush", // The quiet that followed.
+        "masque_fallen_prop", "masque_understudy", "masque_missed_cue", // Someone who did not come.
+        "fermata", "staccato", "rest", // The song put off.
+        "lyre_wraith", "ash_remembers", "knight", // Too late.
+        "swell", "maestro_of_dust", "drowned_cantor", // The empty chairs.
+        "masque_curtain_call", "masque_last_bow", "buried_spire", // Someone was waiting.
+        "evening_verse", "soaring_spire", "wound_lullaby", // The last bar, laid down.
+    ],
     powers: [
         (
             id: "overture",
@@ -37,13 +51,12 @@
         (id: "cadenza", action: DestroyCards(zones: FaceDown)),
         (
             id: "interlude",
-            action: SetFromDeck((archetype: Some("dirgewrought"), trap: true)),
+            action: SetFromDeckOrGraveyard((archetype: Some("dirgewrought"), trap: true)),
         ),
         (id: "finale", action: CortegeSummonFromGraveyard),
     ],
 
     // Class relics (docs/design/class-dirgewrought.md): passive, one found in the run's chest.
-    // `draft: true` relics are designed, not implemented: they never drop.
     relics: [
         // The starter relic: owned from the first fight, never in a chest.
         (id: "mourners_bell", effect: Some(DrawOnFirstGraveyardBanish(count: 1))),
@@ -55,18 +68,17 @@
             id: "broken_metronome",
             effect: Some(EnergyOnCortegeSummon(amount: 1)),
         ),
-        (
-            id: "silent_score",
-            draft: true,
-        ),
+        (id: "silent_score", effect: Some(StartSet(count: 1, filter: (trap: true)))),
         (
             id: "tuning_fork",
-            effect: Some(LowerMillCost(amount: 1)),
+            effect: Some(RaiseMillCost(amount: 1)),
         ),
         (
             id: "spare_gears",
-            draft: true,
+            effect: Some(SendOnFirstLoss(count: 1, filter: (archetype: Some("dirgewrought"), monster: true))),
         ),
+        (id: "reliquary_plate", effect: Some(AtkBoost(amount: 300, filter: (archetype: Some("reliquary"))))),
+        (id: "split_bow", effect: Some(BurnOnGraveyardBanish(amount: 200))),
     ],
     starter_relic: "mourners_bell",
 )

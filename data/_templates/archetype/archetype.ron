@@ -18,6 +18,8 @@
     // `unlocked_at_start` (a new save has them unlocked: events give them) or `unlocks` (wins unlock them in this order), once.
     unlocked_at_start: ["my_power_2"],
     unlocks: ["my_power_3"],
+    // The order in which won runs reveal the flavor texts (docs/lore/narrative.md): every card with one but the starter deck's, once.
+    story: ["my_boss"],
     powers: [
         (id: "my_basic_power", basic: true, action: Draw(1)),
         (id: "my_power_2", action: SearchDeck((archetype: Some("my_archetype")))),

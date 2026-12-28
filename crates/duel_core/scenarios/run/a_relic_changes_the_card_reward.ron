@@ -1,0 +1,17 @@
+// Test relics with MoreOffered and MorePicks (Opera Glasses, Annotated Libretto): 3 cards can be taken, not 2.
+#![enable(implicit_some)]
+Run(
+    rule: "A relic can change how many cards a reward offers and lets you take",
+    doc: "docs/design/game-design.md#rewards--powers",
+    relics: ["test_glasses", "test_libretto"],
+    test_relics: [
+        (id: "test_glasses", event_only: true, effect: Some(MoreOffered(count: 1))),
+        (id: "test_libretto", event_only: true, effect: Some(MorePicks(count: 1))),
+    ],
+    steps: [
+        Go(Fight),
+        Win,
+        TakeFirst(3),
+        Expect((deck_size: 16)),
+    ],
+)

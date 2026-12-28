@@ -9,6 +9,70 @@ A release's first bullet, above the categories, sums it up; the game shows it un
 
 ## Unreleased
 
+## 1.10.0 - 2026-12-28
+
+*Dress Rehearsal*
+
+- A full run-through before the final act: effects that answer each other, events that take a turn, and new relics to build around.
+
+### Content
+
+- Many new relics, for every Doctrine and for none: some are small helps, a few change how your run plays. Some can only be found in one event.
+- Quick-play spells, a new kind of card: use one from your hand in your turn, even in answer, or set it to answer in the enemy's turn.
+- New Moon, for every Doctrine: turn a monster face-down, and it loses everything that affected it.
+- A trap for every Doctrine that silences a monster for as long as it stays face-up. Beware: it can be used on yours.
+- Events are reworked, with new ones in both biomes: some go on over several screens, some ask you to take a chance, and some leave you with a new curse.
+- Mirror Bot, at events, is more careful with its life when its cards ask for it.
+
+### Changes
+
+- The classes are called Doctrines everywhere.
+- The patch notes are one list you scroll, without pages.
+- Dirgewrought Powers are unlocked by wins in a new order. What you already unlocked stays yours.
+- Requiem can no longer be used when you have no banished card to take back.
+- Interlude can also set a trap from your graveyard.
+- Winning a run now also brings back a few memories of the Doctrine you played: its card texts are revealed in order, a little more of the story each time.
+- The end of a run, and a few events, now say a little more about the road you are on.
+- You now choose which Power a fight starts on, from the Powers screen. It is no longer drawn at random.
+- Chests can now hold relics of no Doctrine, and several old relics are stronger.
+- Relic texts are rewritten to say more clearly when they act.
+- The Tuning Fork now makes your erosions deeper instead of cheaper.
+- The map has a new look and now scrolls, opening on where you stand; only the fights you can pick next and the boss are named on it. The chest and the Reminder have new icons.
+- Important moments now have their own scene: a boss's entrance, the end of a fight or a run, rests, chests, the Reminder and card rewards.
+- Events have a new screen: each one has its own scene, choices are cards that show what they cost and give, and a roll is played out before your eyes.
+- A face-down monster you have already seen stays readable, and a mark on the card tells when a monster is face-down or negated.
+- Effects now form a chain of any length: each side can answer the last effect until both pass, then they resolve from the last to the first.
+- When several of your effects trigger together, you choose their order. They wait for the current chain to end.
+- An effect still resolves if its monster leaves the field after activating it: only a negation stops it.
+- From its second effect, a chain numbers each card and resolves one number at a time; the fight log writes the same numbers.
+- A few starting cards of both Doctrines hit a little harder or softer, to bring their runs closer.
+- Mirror Bot gives up a card of its deck only when it is clearly bad for it, or a curse.
+- Mirror Bot's runs are not compared with those of earlier versions.
+- Card texts have a new layout: each effect says when it happens, then what it costs and what it does, on its own lines.
+- Words with a meaning of their own are marked in card texts and in the help: point at one, or tap it, to read what it means. Right click a card (or press I, or hold your finger on it) to keep its text open.
+- A card stays on the right of the board while its effect resolves, long enough to be read, traps and monster effects included.
+- Pointing at a monster shows its ATK and DEF, and on the field what acts on it, with the card each effect comes from.
+- The tutorial is new: a longer first fight that explains each part of the board and shows how a Cortege monster fetches your key card and pays for your big attacker.
+- Anonymous analytics now send a random ID, renewed when cards or enemies change, so that one player can't pass for many. If you had accepted them, the game asks you again.
+- The browser version always opens at its https address. Progress made at the http address stays there and does not follow.
+- The end of a fight in a run is a single screen that says whether you won or lost and what comes next; the board is still one button away.
+
+### Bug fixes
+
+- The buttons of a menu row are all the same height, even when one label takes two lines.
+- The collection's powers and relics are readable again: larger text, and the page scrolls.
+- The run menu says "Powers" instead of "Inventory", and no longer repeats what the top bar already shows.
+- The map legend no longer runs out of its box.
+- Anonymous analytics count a lost run once, and also arrive from the browser version on other sites. The question now lists everything that is sent.
+- A run changed by the console no longer enters the run history when it is lost or given up.
+- A long report with lines of "===" is no longer refused.
+- A monster that tags in now always comes from the cards its side plays from at that moment, never from later ones.
+- With the relic that copies the cards you add, a Vestige is copied whenever there is room, also after you removed one.
+
+### Technical
+
+- Behind the scenes: the dev Workshop is reorganized around a home page that shows what needs doing, with nothing to see in play.
+
 ## 1.9.0 - 2026-12-23
 
 *Intermission*

@@ -11,7 +11,7 @@ use crate::content::Content;
 use crate::rng::{Rng, mix};
 use serde::{Deserialize, Serialize};
 
-/// What a node holds. Elites and shops come later.
+/// What a node holds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum NodeKind {
     Fight,
@@ -32,7 +32,7 @@ pub type NodeRef = (usize, usize);
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Node {
     pub kind: NodeKind,
-    /// The enemy fought there; empty on a chest, a rest site or an event.
+    /// The enemy fought there; empty on any node without a fight.
     pub enemy: String,
     /// The event there (`Content::event`); empty on any other node.
     pub event: String,

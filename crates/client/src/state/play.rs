@@ -4,7 +4,7 @@
 use super::Fight;
 use crate::layout::Effect;
 use crate::stage;
-use crate::target::Target;
+use crate::target::{Go, RunGo, Target};
 use presenter::Cue;
 use presenter::Who;
 use presenter::Window;
@@ -28,6 +28,13 @@ impl Fight {
         let speed = self.session.speed;
         self.playback
             .run(self.session.bout.table(), speed, now, &mut self.rev);
+        let done = !self.playback.playing() && self.over();
+        if done && self.session.ends_by_itself() {
+            if self.playback.banner_over(now) {
+                self.go(Go::Run(RunGo::Continue));
+            }
+            return;
+        }
         if self.playback.playing() || !self.session.bout.busy() || self.session.mirror.watching() {
             return;
         }
@@ -95,10 +102,10 @@ impl Fight {
         let Some(g) = self.session.bout.table() else {
             return;
         };
-        if let Some((name, acts)) = g.entrance(self.session.voice()) {
+        if let Some((id, name, acts)) = g.entrance(self.session.voice()) {
             let pace = stage::pace(self.session.speed, self.playback.stage().turn);
             self.playback
-                .start_effect(Effect::Entrance { name, acts }, Cue::Act, pace);
+                .start_effect(Effect::Entrance { id, name, acts }, Cue::Act, pace);
         }
         if self.playback.is_instant() {
             self.flush();

@@ -31,6 +31,7 @@ pub(crate) fn phrase_keys() -> impl Iterator<Item = &'static Key<ValueKey>> {
         CardPhrase::KEYS,
         HintPhrase::KEYS,
         KeywordPhrase::KEYS,
+        FormsPhrase::KEYS,
         RelicPhrase::KEYS,
         OutcomePhrase::KEYS,
         GainPhrase::KEYS,

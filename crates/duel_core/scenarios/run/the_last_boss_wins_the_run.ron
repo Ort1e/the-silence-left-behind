@@ -5,7 +5,7 @@
 #![enable(implicit_some)]
 Run(
     rule: "Beating the last biome's boss wins the run",
-    seed: 1,
+    seed: 2,
     doc: "docs/design/game-design.md#run-structure",
     steps: [
         Expect((biome: "deep_forest", floor: 0)),

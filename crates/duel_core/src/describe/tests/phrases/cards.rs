@@ -124,6 +124,7 @@ fn add_kinds(book: &mut Book) {
     let kinds = every!(Kind:
         Kind::Monster => [Kind::Monster],
         Kind::Spell => [Kind::Spell],
+        Kind::QuickSpell => [Kind::QuickSpell],
         Kind::ContinuousSpell => [Kind::ContinuousSpell],
         Kind::FieldSpell => [Kind::FieldSpell],
         Kind::EquipSpell => [Kind::EquipSpell],

@@ -33,6 +33,7 @@ pub(crate) enum ActionPhrase<'a> {
     QuickGraveyardEffects { card: Cards<'a> },
     AddBanishedToHand { card: Cards<'a> },
     SetFromDeck { card: Cards<'a> },
+    SetFromDeckOrGraveyard { card: Cards<'a> },
     /// `zones`: of the group `Zones`.
     Destroy { zones: String },
     DestroyUpTo { n: u8, zones: String },
@@ -73,6 +74,8 @@ pub(crate) enum ActionPhrase<'a> {
     ReflectAttack,
     MustNormalSummon,
     DestroySelf,
+    FlipFaceDown,
+    NegateMonster,
     /// Of 1 monster.
     Unearth,
     UnearthMany { n: u8 },

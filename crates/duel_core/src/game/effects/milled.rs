@@ -2,7 +2,7 @@
 
 use crate::card::{CardId, CounterSource, Filter, Trigger};
 use crate::game::{Deed, LogEntry, Note, Shortage};
-use crate::game::{Game, Pile, QueuedStep, Source, Spot, Who};
+use crate::game::{Game, Pile, Spot, Who};
 
 impl Game {
     /// `MillTopOfDeck`: `w` mills `n` cards from the top of the opponent's deck, or, if it has no deck, at random
@@ -35,10 +35,17 @@ impl Game {
                 self.opponent_was_milled(w);
             }
             self.add_counters(w, CounterSource::Milled);
-            let clock = u64::from(self.turn) * u64::from(self.rules.pool_clock_percent);
-            if from_pool && u64::from(self.side(o).taken) * 100 >= clock {
-                self.fatigue(o, Shortage::OutOfTime);
+            if from_pool {
+                self.pool_clock(o);
             }
+        }
+    }
+
+    /// `w`'s pool as a clock: past turn x `pool_clock_percent` cards taken, the card just taken is a fatigue counter.
+    pub(super) fn pool_clock(&mut self, w: Who) {
+        let clock = u64::from(self.turn) * u64::from(self.rules.pool_clock_percent);
+        if u64::from(self.side(w).taken) * 100 >= clock {
+            self.fatigue(w, Shortage::OutOfTime);
         }
     }
 
@@ -78,8 +85,8 @@ impl Game {
         Some(c)
     }
 
-    /// `c` of `w` was just milled. Its `WhenMilled` effect (once a turn, a piloted side only) waits in the enemy's
-    /// queue: it never acts in the middle of a battle.
+    /// `c` of `w` was just milled. Its `WhenMilled` effect (once a turn, a piloted side only) waits for the chain to
+    /// end: it never acts in the middle of a battle.
     fn was_milled(&mut self, w: Who, c: CardId) {
         let t = Trigger::WhenMilled;
         if self.outcome.is_some()
@@ -92,32 +99,17 @@ impl Game {
             return;
         }
         self.side_mut(w).used_once_per_turn.push(c);
-        self.queue.steps.push_front(QueuedStep::Effect {
-            who: w,
-            card: c,
-            trigger: t,
-            zone: None,
-        });
+        self.queue_trigger(w, c, t, None);
     }
 
     /// A card of `w`'s opponent was just milled from its deck: each face-up monster or spell of `w` with
-    /// `WhenOpponentMilled` (a piloted side only, once a turn per name) waits in its queue.
+    /// `WhenOpponentMilled` (a piloted side only, once a turn per name) waits for the chain to end.
     pub(in crate::game) fn opponent_was_milled(&mut self, w: Who) {
         let t = Trigger::WhenOpponentMilled;
         if self.outcome.is_some() || !self.piloted(w) {
             return;
         }
-        let mut found: Vec<(CardId, Option<usize>)> = Vec::new();
-        for (src, e) in self.active_effects(w) {
-            let zone = match src {
-                Source::Monster(z, _) => Some(z),
-                _ => None,
-            };
-            if e.trigger == t && !found.iter().any(|&(c, _)| c == src.card()) {
-                found.push((src.card(), zone));
-            }
-        }
-        for (c, zone) in found {
+        for (c, zone) in self.cards_in_force_with(w, t) {
             if self.side(w).used_once_per_turn.contains(&c)
                 || self.only_wasted(w, c, t)
                 || !self.effect_payable(w, c, t)
@@ -125,12 +117,7 @@ impl Game {
                 continue;
             }
             self.side_mut(w).used_once_per_turn.push(c);
-            self.queue.steps.push_front(QueuedStep::Effect {
-                who: w,
-                card: c,
-                trigger: t,
-                zone,
-            });
+            self.queue_trigger(w, c, t, zone);
         }
     }
 }

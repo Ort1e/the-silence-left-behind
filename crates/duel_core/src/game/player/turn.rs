@@ -14,13 +14,8 @@ impl Game {
         self.enter_phase(Who::Player, Phase::Start);
         self.board.player.normal_summoned = false;
         self.board.player.cortege_this_turn = false;
-        self.board.player.summoned_this_turn = false;
-        self.board.player.used_once_per_turn.clear();
-        self.board.enemy.used_once_per_turn.clear();
-        self.board.player.banished_this_turn.clear();
-        self.board.enemy.banished_this_turn.clear();
-        self.board.player.used_life_triggers.clear();
-        self.board.player.turn_boosts.clear();
+        self.clear_turn_marks();
+        self.board.player.clear_turn_boosts();
         self.board.player.attack_declared = false;
         for m in self.board.player.monsters.iter_mut().flatten() {
             m.attacked = false;
@@ -38,6 +33,17 @@ impl Game {
         }
         self.settle_obligations();
         self.enter_phase(Who::Player, Phase::Main);
+    }
+
+    /// A turn of either side begins: what "once per turn" and "this turn" effects of both sides counted starts afresh.
+    pub(in crate::game) fn clear_turn_marks(&mut self) {
+        self.board.player.used_once_per_turn.clear();
+        self.board.enemy.used_once_per_turn.clear();
+        self.board.player.banished_this_turn.clear();
+        self.board.enemy.banished_this_turn.clear();
+        self.board.player.used_life_triggers.clear();
+        self.board.player.used_relics_this_turn.clear();
+        self.board.player.summoned_this_turn = false;
     }
 
     /// The turn's power energy, up to the maximum (none without powers).

@@ -36,7 +36,7 @@ pub struct PoolAi {
     /// Spells and traps played this turn: an extra one (a draw) is never the same card.
     pub(in crate::game) played: Vec<CardId>,
     /// The last pool it may play from (`PlayerSetup::last_pool`); `None` = all.
-    pub(in crate::game) last_pool: Option<usize>,
+    pub(crate) last_pool: Option<usize>,
     /// Enemy turns per pool (`PlayerSetup::pool_turns`).
     pub(in crate::game) pool_turns: u32,
     /// Its `acts_at_life` thresholds passed so far: the pools it plays ahead of the turns.
@@ -65,16 +65,15 @@ impl PoolAi {
 
     /// The pool of the next turn to start, and the cycles of its pools completed before it.
     pub fn next_pool(&self) -> (usize, u32) {
-        let (pool, cycles) = self
-            .def
-            .rotation
-            .at(self.turns + 1, self.skip(), self.pool_turns);
-        (pool.min(self.last_pool.unwrap_or(usize::MAX)), cycles)
+        self.pool_at(self.turns + 1)
     }
 
-    /// Pools it plays ahead of the turns: an Oath Trial for its next turn, and its acts passed.
-    fn skip(&self) -> u32 {
-        u32::from(self.next_pool_early) + self.acts_passed
+    /// The pool of its turn `turn`, and the cycles completed before it. An Oath Trial for its next turn and its acts
+    /// passed are pools it plays ahead of the turns.
+    fn pool_at(&self, turn: u32) -> (usize, u32) {
+        let skip = u32::from(self.next_pool_early) + self.acts_passed;
+        let (pool, cycles) = self.def.rotation.at(turn, skip, self.pool_turns);
+        (pool.min(self.last_pool.unwrap_or(usize::MAX)), cycles)
     }
 
     /// Its `acts_at_life` thresholds at or above `life` (of `start` life points) it has not passed yet: one is passed
@@ -115,11 +114,7 @@ impl PoolAi {
 
     /// The pool of the turn it is in (or the last one it played), with the acts passed so far.
     fn next_pool_now(&self) -> (usize, u32) {
-        let (pool, cycles) = self
-            .def
-            .rotation
-            .at(self.turns.max(1), self.skip(), self.pool_turns);
-        (pool.min(self.last_pool.unwrap_or(usize::MAX)), cycles)
+        self.pool_at(self.turns.max(1))
     }
 
     /// Enemy turns each pool lasts (its biome's `pool_turns`).
@@ -135,11 +130,6 @@ impl PoolAi {
     /// Pool the current (or last) turn plays from, 0 = the first (dev tools).
     pub fn pool(&self) -> usize {
         self.pool
-    }
-
-    /// The last pool it may play from; `None` = all (`Setup::before_chest`).
-    pub fn last_pool(&self) -> Option<usize> {
-        self.last_pool
     }
 
     /// The definition to change, in this fight only (tests and rule scenarios).

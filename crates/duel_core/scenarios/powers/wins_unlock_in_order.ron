@@ -5,6 +5,6 @@ Run(
     rule: "Each won run unlocks the next power of the class, in order",
     doc: "docs/design/game-design.md#saved-progress",
     steps: [
-        Expect((unlocks: "requiem")),
+        Expect((unlocks: "finale")),
     ],
 )

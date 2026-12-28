@@ -5,6 +5,7 @@ use bevy::prelude::*;
 use bevy::text::{FontFeatureTag, FontFeatures};
 use presenter::BiomeLights;
 use presenter::Rarity;
+use presenter::Session;
 use presenter::view::CardKind;
 
 pub const BACKGROUND: Color = Color::srgb(0.075, 0.08, 0.11);
@@ -39,6 +40,13 @@ pub fn lights(biome: Option<&BiomeLights>) -> Lights {
     }
 }
 
+/// The lights of the biome the run is in.
+pub fn run_lights(s: &Session) -> Lights {
+    let run = s.flow.run();
+    let biome = run.and_then(|r| s.content.biome(r.biome));
+    lights(biome.and_then(|b| b.lights.as_ref()))
+}
+
 /// The light of the screens outside a run.
 pub const LIGHT_SETUP: Color = Color::srgb(0.155, 0.125, 0.22);
 pub const PANEL: Color = Color::srgb(0.125, 0.13, 0.175);
@@ -49,6 +57,8 @@ pub const ZONE: Color = Color::srgba(0.5, 0.55, 0.7, 0.08);
 pub const ZONE_EDGE: Color = Color::srgba(0.5, 0.55, 0.7, 0.38);
 pub const TEXT: Color = Color::srgb(0.93, 0.93, 0.95);
 pub const MUTED: Color = Color::srgb(0.72, 0.73, 0.80);
+/// What an event's effect costs a deck: a curse. Cost is `error`, a gain `selected`.
+pub const CURSE: Color = Color::srgb(0.78, 0.61, 1.0);
 pub const GLOW: Color = Color::srgb(1.0, 0.83, 0.36);
 const SELECTED_STD: Color = Color::srgb(0.45, 0.95, 0.65);
 const SELECTED_CB: Color = Color::srgb(1.0, 0.97, 0.78);
@@ -118,8 +128,6 @@ pub const BACK_EDGE: Color = Color::srgb(0.663, 0.663, 0.722);
 pub const CHOSEN: Color = FOCUS;
 /// The ring of what is pointed: white, with a lift.
 pub const POINTED: Color = Color::WHITE;
-/// The edge of what can be targeted (`#ff9b3d`), with a dot.
-pub const TARGETABLE: Color = Color::srgb(1.0, 0.608, 0.239);
 /// Text on a gold or red fill.
 pub const DARK_TEXT: Color = BACKGROUND;
 /// Over the screen under a dialog.
@@ -201,7 +209,7 @@ pub fn bold(s: impl Into<String>, size: f32, color: Color) -> impl Bundle {
     (Text::new(s), font, TextColor(color), Pickable::IGNORE)
 }
 
-fn font(size: f32) -> TextFont {
+pub(crate) fn font(size: f32) -> TextFont {
     TextFont {
         // The figures of a table: same height, whatever the font's default.
         font_features: FontFeatures::builder()

@@ -1,10 +1,11 @@
 // In one window you can answer twice. Ringborn Tollhound (1400 ATK) attacks you directly. Your field spell
 // Dirgewrought Unfinished Spire lets you use a Dirgewrought monster's graveyard effect during the enemy's turn: Lyre
-// Wraith is banished to summon Knight from the deck (Sexton, the other deck card, stays; Spire gives Knight +300:
-// 1300 ATK). The window stays open: Downbeat negates the attack at no cost (Clangbone stays in the graveyard). You keep 8000.
+// Wraith is banished: link 1. The enemy passes, so you may answer your own link: Downbeat is link 2. The enemy passes
+// again and so do you (nothing left): Downbeat resolves first and destroys the attacker at no cost (Clangbone stays in
+// the graveyard), then Lyre Wraith summons Knight from the deck (Sexton stays). You keep 8000.
 #![enable(implicit_some)]
 (
-    rule: "A window stays open after a quick graveyard effect: a trap can still answer",
+    rule: "You can answer your own link once the other side has passed: a quick graveyard effect, then a trap",
     doc: "docs/design/game-design.md#chain--responses",
     board: (
         player: (field: "unfinished_spire", set: ["downbeat"], graveyard: ["lyre_wraith", "clangbone"], deck: ["sexton", "knight"]),
@@ -13,11 +14,13 @@
     steps: [
         Do(EndTurn),
         Expect((window: true, player: (spell_traps: ["unfinished_spire", "downbeat"]), enemy: (monsters: ["rb_tollhound"]))),
-        // Lyre Wraith's graveyard effect (allowed now by Spire), then its pick from the deck.
+        // Lyre Wraith's graveyard effect, allowed now by Spire: nothing resolves yet.
         Do(Graveyard(card: "lyre_wraith")),
-        Do(Pick("knight")),
-        Expect((window: true, player: (monsters: ["knight"], atk: [("knight", 1300)], deck_size: 1))),
+        Expect((window: true, links: 1, player: (monsters: [], banished: ["lyre_wraith"], deck_size: 2))),
         Do(Trap("downbeat")),
+        // Downbeat has resolved; Lyre Wraith resolves now and asks for its card.
+        Expect((prompt: true, player: (spell_traps: ["unfinished_spire"]), enemy: (monsters: []))),
+        Do(Pick("knight")),
         Expect((
             window: false,
             turn: 2,

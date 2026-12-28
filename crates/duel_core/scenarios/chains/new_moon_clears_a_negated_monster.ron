@@ -1,0 +1,18 @@
+// You summon Sexton and use its effect: link 1. The enemy answers with Struck Name: link 2. You answer with New Moon on Sexton:
+// link 3, which resolves first. Struck Name finds a face-down monster and does nothing, so Sexton's effect resolves.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down in answer to what would negate it is not negated: its effect resolves",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["sexton", "new_moon"], deck: ["knight"]),
+        enemy: (set: ["struck_name"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Expect((window: true, links: 2)),
+        Do(Spell(card: "new_moon", target: Own("sexton"))),
+        Expect((player: (monsters: ["sexton"], face_down: ["sexton"], negated: [], graveyard: ["knight", "new_moon"]))),
+    ],
+)

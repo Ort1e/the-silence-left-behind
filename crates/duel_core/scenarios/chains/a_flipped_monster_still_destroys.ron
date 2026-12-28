@@ -1,0 +1,32 @@
+// The test Warden answers Sexton's effect with its own, aimed at Sexton. This time you turn the Warden itself face-down
+// with New Moon. It isn't a negation: the effect the Warden activated still destroys Sexton.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down after it activated its effect still destroys: only a negation stops an effect",
+    doc: "docs/design/game-design.md#turned-face-down",
+    against: "lychgate",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [(trigger: Quick, action: DestroyCards(zones: Monster), once_per_turn: true)],
+        ),
+    ],
+    board: (
+        player: (hand: ["sexton", "new_moon"], deck: ["knight"]),
+        enemy: (monsters: ["test_warden"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Expect((window: true, links: 2)),
+        Do(Spell(card: "new_moon", target: Enemy("test_warden"))),
+        Expect((player: (monsters: [], graveyard: ["knight", "new_moon", "sexton"], banished: []), enemy: (monsters: ["test_warden"], face_down: ["test_warden"]))),
+    ],
+)

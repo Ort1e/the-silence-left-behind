@@ -1,0 +1,33 @@
+// You set the test Flash ("Quick-play: destroy 1 monster"): it can't be used this turn, like a trap. In the enemy's turn
+// Ringborn Sandwarden attacks, and the set Flash answers: Toothbearer is destroyed, the attack goes on.
+#![enable(implicit_some)]
+(
+    rule: "A set quick-play spell can't be used the turn it is set, then it answers in the enemy's turn",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_flash",
+            kind: QuickSpell,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: OnActivate, action: DestroyCards(zones: Monster))],
+        ),
+    ],
+    board: (
+        player: (hand: ["test_flash"]),
+        enemy: (monsters: ["rb_sandwarden"]),
+    ),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Do(Set("test_flash")),
+        Cannot(TrapAt(card: "test_flash", target: Enemy("rb_sandwarden"))),
+        Do(EndTurn),
+        // Ringborn Sandwarden attacks first.
+        Expect((window: true, player: (spell_traps: ["test_flash"]))),
+        Do(TrapAt(card: "test_flash", target: Enemy("rb_toothbearer"))),
+        Expect((
+            turn: 2,
+            player: (spell_traps: [], graveyard: ["test_flash"], life: 7000),
+            enemy: (graveyard: ["rb_toothbearer"]),
+        )),
+    ],
+)

@@ -47,7 +47,7 @@ fn step(s: &mut Session, label: &str) {
 #[test]
 fn a_whole_run_is_in_its_journal() {
     let dir = Folder::new("journal-run");
-    let mut s = begin(&dir, 31);
+    let mut s = begin(&dir, 33);
     let mut steps = 0;
     while s.screen != Screen::RunOver {
         if s.screen == Screen::Map && steps % 3 == 0 {
@@ -68,7 +68,7 @@ fn a_whole_run_is_in_its_journal() {
     assert_eq!(&j, s.journal());
     let t = titles(&j);
     assert!(
-        t[0].starts_with("New run: ") && t[0].ends_with("seed 31"),
+        t[0].starts_with("New run: ") && t[0].ends_with("seed 33"),
         "{t:?}"
     );
     let nodes = t.iter().filter(|x| x.starts_with("Floor ")).count();

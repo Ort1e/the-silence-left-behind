@@ -4,9 +4,22 @@
 use super::revision::Revision;
 use crate::layout::{Effect, Layout, Stage};
 use crate::stage;
-use presenter::view::{EventView, Table};
+use presenter::view::{EventView, OddsView, Table};
 use presenter::{Cue, Speed};
 use std::collections::VecDeque;
+
+/// How long "Victory!" or "Defeat." stays over the board before the result screen.
+const BANNER_SECONDS: f64 = 2.0;
+
+/// The least a card stays on a played spot, at normal speed: time to read its name.
+const SHOWN_SECONDS: f64 = 1.2;
+
+/// An event's roll: its two sides, and the one that came up.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Roll {
+    pub odds: OddsView,
+    pub good: bool,
+}
 
 #[derive(Default)]
 pub struct Playback {
@@ -23,8 +36,14 @@ pub struct Playback {
     instant: bool,
     effects: Vec<Effect>,
     cues: Vec<Cue>,
+    /// An event's roll on screen.
+    roll: Option<Roll>,
     /// What moves on screen must stop: the events were all shown at once.
     cut: bool,
+    /// When the banner of a finished run fight gives way to its result screen.
+    leaves_at: Option<f64>,
+    /// No card leaves a played spot before this: the last one put there has been seen long enough.
+    shown_until: f64,
 }
 
 impl Playback {
@@ -73,6 +92,26 @@ impl Playback {
         self.cut = true;
     }
 
+    pub fn roll(&self) -> Option<&Roll> {
+        self.roll.as_ref()
+    }
+
+    pub(super) fn start_roll(&mut self, roll: Roll) {
+        if !self.instant {
+            self.roll = Some(roll);
+        }
+    }
+
+    /// The roll is shown: its sound. False if none was on.
+    pub(super) fn end_roll(&mut self) -> bool {
+        let Some(roll) = self.roll.take() else {
+            return false;
+        };
+        self.cues
+            .push(if roll.good { Cue::Win } else { Cue::Damage });
+        true
+    }
+
     /// The sounds and the effects to start, and whether the running ones must stop first.
     pub fn take_effects(&mut self) -> (bool, Vec<Effect>, Vec<Cue>) {
         (
@@ -86,6 +125,7 @@ impl Playback {
     pub(super) fn halt(&mut self) {
         self.queue.clear();
         self.effects.clear();
+        self.roll = None;
         self.unsettled = false;
         self.cut = true;
     }
@@ -96,6 +136,8 @@ impl Playback {
         self.cues.clear();
         self.queue.clear();
         self.unsettled = false;
+        self.leaves_at = None;
+        self.shown_until = 0.0;
         let Some(g) = table else {
             return;
         };
@@ -130,9 +172,17 @@ impl Playback {
         self.queue.extend(events);
     }
 
+    /// Has the banner of the finished fight been up long enough? Its clock starts at the first call.
+    pub(super) fn banner_over(&mut self, now: f64) -> bool {
+        let wait = if self.instant { 0.0 } else { BANNER_SECONDS };
+        now >= *self.leaves_at.get_or_insert(now + wait)
+    }
+
     /// Shows the events that are due at `now`. `rev` is bumped at each change.
     pub(super) fn run(&mut self, table: Option<Table>, speed: Speed, now: f64, rev: &mut Revision) {
-        if self.unsettled && self.queue.is_empty() && now >= self.next_at {
+        let done = table.is_some_and(|g| !g.resolving());
+        let lingers = done && self.stage.has_copy() && now < self.shown_until;
+        if self.unsettled && self.queue.is_empty() && now >= self.next_at && !lingers {
             self.settle(table, rev);
         }
         if !self.queue.is_empty() && now - self.next_at > 0.25 {
@@ -140,11 +190,23 @@ impl Playback {
             self.next_at = now;
         }
         while now >= self.next_at {
+            let Some(e) = self.queue.front() else {
+                break;
+            };
+            if self.next_at < self.shown_until && self.stage.takes_off_show(e) {
+                self.next_at = self.shown_until;
+                continue;
+            }
             let Some(e) = self.queue.pop_front() else {
                 break;
             };
             let pace = stage::pace(speed, self.stage.turn);
+            let before = self.stage.on_show();
             let secs = self.show(table, &e, true, rev);
+            let new = self.stage.on_show().iter().any(|id| !before.contains(id));
+            if new {
+                self.shown_until = self.next_at + SHOWN_SECONDS * pace;
+            }
             self.next_at += secs * pace;
         }
     }
@@ -171,6 +233,7 @@ impl Playback {
         self.cues = self.cues.iter().copied().max().into_iter().collect();
         self.cut = true;
         self.next_at = 0.0;
+        self.shown_until = 0.0;
         self.settle(table, rev);
     }
 

@@ -13,6 +13,8 @@ pub struct Picking {
     /// A click took the card: its buttons ask before anything is played.
     asking: bool,
     drag: Option<Drag>,
+    /// The card whose panel stays, so that its words can be pointed at.
+    pinned: Option<Target>,
 }
 
 impl Picking {
@@ -26,6 +28,14 @@ impl Picking {
 
     pub fn asking(&self) -> bool {
         self.asking
+    }
+
+    pub fn pinned(&self) -> Option<Target> {
+        self.pinned
+    }
+
+    pub(crate) fn pin(&mut self, at: Option<Target>) {
+        self.pinned = at;
     }
 
     pub fn drag(&self) -> Option<Drag> {

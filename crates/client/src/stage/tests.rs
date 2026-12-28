@@ -29,6 +29,11 @@ fn the_shown_board_ends_as_the_game() {
                     check_ids(&stage);
                 }
                 stage.settle(g);
+                let asked = g.window().is_some() || g.prompt().is_some() || g.outcome().is_some();
+                assert!(
+                    stage.chain.is_empty() || asked,
+                    "{enemy} {seed}: a number left"
+                );
                 if g.outcome().is_some() {
                     break;
                 }
@@ -129,4 +134,39 @@ fn a_move_to_a_missing_zone_is_skipped() {
         let _ = stage.apply(g, &moved);
     }
     assert_eq!(stage.player.monsters, before);
+}
+
+/// Turned face-down, a monster keeps its card and loses its negation and its changed numbers; it is still readable.
+#[test]
+fn a_monster_turned_face_down_is_shown_as_new() {
+    let c = test_content();
+    let enemy = c.enemies[0].id.clone();
+    let session = Fight::new(c.clone(), start(c, &enemy, 3, false), true).session;
+    let g = session.bout.game().expect("a fight");
+    let card = c.cards.id("sexton");
+    let mut stage = Stage::opening(g, &[]);
+    stage.enemy.monsters[0] = Some(Card {
+        id: 101,
+        view: presenter::view::CardView::of(g, card),
+        born: Default::default(),
+    });
+    let who = Who::Enemy;
+    let _ = stage.apply(
+        g,
+        &EventView::StatsChanged {
+            who,
+            zone: 0,
+            atk: 50,
+            def: 60,
+            cannot_attack: true,
+            negated: true,
+        },
+    );
+    let shown = |s: &Stage| s.enemy.monsters[0].as_ref().unwrap().view.clone();
+    assert!(shown(&stage).negated);
+    let fx = stage.apply(g, &EventView::TurnedDown { who, zone: 0, card });
+    assert!(matches!(fx.as_slice(), [Effect::Pulse { id: 101 }]));
+    let v = shown(&stage);
+    assert_eq!((v.card, v.atk), (Some(card), Some(c.cards.get(card).atk)));
+    assert!(v.face_down && !v.attack_position && !v.negated && !v.cannot_attack);
 }

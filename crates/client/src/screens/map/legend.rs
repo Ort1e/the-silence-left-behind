@@ -1,4 +1,4 @@
-//! What the colours of the map mean: each kind of node, then the path and the next nodes.
+//! What the colours and icons of the map's nodes mean.
 
 use super::nodes::fill;
 use crate::look::icons::Icons;
@@ -9,6 +9,10 @@ use bevy::prelude::*;
 use presenter::Icon;
 use presenter::NodeKind;
 use presenter::text::Help;
+
+/// The legend's box: its rows stay inside (`tests/every_screen`).
+#[derive(Component)]
+pub struct Legend;
 
 pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let kinds = [
@@ -24,6 +28,7 @@ pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let mut panel = c.spawn(crate::look::panel::padded(crate::layout::map::legend(
         f.layout,
     )));
+    panel.insert(Legend);
     if compact {
         panel.entry::<Node>().and_modify(|mut n| {
             n.flex_direction = FlexDirection::Row;
@@ -38,22 +43,13 @@ pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             c.spawn(text(say(Help::Legend), theme::BODY, theme::GLOW));
         }
         for (kind, name) in kinds {
-            let icon = Some((icons, Icon::for_node(kind)));
-            key(c, (fill(kind), theme::PANEL_EDGE), icon, say(name));
+            key(c, fill(kind), (icons, Icon::for_node(kind)), say(name));
         }
-        let path = (theme::player().darker(0.2), theme::PANEL_EDGE);
-        key(c, path, None, say(Help::LegendPath));
-        key(c, (theme::CARD, theme::GLOW), None, say(Help::LegendNext));
     });
 }
 
 /// A row of the legend: a small node, then its name.
-fn key(
-    c: &mut ChildSpawnerCommands,
-    (fill, edge): (Color, Color),
-    icon: Option<(&Icons, Icon)>,
-    name: String,
-) {
+fn key(c: &mut ChildSpawnerCommands, fill: Color, (icons, icon): (&Icons, Icon), name: String) {
     c.spawn((
         Node {
             align_items: AlignItems::Center,
@@ -74,12 +70,10 @@ fn key(
                 ..default()
             },
             BackgroundColor(fill),
-            BorderColor::all(edge),
+            BorderColor::all(theme::PANEL_EDGE),
             Pickable::IGNORE,
         ));
-        if let Some((icons, i)) = icon {
-            dot.with_child(icons.node(i, 20.0, theme::TEXT));
-        }
-        c.spawn(text(name, theme::BODY, theme::TEXT));
+        dot.with_child(icons.node(icon, 20.0, theme::TEXT));
+        c.spawn(text(name, theme::BODY_S, theme::TEXT));
     });
 }

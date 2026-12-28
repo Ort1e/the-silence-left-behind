@@ -1,0 +1,16 @@
+// You summon Sexton and use its effect. The enemy answers with its set Struck Name: Sexton is negated while it is face-up, and
+// the effect it just activated does nothing (Knight stays in the deck).
+#![enable(implicit_some)]
+(
+    rule: "A negated monster's effects do nothing, the one it just activated included",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["sexton"], deck: ["knight"]),
+        enemy: (set: ["struck_name"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Expect((player: (monsters: ["sexton"], negated: ["sexton"], graveyard: [], deck_size: 1), enemy: (graveyard: ["struck_name"]))),
+    ],
+)

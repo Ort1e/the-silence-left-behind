@@ -59,6 +59,8 @@
         (role: Resource, on: Spell),
         (role: Answer, on: Spell, cost: true),
         (role: Enabler, on: Spell),
+        // A quick-play spell can stop an attack too (New Moon); it trades one card for one moment.
+        (role: Protection, on: QuickSpell),
         (role: Protection, on: Trap),
         (role: Answer, on: Trap),
     ],

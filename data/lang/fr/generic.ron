@@ -29,6 +29,14 @@
             name: "Déracinement",
             flavor: "Le trou qu'il laisse est plus profond que la chose n'était haute.",
         ),
+        "new_moon": (
+            name: "Nouvelle lune",
+            flavor: "Elle est toujours là. Elle a seulement détourné le visage.",
+        ),
+        "struck_name": (
+            name: "Nom rayé",
+            flavor: "Quelqu'un l'a barré d'un trait. Il ne répond plus depuis.",
+        ),
         "rust_eaten_blade": (
             name: "Lame rongée de rouille",
             flavor: "L'arbre l'a tenue plus longtemps qu'aucune main.",
@@ -44,6 +52,22 @@
         "rotting_burden": (
             name: "Fardeau pourri",
             flavor: "Il a grandi dans votre main pendant que vous ne regardiez pas.",
+        ),
+        "thorned_debt": (
+            name: "Dette d'épines",
+            flavor: "Vous n'avez rien signé. Elle vous y tient quand même.",
+        ),
+        "silt": (
+            name: "Limon",
+            flavor: "Il pèse ce que pesait l'eau, et il reste.",
+        ),
+        "forgotten_line": (
+            name: "Réplique oubliée",
+            flavor: "La salle attend le mot suivant. Vous aussi.",
+        ),
+        "stage_fright": (
+            name: "Trac",
+            flavor: "La lumière vous trouve avant que vous trouviez vos mains.",
         ),
         "black_water": (
             name: "Eau noire",
@@ -65,5 +89,13 @@
         "worn_compass": "Boussole usée",
         "ashen_coin": "Pièce de cendre",
         "quiet_bell": "Cloche sourde",
+        "peddler_purse": "Bourse du colporteur",
+        "opera_glasses": "Lunettes d'opéra",
+        "cracked_hourglass": "Sablier fêlé",
+        "empty_throne": "Trône vide",
+        "twin_mirror": "Miroir jumeau",
+        "pact_root": "Racine du pacte",
+        "annotated_libretto": "Livret annoté",
+        "reminder_seal": "Sceau de la Réminiscence",
     },
 )

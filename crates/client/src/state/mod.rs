@@ -5,6 +5,7 @@ mod challenge;
 mod click;
 mod deck;
 mod drop;
+mod event;
 pub mod focus;
 pub mod help;
 mod menu;
@@ -26,6 +27,7 @@ pub use picking::Picking;
 #[cfg(test)]
 pub(crate) use play::Step;
 pub use playback::Playback;
+pub use playback::Roll;
 pub use question::{Prompt, Tone};
 pub use revision::Revision;
 pub(crate) use screens::{Act, when};
@@ -109,14 +111,11 @@ impl Fight {
         Fight::of(Session::new(content, None), muted)
     }
 
-    fn of(session: Session, muted: bool) -> Fight {
+    fn of(mut session: Session, muted: bool) -> Fight {
+        session.set_game_version(crate::VERSION);
         // No clock, no thread in a test: the seeds count, the bot moves when asked.
         #[cfg(test)]
-        let session = {
-            let mut session = session;
-            session.set_steady();
-            session
-        };
+        session.set_steady();
         let mut f = Fight {
             session,
             picking: Picking::default(),

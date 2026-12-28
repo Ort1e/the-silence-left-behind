@@ -1,12 +1,15 @@
 //! The cards offered after a fight: the reward, and the upgrades of a boss.
 
 use super::cards::{OfferCard, deck_views};
+use super::scene::SceneView;
 use crate::Session;
+use crate::scene::moments;
 use crate::text::{Challenge, Stop};
 use crate::view::CardView;
 use duel_core::run::RunState;
 
 pub struct RewardView {
+    pub scene: SceneView,
     pub title: String,
     /// The line under the title, over the offer.
     pub line: String,
@@ -35,6 +38,7 @@ impl RewardView {
             })
         };
         Some(RewardView {
+            scene: SceneView::of(s, moments::REWARD),
             title: s.say(Stop::Victory),
             line,
             deck_line: s.say(Stop::DeckLine { size }),
@@ -46,6 +50,8 @@ impl RewardView {
 }
 
 pub struct UpgradeView {
+    /// The boss just beaten.
+    pub scene: SceneView,
     pub title: String,
     pub line: String,
     pub offer: Vec<OfferCard>,
@@ -55,7 +61,8 @@ pub struct UpgradeView {
 
 impl UpgradeView {
     pub fn of(s: &Session) -> Option<UpgradeView> {
-        let RunState::Upgrade(offer) = &s.flow.run()?.state else {
+        let run = s.flow.run()?;
+        let RunState::Upgrade(offer) = &run.state else {
             return None;
         };
         let take = (!s.mirror.watching()).then(|| {
@@ -67,7 +74,10 @@ impl UpgradeView {
                 None => s.say(Stop::PickUpgrade),
             }
         });
+        let boss = run.at().and_then(|at| run.map.node(at));
+        let boss = boss.map_or("", |n| &n.enemy);
         Some(UpgradeView {
+            scene: SceneView::of(s, boss),
             title: s.say(Stop::BossBeaten),
             line: s.say(Stop::UpgradeHint),
             offer: OfferCard::of(s, offer),

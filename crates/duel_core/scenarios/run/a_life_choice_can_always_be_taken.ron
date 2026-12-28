@@ -1,16 +1,17 @@
-// The Hollow Well: "Reach into the well" loses 600 life for Black Water, a Unique trap. A choice that costs life can
-// always be taken (at 0 the run would be lost); it lowers the next fight's starting life, here from 8000 to 7400.
+// The Hollow Well: "Reach into the well" loses 300 life for Black Water, a Unique trap. A choice that costs life can
+// always be taken (at 0 the run would be lost); it lowers the next fight's starting life, here from 8000 to 7700.
 #![enable(implicit_some)]
 Run(
     rule: "A choice that costs life can always be taken; it lowers the next fight's starting life",
     doc: "docs/design/game-design.md#run-structure",
-    // Seed 8: the Hollow Well is among the first nodes.
-    seed: 7,
+    // The seed: the Hollow Well is among the first nodes.
+    seed: 6,
     steps: [
         Go(Named("hollow_well")),
-        // Choice 0: "Reach into the well" (600 life for Black Water).
+        // "Reach into the well" (300 life), then "Take the water" (Black Water).
         Choose(0),
-        Expect((at: Event, start_life: 7400, deck_has: ["black_water"])),
+        Choose(0),
+        Expect((at: Event, start_life: 7700, deck_has: ["black_water"])),
         Leave,
         Expect((at: Map)),
     ],

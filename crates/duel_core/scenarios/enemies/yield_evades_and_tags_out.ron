@@ -1,5 +1,5 @@
-// Ringborn Yield, the enemy's set trap, answers your attack: Reliquary - Hollow Plate (2100) attacks Ringborn
-// Toothbearer (1100); the Ringborn take no battle damage (their 6000 stay, instead of 5000) and Toothbearer isn't
+// Ringborn Yield, the enemy's set trap, answers your attack: Reliquary - Hollow Plate (2000) attacks Ringborn
+// Toothbearer (1100); the Ringborn take no battle damage (their 6000 stay, instead of 5100) and Toothbearer isn't
 // destroyed, then it tags out for Ringborn Sandwarden, from its pool. Yield goes to the graveyard.
 #![enable(implicit_some)]
 (

@@ -27,7 +27,7 @@ pub(crate) fn cue(e: &EventView) -> Option<Cue> {
         EventView::Attack { .. } => Some(Cue::Attack),
         EventView::TurnedUp { .. } => Some(Cue::Summon),
         EventView::ActBegan { .. } => Some(Cue::Act),
-        EventView::PositionChanged { .. } => Some(Cue::Card),
+        EventView::PositionChanged { .. } | EventView::TurnedDown { .. } => Some(Cue::Card),
         EventView::Activated { .. } | EventView::Equipped { .. } => Some(Cue::Card),
         EventView::LifeChanged { from, to, paid, .. } => {
             (to < from && !paid).then_some(Cue::Damage)

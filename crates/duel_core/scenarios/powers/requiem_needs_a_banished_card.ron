@@ -1,0 +1,15 @@
+// Requiem only shuffles banished cards back: with nothing banished it would spend 3 energy for nothing, so it can't be
+// used.
+#![enable(implicit_some)]
+(
+    rule: "A recycle that draws nothing needs a banished card to take back",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    powers: ["requiem"],
+    board: (
+        player: (energy: 3, banished: []),
+    ),
+    steps: [
+        Cannot(Power()),
+        Expect((player: (energy: 3))),
+    ],
+)

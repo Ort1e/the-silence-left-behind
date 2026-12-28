@@ -7,17 +7,9 @@ use crate::game::{PlayerAction, Resolution, Target};
 /// While one is open, `legal_actions()` lists only its answers.
 #[derive(Debug, Clone)]
 pub enum Prompt {
-    /// Your monster's trigger effect ("you can"): activate it or not.
-    /// `options`: what it can target (`[None]` if it targets nothing).
-    /// A `mandatory` trigger that still has a target to choose opens one too, with no "don't".
-    Trigger {
-        card: CardId,
-        trigger: Trigger,
-        /// `None`: it is banished (`OnBanished`).
-        zone: Option<usize>,
-        options: Vec<Option<Target>>,
-        mandatory: bool,
-    },
+    /// Your trigger effects waiting to go on the chain ("you can"): which one is next, or none of them.
+    /// While a `mandatory` one is left there is no "don't".
+    Trigger { waiting: Vec<Waiting> },
     /// An effect is resolving and takes a card from the deck: pick which one.
     /// `resolution`: the effect (its card is `None` for a power), with its actions still to resolve.
     Pick {
@@ -62,6 +54,18 @@ pub enum Prompt {
         resolution: Resolution,
         options: Vec<CardId>,
     },
+}
+
+/// A trigger effect of yours that can go on the chain now.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Waiting {
+    pub card: CardId,
+    pub trigger: Trigger,
+    /// `None`: it is banished (`OnBanished`).
+    pub zone: Option<usize>,
+    /// What it can target (`[None]` if it targets nothing).
+    pub options: Vec<Option<Target>>,
+    pub mandatory: bool,
 }
 
 /// One card of a cost you pay (`Prompt::Cost`): a card of the graveyard or of the banished pile, or the

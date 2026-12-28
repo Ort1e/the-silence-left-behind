@@ -12,7 +12,7 @@ pub use challenge::{Badge, ChallengeSave, STREAK};
 pub use settings::{AnalyticsConsent, Settings, TextSize};
 pub use store::Store;
 
-use crate::analytics::{AnalyticsRun, RunTrace};
+use crate::analytics::{AnalyticsRun, RunTrace, Secret};
 use crate::session::Journal;
 use crate::session::journal::End;
 use crate::text::Notice;
@@ -49,6 +49,8 @@ pub struct Save {
     /// Finished runs' summaries waiting to be sent (`analytics`): kept until the send succeeds,
     /// so a failed send is retried on the next change of the queue or the next launch.
     pub analytics_queue: Vec<AnalyticsRun>,
+    /// What the ID of the runs sent is made from (`analytics/id.rs`): there once the player accepted analytics.
+    pub analytics_secret: Option<Secret>,
 }
 
 /// What lasts from run to run. New fields need a default too.
@@ -79,6 +81,7 @@ impl Default for Save {
             challenge: ChallengeSave::default(),
             analytics_trace: RunTrace::default(),
             analytics_queue: Vec::new(),
+            analytics_secret: None,
         }
     }
 }
@@ -108,6 +111,8 @@ struct WithoutRun {
     challenge: Records,
     #[serde(default)]
     analytics_queue: Vec<AnalyticsRun>,
+    #[serde(default)]
+    analytics_secret: Option<Secret>,
 }
 
 /// The records of a save whose runs can't be read.
@@ -181,6 +186,7 @@ impl Keeper {
                     k.save.last_journal = kept.last_journal;
                     k.save.challenge.records = kept.challenge.records;
                     k.save.analytics_queue = kept.analytics_queue;
+                    k.save.analytics_secret = kept.analytics_secret;
                     k.archive(&End::Unreadable);
                     k.notice = Some(Notice::RunUnreadable);
                 }
@@ -194,7 +200,17 @@ impl Keeper {
                 }
             },
         }
+        k.ask_analytics_again();
         k
+    }
+
+    /// Accepted up to 1.9.0, when the runs sent had no ID: the player is asked again.
+    fn ask_analytics_again(&mut self) {
+        let settings = &mut self.save.settings;
+        if settings.analytics == AnalyticsConsent::Accepted && self.save.analytics_secret.is_none()
+        {
+            settings.analytics = AnalyticsConsent::Unasked;
+        }
     }
 
     /// The saved run can't go on: it is dropped, the rest stays.

@@ -1,0 +1,13 @@
+// A test relic with StartSet (Silent Score's word): one random trap of your deck is set before the opening hand.
+#![enable(implicit_some)]
+(
+    rule: "A relic can set a card of your deck as the fight starts",
+    doc: "docs/design/game-design.md#rewards--powers",
+    against: "lychgate",
+    opening: true,
+    relics: ["test_score"],
+    test_relics: [(id: "test_score", effect: Some(StartSet(count: 1, filter: (trap: true))))],
+    steps: [
+        Expect((player: (spell_traps: ["downbeat"]))),
+    ],
+)

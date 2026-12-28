@@ -1,5 +1,5 @@
-// Leech Bloom, the enemy's set trap, halves the attacker's ATK when it attacks: Hollow Plate falls from 2100 to 1050
-// against Sink Leech's 1200 and is destroyed (150 battle damage: 8000 -> 7850); the trap goes to the graveyard, and
+// Leech Bloom, the enemy's set trap, halves the attacker's ATK when it attacks: Hollow Plate falls from 2000 to 1000
+// against Sink Leech's 1200 and is destroyed (200 battle damage: 8000 -> 7800); the trap goes to the graveyard, and
 // the other monster keeps its ATK.
 #![enable(implicit_some)]
 (
@@ -12,10 +12,10 @@
         enemy: (monsters: ["mi_sink_leech"], set: ["mi_leech_bloom"]),
     ),
     steps: [
-        Expect((player: (atk: [("hollow_plate", 2100)]), enemy: (spell_traps: ["mi_leech_bloom"]))),
+        Expect((player: (atk: [("hollow_plate", 2000)]), enemy: (spell_traps: ["mi_leech_bloom"]))),
         Do(Attack(attacker: "hollow_plate", target: "mi_sink_leech")),
         Expect((
-            player: (monsters: ["knight"], graveyard: ["hollow_plate"], life: 7850, atk: [("knight", 1000)]),
+            player: (monsters: ["knight"], graveyard: ["hollow_plate"], life: 7800, atk: [("knight", 1000)]),
             enemy: (monsters: ["mi_sink_leech"], spell_traps: [], graveyard: ["mi_leech_bloom"]),
         )),
     ],

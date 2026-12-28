@@ -35,6 +35,10 @@ pub enum Told {
         who: Who,
         card: CardId,
     },
+    TurnsDown {
+        who: Who,
+        card: CardId,
+    },
     ToHand {
         card: CardId,
     },
@@ -105,6 +109,8 @@ pub(super) enum Sentence {
     SetsCardEnemy,
     TurnsUp { name: String },
     TurnsUpEnemy { name: String },
+    TurnsDown { name: String },
+    TurnsDownEnemy { name: String },
     ToHand { name: String },
     ToGraveyard { name: String },
     ToGraveyardEnemy { name: String },
@@ -175,6 +181,9 @@ impl Say for Told {
             Told::SetsCard { who } => whose!(who, SetsCard / SetsCardEnemy {}),
             Told::TurnsUp { who, card } => {
                 whose!(who, TurnsUp / TurnsUpEnemy { name: v.card(card) })
+            }
+            Told::TurnsDown { who, card } => {
+                whose!(who, TurnsDown / TurnsDownEnemy { name: v.card(card) })
             }
             Told::ToHand { card } => Sentence::ToHand { name: v.card(card) },
             Told::ToGraveyard { who, card } => {

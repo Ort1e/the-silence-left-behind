@@ -1,7 +1,7 @@
 //! Cortege, Effigy and Accord materials (the enemy's Amalgams: `game/enemy/vestiges.rs`).
 
 use crate::card::{CardId, Kind, Materials, Trigger};
-use crate::game::Game;
+use crate::game::{Game, Who};
 
 impl Game {
     /// Cortege materials: all match the filter, `with_one` is met, and the Cortege rating is reached
@@ -79,10 +79,11 @@ impl Game {
         None
     }
 
-    pub(crate) fn zone_cards(&self, zones: &[usize]) -> Vec<CardId> {
+    /// The cards of `w`'s monsters in `zones`.
+    pub(crate) fn zone_cards(&self, w: Who, zones: &[usize]) -> Vec<CardId> {
         zones
             .iter()
-            .filter_map(|&z| self.board.player.monsters[z].as_ref().map(|m| m.card))
+            .filter_map(|&z| self.side(w).monsters[z].as_ref().map(|m| m.card))
             .collect()
     }
 

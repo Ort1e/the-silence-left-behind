@@ -22,9 +22,15 @@ pub fn seconds(e: &EventView) -> f64 {
         EventView::Attack { .. } => 0.40,
         // Until it hits: the way back is shown with what follows.
         EventView::Strike { .. } => 0.18,
-        EventView::Activated { .. } | EventView::TurnedUp { .. } => 0.50,
+        EventView::Activated { .. } | EventView::TurnedUp { .. } | EventView::TurnedDown { .. } => {
+            0.50
+        }
         EventView::PositionChanged { .. } => 0.35,
         EventView::Negated { .. } => 0.55,
+        // Long enough to see which number goes.
+        EventView::Chain {
+            resolving: true, ..
+        } => 0.45,
         EventView::LifeChanged { .. } => 0.45,
         EventView::TurnStarted { .. } => 0.80,
         EventView::ActBegan { .. } => 1.0,

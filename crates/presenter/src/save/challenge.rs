@@ -1,4 +1,4 @@
-//! Mirror Bot's part of the save (`docs/plans/done/mirrored-mode.md`): what the saved run races against and the records.
+//! Mirror Bot's part of the save (`docs/design/game-design.md`): what the saved run races against and the records.
 //! Bests, streaks, ranking and badges are read from the records, never stored: only the records with the stamp of
 //! this game (`Stamp::now`) count; the others stay in the history.
 

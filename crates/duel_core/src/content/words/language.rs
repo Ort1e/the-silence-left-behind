@@ -7,6 +7,7 @@ use crate::lang::help;
 use crate::lang::nouns::Nouns;
 use crate::lang::phrases::Phrases;
 use crate::lang::releases;
+use crate::lang::tutorial;
 use crate::lang::words::Words;
 use crate::lang::{Lang, Language, Languages};
 use std::sync::Arc;
@@ -19,6 +20,7 @@ impl Language {
             nouns: Nouns::load(files, lang, c)?,
             phrases: Phrases::load(files, lang)?,
             help: help::load(files, lang)?,
+            tutorial: tutorial::load(files, lang)?,
             releases: releases::load(files, lang)?,
         })
     }

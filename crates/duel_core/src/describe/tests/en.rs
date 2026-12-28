@@ -12,40 +12,43 @@ fn text(id: &str) -> String {
 fn player_cards() {
     assert_eq!(
         text("lyre_wraith"),
-        "Graveyard: banish this card; special summon 1 Dirgewrought monster from your deck. Once per turn."
+        "Graveyard · once per turn\nCost: banish this card.\nEffect: special summon 1 Dirgewrought monster from your deck."
     );
     assert_eq!(
         text("brass_lament"),
-        "On summon: you can erode 2; add 1 Dirgewrought card from your deck to your hand."
+        "On summon (optional)\nCost: erode 2.\nEffect: add 1 Dirgewrought card from your deck to your hand."
     );
     assert_eq!(
         text("lullaby_engine"),
-        "1 Dirgewrought monster (not a Cortege). Can't be used as Effigy material. On summon: you can discard 1 card; add 1 Dirgewrought field spell or Reliquary monster from your deck to your hand."
+        "1 Dirgewrought monster (not a Cortege).\nCan't be used as Effigy material.\nOn summon (optional)\nCost: discard 1 card.\nEffect: add 1 Dirgewrought field spell or Reliquary monster from your deck to your hand."
     );
     assert_eq!(
         text("downbeat"),
-        "When the opponent attacks: destroy the attacking monster. Graveyard: banish this card; draw 1."
+        "1. When the opponent attacks\n   Effect: destroy the attacking monster.\n2. Graveyard\n   Cost: banish this card.\n   Effect: draw 1."
     );
     assert_eq!(
         text("reprise"),
-        "Shuffle up to 3 banished Machines or Dirgewrought field spells into your deck, then, if you shuffled 2 or more, draw 1."
+        "Effect: shuffle up to 3 banished Machines or Dirgewrought field spells into your deck, then, if you shuffled 2 or more, draw 1."
     );
 }
 
 #[test]
 fn enemy_cards() {
-    assert_eq!(text("rb_toothbearer"), "Tag-in: its ATK becomes 1400.");
+    assert_eq!(
+        text("rb_toothbearer"),
+        "Tag-in\nEffect: its ATK becomes 1400."
+    );
     assert_eq!(
         text("rb_sandwarden"),
-        "Enters in defense position: it guards, and does not attack. Tag-in: its DEF becomes 1400."
+        "Enters in defense position and can't change to attack position.\nTag-in\nEffect: its DEF becomes 1400."
     );
     assert_eq!(
         text("rb_overgrown_ring"),
-        "Each tag-out adds a counter (max 4). Ringborn gain 200 ATK per counter."
+        "Lasting\nEffect: each tag-out adds a counter (max 4). Ringborn gain 200 ATK per counter."
     );
     assert_eq!(
         text("gl_levanter"),
-        "Enters in defense position: it guards, and does not attack. On summon: Gleaner monsters you control gain 300 ATK until the end of this turn."
+        "Enters in defense position and can't change to attack position.\nOn summon\nEffect: Gleaner monsters you control gain 300 ATK until the end of this turn."
     );
 }
 
@@ -54,7 +57,7 @@ fn an_enemy_never_chooses() {
     let c = Content::load_default().expect("data/ should load");
     for d in c.cards.cards.iter().filter(|d| d.enemy) {
         let text = c.display_text(Lang::En, d, d.enemy);
-        assert!(!text.to_lowercase().contains("you can"), "{}: {text}", d.id);
+        assert!(!text.contains("(optional)"), "{}: {text}", d.id);
     }
 }
 
@@ -75,14 +78,9 @@ fn a_tag_alone_is_plural_only_if_it_can_be() {
 
 #[test]
 fn drafts_keep_their_written_text() {
-    let c = Content::load_default().expect("data/ should load");
-    let relics = c.archetypes.iter().flat_map(|a| &a.relics);
-    let draft = relics.clone().find(|r| r.draft).expect("a draft relic");
-    let written = c.draft_relic_text(Lang::En, &draft.id).expect("a text");
-    assert_eq!(c.relic_text(Lang::En, draft), written);
     assert_eq!(
         text("rb_last_toll"),
-        "Deal 1000 damage if the opponent controls no monsters."
+        "Effect: deal 1000 damage if the opponent controls no monsters."
     );
 }
 
@@ -90,9 +88,9 @@ fn drafts_keep_their_written_text() {
 fn chain_cards() {
     assert_eq!(
         text("swell"),
-        "When the opponent activates a monster effect: negate it; destroy the monster whose effect is negated. When the opponent activates a spell: negate it. Graveyard: banish this card; draw 1."
+        "1. When the opponent activates a monster effect\n   Effect: negate it; destroy the monster whose effect is negated.\n2. When the opponent activates a spell\n   Effect: negate it.\n3. Graveyard\n   Cost: banish this card.\n   Effect: draw 1."
     );
-    assert!(text("unfinished_spire").contains("During the enemy's turn"));
+    assert!(text("unfinished_spire").contains("during the enemy's turn"));
 }
 
 /// The same card reads as its holder plays it: the enemy banishes from its pool and uses all its triggers, you
@@ -103,10 +101,10 @@ fn a_card_reads_as_its_holder_plays_it() {
     let d = c.cards.get(c.cards.id("lintel"));
     assert_eq!(
         c.display_text(Lang::En, d, true),
-        "On summon: banish 1 Lychgate monster from your current pool."
+        "On summon\nEffect: banish 1 Lychgate monster from your current pool."
     );
     assert_eq!(
         c.display_text(Lang::En, d, false),
-        "On summon: you can banish 1 Lychgate monster from your deck."
+        "On summon (optional)\nEffect: banish 1 Lychgate monster from your deck."
     );
 }

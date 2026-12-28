@@ -21,13 +21,9 @@ fn fights_below_the_chest_stop_at_pool_2() {
         };
         assert!(node.0 < chest);
         let g = run.enter(c, node, false).unwrap();
-        assert_eq!(
-            g.enemy_ai.last_pool(),
-            Some(1),
-            "seed {seed}, biome {biome}"
-        );
+        assert_eq!(g.enemy_ai.last_pool, Some(1), "seed {seed}, biome {biome}");
     }
     // Any other fight plays all three pools.
     let g = fight(c, "dirgewrought", "ringborn", 1, None).unwrap();
-    assert_eq!(g.enemy_ai.last_pool(), None);
+    assert_eq!(g.enemy_ai.last_pool, None);
 }

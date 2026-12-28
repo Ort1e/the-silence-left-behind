@@ -1,7 +1,7 @@
 //! The events of a fight, as the player may see them.
 
 use crate::cue::{Cue, cue};
-use duel_core::game::{Phase, Place, Spot, Zone};
+use duel_core::game::{LinkMark, Phase, Place, Spot, Zone};
 use duel_core::{CardId, GameEvent, Outcome, Who};
 
 /// A `GameEvent` without the cards the player may not know. Each variant is the `GameEvent` of the
@@ -20,6 +20,11 @@ pub enum EventView {
         zone: usize,
         card: CardId,
         attack_position: bool,
+    },
+    TurnedDown {
+        who: Who,
+        zone: usize,
+        card: CardId,
     },
     PositionChanged {
         who: Who,
@@ -52,6 +57,10 @@ pub enum EventView {
         card: CardId,
         by: Option<CardId>,
     },
+    Chain {
+        links: Vec<LinkMark>,
+        resolving: bool,
+    },
     LifeChanged {
         who: Who,
         from: i32,
@@ -73,6 +82,7 @@ pub enum EventView {
         atk: i32,
         def: i32,
         cannot_attack: bool,
+        negated: bool,
     },
     TurnStarted {
         who: Who,
@@ -116,16 +126,18 @@ impl EventView {
         // The events a view shows as they are, then those it changes.
         mirrored!(e;
             TurnedUp { who, zone, card, attack_position },
+            TurnedDown { who, zone, card },
             PositionChanged { who, zone, attack_position },
             Equipped { who, spell_trap, monster },
             Attack { who, zone, target, attacker, defender },
             Strike { who, zone, target },
             Activated { who, card, place },
             Negated { card, by },
+            Chain { links, resolving },
             LifeChanged { who, from, to, paid },
             Fatigue { who, count },
             Counters { who, zone, count },
-            StatsChanged { who, zone, atk, def, cannot_attack },
+            StatsChanged { who, zone, atk, def, cannot_attack, negated },
             TurnStarted { who, turn },
             ActBegan { who, act },
             PhaseStarted { who, phase },

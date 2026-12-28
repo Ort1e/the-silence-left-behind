@@ -1,0 +1,15 @@
+// You equip Sexton with a Keen Blade, then answer your own link with New Moon on Sexton. The blade finds it face-down and goes to
+// the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "An equip spell whose monster was turned face-down before it resolves goes to the graveyard",
+    doc: "docs/design/game-design.md#turned-face-down",
+    board: (
+        player: (hand: ["keen_blade", "new_moon"], monsters: ["sexton"]),
+    ),
+    steps: [
+        Do(Spell(card: "keen_blade", target: Own("sexton"))),
+        Do(Spell(card: "new_moon", target: Own("sexton"))),
+        Expect((player: (spell_traps: [], face_down: ["sexton"], graveyard: ["keen_blade", "new_moon"]))),
+    ],
+)

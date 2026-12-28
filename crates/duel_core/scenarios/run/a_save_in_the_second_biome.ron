@@ -2,7 +2,7 @@
 #![enable(implicit_some)]
 Run(
     rule: "A run saved in the second biome comes back there",
-    seed: 2,
+    seed: 3,
     doc: "docs/design/game-design.md#run-structure",
     steps: [
         ClimbTo(Boss),

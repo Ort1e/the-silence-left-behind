@@ -22,6 +22,10 @@ impl<L: Spots> Stage<L> {
             self.snap(who, g.side_view(who));
         }
         self.held.clear();
+        // Kept while the card is still at work: a question waits in the middle of its effect.
+        if !g.resolving() {
+            self.unfeature();
+        }
         self.log = g.lines_logged();
         self.outcome = g.outcome();
         self.phase = Some(g.phase());

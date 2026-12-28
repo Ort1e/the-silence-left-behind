@@ -25,6 +25,9 @@ impl Game {
             Window::OpponentSpecialSummoned { card, .. } => {
                 WindowPhrase::OpponentSpecialSummoned { card: name(*card) }
             }
+            Window::OwnLink { card } => WindowPhrase::OwnLink {
+                card: self.asking_name(c, lang, *card),
+            },
         };
         Some(c.language(lang).say(phrase))
     }
@@ -34,19 +37,17 @@ impl Game {
         let l = c.language(lang);
         let name = |card: CardId| c.card_name(lang, card).to_owned();
         let phrase = match self.queue.prompt.as_ref()? {
-            Prompt::Trigger {
-                card,
-                mandatory: true,
-                ..
-            } => PromptPhrase::ChooseTarget { card: name(*card) },
-            Prompt::Trigger { card, trigger, .. } => {
-                let cost = self.cost_now(lang, *card, *trigger);
-                let card = name(*card);
-                match cost {
-                    None => PromptPhrase::UseEffect { card },
-                    Some(cost) => PromptPhrase::UseEffectCost { card, cost },
+            Prompt::Trigger { waiting } => match waiting.as_slice() {
+                [only] => {
+                    let card = name(only.card);
+                    match self.cost_now(lang, only.card, only.trigger) {
+                        _ if only.mandatory => PromptPhrase::ChooseTarget { card },
+                        None => PromptPhrase::UseEffect { card },
+                        Some(cost) => PromptPhrase::UseEffectCost { card, cost },
+                    }
                 }
-            }
+                _ => PromptPhrase::NextEffect,
+            },
             Prompt::Pick {
                 action, resolution, ..
             } => {
@@ -56,6 +57,7 @@ impl Game {
                     Action::SendFromDeckToGraveyard(_) => PromptPhrase::PickToGraveyard { card },
                     Action::SpecialSummonFromDeck(_) => PromptPhrase::PickToSummon { card },
                     Action::SetFromDeck(_) => PromptPhrase::PickToSet { card },
+                    Action::SetFromDeckOrGraveyard(_) => PromptPhrase::PickFromEitherToSet { card },
                     _ => PromptPhrase::PickAny { card },
                 }
             }

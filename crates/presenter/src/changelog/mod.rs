@@ -163,47 +163,5 @@ pub fn compare(a: &str, b: &str) -> Ordering {
         .unwrap_or(Ordering::Equal)
 }
 
-/// What one page shows: a release, or the part of it that fits.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Page<'a> {
-    pub release: &'a Release,
-    pub lines: &'a [Line],
-}
-
-/// The releases cut in pages of about `rows` rows of `width` characters; a release starts a page, and a heading
-/// stays with the line under it.
-pub fn pages<'a>(releases: &[&'a Release], width: usize, rows: usize) -> Vec<Page<'a>> {
-    // The title and the gap under it; a gap between two lines.
-    const TITLE: usize = 2;
-    let cost = |l: &Line| l.text().chars().count().div_ceil(width.max(1)).max(1) + 1;
-    let mut out = Vec::new();
-    for r in releases {
-        let mut start = 0;
-        let mut used = TITLE;
-        for (i, l) in r.lines.iter().enumerate() {
-            // A heading needs room for the line under it too.
-            let under = match l {
-                Line::Heading(_) => r.lines.get(i + 1).map_or(0, cost),
-                _ => 0,
-            };
-            let after_heading = matches!(r.lines[..i].last(), Some(Line::Heading(_)));
-            if i > start && !after_heading && used + cost(l) + under > rows {
-                out.push(Page {
-                    release: r,
-                    lines: &r.lines[start..i],
-                });
-                start = i;
-                used = TITLE;
-            }
-            used += cost(l);
-        }
-        out.push(Page {
-            release: r,
-            lines: &r.lines[start..],
-        });
-    }
-    out
-}
-
 #[cfg(test)]
 mod tests;

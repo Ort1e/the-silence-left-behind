@@ -1,0 +1,13 @@
+// A test relic with FewerTributes (Empty Throne's word): Aegis of Hush (level 5) is summoned with no tribute.
+#![enable(implicit_some)]
+(
+    rule: "A relic can lower the tributes your summons need",
+    doc: "docs/design/game-design.md#rewards--powers",
+    relics: ["test_throne"],
+    test_relics: [(id: "test_throne", effect: Some(FewerTributes(count: 1)))],
+    board: (player: (hand: ["aegis_of_hush"])),
+    steps: [
+        Do(Summon(card: "aegis_of_hush", defense: true)),
+        Expect((player: (defense: ["aegis_of_hush"]))),
+    ],
+)

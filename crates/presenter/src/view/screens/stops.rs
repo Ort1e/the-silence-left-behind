@@ -1,15 +1,17 @@
-//! The stops of a run's map: a chest, a rest site, an event.
+//! The stops of a run's map: a chest, a rest site, and the card picking an event shares (`event.rs`).
 
-use super::cards::{CardAbout, DeckPick, OfferCard, deck_views};
+use super::cards::{DeckPick, OfferCard, deck_views};
+use super::scene::SceneView;
 use crate::Session;
+use crate::scene::moments;
 use crate::text::{CardVerb, Stop};
 use crate::view::relic_text;
-use duel_core::content::{EventChoice, EventDef, EventOutcome};
-use duel_core::describe::{choice_text, gain_text};
-use duel_core::run::{EventStep, RestStep, Run, RunState};
+use duel_core::describe::gain_text;
+use duel_core::run::{RestStep, Run, RunState};
 
 /// A chest: the relic found, if it isn't empty.
 pub struct ChestView {
+    pub scene: SceneView,
     pub title: String,
     pub relic: Option<RelicFound>,
     /// Said of an empty chest.
@@ -34,6 +36,7 @@ impl ChestView {
             .as_deref()
             .and_then(|id| s.content.relic(&run.archetype, id));
         Some(ChestView {
+            scene: SceneView::of(s, moments::CHEST),
             title: s.say(Stop::AChest),
             relic: relic.map(|r| {
                 let name = s.voice().relic(r);
@@ -63,11 +66,15 @@ pub enum StopView {
 }
 
 impl StopView {
-    fn swap(s: &Session, run: &Run) -> StopView {
+    pub(super) fn swap(s: &Session, run: &Run) -> StopView {
         StopView::pick(s, Stop::PickSwap, run.swappable(&s.content))
     }
 
-    fn pick(s: &Session, hint: Stop, can: impl IntoIterator<Item = duel_core::CardId>) -> StopView {
+    pub(super) fn pick(
+        s: &Session,
+        hint: Stop,
+        can: impl IntoIterator<Item = duel_core::CardId>,
+    ) -> StopView {
         StopView::Pick(DeckPick {
             hint: s.say(hint),
             deck: deck_views(s, &s.run_deck()),
@@ -75,7 +82,7 @@ impl StopView {
         })
     }
 
-    fn offer(s: &Session, offer: &[duel_core::CardId]) -> StopView {
+    pub(super) fn offer(s: &Session, offer: &[duel_core::CardId]) -> StopView {
         StopView::Offer {
             line: s.say(Stop::PickEventCard),
             offer: OfferCard::of(s, offer),
@@ -93,11 +100,13 @@ pub enum RestView {
     },
     /// Rest or swap: a button and what it does.
     Choose {
+        scene: SceneView,
         title: String,
         rest: (String, String),
         prepare: (String, String),
     },
     Done {
+        scene: SceneView,
         title: String,
         gain: String,
     },
@@ -110,6 +119,7 @@ impl RestView {
             return None;
         };
         let title = s.say(Stop::Campfire);
+        let scene = SceneView::of(s, moments::REST);
         Some(match step {
             RestStep::Swap => RestView::Card {
                 title,
@@ -122,6 +132,7 @@ impl RestView {
                 verb: CardVerb::Take,
             },
             RestStep::Done(gain) => RestView::Done {
+                scene,
                 title,
                 gain: gain_text(s.voice().language(), &s.content, &run.archetype, gain),
             },
@@ -131,6 +142,7 @@ impl RestView {
                     n => s.say(Stop::Recover { n }),
                 };
                 RestView::Choose {
+                    scene,
                     title,
                     rest: (s.say(Stop::Rest), heal),
                     prepare: (s.say(Stop::Prepare), s.say(Stop::SwapHint)),
@@ -138,97 +150,4 @@ impl RestView {
             }
         })
     }
-}
-
-/// A choice of an event: its button, what it does, the cards it names.
-pub struct ChoiceOption {
-    pub label: String,
-    pub does: String,
-    pub cards: Vec<CardAbout>,
-    /// Said if it costs the last life.
-    pub kills: Option<String>,
-}
-
-pub enum EventStopView {
-    Choose {
-        name: String,
-        story: String,
-        choices: Vec<ChoiceOption>,
-    },
-    Card {
-        name: String,
-        card: StopView,
-        verb: CardVerb,
-    },
-    /// Over: what it gave.
-    Done {
-        name: String,
-        story: String,
-        gains: Vec<String>,
-    },
-}
-
-impl EventStopView {
-    pub fn of(s: &Session) -> Option<EventStopView> {
-        let run = s.flow.run()?;
-        let RunState::Event(state) = &run.state else {
-            return None;
-        };
-        let event = s.content.event(&state.event)?;
-        let name = s.content.event_name(s.lang(), event).to_owned();
-        let story = || s.content.event_text(s.lang(), event).to_owned();
-        let card = |name, card, verb| EventStopView::Card { name, card, verb };
-        Some(match &state.step {
-            EventStep::Choose => EventStopView::Choose {
-                story: story(),
-                choices: choices(s, run, event),
-                name,
-            },
-            EventStep::Remove => {
-                let can = run.removable(&s.content);
-                card(
-                    name,
-                    StopView::pick(s, Stop::PickRemove, can),
-                    CardVerb::Remove,
-                )
-            }
-            EventStep::Swap => card(name, StopView::swap(s, run), CardVerb::Swap),
-            EventStep::Staple(offer)
-            | EventStep::Rare(offer)
-            | EventStep::SwapOffer { cards: offer, .. } => {
-                card(name, StopView::offer(s, offer), CardVerb::Take)
-            }
-            EventStep::Done => EventStopView::Done {
-                story: story(),
-                gains: state
-                    .gains
-                    .iter()
-                    .map(|gain| gain_text(s.voice().language(), &s.content, &run.archetype, gain))
-                    .collect(),
-                name,
-            },
-        })
-    }
-}
-
-fn choices(s: &Session, run: &Run, event: &EventDef) -> Vec<ChoiceOption> {
-    let one = |(i, choice): (usize, &EventChoice)| {
-        let kills = run.choice_kills(&s.content, choice);
-        ChoiceOption {
-            label: s.content.choice_label(s.lang(), event, i).to_owned(),
-            does: choice_text(s.voice().language(), &s.content, choice),
-            cards: given(s, choice),
-            kills: kills.then(|| s.say(Stop::Kills)),
-        }
-    };
-    event.choices.iter().enumerate().map(one).collect()
-}
-
-/// The cards a choice names.
-fn given(s: &Session, choice: &EventChoice) -> Vec<CardAbout> {
-    let ids = choice.outcomes.iter().filter_map(|o| match o {
-        EventOutcome::Card(id) => s.content.cards.find(id),
-        _ => None,
-    });
-    ids.map(|id| CardAbout::of(s, id)).collect()
 }

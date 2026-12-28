@@ -1,0 +1,28 @@
+// The test Riser uses its effect ("Ignition: its ATK becomes 3000"), and you answer your own link with New Moon on it. The effect
+// resolves but its monster is face-down: nothing changes. Turned up again, it has its printed ATK.
+#![enable(implicit_some)]
+(
+    rule: "An effect that changes its own monster does nothing if that monster was turned face-down before it resolves",
+    doc: "docs/design/game-design.md#turned-face-down",
+    test_cards: [
+        (
+            id: "test_riser",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 1000,
+            def: 1000,
+            role: Some(Beater),
+            effects: [(trigger: Ignition, action: SetAtk(3000), once_per_turn: true)],
+        ),
+    ],
+    board: (
+        player: (hand: ["new_moon"], monsters: ["test_riser"]),
+    ),
+    steps: [
+        Do(Effect(card: "test_riser")),
+        Do(Spell(card: "new_moon", target: Own("test_riser"))),
+        Do(Position("test_riser")),
+        Expect((player: (atk: [("test_riser", 1000)]))),
+    ],
+)

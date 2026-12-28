@@ -10,6 +10,7 @@ use crate::rng::Rng;
 
 mod access;
 mod battle;
+mod chain;
 mod effects;
 mod enemy;
 mod parts;
@@ -17,12 +18,13 @@ mod player;
 mod report;
 mod state;
 
+use chain::{Answered, Chain, ChainLink, LinkKind, Occasion, Opening};
 use effects::combinations;
 pub use enemy::PoolAi;
 pub(crate) use parts::{Board, Queue};
 use report::Recorder;
 pub(crate) use report::{Back, Deed, Fate, LogEntry, Note, Noted, Public, RelicDid, Shortage};
-pub use report::{GameEvent, Place, Spot};
+pub use report::{GameEvent, LinkMark, Place, Spot};
 pub use state::*;
 
 #[derive(Clone)]
@@ -52,7 +54,7 @@ pub struct Game {
     /// The power loadout and the active slot.
     pub(crate) powers: Vec<PowerDef>,
     pub(crate) power: usize,
-    /// The run's relics (`effects/relics.rs` holds their hooks).
+    /// The run's relics (`effects/relics/` holds their hooks).
     pub(crate) relics: Vec<RelicDef>,
     /// Ids of the relics whose once-per-fight effect was used.
     used_relics: Vec<String>,
@@ -207,6 +209,11 @@ impl Game {
             && self.queue.prompt.is_none()
             && self.outcome.is_none()
             && !self.queue.steps.is_empty()
+    }
+
+    /// Is an effect still to resolve: a chain that waits for its answers, or is under way?
+    pub fn resolving(&self) -> bool {
+        self.queue.chain.is_some()
     }
 
     /// Stepping mode: runs queued enemy steps until one shows something (an event or a

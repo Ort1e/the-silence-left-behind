@@ -1,4 +1,4 @@
-// Enemies tribute like the player (beta testers, 2026-11-28): a level 5–6 monster from its pool needs 1 of its
+// Enemies tribute like the player: a level 5–6 monster from its pool needs 1 of its
 // monsters, sent to the graveyard first (the one with the lowest ATK). Gleaner Chinook, a level 5 Gleaner, is summoned
 // by tributing Gleaner Foehn, the only monster on the enemy's field.
 #![enable(implicit_some)]

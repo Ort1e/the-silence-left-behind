@@ -2,6 +2,8 @@
 
 super::keys::keys! { "Guide";
 pub enum Guide {
+    /// The button under a step of the tutorial that is only read.
+    TutorialRead,
     Title,
     Previous,
     Next,

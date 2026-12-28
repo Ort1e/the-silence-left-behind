@@ -3,9 +3,10 @@
 
 use crate::layout::Layout;
 use crate::layout::hint::{AREA, PHONE_AREA};
+use crate::look::panel;
 use crate::look::theme::{self, text};
 use crate::look::z;
-use crate::{Playing, Step, place};
+use crate::{Playing, Step};
 use bevy::prelude::*;
 
 #[derive(Component)]
@@ -37,9 +38,7 @@ fn show(
                     align_items: AlignItems::Center,
                     justify_content: JustifyContent::Center,
                     padding: px(12.0).all(),
-                    border: px(theme::EDGE).all(),
-                    border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
-                    ..place(layout.pick(AREA, PHONE_AREA))
+                    ..panel::node(layout.pick(AREA, PHONE_AREA))
                 },
                 BackgroundColor(theme::PANEL.with_alpha(0.95)),
                 BorderColor::all(theme::GLOW),

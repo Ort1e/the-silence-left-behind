@@ -106,11 +106,14 @@ pub(crate) fn preview_text(f: &Fight, t: Target) -> Option<CardText> {
         Target::Relic(i) => {
             let r = found.get(i)?;
             Some(CardText {
+                stats: None,
+                effects: Vec::new(),
                 name: voice.relic(r),
                 kind: f.session.say(Collection::Relic),
                 body: view::relic_text(voice, r),
                 flavor: None,
                 rarity: None,
+                enemy: false,
             })
         }
         Target::Relics => {
@@ -121,11 +124,14 @@ pub(crate) fn preview_text(f: &Fight, t: Target) -> Option<CardText> {
                 })
             });
             Some(CardText {
+                stats: None,
+                effects: Vec::new(),
                 name: f.session.say(Hud::RelicsCount { n: found.len() }),
                 kind: String::new(),
                 body: each.collect::<Vec<_>>().join("\n\n"),
                 flavor: None,
                 rarity: None,
+                enemy: false,
             })
         }
         _ => None,

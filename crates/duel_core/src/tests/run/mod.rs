@@ -7,6 +7,8 @@ mod challenge;
 mod chest;
 mod enemy;
 mod event;
+mod event_costs;
+mod event_pages;
 mod life;
 mod matchup;
 mod met;

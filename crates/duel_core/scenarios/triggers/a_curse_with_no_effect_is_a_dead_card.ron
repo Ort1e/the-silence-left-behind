@@ -1,0 +1,16 @@
+// Silt has no effect and asks for tributes: drawn, it obliges you to nothing and can't be summoned.
+#![enable(implicit_some)]
+(
+    rule: "A curse with no effect only takes a place in your hand",
+    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    first: Player,
+    board: (
+        player: (hand: ["knight"], deck: ["silt"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Cannot(Summon(card: "silt")),
+        Can(Summon(card: "knight")),
+        Can(EndTurn),
+    ],
+)

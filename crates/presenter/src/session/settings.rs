@@ -1,6 +1,7 @@
 //! The settings and the options screen: every change is kept in the save at once.
 
 use super::{Answers, Screen, Session, Speed};
+use crate::analytics::new_secret;
 use crate::save::{AnalyticsConsent, Settings, TextSize};
 
 impl Session {
@@ -88,12 +89,23 @@ impl Session {
     }
 
     /// Sets whether anonymous balance analytics are sent after a finished run.
-    /// A player who does not accept has nothing kept waiting to be sent.
+    /// A player who accepts gets the secret their ID is made from; one who does not has no secret, and nothing
+    /// kept waiting to be sent.
     pub fn set_analytics(&mut self, consent: AnalyticsConsent) {
         self.change(|s| s.analytics = consent);
-        if consent != AnalyticsConsent::Accepted && !self.keeper.save.analytics_queue.is_empty() {
-            self.keeper.save.analytics_queue.clear();
-            self.analytics_revision += 1;
+        let save = &mut self.keeper.save;
+        if consent == AnalyticsConsent::Accepted {
+            if save.analytics_secret.is_none() {
+                save.analytics_secret = new_secret();
+                self.keeper.write();
+            }
+            return;
+        }
+        let waiting = !save.analytics_queue.is_empty();
+        if waiting || save.analytics_secret.is_some() {
+            save.analytics_queue.clear();
+            save.analytics_secret = None;
+            self.analytics_revision += u64::from(waiting);
             self.keeper.write();
         }
     }

@@ -6,6 +6,7 @@ pub enum CardVerb {
     Take,
     Remove,
     Swap,
+    Copy,
 }
 
 super::keys::keys! { "Stop";
@@ -44,22 +45,24 @@ pub enum Stop {
     Leave,
     PickEventCard,
     Kills,
+    /// Shown on an event choice whose roll can take the last life.
+    MayKill,
     PickRemove,
     PickSwap,
+    PickCopy,
+    /// Shown on an event choice too dear.
+    ShardsMissing { need: u32, have: u32 },
     Take { name: String },
     TakeACard,
     Remove { name: String },
     RemoveACard,
     Swap { name: String },
     SwapACard,
+    Copy { name: String },
+    CopyACard,
     Replaces { name: String },
     Powers,
     Relics,
-    CardsAdded,
-    StarterRemoved,
-    NotEquipped { name: String },
-    NoneYet,
-    Floors { cleared: usize, all: usize },
     NextFight { life: i32, max: i32 },
     Seed { seed: u64 },
     /// The button of the run's deck, on the map, the stops and in a fight.
@@ -88,6 +91,8 @@ impl Stop {
             (CardVerb::Remove, None) => Stop::RemoveACard,
             (CardVerb::Swap, Some(name)) => Stop::Swap { name },
             (CardVerb::Swap, None) => Stop::SwapACard,
+            (CardVerb::Copy, Some(name)) => Stop::Copy { name },
+            (CardVerb::Copy, None) => Stop::CopyACard,
         }
     }
 }
@@ -192,16 +197,16 @@ mod tests {
 
     #[test]
     fn say_variant_with_multiple_fields() {
-        let line = Stop::Floors { cleared: 3, all: 5 }.line(crate::text::Voice {
+        let line = Stop::NextFight { life: 3, max: 5 }.line(crate::text::Voice {
             lang: duel_core::Lang::En,
             content: duel_core::test_support::test_content(),
         });
         assert_eq!(line.group, "Stop");
-        assert_eq!(line.name, "Floors");
+        assert_eq!(line.name, "NextFight");
         assert_eq!(line.values.len(), 2);
-        assert_eq!(line.values[0].0, "cleared");
+        assert_eq!(line.values[0].0, "life");
         assert_eq!(line.values[0].1, "3");
-        assert_eq!(line.values[1].0, "all");
+        assert_eq!(line.values[1].0, "max");
         assert_eq!(line.values[1].1, "5");
     }
 }

@@ -37,6 +37,13 @@ impl PowerChoice {
             })
             .collect()
     }
+
+    /// The id of the one of `powers` the fight starts on, `marked` or by default.
+    pub(super) fn starting<'a>(powers: &'a [PowerChoice], marked: Option<&str>) -> Option<&'a str> {
+        let on = powers.iter().filter(|p| p.on);
+        let loadout: Vec<(&str, bool)> = on.map(|p| (p.id.as_str(), p.basic)).collect();
+        duel_core::starting_power(&loadout, marked)
+    }
 }
 
 pub struct SetupState {
@@ -45,6 +52,8 @@ pub struct SetupState {
     pub seed: String,
     pub rewards: Vec<(AddCardView, bool)>,
     pub powers: Vec<PowerChoice>,
+    /// The id of the power marked to start the fight.
+    pub start: Option<String>,
     pub error: Option<String>,
 }
 
@@ -64,6 +73,7 @@ impl SetupState {
             rewards: Vec::new(),
             powers: Vec::new(),
             error: None,
+            start: None,
         };
         s.load_archetype(c);
         s
@@ -80,6 +90,7 @@ impl SetupState {
             return;
         };
         self.powers = PowerChoice::all(c, &self.archetype, &a.starting_powers());
+        self.start = None;
     }
 
     pub fn seed(&self) -> Option<u64> {
@@ -88,6 +99,7 @@ impl SetupState {
 
     /// The fight setup the screen describes (a front end always steps the enemy turn).
     pub fn to_setup(&self) -> Setup {
+        let first_power = PowerChoice::starting(&self.powers, self.start.as_deref());
         Setup {
             remove: Vec::new(),
             add: self
@@ -103,7 +115,7 @@ impl SetupState {
                 .map(|p| p.id.clone())
                 .collect(),
             relics: Vec::new(),
-            first_power: None,
+            first_power: first_power.map(str::to_owned),
             player_first: None,
             player_life: None,
             stepping: true,

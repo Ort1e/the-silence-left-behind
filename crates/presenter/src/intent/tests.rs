@@ -82,7 +82,7 @@ fn check_meaning(g: &Game, label: &str, seen: &mut BTreeSet<String>) {
         // A target on the field is on its side, whatever the effect is.
         let target = match &a {
             PlayerAction::ActivateSpell { target, .. }
-            | PlayerAction::ActivateTrigger { target } => *target,
+            | PlayerAction::ActivateTrigger { target, .. } => *target,
             PlayerAction::GraveyardEffect { choice, .. }
             | PlayerAction::MonsterEffect { choice, .. }
             | PlayerAction::UsePower { choice } => *choice,
@@ -259,7 +259,7 @@ fn every_legal_action_is_reachable() {
         "NormalSummon",
         "NormalSummon picks",
         "ActivateSpell",
-        "SetTrap",
+        "SetCard",
         "GraveyardEffect",
         "CortegeSummon picks",
         "EffigySummon picks",
@@ -269,7 +269,7 @@ fn every_legal_action_is_reachable() {
         "Attack picks",
         "Discard",
         "DiscardCost",
-        "ActivateTrap",
+        "ActivateSet",
         "Pass",
         "ActivateTrigger",
         "DeclineTrigger",

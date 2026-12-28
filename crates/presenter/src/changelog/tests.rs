@@ -80,19 +80,6 @@ fn since_lists_what_is_newer_than_seen_up_to_the_game() {
 }
 
 #[test]
-fn a_long_release_is_cut_in_pages() {
-    let all = parse(SAMPLE);
-    let refs: Vec<&Release> = all.iter().collect();
-    let roomy = pages(&refs, 100, 40);
-    assert_eq!(roomy.len(), 3, "one page per release");
-    // Two rows a line (one of text, one gap) and two for the title: one line a page.
-    let tight = pages(&refs, 100, 4);
-    assert_eq!(tight.len(), 2 + 4 + 1);
-    assert!(tight.iter().all(|p| p.lines.len() == 1));
-    assert_eq!(tight[2].release.version, "1.9.0");
-}
-
-#[test]
 fn the_game_s_changelog_reads() {
     let all = releases();
     assert!(all.iter().any(|r| r.version == "1.0.0"));
@@ -143,7 +130,7 @@ fn a_first_bullet_above_the_categories_is_the_summary() {
 }
 
 #[test]
-fn categories_are_headings_that_stay_with_their_first_line() {
+fn categories_are_headings() {
     let all = parse("## 1.5.0\n\n### Content\n- One.\n\n### Bug fixes\n\n- Two.\n");
     assert_eq!(
         all[0].lines,
@@ -153,19 +140,6 @@ fn categories_are_headings_that_stay_with_their_first_line() {
             Line::Heading("Bug fixes".into()),
             Line::Item("Two.".into()),
         ]
-    );
-    let refs: Vec<&Release> = all.iter().collect();
-    // Room for the title and three lines: the second heading goes to the next page.
-    let cut = pages(&refs, 100, 8);
-    assert_eq!(cut.len(), 2);
-    assert_eq!(cut[0].lines, &all[0].lines[..2]);
-    assert_eq!(cut[1].lines, &all[0].lines[2..]);
-    // Even with no room at all.
-    let tight = pages(&refs, 100, 1);
-    assert!(
-        tight
-            .iter()
-            .all(|p| !matches!(p.lines.last(), Some(Line::Heading(_))))
     );
 }
 

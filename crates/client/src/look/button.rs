@@ -3,7 +3,7 @@
 use crate::Playing;
 use crate::input::{Clickable, Hover};
 use crate::look::hit_box;
-use crate::look::theme::{self, text};
+use crate::look::theme::{self, centered, text};
 use crate::target::Target;
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::ecs::query::QueryData;
@@ -113,22 +113,9 @@ pub struct Roled(pub Role);
 #[derive(Component)]
 pub struct Main;
 
-/// A button to click that leads on, in a flex parent.
-pub fn main(c: &mut ChildSpawnerCommands, label: &str, target: Target, size: f32) {
-    c.spawn((
-        Node {
-            border: px(3.0).all(),
-            ..frame()
-        },
-        look(target),
-        Main,
-    ))
-    .with_child(text(label, size, theme::TEXT));
-}
-
 /// A button of a menu, easy to touch, in a column that stretches it.
-pub fn big(c: &mut ChildSpawnerCommands, label: &str, target: Target) {
-    c.spawn((
+pub fn big<'a>(c: &'a mut ChildSpawnerCommands, label: &str, target: Target) -> EntityCommands<'a> {
+    let mut b = c.spawn((
         Node {
             min_height: px(76.0),
             border: px(3.0).all(),
@@ -136,8 +123,9 @@ pub fn big(c: &mut ChildSpawnerCommands, label: &str, target: Target) {
         },
         look(target),
         Main,
-    ))
-    .with_child(text(label, theme::HEADING, theme::TEXT));
+    ));
+    b.with_child(centered(label, theme::HEADING, theme::TEXT));
+    b
 }
 
 pub fn button_node(target: Target) -> impl Bundle {

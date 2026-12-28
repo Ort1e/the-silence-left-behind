@@ -1,0 +1,42 @@
+// The test Offering banishes a Filler (sends a monster from the deck to the graveyard) and a Digger (draws a card), with
+// one card in the deck. The Filler is link 1 and the Digger link 2: you draw Knight first, and no monster is left in the deck to send.
+#![enable(implicit_some)]
+(
+    rule: "The last trigger you stack resolves first",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_filler",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnBanished, action: SendFromDeckToGraveyard((monster: true)))],
+        ),
+        (
+            id: "test_digger",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnBanished, action: Draw(1))],
+        ),
+        (
+            id: "test_offering",
+            kind: Spell,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: OnActivate, cost: Some(Banish(count: 2, filter: (archetype: Some("dirgewrought"), monster: true))), action: GainLife(100))],
+        ),
+    ],
+    board: (
+        player: (hand: ["test_offering"], graveyard: ["test_digger", "test_filler"], deck: ["knight"]),
+    ),
+    steps: [
+        Do(Spell(card: "test_offering")),
+        Do(Use(card: "test_filler")),
+        Do(Use()),
+        Expect((player: (hand: ["knight"], graveyard: ["test_offering"], deck_size: 0))),
+    ],
+)

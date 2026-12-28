@@ -1,0 +1,28 @@
+// Ringborn Toothbearer attacks the test Wall (500 ATK, 3000 DEF). You turn the Wall face-down with the set New Moon: the attack
+// goes on against its DEF, and the Wall turns up in defense position. You take no damage, Toothbearer's controller does.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down while it is attacked is still attacked, in defense position",
+    doc: "docs/design/game-design.md#turned-face-down",
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    test_cards: [
+        (
+            id: "test_wall",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 3000,
+            role: Some(Beater),
+            effects: [],
+        ),
+    ],
+    board: (
+        player: (monsters: ["test_wall"], set: ["new_moon"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(TrapAt(card: "new_moon", target: Own("test_wall"))),
+        Expect((turn: 2, player: (monsters: ["test_wall"], defense: ["test_wall"], face_down: [], life: 8000))),
+    ],
+)

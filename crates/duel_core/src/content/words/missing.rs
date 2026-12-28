@@ -87,6 +87,15 @@ impl Words {
                 let label = words.and_then(|w| w.choices.get(i));
                 out.need(label, file, &e.id, "label for each choice");
             }
+            for p in &e.pages {
+                let id = format!("{}.{}", e.id, p.id);
+                let words = words.and_then(|w| w.pages.get(&p.id));
+                out.need(words.map(|w| &w.text), file, &id, "text");
+                for i in 0..p.choices.len() {
+                    let label = words.and_then(|w| w.choices.get(i));
+                    out.need(label, file, &id, "label for each choice");
+                }
+            }
         }
         for b in &c.biomes {
             let words = self.biome(&b.id);

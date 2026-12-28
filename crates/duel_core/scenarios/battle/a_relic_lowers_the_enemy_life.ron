@@ -1,0 +1,13 @@
+// A test relic with EnemyLessLife (Cracked Hourglass's word): an enemy of 8000 LP starts with 7200.
+#![enable(implicit_some)]
+(
+    rule: "A relic can make enemies start with less life",
+    doc: "docs/design/game-design.md#rewards--powers",
+    against: "lychgate",
+    opening: true,
+    relics: ["test_glass"],
+    test_relics: [(id: "test_glass", effect: Some(EnemyLessLife(percent: 10)))],
+    steps: [
+        Expect((enemy: (life: 7200))),
+    ],
+)

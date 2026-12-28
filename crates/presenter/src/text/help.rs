@@ -18,8 +18,8 @@ pub enum Help {
     KeyOlder,
     KeyNewer,
     KeyMenu,
-    KeyHelp,
     KeySeed,
+    KeyRead,
     /// What each key does.
     EndTurn,
     Skip,
@@ -35,6 +35,7 @@ pub enum Help {
     Menu,
     Help,
     Seed,
+    Read,
     /// The controller: its panel's title, the names of its buttons, and what those do that no key
     /// does alike.
     Controller,
@@ -49,7 +50,7 @@ pub enum Help {
     PadDeckName,
     PadMenuName,
     PadMuteName,
-    PadHelpName,
+    PadReadName,
     PadMove,
     PadClick,
     PadPages,
@@ -71,8 +72,6 @@ pub enum Help {
     LegendEvent,
     LegendRest,
     LegendReminder,
-    LegendPath,
-    LegendNext,
 }}
 
 #[cfg(test)]

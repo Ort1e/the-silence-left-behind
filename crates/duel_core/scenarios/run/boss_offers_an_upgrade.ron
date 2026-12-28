@@ -3,6 +3,7 @@
 // Unfinished Spire leaves the deck.
 #![enable(implicit_some)]
 Run(
+    seed: 2,
     rule: "Beating a boss offers an upgrade, not a card reward",
     doc: "docs/design/game-design.md#unique-upgrades",
     steps: [

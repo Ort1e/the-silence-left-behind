@@ -29,10 +29,11 @@ impl Game {
         w: Who,
     ) -> impl Iterator<Item = (Source<'_>, &Effect)> {
         let side = self.side(w);
-        let spells = side.face_up_spells().map(Source::Spell);
+        let in_force = side.face_up_spells().filter(|st| !st.waiting);
+        let spells = in_force.map(Source::Spell);
         let monsters = side.monsters.iter().enumerate();
         let monsters = monsters
-            .filter_map(|(z, m)| Some(Source::Monster(z, m.as_ref().filter(|m| !m.face_down)?)));
+            .filter_map(|(z, m)| Some(Source::Monster(z, m.as_ref().filter(|m| m.acts())?)));
         spells
             .chain(monsters)
             .flat_map(|s| self.card(s.card()).effects.iter().map(move |e| (s, e)))

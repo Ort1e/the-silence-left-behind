@@ -1,0 +1,45 @@
+// The test Anthem gives 500 ATK to your monsters until the end of the turn. You turn the test Tall face-down with New Moon, then
+// up again: it no longer has the 500 ATK. The test Wide, which stayed face-up, keeps them.
+#![enable(implicit_some)]
+(
+    rule: "A monster turned face-down loses the ATK it was given for the turn, even once face-up again",
+    doc: "docs/design/game-design.md#turned-face-down",
+    test_cards: [
+        (
+            id: "test_tall",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 1500,
+            def: 2000,
+            role: Some(Beater),
+            effects: [],
+        ),
+        (
+            id: "test_wide",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 1800,
+            def: 1000,
+            role: Some(Beater),
+            effects: [],
+        ),
+        (
+            id: "test_anthem",
+            kind: Spell,
+            effects: [(trigger: OnActivate, action: TurnBoostAtk(filter: (monster: true), amount: 500))],
+        ),
+    ],
+    board: (
+        player: (hand: ["test_anthem", "new_moon"], monsters: ["test_tall", "test_wide"]),
+    ),
+    steps: [
+        Do(Spell(card: "test_anthem")),
+        Do(Pass),
+        Expect((player: (atk: [("test_tall", 2000), ("test_wide", 2300)]))),
+        Do(Spell(card: "new_moon", target: Own("test_tall"))),
+        Do(Position("test_tall")),
+        Expect((player: (atk: [("test_tall", 1500), ("test_wide", 2300)]))),
+    ],
+)

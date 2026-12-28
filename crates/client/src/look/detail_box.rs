@@ -2,7 +2,8 @@
 //! `layout/detail_box.rs`.
 
 use crate::layout::sizes;
-use crate::look::{part, theme};
+use crate::look::theme;
+use crate::place;
 use bevy::prelude::*;
 
 /// Its node: drawn like a box, and not pickable, so the click goes to what is under it.
@@ -14,7 +15,7 @@ pub fn bundle(r: Rect) -> impl Bundle {
             padding: UiRect::all(px(sizes::SPACE_M)),
             flex_direction: FlexDirection::Column,
             row_gap: px(sizes::SPACE_S),
-            ..part::node(r)
+            ..place(r)
         },
         BackgroundColor(theme::PANEL),
         BorderColor::all(theme::PANEL_EDGE),

@@ -16,6 +16,9 @@ pub enum Route {
     Inventory,
     InventoryDone,
     Equip { max: usize, picked: usize },
+    /// On the power marked to start the fights, and on the button that marks another.
+    Starts,
+    StartWith,
     Choose,
     ToMenu,
     Abandon,
@@ -33,6 +36,8 @@ pub enum Route {
     ReminderBody,
     RunWon,
     RunLost,
+    RunWonLine,
+    RunLostLine,
     Remembered,
     PowerUnlocked { power: String },
     DoctrineUnlocked { doctrine: String },

@@ -28,8 +28,8 @@ impl Game {
         if let Some(p) = &self.queue.prompt {
             return self.prompt_actions(p);
         }
-        if let Some(w) = &self.queue.window {
-            return self.responses(w);
+        if self.queue.window.is_some() {
+            return self.responses();
         }
         if self.busy() {
             return Vec::new();
@@ -44,6 +44,7 @@ impl Game {
             return forced;
         }
         let mut out = self.hand_actions();
+        out.extend(self.quick_plays());
         out.extend(self.graveyard_actions(None));
         out.extend(self.monster_effect_actions(false));
         out.extend(self.vestige_summons());
@@ -80,6 +81,7 @@ impl Game {
     fn hand_actions(&self) -> Vec<PlayerAction> {
         let mut out = Vec::new();
         let p = &self.board.player;
+        let face_up = |z: usize| p.monsters[z].as_ref().is_some_and(|m| !m.face_down);
         let mut seen: Vec<CardId> = Vec::new();
         for (i, &c) in p.hand.iter().enumerate() {
             if seen.contains(&c) {
@@ -95,19 +97,16 @@ impl Game {
                     out.extend(self.normal_summons(i));
                 }
                 Kind::Spell => {
-                    if self.spent(Who::Player, c) || !self.spell_cost_payable(c) {
-                        continue;
-                    }
-                    let actions = self.live_actions(Who::Player, c, Trigger::OnActivate);
-                    for target in self.activation_options(Who::Player, &actions, None, None) {
-                        out.push(PlayerAction::ActivateSpell { hand: i, target });
-                    }
+                    let targets = self.spell_targets(c, self.spell_cost_payable(c));
+                    out.extend(
+                        targets.map(|target| PlayerAction::ActivateSpell { hand: i, target }),
+                    );
                 }
                 Kind::EquipSpell => {
                     if p.free_spell_trap_zone().is_none() {
                         continue;
                     }
-                    for z in (0..self.rules.zones).filter(|&z| p.monsters[z].is_some()) {
+                    for z in (0..self.rules.zones).filter(|&z| face_up(z)) {
                         out.push(PlayerAction::ActivateSpell {
                             hand: i,
                             target: Some(Target::OwnMonster(z)),
@@ -126,9 +125,10 @@ impl Game {
                     hand: i,
                     target: None,
                 }),
-                Kind::Trap => {
+                // Using one: `quick_plays`.
+                Kind::Trap | Kind::QuickSpell => {
                     if p.free_spell_trap_zone().is_some() {
-                        out.push(PlayerAction::SetTrap { hand: i });
+                        out.push(PlayerAction::SetCard { hand: i });
                     }
                 }
                 Kind::Cortege | Kind::Effigy | Kind::Accord | Kind::Amalgam => {}
@@ -142,7 +142,7 @@ impl Game {
         let mut out = Vec::new();
         let p = &self.board.player;
         let zones: Vec<usize> = (0..self.rules.zones)
-            .filter(|&z| p.monsters[z].is_some())
+            .filter(|&z| p.monsters[z].as_ref().is_some_and(|m| !m.face_down))
             .collect();
         let mut seen: Vec<CardId> = Vec::new();
         for (i, &c) in p.vestiges.iter().enumerate() {
@@ -154,7 +154,7 @@ impl Game {
             let Some(mat) = &d.materials else { continue };
             for k in 1..=zones.len() {
                 for combo in combinations(&zones, k) {
-                    let cards = self.zone_cards(&combo);
+                    let cards = self.zone_cards(Who::Player, &combo);
                     match d.kind {
                         Kind::Cortege if self.cortege_materials_ok(&cards, mat) => {
                             out.push(PlayerAction::CortegeSummon {
@@ -278,7 +278,9 @@ impl Game {
         let mut out = Vec::new();
         let p = &self.board.player;
         for z in 0..self.rules.zones {
-            let Some(m) = &p.monsters[z] else { continue };
+            let Some(m) = p.monsters[z].as_ref().filter(|m| m.acts()) else {
+                continue;
+            };
             let d = self.card(m.card);
             let Some(e) = d.effects.iter().find(|e| {
                 e.trigger == Trigger::Quick || (!quick_only && e.trigger == Trigger::Ignition)

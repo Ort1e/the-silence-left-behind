@@ -1,5 +1,6 @@
 //! The clock of a frame: shows the events that are due, with their effects and sounds.
 
+use crate::layout::Effect;
 use crate::look::icons::Icons;
 use crate::motion::effects::{self, Acts, Passing};
 use crate::sound::Sound;
@@ -42,6 +43,9 @@ fn tick(
     let pace = stage::pace(fight.session.speed, fight.playback.stage().turn) as f32;
     for e in effects {
         let layout = fight.layout;
+        if let Effect::Entrance { id, .. } = &e {
+            effects::entrance(&mut commands, &fight, id, pace);
+        }
         effects::start(&mut commands, &mut acts, (&icons, voice, layout), e, pace);
     }
     // The most important sound of the frame is heard.

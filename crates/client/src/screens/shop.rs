@@ -1,6 +1,6 @@
 //! The Reminder: a shelf of cards and a relic with their prices; a card removal shows the deck.
 
-use super::{cards, detail_box, fit_detail, frame};
+use super::{cards, detail_box, fit_detail, frame, scene};
 use crate::input::scroll::Memory;
 use crate::layout::cards::{PHONE_GRID, detail};
 use crate::layout::{Layout, action_bar, sizes};
@@ -8,6 +8,7 @@ use crate::look::button::button;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::shrink::Shrink;
+use crate::look::terms;
 use crate::look::theme::{self, centered, text};
 use crate::place;
 use crate::state::Fight;
@@ -27,7 +28,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     let Some(view) = ShopView::of(&f.session) else {
         return;
     };
-    let (title, line, cards_on, relic, items, remove, leave, buy) = match view {
+    let (picture, title, line, cards_on, relic, items, remove, leave, buy) = match view {
         ShopView::Removal { title, pick } => {
             let on = cards::Shown { f, icons };
             let card = StopView::Pick(pick);
@@ -35,6 +36,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
             return;
         }
         ShopView::Shelves {
+            scene,
             title,
             line,
             cards,
@@ -43,9 +45,10 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
             remove,
             leave,
             buy,
-        } => (title, line, cards, relic, items, remove, leave, buy),
+        } => (scene, title, line, cards, relic, items, remove, leave, buy),
     };
-    frame::base(c, f);
+    scene::behind(c, f, &picture);
+    frame::bar_strip(c, f);
     frame::heading(c, f, &title, &line);
     let layout = f.layout;
     let slots = slots(layout, items.len());
@@ -61,7 +64,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
                         let color = theme::rarity_color(about.rarity);
                         c.spawn(centered(about.name.clone(), theme::BODY, color));
                         c.spawn(centered(about.line.clone(), theme::NOTE, theme::MUTED));
-                        c.spawn(text(about.text.clone(), theme::BODY_S, theme::TEXT));
+                        let size = (theme::BODY_S, theme::TEXT);
+                        terms::rules(c, f.session.voice(), &about.text, false, size);
                     });
                 }
             }

@@ -1,4 +1,4 @@
-//! Removing a card from the run's deck (docs/design/biome-deep-forest.md, "Events").
+//! Removing a card from the run's deck, or copying one (docs/design/biome-deep-forest.md, "Events").
 
 use super::Run;
 use crate::card::{CardId, Rarity};
@@ -11,6 +11,20 @@ impl Run {
         out.retain(|&id| {
             let d = c.cards.get(id);
             d.rarity != Rarity::Unique || d.curse
+        });
+        out.sort_unstable();
+        out.dedup();
+        out
+    }
+
+    /// The cards an event can copy: the deck's, each once, but the Unique ones (curses included), and the Vestiges only
+    /// while there is room for one more.
+    pub fn copyable(&self, c: &Content) -> Vec<CardId> {
+        let room = self.vestiges_len(c) < c.rules.deck.vestiges_max;
+        let mut out = self.deck(c);
+        out.retain(|&id| {
+            let d = c.cards.get(id);
+            d.rarity != Rarity::Unique && (room || !d.kind.is_vestige())
         });
         out.sort_unstable();
         out.dedup();

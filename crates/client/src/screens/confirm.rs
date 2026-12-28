@@ -5,6 +5,7 @@ use crate::input::Clickable;
 use crate::layout::confirm_dialog::Answer;
 use crate::layout::sizes;
 use crate::look::button::{Role, button_node};
+use crate::look::panel;
 use crate::look::theme::{self, text};
 use crate::look::z;
 use crate::target::{Go, OverGo, Target};
@@ -36,7 +37,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Dia
     commands.spawn((
         Dialog,
         place(Rect::from_corners(Vec2::ZERO, l.screen())),
-        BackgroundColor(Color::srgba(0.0, 0.0, 0.0, 0.6)),
+        BackgroundColor(theme::DIM),
         Clickable(Target::Screen(Go::Over(OverGo::AbandonNo))),
         GlobalZIndex(z::CONFIRM_SHADE),
     ));
@@ -47,9 +48,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Dia
                 flex_direction: FlexDirection::Column,
                 row_gap: px(sizes::SPACE_L),
                 padding: px(sizes::SPACE_L).all(),
-                border: px(theme::EDGE).all(),
-                border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
-                ..place(crate::layout::confirm_dialog::area(l))
+                ..panel::node(crate::layout::confirm_dialog::area(l))
             },
             BackgroundColor(theme::PANEL),
             BorderColor::all(theme::PANEL_EDGE),

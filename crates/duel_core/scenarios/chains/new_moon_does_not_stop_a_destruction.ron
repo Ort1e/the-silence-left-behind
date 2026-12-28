@@ -1,0 +1,32 @@
+// You summon Sexton and use its effect: link 1. The test Warden ("Quick: destroy 1 monster") answers it, aimed at Sexton:
+// link 2. You turn Sexton face-down with New Moon: link 3, which resolves first. The Warden's effect still hits Sexton, face-down
+// in the same zone, and Sexton's effect still sends Knight to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "Turning a monster face-down doesn't save it: an effect that would destroy it still does",
+    doc: "docs/design/game-design.md#turned-face-down",
+    against: "lychgate",
+    test_cards: [
+        (
+            id: "test_warden",
+            kind: Monster,
+            archetypes: ["lychgate"],
+            level: 4,
+            atk: 800,
+            def: 800,
+            role: Some(Answer),
+            effects: [(trigger: Quick, action: DestroyCards(zones: Monster), once_per_turn: true)],
+        ),
+    ],
+    board: (
+        player: (hand: ["sexton", "new_moon"], deck: ["knight"]),
+        enemy: (monsters: ["test_warden"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Do(Use()),
+        Expect((window: true, links: 2)),
+        Do(Spell(card: "new_moon", target: Own("sexton"))),
+        Expect((window: false, player: (monsters: [], graveyard: ["knight", "new_moon", "sexton"], banished: [], deck_size: 0))),
+    ],
+)

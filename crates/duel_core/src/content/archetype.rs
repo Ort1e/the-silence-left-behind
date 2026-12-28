@@ -33,6 +33,10 @@ pub struct ArchetypeDef {
     /// The powers wins unlock, in this order; then events can give them during a run.
     #[serde(default)]
     pub unlocks: Vec<String>,
+    /// The order in which won runs reveal the flavor texts of the class's cards (docs/lore/narrative.md, "Flavor
+    /// text"): each one that has a text, once, but the starter deck's. `devtools check` watches it.
+    #[serde(default)]
+    pub story: Vec<String>,
     /// The class relics (docs/design/game-design.md, "Rewards & powers"), found in chests.
     #[serde(default)]
     pub relics: Vec<RelicDef>,

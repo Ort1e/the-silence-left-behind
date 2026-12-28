@@ -25,7 +25,7 @@ pub enum Zone {
     Monsters,
     /// Face-up in the spell/trap zones: a continuous spell (an equip goes in `equips`, on its monster).
     Spells,
-    /// Set in the spell/trap zones: a trap.
+    /// Set in the spell/trap zones: a trap or a quick-play spell.
     Set,
     Equips,
     Field,
@@ -41,7 +41,7 @@ impl Zone {
         match self {
             Zone::Monsters => kind.is_monster(),
             Zone::Spells => kind == Kind::ContinuousSpell,
-            Zone::Set => kind == Kind::Trap,
+            Zone::Set => matches!(kind, Kind::Trap | Kind::QuickSpell),
             Zone::Equips => kind == Kind::EquipSpell,
             Zone::Field => kind == Kind::FieldSpell,
             Zone::Hand | Zone::Deck => !kind.is_vestige(),
@@ -282,6 +282,7 @@ fn lay_spells(
         set_half_turn: BEFORE,
         equipped_to,
         counters: 0,
+        waiting: false,
     };
     let spell_count = spell_traps.len();
     for (z, (s, face_down)) in spell_traps.into_iter().enumerate() {

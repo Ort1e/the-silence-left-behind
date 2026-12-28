@@ -1,0 +1,58 @@
+// The same cards in the enemy's turn: the Victim attacks, your Blade answers and destroys it. The enemy's Mourner is link 1,
+// your Healer is link 2 and resolves first: 7800 -> 8000 (the most you can have), then the Mourner burns 500 (7500).
+// Knight is only there to be drawn next turn.
+#![enable(implicit_some)]
+(
+    rule: "In the enemy's turn its triggers go on the chain first, so yours resolve before them",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Player,
+    test_cards: [
+        (
+            id: "test_blade",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: Quick, cost: Some(Banish(count: 1, filter: (archetype: Some("dirgewrought"), monster: true))), action: DestroyCards(zones: Monster), once_per_turn: true)],
+        ),
+        (
+            id: "test_healer",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnBanished, action: GainLife(500))],
+        ),
+        (
+            id: "test_mourner",
+            kind: Monster,
+            archetypes: ["ringborn"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnAllyDestroyed, action: Burn(500))],
+        ),
+        (
+            id: "test_victim",
+            kind: Monster,
+            archetypes: ["ringborn"],
+            level: 4,
+            atk: 900,
+            def: 500,
+            effects: [],
+        ),
+    ],
+    board: (
+        player: (life: 7800, monsters: ["test_blade"], graveyard: ["test_healer"], deck: ["knight"]),
+        enemy: (monsters: ["test_victim", "test_mourner"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(Effect(card: "test_blade", target: Enemy("test_victim"))),
+        Expect((prompt: true, links: 1, player: (life: 7800), enemy: (monsters: ["test_mourner"]))),
+        Do(Use()),
+        Expect((prompt: false, turn: 2, player: (life: 7500, monsters: ["test_blade"]))),
+    ],
+)

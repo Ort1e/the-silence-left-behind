@@ -99,6 +99,8 @@ pub enum RunGo {
 /// What opens over a screen (`crate::nav`), and what its buttons do.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OverGo {
+    /// The finished fight's board, and back to its result screen.
+    Board,
     /// The run menu, open or closed.
     RunMenu,
     /// The run's deck over the screen (in place of the offer on the reward screen), or closed again.
@@ -171,8 +173,6 @@ pub enum NavGo {
     Credits,
     /// Menu: every release's patch notes.
     Notes,
-    /// Patch notes: shows this page.
-    NotesPage(usize),
     /// Closes the game.
     Quit,
 }
@@ -231,6 +231,8 @@ pub enum SetupGo {
     AddCard(usize),
     /// Picks or unpicks a power of the setup or powers screen.
     Power(usize),
+    /// Marks a picked power of those screens to start the fight.
+    StartPower(usize),
 }
 
 /// The records of the challenges.

@@ -1,0 +1,13 @@
+// Interlude also reaches the graveyard: with Swell there and in the deck, the graveyard's copy is set and the deck
+// keeps its own.
+#![enable(implicit_some)]
+(
+    rule: "Interlude sets a Dirgewrought trap from your deck or your graveyard, the graveyard's copy first",
+    doc: "docs/design/class-dirgewrought.md#the-5-archetype-powers",
+    powers: ["interlude"],
+    board: (player: (deck: ["swell"], graveyard: ["swell"], energy: 3)),
+    steps: [
+        Do(Power()),
+        Expect((player: (spell_traps: ["swell"], graveyard: [], deck_size: 1))),
+    ],
+)

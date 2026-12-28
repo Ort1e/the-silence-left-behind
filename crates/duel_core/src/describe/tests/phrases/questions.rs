@@ -1,9 +1,9 @@
-//! What a fight asks the player (`game/report/ask.rs`).
+//! What a fight asks the player (`describe/ask.rs`).
 
 use super::*;
 use crate::Content;
 use crate::card::{Action, Cost, Trigger};
-use crate::game::{CostPick, FieldMonster, PlayerAction, Prompt, Resolution, Who, Window};
+use crate::game::{CostPick, FieldMonster, PlayerAction, Prompt, Resolution, Waiting, Who, Window};
 use crate::{CardId, Game, fight};
 
 fn windows(card: CardId) -> Vec<Window> {
@@ -21,17 +21,21 @@ fn windows(card: CardId) -> Vec<Window> {
         Window::MonsterEffect { .. } => [effect],
         Window::OwnDestroyed { .. } => [Window::OwnDestroyed { card }],
         Window::OpponentSpecialSummoned { .. } => [Window::OpponentSpecialSummoned { card, zone: 0 }],
+        Window::OwnLink { .. } => [Window::OwnLink { card: Some(card) }],
     )
 }
 
 /// `free` has an effect without a cost, `paid` with one.
 fn prompts(free: CardId, paid: CardId) -> Vec<Prompt> {
-    let trigger = |card, mandatory| Prompt::Trigger {
+    let waiting = |card, mandatory| Waiting {
         card,
         trigger: Trigger::OnSummon,
         zone: Some(0),
         options: vec![None],
         mandatory,
+    };
+    let trigger = |card, mandatory| Prompt::Trigger {
+        waiting: vec![waiting(card, mandatory)],
     };
     let pick = |card, action| Prompt::Pick {
         action,
@@ -71,12 +75,14 @@ fn prompts(free: CardId, paid: CardId) -> Vec<Prompt> {
             trigger(free, true),
             trigger(free, false),
             trigger(paid, false),
+            Prompt::Trigger { waiting: vec![waiting(free, false); 2] },
         ],
         Prompt::Pick { .. } => [
             pick(Some(free), Action::SearchDeck(any())),
             pick(Some(free), Action::SendFromDeckToGraveyard(any())),
             pick(Some(free), Action::SpecialSummonFromDeck(any())),
             pick(Some(free), Action::SetFromDeck(any())),
+            pick(Some(free), Action::SetFromDeckOrGraveyard(any())),
             pick(Some(free), Action::Draw(1)),
             pick(None, Action::SearchDeck(any())),
         ],

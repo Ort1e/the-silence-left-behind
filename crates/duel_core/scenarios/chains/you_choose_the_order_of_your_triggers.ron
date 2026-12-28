@@ -1,0 +1,48 @@
+// The test Offering banishes two monsters as its cost: both have an effect when banished. They wait for the Offering to
+// resolve, then you stack them: the Healer first (link 1), so the Digger (link 2) resolves first. Then again from the
+// question: the one left can be used or not.
+#![enable(implicit_some)]
+(
+    rule: "Your triggers wait for the chain to end, then go on the next one in the order you want",
+    doc: "docs/design/game-design.md#chain--responses",
+    test_cards: [
+        (
+            id: "test_digger",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnBanished, action: Draw(1))],
+        ),
+        (
+            id: "test_healer",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnBanished, action: GainLife(500))],
+        ),
+        (
+            id: "test_offering",
+            kind: Spell,
+            archetypes: ["dirgewrought"],
+            effects: [(trigger: OnActivate, cost: Some(Banish(count: 2, filter: (archetype: Some("dirgewrought"), monster: true))), action: GainLife(100))],
+        ),
+    ],
+    board: (
+        player: (life: 5000, hand: ["test_offering"], graveyard: ["test_digger", "test_healer"], deck: ["knight"]),
+    ),
+    steps: [
+        Do(Spell(card: "test_offering")),
+        // The Offering has resolved; its cost's triggers are asked now, neither has resolved.
+        Expect((prompt: true, links: 0, player: (life: 5100, hand: [], graveyard: ["test_offering"]))),
+        Legal([Use(card: "test_digger"), Use(card: "test_healer"), Decline]),
+        Do(Use(card: "test_healer")),
+        Expect((prompt: true, links: 1, player: (life: 5100, hand: []))),
+        Legal([Use(), Decline]),
+        Do(Use()),
+        Expect((prompt: false, player: (life: 5600, hand: ["knight"]))),
+    ],
+)

@@ -2,7 +2,7 @@
 
 use crate::layout::Layout;
 use crate::look::baked::{self, Ask};
-use crate::look::card::{name, status};
+use crate::look::card::{marks, name, status};
 use crate::look::card_name;
 use crate::look::frames;
 use crate::look::icons::Icons;
@@ -102,12 +102,56 @@ pub fn face(
             c.spawn(text(line, theme::TINY, theme::MUTED));
         }
     }
+    if fit.picture || fit.baked {
+        band(c, icons, &marks(v, voice));
+    }
     let Some(atk) = v.atk else { return };
     if art {
         stats_art(c, icons, v, atk, fit);
     } else {
         stats_flat(c, icons, v, small);
     }
+}
+
+/// The band across a card's picture that says its state, one line per mark.
+#[derive(Component, Debug, Clone, Copy)]
+pub struct StateBand;
+
+fn band(c: &mut ChildSpawnerCommands, icons: &Icons, marks: &[(Icon, String)]) {
+    if marks.is_empty() {
+        return;
+    }
+    c.spawn((
+        StateBand,
+        Node {
+            position_type: PositionType::Absolute,
+            top: percent(38.0),
+            left: px(0.0),
+            right: px(0.0),
+            flex_direction: FlexDirection::Column,
+            align_items: AlignItems::Center,
+            padding: UiRect::vertical(px(2.0)),
+            ..default()
+        },
+        BackgroundColor(theme::PANEL),
+        Pickable::IGNORE,
+    ))
+    .with_children(|c| {
+        for (icon, word) in marks {
+            c.spawn((
+                Node {
+                    align_items: AlignItems::Center,
+                    column_gap: px(4.0),
+                    ..default()
+                },
+                Pickable::IGNORE,
+            ))
+            .with_children(|c| {
+                c.spawn(icons.node(*icon, theme::TINY, theme::TEXT));
+                c.spawn(bold(word.clone(), theme::TINY, theme::TEXT));
+            });
+        }
+    });
 }
 
 /// The card as one texture from `cardgen`, filling the card; `None` for a hidden or face-down card.

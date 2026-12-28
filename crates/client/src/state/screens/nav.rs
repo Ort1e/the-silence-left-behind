@@ -89,10 +89,6 @@ impl Fight {
             NavGo::Entry(_) => None,
             NavGo::Credits => when(on(Screen::Menu), |f| f.session.open_credits()),
             NavGo::Notes => when(on(Screen::Menu), |f| f.session.open_notes(crate::VERSION)),
-            NavGo::NotesPage(i) => when(
-                on(Screen::Notes) && i != s.pages.notes().page && i < s.pages.notes().pages().len(),
-                move |f| f.session.pages.show_notes_page(i),
-            ),
             NavGo::Quit => when(on(Screen::Menu) && play_quits(), |f| f.quit = true),
         }
     }

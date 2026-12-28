@@ -13,6 +13,7 @@ use crate::target::{Go, NavGo, Route, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
 use presenter::text::Challenge;
+use presenter::{Map, NodeRef};
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     frame::base(c, f);
@@ -66,14 +67,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
                 }
             }
         });
-    let drawn = Drawn {
-        map: &leg.map,
-        path: &leg.path,
-        at: None,
-        go: |node| Go::Route(Route::Stop(node)),
-        area: route_area,
-    };
-    nodes::draw(c, f, icons, &drawn);
+    map_of(c, f, icons, (&leg.map, &leg.path));
     let lines = s.stop_lines();
     let size = layout.pick(theme::BODY, theme::NOTE);
     c.spawn(panel::padded(layout.pick(STOP, PHONE_STOP)))
@@ -96,4 +90,25 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         (s.say(label), Target::Screen(replay))
     });
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), main);
+}
+
+/// The leg's map, whole on the screen.
+fn map_of(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, (map, path): (&Map, &[NodeRef])) {
+    let layout = f.layout;
+    let drawn = Drawn {
+        map,
+        path,
+        at: None,
+        go: |node| Go::Route(Route::Stop(node)),
+        // A phone's first and last floor keep room for their names.
+        area: layout.pick(route_area(layout), inside(route_area(layout), 50.0)),
+        live: false,
+    };
+    nodes::draw(c, f, icons, &drawn);
+}
+
+/// `area` without `by` at its left and right.
+fn inside(area: Rect, by: f32) -> Rect {
+    let by = Vec2::new(by, 0.0);
+    Rect::from_corners(area.min + by, area.max - by)
 }

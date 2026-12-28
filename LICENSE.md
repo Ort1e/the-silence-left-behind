@@ -19,12 +19,14 @@ permission.
 
 Kept under their own licenses:
 
-- Icons from [game-icons.net](https://game-icons.net) by Lorc, Delapouite, Sbed and Skoll, CC BY 3.0: the list per
-  file is in `crates/presenter/assets/CREDITS.md`.
+- Icons from [game-icons.net](https://game-icons.net) by the authors of the list per
+  file, CC BY 3.0: that list is in `crates/presenter/assets/CREDITS.md`.
 - Font: Alegreya Sans by Juan Pablo del Peral (Huerta Tipográfica), SIL Open Font License 1.1
   (`crates/client/assets/fonts/OFL.txt`).
 - Sound effects (`crates/client/assets/sound/`): from Kenney's *Interface Sounds* pack, [kenney.nl/assets/interface-sounds](https://kenney.nl/assets/interface-sounds),
   CC0 1.0 (public domain; no credit needed, given anyway), trimmed and converted to mono WAV.
+- Music (`crates/client/assets/sound/music.ogg` and its web copy): *Unsolved Investigation* by isaiah658,
+  [opengameart.org](https://opengameart.org/content/unsolved-investigation), CC0 1.0 (`crates/client/assets/sound/LICENSE-music.txt`).
 
 ## Contributions
 

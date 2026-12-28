@@ -7,7 +7,7 @@ use presenter::Screen;
 use presenter::text::Help;
 
 /// Each key the player can press, its name and what it does, in the order of the help.
-pub const KEYS: [(Key, Help, Help); 11] = [
+pub const KEYS: [(Key, Help, Help); 12] = [
     (Key::EndTurn, Help::KeyEndTurn, Help::EndTurn),
     (Key::Skip, Help::KeySkip, Help::Skip),
     (Key::Enter, Help::KeyEnter, Help::Enter),
@@ -19,6 +19,7 @@ pub const KEYS: [(Key, Help, Help); 11] = [
     (Key::Newer, Help::KeyNewer, Help::Newer),
     (Key::Menu, Help::KeyMenu, Help::Menu),
     (Key::Erase, Help::KeySeed, Help::Seed),
+    (Key::Read, Help::KeyRead, Help::Read),
 ];
 
 /// A line of the help about the controller: what its buttons do (none for the focus's moves), their
@@ -26,7 +27,7 @@ pub const KEYS: [(Key, Help, Help); 11] = [
 pub type PadLine = (&'static [Does], Help, Help);
 
 /// The controller's buttons, in the order of the help.
-pub const PAD: [PadLine; 11] = [
+pub const PAD: [PadLine; 12] = [
     (&[], Help::PadMoveName, Help::PadMove),
     (&[Does::Click], Help::PadClickName, Help::PadClick),
     (&[Does::Key(Key::Cancel)], Help::PadCancelName, Help::Cancel),
@@ -46,6 +47,7 @@ pub const PAD: [PadLine; 11] = [
     (&[Does::Key(Key::Deck)], Help::PadDeckName, Help::Deck),
     (&[Does::Key(Key::Menu)], Help::PadMenuName, Help::PadMenu),
     (&[Does::Key(Key::Mute)], Help::PadMuteName, Help::Mute),
+    (&[Does::Key(Key::Read)], Help::PadReadName, Help::Read),
 ];
 
 /// What the pointer (or a finger) does.

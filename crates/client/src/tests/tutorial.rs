@@ -1,10 +1,11 @@
 //! The first-fight tutorial: offered once, skipped at any step, finished, replayed.
 
+use super::guide::click_move;
 use super::kit::{drawn, go, key, screen};
 use super::{app, fight, test_content};
 use crate::input::roles::Role;
 use crate::state::Fight;
-use crate::target::{Go, NavGo, Watch};
+use crate::target::{Go, NavGo, Target, Watch};
 use bevy::prelude::*;
 use presenter::Screen;
 
@@ -80,18 +81,30 @@ fn the_button_and_back_skip_at_every_step() {
     }
 }
 
+/// Every step by clicks, as a player: only what the step's move points at answers them.
 #[test]
 fn finishing_goes_on_to_new_run() {
     let mut app = playing();
+    let mut read = 0;
     for _ in 0..200 {
         if !fight(&mut app).session.tutorialing() || fight(&mut app).session.tutorial_finished() {
             break;
         }
-        if let Some(i) = fight(&mut app).session.demo_move() {
-            fight(&mut app).session.apply(i);
+        {
+            let mut f = fight(&mut app);
+            if f.session.tutorial_reading() {
+                read += 1;
+                f.click(Target::TutorialRead);
+            } else if let Some(i) = f.session.demo_move().filter(|_| !f.playback.playing()) {
+                let hint = f.session.demo_hint();
+                assert_eq!(click_move(&mut f, i), None, "{hint:?}");
+            } else if f.session.bout.busy() {
+                f.click(Target::Next);
+            }
         }
         app.update();
     }
+    assert_eq!(read, 6, "the steps to read");
     // The last move won: the tutorial ends by itself once the fight is shown.
     for _ in 0..50 {
         if !fight(&mut app).session.tutorialing() {

@@ -1,0 +1,24 @@
+// Test relics with DrawOnFirstLifePaid, HealOnLifePaid and BurnOnLifePaid (Blood Key, Gate Moss, Threshold Knell). The first Tithe pays 500: draw 1, recover 100, the enemy takes 300. A second payment the same turn only hurts the enemy again.
+// The deck under the hands is Wick, Sill and Hinge: only there to be drawn from.
+#![enable(implicit_some)]
+(
+    rule: "Relics can answer a life payment, some once per turn or per fight, some every time",
+    doc: "docs/design/game-design.md#rewards--powers",
+    against: "lychgate",
+    relics: ["test_key", "test_moss", "test_knell"],
+    test_relics: [
+        (id: "test_key", effect: Some(DrawOnFirstLifePaid(count: 1))),
+        (id: "test_moss", effect: Some(HealOnLifePaid(amount: 100))),
+        (id: "test_knell", effect: Some(BurnOnLifePaid(amount: 300))),
+    ],
+    board: (
+        player: (hand: ["tithe", "tithe"], deck: ["wick", "sill", "hinge"]),
+        enemy: (set: ["barred_way", "barred_way"]),
+    ),
+    steps: [
+        Do(Spell(card: "tithe", target: Enemy("barred_way"))),
+        Expect((player: (life: 7600, hand_size: 2, deck_size: 2), enemy: (life: 7700))),
+        Do(Spell(card: "tithe", target: Enemy("barred_way"))),
+        Expect((player: (life: 7100, hand_size: 1, deck_size: 2), enemy: (life: 7400))),
+    ],
+)

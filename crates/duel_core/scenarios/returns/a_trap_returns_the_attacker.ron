@@ -1,4 +1,4 @@
-// Bog Undertow, the enemy's set trap, answers Hollow Plate's attack (2100 ATK on Sinkleech's 1200) by returning
+// Bog Undertow, the enemy's set trap, answers Hollow Plate's attack (2000 ATK on Sinkleech's 1200) by returning
 // Hollow Plate to your hand: no battle, the Mire keeps its 7000 life and Sinkleech survives. The trap goes to the
 // graveyard, and Sunken Field, the Mire's field spell, counts the return: +100 ATK to the Mire's monsters
 // (Sinkleech 1200 -> 1300).
@@ -14,7 +14,7 @@
     ),
     steps: [
         Expect((
-            player: (atk: [("hollow_plate", 2100)]),
+            player: (atk: [("hollow_plate", 2000)]),
             enemy: (spell_traps: ["mi_bog_undertow", "mi_sunken_field"], atk: [("mi_sink_leech", 1200)]),
         )),
         Do(Attack(attacker: "hollow_plate", target: "mi_sink_leech")),

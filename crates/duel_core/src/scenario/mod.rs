@@ -25,7 +25,7 @@ pub fn dir() -> std::path::PathBuf {
 /// Path (without `.ron`) and text of every fight scenario, built into the program.
 static EMBEDDED: &[(&str, &str)] = include!(concat!(env!("OUT_DIR"), "/scenarios.rs"));
 
-/// The fight scenario with this key (`battle/equal_atk`), for the help's "Show me": the one built into the program.
+/// The fight scenario with this key (`battle/piercing`), for the help's "Show me": the one built into the program.
 /// `None`: no such scenario, or it is a run's.
 pub fn find(key: &str) -> Option<Scenario> {
     let (_, text) = EMBEDDED.iter().find(|(k, _)| *k == key)?;

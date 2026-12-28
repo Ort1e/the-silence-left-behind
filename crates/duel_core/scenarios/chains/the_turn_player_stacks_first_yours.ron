@@ -1,0 +1,57 @@
+// Your turn, at 7800 LP. The test Blade banishes a Healer (gain 500 when banished) to destroy an enemy monster; the Mourner
+// burns you for 500 when an ally is destroyed. Your trigger is link 1, the enemy's is link 2 and resolves first:
+// 7800 -> 7300 -> 7800. The other way round you would be at 7500 (you can't go over 8000).
+#![enable(implicit_some)]
+(
+    rule: "In your turn your triggers go on the chain first, so the enemy's resolve before them",
+    doc: "docs/design/game-design.md#chain--responses",
+    first: Enemy,
+    test_cards: [
+        (
+            id: "test_blade",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: Quick, cost: Some(Banish(count: 1, filter: (archetype: Some("dirgewrought"), monster: true))), action: DestroyCards(zones: Monster), once_per_turn: true)],
+        ),
+        (
+            id: "test_healer",
+            kind: Monster,
+            archetypes: ["dirgewrought"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnBanished, action: GainLife(500))],
+        ),
+        (
+            id: "test_mourner",
+            kind: Monster,
+            archetypes: ["ringborn"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [(trigger: OnAllyDestroyed, action: Burn(500))],
+        ),
+        (
+            id: "test_victim",
+            kind: Monster,
+            archetypes: ["ringborn"],
+            level: 4,
+            atk: 500,
+            def: 500,
+            effects: [],
+        ),
+    ],
+    board: (
+        player: (life: 7800, monsters: ["test_blade"], graveyard: ["test_healer"]),
+        enemy: (monsters: ["test_mourner", "test_victim"]),
+    ),
+    steps: [
+        Do(Effect(card: "test_blade", target: Enemy("test_victim"))),
+        Expect((prompt: true, player: (life: 7800), enemy: (monsters: ["test_mourner"]))),
+        Do(Use()),
+        Expect((prompt: false, player: (life: 7800))),
+    ],
+)

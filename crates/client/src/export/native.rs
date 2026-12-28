@@ -41,11 +41,11 @@ pub fn send(url: &'static str, report: String, answer: Answer) {
     });
 }
 
-/// The server's own short reason is kept: `HTTP 500: not written` says more than `HTTP 500`.
-fn post(url: &str, report: &str) -> Result<(), String> {
+/// What posts to the game's server: a status is an answer, not an error.
+pub(crate) fn agent() -> ureq::Agent {
     #[expect(
         deprecated,
-        reason = "deprecated for lacking post-quantum: not a concern for a bug report"
+        reason = "deprecated for lacking post-quantum: not a concern for a bug report or anonymous analytics"
     )]
     let ring = Arc::new(rustls::crypto::ring::default_provider());
     let tls = TlsConfig::builder().unversioned_rustls_crypto_provider(ring);
@@ -53,7 +53,12 @@ fn post(url: &str, report: &str) -> Result<(), String> {
         .tls_config(tls.build())
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(30)));
-    let agent: ureq::Agent = config.build().into();
+    config.build().into()
+}
+
+/// The server's own short reason is kept: `HTTP 500: not written` says more than `HTTP 500`.
+fn post(url: &str, report: &str) -> Result<(), String> {
+    let agent = agent();
     let request = agent.post(url).content_type("text/plain; charset=utf-8");
     let mut answer = request.send(report).map_err(|e| e.to_string())?;
     let status = answer.status();

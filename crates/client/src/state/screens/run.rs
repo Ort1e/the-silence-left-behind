@@ -37,7 +37,8 @@ impl Fight {
                 f.session.change_powers();
             }),
             RunGo::EventChoice(i) => {
-                when(i < run.event_choices, move |f| f.session.choose_event(i))
+                let open = run.event_choices.get(i) == Some(&true);
+                when(open, move |f| f.choose_event(i))
             }
             RunGo::Rest => when(run.resting, |f| {
                 f.session.rest();

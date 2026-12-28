@@ -6,6 +6,7 @@ mod cursor;
 mod spots;
 
 use super::{Hover, PointerAt, roles};
+use crate::input::scroll::Reveal;
 use crate::state::focus::{self, Context, Dir};
 use crate::target::{Does, Key, Target};
 use crate::{Playing, Read};
@@ -20,13 +21,14 @@ pub use cursor::Cursor;
 pub use spots::{Spot, Spots};
 
 /// The buttons apart from the D-pad: the help lists them (`state::help::PAD`).
-pub const BUTTONS: [(GamepadButton, Does); 6] = [
+pub const BUTTONS: [(GamepadButton, Does); 7] = [
     (GamepadButton::South, Does::Click),
     (GamepadButton::North, Does::Key(Key::EndTurn)),
     (GamepadButton::West, Does::Key(Key::Skip)),
     (GamepadButton::LeftTrigger2, Does::Key(Key::Log)),
     (GamepadButton::Select, Does::Key(Key::Deck)),
     (GamepadButton::LeftThumb, Does::Key(Key::Mute)),
+    (GamepadButton::RightThumb, Does::Key(Key::Read)),
 ];
 
 /// What a button does: the roles first (`roles::ROLES`).
@@ -152,7 +154,7 @@ fn buttons(
     pads: Query<&Gamepad>,
     spots: Spots,
     mut pad: ResMut<Pad>,
-    mut fight: ResMut<Playing>,
+    (mut fight, mut reveal): (ResMut<Playing>, ResMut<Reveal>),
 ) {
     let (pressed, held) = read(pads.iter());
     // A direction moves at once, then after a wait, again and again.
@@ -184,6 +186,7 @@ fn buttons(
     }
     if let Some(dir) = step.filter(|_| shown) {
         move_focus(&mut pad, &spots, &fight, dir);
+        reveal.0 = pad.focus.map(|s| s.entity);
         (pad.settling, pad.early) = (0, false);
     }
     for button in pressed {
@@ -196,6 +199,7 @@ fn buttons(
                     click(&mut fight, t);
                 }
             }
+            Does::Key(Key::Read) => super::pin(&mut fight, pad.focus.map(|s| s.target)),
             Does::Key(k) => fight.key(k),
         }
     }

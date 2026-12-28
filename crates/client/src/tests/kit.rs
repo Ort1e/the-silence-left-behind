@@ -31,7 +31,18 @@ pub fn screen(app: &mut App) -> Screen {
 /// Every text on screen.
 pub fn texts(app: &mut App) -> Vec<String> {
     let w = app.world_mut();
-    w.query::<&Text>().iter(w).map(|t| t.0.clone()).collect()
+    let mut q = w.query_filtered::<Entity, With<Text>>();
+    let found: Vec<Entity> = q.iter(w).collect();
+    found.into_iter().map(|e| whole(w, e)).collect()
+}
+
+/// A text with its spans: a rules text has one for each keyword.
+pub fn whole(w: &World, e: Entity) -> String {
+    let mut said = w.get::<Text>(e).map_or_else(String::new, |t| t.0.clone());
+    for k in w.get::<Children>(e).into_iter().flat_map(Children::iter) {
+        said.extend(w.get::<TextSpan>(k).map(|s| s.0.as_str()));
+    }
+    said
 }
 
 /// Every target a click can reach.
@@ -186,9 +197,20 @@ pub(in crate::tests) fn play_event(app: &mut App, seed: u64) {
         app.update();
         go(app, Go::Run(RunGo::EventChoice(choice)));
     }
-    // A swap asks twice: the card to give up, then the one offered.
-    pick_cards(app);
-    pick_cards(app);
+    // Card picks and further pages, to the way out (a page asks at most three times).
+    for _ in 0..3 {
+        // A swap asks twice: the card to give up, then the one offered.
+        pick_cards(app);
+        pick_cards(app);
+        let next = [choice, 0]
+            .into_iter()
+            .map(|i| Go::Run(RunGo::EventChoice(i)))
+            .find(|&g| fight(app).can(g));
+        match next {
+            Some(g) if fight(app).session.screen == Screen::Event => go(app, g),
+            _ => break,
+        }
+    }
     if fight(app).session.screen == Screen::Event {
         go(app, Go::Run(RunGo::Leave));
     }
@@ -329,9 +351,18 @@ pub(in crate::tests) fn buttons(app: &mut App) -> Vec<(Target, Rect)> {
     let all = q
         .iter(w)
         .filter(|(_, c, _)| matches!(c.0, Target::Screen(_)));
-    all.filter(|(e, _, n)| n.position_type == PositionType::Absolute && !in_fight_bar(w, *e))
-        .map(|(_, c, n)| (c.0, placed(n)))
-        .collect()
+    // A scrolled map's nodes are placed in it, not on the screen.
+    all.filter(|(e, _, n)| {
+        n.position_type == PositionType::Absolute && !in_fight_bar(w, *e) && !scrolls(w, *e)
+    })
+    .map(|(_, c, n)| (c.0, placed(n)))
+    .collect()
+}
+
+/// Part of a scrolled area.
+fn scrolls(w: &World, e: Entity) -> bool {
+    std::iter::successors(Some(e), |&e| w.get::<ChildOf>(e).map(ChildOf::parent))
+        .any(|e| w.get::<crate::input::scroll::Scrollable>(e).is_some())
 }
 
 /// Part of the fight's RunBar, which waits under the screens laid over the fight.

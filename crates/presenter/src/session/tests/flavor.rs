@@ -53,7 +53,8 @@ fn a_won_run_reveals_once() {
     let dir = Folder::new("reveal");
     let mut c = test_content().clone();
     c.set_flavors(|d| format!("About {}.", d.id));
-    let per_run = c.rules.flavor.boss_reveals;
+    let told = c.rules.flavor.class_reveals;
+    let per_run = c.rules.flavor.boss_reveals + told;
     for runs in 1..=2 {
         let mut s = Session::new(c.clone(), None);
         s.keep_in(dir.store());
@@ -96,10 +97,12 @@ fn a_won_run_reveals_once() {
             assert!(s.error.is_none(), "{:?}", s.error);
         }
         assert_eq!(s.flow.revealed().len(), per_run);
-        for &card in s.flow.revealed() {
+        for (i, &card) in s.flow.revealed().iter().enumerate() {
             assert!(s.flavor(card).is_some_and(|t| t.starts_with("\"About")));
+            assert!(s.seen(&s.content.cards.get(card).id), "in the collection");
             let source = &s.content.card_source[&card];
-            assert!(!source.starts_with("archetypes/"), "{source}");
+            // The class's story first, then what was met.
+            assert_eq!(source.starts_with("archetypes/"), i < told, "{source}");
         }
         let mut again = Session::new(c.clone(), None);
         again.keep_in(dir.store());

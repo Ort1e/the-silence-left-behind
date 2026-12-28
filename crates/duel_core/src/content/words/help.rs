@@ -58,6 +58,17 @@ impl Content {
             .collect()
     }
 
+    /// What the tutorial's step `id` says in `lang` (English where it isn't translated), filled in as the help is.
+    pub fn tutorial_sentence(&self, lang: Lang, id: &str) -> String {
+        let of = |l| {
+            let words = &self.language(l).tutorial;
+            words.get(id).filter(|s| !s.is_empty())
+        };
+        let raw = of(lang).or_else(|| of(Lang::En));
+        let raw = raw.map(String::as_str).unwrap_or_default();
+        fill(raw, |name| self.help_value(lang, name))
+    }
+
     /// What `{name}` stands for in a help sentence; `None` if the help has no such value.
     pub fn help_value(&self, lang: Lang, name: &str) -> Option<String> {
         if let Some(id) = name.strip_prefix("card:") {

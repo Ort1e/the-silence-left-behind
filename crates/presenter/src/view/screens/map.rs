@@ -46,19 +46,13 @@ fn intro(s: &Session, run: &Run) -> Option<String> {
     Some(line.to_owned())
 }
 
-/// An enemy's name, or its id if it is unknown.
-pub fn enemy_name(s: &Session, id: &str) -> String {
-    let enemy = s.content.enemy(id);
-    enemy.map_or(id.to_owned(), |e| s.voice().enemy(e))
-}
-
 /// What a node tells of itself: title, small line, text.
 pub type NodeAbout = [String; 3];
 
 pub fn node_about(s: &Session, at: NodeRef) -> Option<NodeAbout> {
     let n = s.flow.run()?.map.node(at)?;
     let enemy = s.content.enemy(&n.enemy);
-    let name = enemy_name(s, &n.enemy);
+    let name = s.voice().enemy_of(&n.enemy);
     let life = enemy.map_or(String::new(), |e| s.say(Hud::Life { n: e.life_points }));
     let say = |t: Route| s.say(t);
     let (title, line, body) = match n.kind {

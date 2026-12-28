@@ -1,8 +1,9 @@
 //! The run-menu button: the run's tools behind it, on the map and in a fight.
 
 use super::{app, fight, start, test_content};
+use crate::layout::Layout;
 use crate::state::Fight;
-use crate::target::{Go, Key, NavGo, OverGo, Target};
+use crate::target::{Go, Key, NavGo, OverGo, RunGo, Target};
 use crate::tests::kit::{go, run};
 use bevy::prelude::{GlobalZIndex, With};
 
@@ -19,9 +20,19 @@ fn the_tools_open_over_the_map_and_a_pick_or_esc_closes_them() {
         Go::Over(OverGo::Log),
         Go::Over(OverGo::Deck),
         Go::Nav(NavGo::Guide),
+        Go::Run(RunGo::Inventory),
     ] {
         assert!(!items.contains(&Target::Screen(bar)), "{bar:?}");
     }
+    // A phone's bar has no powers: its menu does.
+    let mut f = fight(&mut app);
+    f.set_layout(Layout::Compact);
+    assert!(
+        f.run_menu_items()
+            .iter()
+            .any(|i| i.1 == Target::Screen(Go::Run(RunGo::Inventory)))
+    );
+    f.set_layout(Layout::Wide);
     // Esc closes them only: no pause.
     fight(&mut app).key(Key::Cancel);
     app.update();

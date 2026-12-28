@@ -1,0 +1,20 @@
+// What the first-fight tutorial says, by step (data/help.ron). {card:id} is a card's name.
+{
+    "goal": "Win by bringing the enemy's Life Points (top of the screen) to 0. It starts low here.",
+    "hand": "At the bottom is your hand: the cards you can play. Point at a card to read it on the left.",
+    "stats": "A monster has ATK (how hard it hits) and DEF (how hard it is to break when it defends). Its level says how hard it is to summon.",
+    "summon": "You may summon only one monster per turn this way. Start with the {card:sexton}: it is small, but it is fuel.",
+    "sexton_effect": "Use its effect: it sends a monster from your deck to your graveyard, the discard pile. Your cards use what lies there.",
+    "vestiges": "Cortege monsters are never drawn: they wait apart, in your Vestiges. You summon one by giving monsters of yours.",
+    "cortege": "Summon the {card:lullaby_engine} from your Vestiges with the Sexton. It goes to the graveyard, and you keep your normal summon.",
+    "engine_effect": "This is what the Engine is for: it fetches what you are missing, your key card or a big attacker. Use it.",
+    "discard": "Fetching costs a card from your hand. Throw away the {card:reprise}.",
+    "key_card": "{card:unfinished_spire} is your key card: every Machine gets +300 ATK. If you lose it, the graveyard or {card:reprise} can help you back.",
+    "play_spire": "Play the {card:unfinished_spire}. It stays in play.",
+    "end_turn": "Nobody attacks on the first turn. End yours. The trap already set on your side will wait for the enemy.",
+    "trap": "An enemy attacks your Engine, which has 0 ATK. Your trap can answer: activate it to destroy the attacker.",
+    "let_pass": "The {card:unfinished_spire} also lets your graveyard answer in the enemy's turn. Not needed now: let it go on.",
+    "tribute": "{card:hollow_plate} is your big attacker. At level 5 it asks a tribute: summon it and give the Engine, which has done its job.",
+    "attack": "The enemy has no monster left. Attack with {card:hollow_plate} to hit its Life Points directly.",
+    "done": "Won! Remember the path: a Cortege monster fetches what you need, then pays for your big attacker. The Help button explains the rest.",
+}
