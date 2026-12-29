@@ -110,6 +110,11 @@ impl Session {
     /// Event and rest screens: back from the card removal or swap (the offer to the list, the list to the choices).
     pub fn card_back(&mut self) {
         self.flow.clear_card_pick();
+        // Nor did a look at the bag.
+        if self.flow.selling() {
+            self.flow.set_selling(false);
+            return;
+        }
         // Looking for a card to remove at the Reminder changed nothing in the run.
         if self.flow.removing() {
             self.flow.set_removing(false);

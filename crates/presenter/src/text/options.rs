@@ -43,8 +43,8 @@ pub enum Options {
     TextLarge,
     TextLarger,
     Language,
-    Touch,
-    TouchControls,
+    Controls,
+    ControlsShow,
     /// Anonymous balance analytics.
     Analytics,
     AnalyticsOff,

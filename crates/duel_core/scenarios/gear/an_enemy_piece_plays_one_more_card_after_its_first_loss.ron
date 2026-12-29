@@ -1,0 +1,15 @@
+// The Cracked Signet on the enemy: your Knight destroys its monster, and its next turn plays a spell and a trap, not one of the two.
+#![enable(implicit_some)]
+(
+    rule: "An enemy has no hand: in place of a draw, it plays one more spell or trap on its next turn",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    enemy_gear: ["cracked_signet"],
+    board: (player: (monsters: ["knight"]), enemy: (life: 3000, monsters: ["sexton"])),
+    enemy_turn: (monsters: [], spells: ["tl_ember"], traps: ["tl_reckoning"]),
+    steps: [
+        Do(Attack(attacker: "knight", target: "sexton")),
+        Do(EndTurn),
+        Expect((enemy: (life: 3100, spell_traps: ["tl_reckoning"]))),
+    ],
+)

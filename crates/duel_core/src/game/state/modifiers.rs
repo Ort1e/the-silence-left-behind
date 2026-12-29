@@ -14,6 +14,8 @@ pub enum Cause {
     Changed,
     /// The enemy's pools have looped.
     Cycle,
+    /// The enemy's rank.
+    Rank,
     /// Your relics, all together.
     Relics,
 }

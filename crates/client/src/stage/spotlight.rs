@@ -7,7 +7,6 @@ use presenter::{CardId, LinkMark, Place, Spot, Who};
 impl<L: Spots> Stage<L> {
     /// `card`, at `p`, is activated.
     pub(super) fn activated(&mut self, g: Table, card: CardId, p: Place) -> Vec<Effect<L>> {
-        let from = self.rect(p);
         let s = self.side_mut(p.who);
         let shown = match p.spot {
             Spot::Monster(z) => s.monsters.get_mut(z).and_then(Option::as_mut),
@@ -24,7 +23,7 @@ impl<L: Spots> Stage<L> {
             Effect::Pulse { id: c.id }
         });
         if p.spot != Spot::Played {
-            self.feature(g, p.who, card, from);
+            self.feature(g, p.who, card);
         }
         pulse.into_iter().collect()
     }
@@ -32,19 +31,13 @@ impl<L: Spots> Stage<L> {
     /// A numbered chain: the link that resolves is the one on show.
     pub(super) fn resolving_link(&mut self, g: Table, link: &LinkMark) {
         match (link.card, link.spot) {
-            (Some(card), Some(spot)) if spot != Spot::Played => {
-                let from = self.rect(Place {
-                    who: link.who,
-                    spot,
-                });
-                self.feature(g, link.who, card, from);
-            }
+            (Some(card), Some(spot)) if spot != Spot::Played => self.feature(g, link.who, card),
             // A spell is itself on the played spot, and a power has no card.
             _ => self.unfeature(),
         }
     }
 
-    fn feature(&mut self, g: Table, who: Who, card: CardId, born: L::Rect) {
+    fn feature(&mut self, g: Table, who: Who, card: CardId) {
         if self.featured_card() == Some(card) {
             return;
         }
@@ -52,6 +45,8 @@ impl<L: Spots> Stage<L> {
         self.next_id += 1;
         let id = self.next_id;
         let view = g.card_view(card);
+        // It appears there: the card itself didn't move.
+        let born = self.spots.played_rect(who);
         self.side_mut(who).played.push(Card { id, view, born });
         self.copy = Some((who, id));
     }
@@ -78,6 +73,18 @@ impl<L: Spots> Stage<L> {
     pub fn on_show(&self) -> Vec<u32> {
         let both = self.player.played.iter().chain(&self.enemy.played);
         both.map(|c| c.id).filter(|&id| !self.is_held(id)).collect()
+    }
+
+    /// The card at work: the copy, else the newest on the played spots.
+    pub fn at_work(&self) -> Option<(Who, usize)> {
+        let id = match self.copy {
+            Some((_, id)) => id,
+            None => self.on_show().into_iter().max()?,
+        };
+        [Who::Player, Who::Enemy].into_iter().find_map(|who| {
+            let played = &self.side(who).played;
+            Some((who, played.iter().position(|c| c.id == id)?))
+        })
     }
 
     /// Would `e` take a card off a played spot?

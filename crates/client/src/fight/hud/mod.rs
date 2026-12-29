@@ -5,7 +5,10 @@ mod focus;
 mod preview;
 mod spawn;
 
+#[cfg(test)]
+pub(crate) use preview::PanelCard;
 pub use preview::{CardText, preview_text};
+pub(crate) use preview::{at_work, pointing};
 
 use crate::features::relics::hud as relics;
 use crate::look::button;
@@ -14,10 +17,10 @@ use crate::look::theme;
 use crate::state::Fight;
 use crate::state::Revision;
 use crate::target::Target;
-use crate::{Draw, Playing, Step, fight};
+use crate::{Draw, Playing, Step};
 use bevy::prelude::*;
 use presenter::Who;
-use presenter::text::{Ask, Help, Hud};
+use presenter::text::{Help, Hud};
 use presenter::view::Table;
 
 /// A text that follows the fight.
@@ -37,8 +40,6 @@ enum Line {
     Speed,
     Answers,
     Seed,
-    Cancel,
-    Log,
     ChangePowers,
     /// Leaves a "Show me".
     Stop,
@@ -57,8 +58,12 @@ pub struct PowerBox;
 #[derive(Component)]
 pub(crate) struct Preview;
 
+/// What holds the preview's scroll bar.
+#[derive(Component)]
+pub(crate) struct PreviewBar;
+
 pub fn plugin(app: &mut App) {
-    app.add_systems(Update, spawn::spawn.run_if(fight::relaid).in_set(Step::Lay))
+    app.add_systems(Update, spawn::spawn.run_if(run_once).in_set(Step::Lay))
         .add_systems(
             Update,
             (
@@ -70,7 +75,9 @@ pub fn plugin(app: &mut App) {
                 side_buttons,
                 relics::chips,
                 button::paint,
+                preview::keep,
                 preview::preview,
+                preview::bar,
                 focus::focus,
             )
                 .chain()
@@ -86,14 +93,12 @@ fn line(f: &Fight, g: Table, l: Line) -> String {
         Line::You => say(Hud::You),
         Line::Next => say(Hud::Next),
         Line::Skip => say(Hud::Skip),
-        Line::Cancel => f.session.say(Ask::Cancel),
-        Line::Log => f.keyless(say(Hud::Log)),
         Line::ChangePowers => say(Hud::ChangePowers),
         Line::Stop if f.session.tutorialing() => {
             f.session.say(presenter::text::Guide::TutorialSkip)
         }
         Line::Stop => f.session.say(presenter::text::Guide::ShowMeLeave),
-        Line::EndTurn => f.keyless(say(Hud::EndTurn)),
+        Line::EndTurn => say(Hud::EndTurn),
         Line::EnemyTurn => say(g.enemy_turn()),
         Line::Life(w) => say(Hud::Life {
             n: f.playback.stage().side(w).life.max(0),
@@ -187,9 +192,7 @@ fn stop_button(
         return;
     }
     for parent in &side {
-        commands
-            .entity(parent)
-            .with_children(|c| spawn::stop(c, fight.layout));
+        commands.entity(parent).with_children(spawn::stop);
     }
 }
 

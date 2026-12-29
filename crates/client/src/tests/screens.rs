@@ -115,6 +115,11 @@ fn take_upgrade(app: &mut App, label: &str) {
     let biome = s.flow.run().map_or(0, |r| r.biome);
     let last = s.content.last_biome(biome);
     go(app, Go::Run(RunGo::Take));
+    // Another boss than the last leaves a piece of gear to take or not.
+    if fight(app).session.screen == Screen::Gear {
+        go(app, Go::Run(RunGo::Found(0)));
+        go(app, Go::Run(RunGo::Take));
+    }
     // The last boss ends the run; another one opens the next biome's map.
     let s = &fight(app).session;
     let next = if last { Screen::RunOver } else { Screen::Map };

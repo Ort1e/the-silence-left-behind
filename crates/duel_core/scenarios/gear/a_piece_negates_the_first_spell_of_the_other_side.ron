@@ -1,0 +1,16 @@
+// The Marked Script: the enemy plays Ember (500 LP back) on its first turn, and nothing comes of it.
+#![enable(implicit_some)]
+(
+    rule: "A piece can negate the first spell the other side plays each fight",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    gear: ["marked_script"],
+    board: (enemy: (life: 3000)),
+    enemy_turn: (monsters: [], spells: ["tl_ember"], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (life: 3000))),
+        Do(EndTurn),
+        Expect((enemy: (life: 3500))),
+    ],
+)

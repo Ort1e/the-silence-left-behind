@@ -28,6 +28,7 @@ impl Game {
         });
         self.life_triggers(w, Trigger::OnLifePaid);
         self.on_life_paid(w);
+        self.gear_on_life_lost(w);
     }
 
     /// True if `card`'s effects with this trigger cost nothing, or `w` can pay.

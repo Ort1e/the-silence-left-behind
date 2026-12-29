@@ -69,6 +69,7 @@ fn a_run_goes_on_after_the_game_is_closed_on_the_map() {
                 s.flow.set_picked(vec![0]);
                 s.take_rewards();
             }
+            Screen::Gear => s.take_gear(),
             Screen::Upgrade => {
                 s.flow.pick_upgrade(0);
                 s.take_upgrade();
@@ -239,6 +240,7 @@ fn the_next_biome_is_kept_as_soon_as_the_boss_is_left() {
             }
             Screen::Fight => s.win_fight(i32::MAX),
             Screen::Reward => s.take_rewards(),
+            Screen::Gear => s.take_gear(),
             Screen::Upgrade => {
                 s.flow.pick_upgrade(0);
                 s.take_upgrade();

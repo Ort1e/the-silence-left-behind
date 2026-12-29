@@ -53,7 +53,9 @@ impl Game {
             // Piles: deck, graveyard, banished cards, hand.
             Action::Draw(n) => self.draw_for(w, *n),
             Action::SearchDeck(f) => self.search_deck(w, f, choice),
-            Action::AddBanishedToHand(f) => self.add_banished_to_hand(w, f, choice),
+            Action::AddBanishedToHand(f) | Action::PickBanishedToHand(f) => {
+                self.add_banished_to_hand(w, f, choice);
+            }
             Action::SetFromDeck(f) => self.set_from_deck(w, f, choice),
             Action::SetFromDeckOrGraveyard(f) => self.set_from_deck_or_graveyard(w, f, choice),
             Action::SendFromDeckToGraveyard(f) => self.send_from_deck_to_graveyard(w, f, choice),
@@ -73,7 +75,10 @@ impl Game {
             Action::SpecialSummonFromGraveyard(f) => {
                 self.summon_from_pile(w, Pile::Graveyard, f, choice);
             }
-            Action::CortegeSummonFromGraveyard => self.cortege_summon_from_graveyard(choice),
+            Action::CortegeSummonFromGraveyard
+            | Action::CortegeSummonFewer
+            | Action::CortegeSummonBanished => self.cortege_summon_from_graveyard(choice, a),
+            Action::TargetTurnAtk(v) => self.boost_target(w, choice, *v),
             Action::SummonFromPool(f) => self.summon_from_pool(w, f, zone),
             Action::AmalgamSummon => self.pool_amalgam(w),
             Action::MustNormalSummon => self.must_normal_summon(w, card),

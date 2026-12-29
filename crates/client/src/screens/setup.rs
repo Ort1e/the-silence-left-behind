@@ -38,11 +38,11 @@ pub(super) fn choice(c: &mut ChildSpawnerCommands, s: &str, go: Go) {
 }
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    frame::base(c, f);
+    frame::base(c);
     let v = SingleFightView::of(&f.session);
     let rows = ClassSeedView::of(&f.session);
-    frame::title(c, f, "Single fight".to_owned());
-    detail_box(c, f.layout);
+    frame::title(c, "Single fight".to_owned());
+    detail_box(c);
     c.spawn(panel::padded(FIGHT)).with_children(|c| {
         class_row(c, &rows);
         seed_row(c, f, &rows);

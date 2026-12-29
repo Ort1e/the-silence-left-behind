@@ -1,7 +1,8 @@
 //! What the screens beside the game show: the page each is on, where they go back to.
 
-use super::{Guide, Inventory, Notes, Screen};
+use super::{Guide, Inventory, Notes, Screen, TreePage};
 use crate::changelog::Release;
+use duel_core::run::Stat;
 
 pub struct Pages {
     /// Challenge records screen: the page shown.
@@ -16,6 +17,12 @@ pub struct Pages {
     guide: Guide,
     /// Powers screen: what it shows.
     inventory: Option<Inventory>,
+    /// Traveler screen: the stat picked.
+    stat_pick: Option<Stat>,
+    /// Traveler screen: its page of the Power tree, if that one is shown.
+    tree: Option<TreePage>,
+    /// Traveler screen: the piece picked.
+    piece_pick: Option<String>,
     /// "Show me" on screen.
     pub(super) demo: Option<Box<super::demo::Demo>>,
     /// A text the player asked to copy, until the window has put it on the clipboard.
@@ -31,6 +38,9 @@ impl Default for Pages {
             notes: Notes::default(),
             guide: Guide::default(),
             inventory: None,
+            stat_pick: None,
+            tree: None,
+            piece_pick: None,
             demo: None,
             copy: None,
         }
@@ -91,6 +101,30 @@ impl Pages {
 
     pub(super) fn inventory_mut(&mut self) -> Option<&mut Inventory> {
         self.inventory.as_mut()
+    }
+
+    pub fn stat_pick(&self) -> Option<Stat> {
+        self.stat_pick
+    }
+
+    pub(super) fn set_stat_pick(&mut self, stat: Option<Stat>) {
+        self.stat_pick = stat;
+    }
+
+    pub fn tree(&self) -> Option<TreePage> {
+        self.tree
+    }
+
+    pub(super) fn set_tree(&mut self, page: Option<TreePage>) {
+        self.tree = page;
+    }
+
+    pub fn piece_pick(&self) -> Option<&str> {
+        self.piece_pick.as_deref()
+    }
+
+    pub(super) fn set_piece_pick(&mut self, id: Option<String>) {
+        self.piece_pick = id;
     }
 
     pub(super) fn set_inventory(&mut self, inventory: Option<Inventory>) {

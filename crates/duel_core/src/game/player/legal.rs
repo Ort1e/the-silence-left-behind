@@ -180,9 +180,10 @@ impl Game {
     fn power_actions(&self) -> Vec<PlayerAction> {
         let mut out = Vec::new();
         if let Some(pw) = self.current_power()
-            && self.board.player.energy >= self.rules.energy.power_cost
+            && self.board.player.energy >= self.power_cost(pw)
         {
-            for choice in self.activation_options(Who::Player, &[&pw.action], None, None) {
+            let first: Vec<&Action> = pw.actions.first().into_iter().collect();
+            for choice in self.activation_options(Who::Player, &first, None, None) {
                 out.push(PlayerAction::UsePower { choice });
             }
         }

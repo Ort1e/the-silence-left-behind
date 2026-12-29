@@ -6,6 +6,7 @@
     staples: [
         (
             id: "cold_embers",
+            look: Some((icon: "campfire", mark: "card-pick", tint: "moss")),
             kind: Spell,
             role: Some(Resource),
             rarity: Uncommon,
@@ -15,6 +16,7 @@
         ),
         (
             id: "fallen_trunk",
+            look: Some((icon: "log", mark: "broken-skull", tint: "moss")),
             kind: Spell,
             role: Some(Answer),
             rarity: Common,
@@ -28,6 +30,7 @@
         ),
         (
             id: "root_pry",
+            look: Some((icon: "plant-roots", mark: "broken-skull", tint: "moss")),
             kind: Spell,
             role: Some(Answer),
             rarity: Common,
@@ -37,6 +40,7 @@
         ),
         (
             id: "second_breath",
+            look: Some((icon: "lungs", mark: "tombstone", tint: "moss")),
             kind: Spell,
             role: Some(Resource),
             rarity: Common,
@@ -46,6 +50,7 @@
         ),
         (
             id: "felling_season",
+            look: Some((icon: "axe-in-stump", mark: "broken-skull", tint: "moss")),
             kind: Spell,
             role: Some(Answer),
             rarity: Rare,
@@ -55,6 +60,7 @@
         ),
         (
             id: "hard_frost",
+            look: Some((icon: "snowflake-1", mark: "broken-skull", tint: "moss")),
             kind: Spell,
             role: Some(Answer),
             rarity: Rare,
@@ -64,6 +70,7 @@
         ),
         (
             id: "uprooting",
+            look: Some((icon: "tree-roots", mark: "broken-skull", tint: "moss")),
             kind: Spell,
             role: Some(Answer),
             rarity: Rare,
@@ -73,6 +80,7 @@
         ),
         (
             id: "new_moon",
+            look: Some((icon: "moon", mark: "duality-mask", tint: "moss")),
             kind: QuickSpell,
             role: Some(Protection),
             rarity: Uncommon,
@@ -80,6 +88,7 @@
         ),
         (
             id: "struck_name",
+            look: Some((icon: "tied-scroll", mark: "interdiction", tint: "moss")),
             kind: Trap,
             role: Some(Answer),
             rarity: Uncommon,
@@ -88,6 +97,7 @@
         // Event card: A Forgotten Blade.
         (
             id: "rust_eaten_blade",
+            look: Some((icon: "rusty-sword", mark: "broadsword", tint: "moss")),
             kind: EquipSpell,
             role: Some(Enabler),
             rarity: Unique,
@@ -99,6 +109,7 @@
         ),
         (
             id: "keen_blade",
+            look: Some((icon: "rusty-sword", mark: "broadsword", tint: "moss")),
             kind: EquipSpell,
             role: Some(Enabler),
             rarity: Unique,
@@ -111,6 +122,7 @@
         ),
         (
             id: "living_blade",
+            look: Some((icon: "rusty-sword", mark: "broadsword", tint: "moss")),
             kind: EquipSpell,
             role: Some(Enabler),
             rarity: Unique,
@@ -126,6 +138,7 @@
         // Each is summoned when drawn and pays its cost to go (unpaid, it stays on the field), or has no effect (Silt).
         (
             id: "rotting_burden",
+            look: Some((icon: "swap-bag", mark: "hazard-sign", tint: "blood")),
             kind: Monster,
             role: Some(Beater),
             rarity: Unique,
@@ -138,6 +151,7 @@
         ),
         (
             id: "thorned_debt",
+            look: Some((icon: "thorny-vine", mark: "hazard-sign", tint: "blood")),
             kind: Monster,
             role: Some(Beater),
             rarity: Unique,
@@ -150,6 +164,7 @@
         ),
         (
             id: "silt",
+            look: Some((icon: "quicksand", mark: "hazard-sign", tint: "blood")),
             kind: Monster,
             role: Some(Beater),
             rarity: Unique,
@@ -158,6 +173,7 @@
         ),
         (
             id: "forgotten_line",
+            look: Some((icon: "cobweb", mark: "hazard-sign", tint: "blood")),
             kind: Monster,
             role: Some(Beater),
             rarity: Unique,
@@ -170,6 +186,7 @@
         ),
         (
             id: "stage_fright",
+            look: Some((icon: "ghost", mark: "hazard-sign", tint: "blood")),
             kind: Monster,
             role: Some(Beater),
             rarity: Unique,
@@ -183,6 +200,7 @@
         // Event card: The Hollow Well.
         (
             id: "black_water",
+            look: Some((icon: "wave-crest", mark: "shield", tint: "moss")),
             kind: Trap,
             role: Some(Protection),
             rarity: Unique,
@@ -192,6 +210,7 @@
         ),
         (
             id: "mirror_water",
+            look: Some((icon: "wave-crest", mark: "shield", tint: "moss")),
             kind: Trap,
             role: Some(Protection),
             rarity: Unique,
@@ -202,6 +221,7 @@
         ),
         (
             id: "deep_water",
+            look: Some((icon: "wave-crest", mark: "shield", tint: "moss")),
             kind: Trap,
             role: Some(Protection),
             rarity: Unique,
@@ -230,5 +250,45 @@
         (id: "pact_root", event_only: true, effect: Some(LifeCarried(percent: 10))),
         (id: "annotated_libretto", event_only: true, effect: Some(MorePicks(count: 1))),
         (id: "reminder_seal", event_only: true, effect: Some(ReminderDiscount(percent: 50))),
+    ],
+
+    // The traveler's gear (docs/design/traveler.md, "Gear"): found on bosses and at the Reminder.
+    gear: [
+        (id: "walking_staff", slot: Tool, rarity: Common, icon: Some("wood-stick"), stats: (vigor: 1)),
+        (id: "storm_lamp", slot: Tool, rarity: Uncommon, icon: Some("old-lantern"), stats: (focus: 3, vigor: -1)),
+        (id: "plain_scarf", slot: Garb, rarity: Common, icon: Some("poncho"), stats: (focus: 1)),
+        (id: "patched_coat", slot: Garb, rarity: Uncommon, icon: Some("sleeveless-jacket"), stats: (vigor: 2)),
+        (id: "blank_letter", slot: Token, rarity: Common, icon: Some("scroll-unfurled"), stats: (memory: 1)),
+        (id: "pressed_flower", slot: Token, rarity: Uncommon, icon: Some("daisy"), stats: (memory: 2)),
+        (id: "road_knife", slot: Tool, rarity: Uncommon, icon: Some("plain-dagger"), stats: (vigor: 1), set: Some("long_road")),
+        (id: "road_boots", slot: Garb, rarity: Uncommon, icon: Some("boots"), stats: (focus: 1), set: Some("long_road")),
+        (id: "road_map", slot: Token, rarity: Uncommon, icon: Some("treasure-map"), stats: (memory: 1), set: Some("long_road")),
+        (id: "worn_quill", slot: Tool, rarity: Uncommon, icon: Some("quill-ink"), stats: (focus: 1), set: Some("the_listener"), owner: Some("dirgewrought")),
+        (id: "ink_stained_cuffs", slot: Garb, rarity: Uncommon, icon: Some("shirt"), stats: (memory: 1), set: Some("the_listener"), owner: Some("dirgewrought")),
+        (id: "unfinished_bar", slot: Token, rarity: Uncommon, icon: Some("g-clef"), stats: (focus: 1), set: Some("the_listener"), owner: Some("dirgewrought")),
+        (id: "watch_bell", slot: Tool, rarity: Uncommon, icon: Some("ringing-bell"), stats: (vigor: 1), set: Some("the_watcher"), owner: Some("lychgate")),
+        (id: "night_mantle", slot: Garb, rarity: Uncommon, icon: Some("cape"), stats: (vigor: 1), set: Some("the_watcher"), owner: Some("lychgate")),
+        (id: "name_read_aloud", slot: Token, rarity: Uncommon, icon: Some("shouting"), stats: (memory: 1), set: Some("the_watcher"), owner: Some("lychgate")),
+        (id: "gavel_of_the_verdict", slot: Tool, rarity: Rare, icon: Some("gavel"), stats: (vigor: 1), effect: Some(WeakenFirstSummon(amount: 500)), signature_of: Some("verdant_verdict")),
+        (id: "mask_of_the_last_act", slot: Garb, rarity: Rare, icon: Some("carnival-mask"), stats: (focus: 1), effect: Some(FullEnergyUnder(life: 3000)), signature_of: Some("tragedy")),
+        (id: "cracked_signet", slot: Token, rarity: Rare, icon: Some("ring"), stats: (memory: 1), effect: Some(DrawOnFirstLoss(count: 1)), signature_of: Some("ringborn")),
+        (id: "raven_cloak", slot: Garb, rarity: Rare, icon: Some("raven"), stats: (focus: 1), effect: Some(BurnOnFirstBanish(amount: 400)), signature_of: Some("gleaners")),
+        (id: "iron_latch", slot: Tool, rarity: Rare, icon: Some("padlock"), stats: (vigor: 1), effect: Some(HalveFirstBattleDamage), signature_of: Some("lychgate")),
+        (id: "funeral_drum", slot: Tool, rarity: Rare, icon: Some("drum"), stats: (memory: 1), effect: Some(BoostOnFirstGraveyardLeave(amount: 300)), signature_of: Some("dirgewrought")),
+        (id: "tear_vial", slot: Token, rarity: Rare, icon: Some("drop"), stats: (vigor: 1), effect: Some(HealUnder(life: 4000, amount: 1000)), signature_of: Some("laments")),
+        (id: "marked_script", slot: Token, rarity: Rare, icon: Some("scroll-quill"), stats: (memory: 1), effect: Some(NegateFirstSpell), signature_of: Some("prompters")),
+    ],
+    gear_sets: [
+        (id: "long_road", two: LowestStat(1), three: Steps(2, 5)),
+        (
+            id: "the_listener",
+            two: Effect(SendOnFirstPower(count: 1, filter: (archetype: Some("dirgewrought"), monster: true))),
+            three: Effect(EnergyOnPower(amount: 1)),
+        ),
+        (
+            id: "the_watcher",
+            two: Effect(HealOnBanishedReturn(amount: 200, filter: (archetype: Some("lychgate"), monster: true))),
+            three: Effect(RecoverOnFirstPower(count: 1, filter: (archetype: Some("lychgate"), monster: true))),
+        ),
     ],
 )

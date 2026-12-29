@@ -2,11 +2,14 @@
 //! and the `sensible` policy of `devtools runs`.
 
 use crate::card::{CardDef, CardId, Cost};
+use crate::content::Slot;
 use crate::content::{Content, EventChoice, EventDef, EventOutcome};
-use crate::run::{NodeKind, NodeRef, Risk, Run, ShopStock};
+use crate::run::{NodeKind, NodeRef, Risk, Run, ShopStock, Stat};
 
 /// The bot rests below this part of the starting life, and swaps a card above it (if one is worth it).
 const REST_BELOW: f64 = 0.5;
+/// The share of its maximum life from which a run takes on an elite.
+const ELITE_FROM: f64 = 0.7;
 /// A card is only given up (removed or swapped) when its value is below minus this. Each value is measured to about ±0.02,
 /// and it says what one more copy does, not what one fewer does: giving up a card the deck needs (a material) costs far
 /// more than keeping a weak one. Three errors, so only cards that are clearly bad go.
@@ -34,8 +37,68 @@ pub enum Purchase {
     /// The card on this shelf.
     Card(usize),
     Relic,
+    Gear,
     /// Paying to remove this card.
     Removal(CardId),
+}
+
+/// One change of what is worn.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum GearChange {
+    Wear(String),
+    TakeOff(String),
+}
+
+/// What the run's stats are worth with these pieces worn: a step reached counts most, then Vigor's life, Memory's
+/// shards, and Focus, which is nothing between its steps.
+fn loadout_worth(c: &Content, run: &mut Run, worn: &[String]) -> i32 {
+    let old = std::mem::replace(&mut run.gear.worn, worn.to_vec());
+    let worth = Stat::ALL.into_iter().map(|stat| {
+        let weight = match stat {
+            Stat::Vigor => 10,
+            Stat::Focus => 1,
+            Stat::Memory => 4,
+        };
+        30 * run.steps_reached(c, stat) as i32 + weight * run.stat(c, stat)
+    });
+    // A piece or a set that acts in a fight is worth about a step.
+    let acting = c.gear_perks(&run.gear.worn).len() as i32;
+    let worth = worth.sum::<i32>() + 20 * acting;
+    run.gear.worn = old;
+    worth
+}
+
+/// The pieces to wear among those owned and `extra`, and what they are worth. What is worn now stays on a tie.
+fn best_loadout(c: &Content, run: &Run, extra: Option<&str>) -> (Vec<String>, i32) {
+    let owned = run
+        .gear
+        .worn
+        .iter()
+        .chain(&run.gear.bag)
+        .map(String::as_str);
+    let owned: Vec<&str> = owned.chain(extra).collect();
+    let mut sets: Vec<Vec<String>> = vec![Vec::new()];
+    for slot in Slot::ALL {
+        let fits = |id: &&&str| c.piece(id).is_some_and(|g| g.slot == slot);
+        let mut next = sets.clone();
+        for id in owned.iter().filter(fits) {
+            next.extend(
+                sets.iter()
+                    .map(|s| [s.clone(), vec![(*id).to_owned()]].concat()),
+            );
+        }
+        sets = next;
+    }
+    let mut run = run.clone();
+    let worn = run.gear.worn.clone();
+    let mut best = (worn.clone(), loadout_worth(c, &mut run, &worn));
+    for set in sets {
+        let worth = loadout_worth(c, &mut run, &set);
+        if worth > best.1 {
+            best = (set, worth);
+        }
+    }
+    best
 }
 
 /// Picks by `scores` (one per `CardId`: the card's value for the run's Doctrine, which the caller measures).
@@ -72,15 +135,23 @@ impl Chooser<'_> {
 
     /// `true` when the run's life is under [`REST_BELOW`].
     fn low(c: &Content, run: &Run) -> bool {
-        f64::from(run.start_life) < REST_BELOW * f64::from(c.rules.player_life_points)
+        f64::from(run.start_life) < REST_BELOW * f64::from(run.max_life(c))
     }
 
-    /// How wanted a node is (lowest first): a rest site when low, else a fight or chest before an event (more rewards).
+    /// `true` when the run's life is high enough for an elite ([`ELITE_FROM`]).
+    fn healthy(c: &Content, run: &Run) -> bool {
+        f64::from(run.start_life) >= ELITE_FROM * f64::from(run.max_life(c))
+    }
+
+    /// How wanted a node is (lowest first): a rest site when low, an elite when healthy, else a fight or chest before an event (more rewards).
     pub fn rank(c: &Content, run: &Run, node: NodeRef) -> usize {
         match run.map.node(node).map(|n| n.kind) {
             Some(NodeKind::Rest) if Self::low(c, run) => 0,
-            Some(NodeKind::Fight | NodeKind::Boss | NodeKind::Chest) => 1,
-            _ => 2,
+            // An elite when healthy, for its piece; else anything before it.
+            Some(NodeKind::Elite) if Self::healthy(c, run) => 1,
+            Some(NodeKind::Fight | NodeKind::Boss | NodeKind::Chest) => 2,
+            Some(NodeKind::Elite) => 4,
+            _ => 3,
         }
     }
 
@@ -185,7 +256,7 @@ impl Chooser<'_> {
             // No more than the life missing. A loss weighs double when low, and double again for a deck
             // that needs its life to play its cards.
             EventOutcome::Life(n) if *n >= 0 => {
-                f64::from((*n).min(c.rules.player_life_points - run.start_life))
+                f64::from((*n).min(run.max_life(c) - run.start_life))
             }
             EventOutcome::Life(n) => {
                 let low = if Self::low(c, run) { 2.0 } else { 1.0 };
@@ -239,6 +310,9 @@ impl Chooser<'_> {
         if stock.relic.as_ref().is_some_and(|(_, p)| run.shards >= *p) {
             return Some(Purchase::Relic);
         }
+        if self.gear_wanted(c, run, stock) {
+            return Some(Purchase::Gear);
+        }
         let best = stock
             .cards
             .iter()
@@ -249,6 +323,78 @@ impl Chooser<'_> {
             return Some(Purchase::Card(shelf));
         }
         removal.map(Purchase::Removal)
+    }
+
+    /// Where the next point goes: Vigor to its first step, Focus to its second, Vigor to its second, then Memory.
+    pub fn raise(&self, c: &Content, run: &Run) -> Option<Stat> {
+        let (first, second) = c.rules.stats.steps;
+        let order = [
+            (Stat::Vigor, first),
+            (Stat::Focus, second),
+            (Stat::Vigor, second),
+            (Stat::Memory, u32::MAX),
+        ];
+        (run.stats.points > 0).then(|| {
+            order
+                .into_iter()
+                .find(|&(stat, up_to)| run.stats.of(stat) < up_to)
+                .map_or(Stat::Memory, |(stat, _)| stat)
+        })
+    }
+
+    /// `true` if the piece on the shelf can be paid and makes a better loadout.
+    fn gear_wanted(&self, c: &Content, run: &Run, stock: &ShopStock) -> bool {
+        stock.gear.as_ref().is_some_and(|(id, price)| {
+            run.shards >= *price && best_loadout(c, run, Some(id)).1 > best_loadout(c, run, None).1
+        })
+    }
+
+    /// The slot of the boss's offer to take: the piece of the best loadout (the first one on a tie).
+    pub fn gear(&self, c: &Content, run: &Run, offer: &[String]) -> Option<usize> {
+        let worth = |i: &usize| best_loadout(c, run, Some(&offer[*i])).1;
+        (0..offer.len()).rev().max_by_key(worth)
+    }
+
+    /// The next change towards the best loadout, `None` once it is worn. A change the life doesn't allow is left.
+    pub fn dress(&self, c: &Content, run: &Run) -> Option<GearChange> {
+        let (want, _) = best_loadout(c, run, None);
+        let allowed = |change: &GearChange| {
+            let mut after = run.clone();
+            match change {
+                GearChange::Wear(id) => after.wear(c, id).is_ok(),
+                GearChange::TakeOff(id) => after.take_off(c, id).is_ok(),
+            }
+        };
+        let wear = want.iter().filter(|id| !run.gear.worn.contains(id));
+        let slot = |id: &str| c.piece(id).map(|g| g.slot);
+        let off = run
+            .gear
+            .worn
+            .iter()
+            .filter(|id| !want.iter().any(|w| slot(w) == slot(id)));
+        let mut changes = wear
+            .map(|id| GearChange::Wear(id.clone()))
+            .chain(off.map(|id| GearChange::TakeOff(id.clone())));
+        changes.find(allowed)
+    }
+
+    /// The next branch to choose: for the first owned power playing its root, the open branch of the stat with the
+    /// most points (the first in `data/` on a tie).
+    pub fn branch(&self, c: &Content, run: &Run) -> Option<(String, Stat)> {
+        let powers = &c.archetype(&run.archetype)?.powers;
+        let rootless = run
+            .powers
+            .iter()
+            .filter(|id| run.active_branch(c, id).is_none());
+        rootless.into_iter().find_map(|id| {
+            let branches = &powers.iter().find(|p| &p.id == id)?.branches;
+            let open = branches
+                .iter()
+                .map(|b| b.stat)
+                .filter(|&s| run.steps_reached(c, s) > 0);
+            let best = open.rev().max_by_key(|&s| run.stat(c, s))?;
+            Some((id.clone(), best))
+        })
     }
 
     /// The powers to bring to the next fights: the last ones earned, up to the loadout.

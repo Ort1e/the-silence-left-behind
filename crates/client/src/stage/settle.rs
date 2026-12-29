@@ -71,7 +71,7 @@ impl<L: Spots> Stage<L> {
     }
 
     fn snap(&mut self, who: Who, view: SideView) {
-        let layout = self.layout;
+        let spots = self.spots;
         let mut next = self.next_id;
         let s = self.side_mut(who);
         let mut put = |slot: &mut Option<Card<L>>, v: Option<CardView>, at: L::Rect| {
@@ -89,21 +89,21 @@ impl<L: Spots> Stage<L> {
             };
         };
         let n = view.monsters.len();
-        let at = layout.zone_rect(who, Zone::Field, n);
+        let at = spots.zone_rect(who, Zone::Field, n);
         put(&mut s.field_spell, view.field_spell, at);
         for (z, (slot, v)) in s.monsters.iter_mut().zip(view.monsters).enumerate() {
-            put(slot, v, layout.zone_rect(who, Zone::Monster(z), n));
+            put(slot, v, spots.zone_rect(who, Zone::Monster(z), n));
         }
         let n = view.spell_traps.len();
         for (z, (slot, v)) in s.spell_traps.iter_mut().zip(view.spell_traps).enumerate() {
-            put(slot, v, layout.zone_rect(who, Zone::SpellTrap(z), n));
+            put(slot, v, spots.zone_rect(who, Zone::SpellTrap(z), n));
         }
         let n = view.hand.len();
         let mut hand: Vec<Option<Card<L>>> =
             std::mem::take(&mut s.hand).into_iter().map(Some).collect();
         hand.resize(n, None);
         for (i, (slot, v)) in hand.iter_mut().zip(view.hand).enumerate() {
-            put(slot, Some(v), layout.hand_rect(i, n));
+            put(slot, Some(v), spots.hand_rect(i, n));
         }
         s.hand = hand.into_iter().flatten().collect();
         s.deck = view.deck;

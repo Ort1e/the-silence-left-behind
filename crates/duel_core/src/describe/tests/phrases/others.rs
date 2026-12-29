@@ -47,6 +47,18 @@ fn relics() -> Vec<RelicEffect> {
         MorePicks { .. } => [MorePicks { count: 1 }],
         ReminderDiscount { .. } => [ReminderDiscount { percent: 50 }],
         LifeCarried { .. } => [LifeCarried { percent: 10 }],
+        WeakenFirstSummon { .. } => [WeakenFirstSummon { amount }],
+        FullEnergyUnder { .. } => [FullEnergyUnder { life: 3000 }],
+        DrawOnFirstLoss { .. } => [DrawOnFirstLoss { count: 1 }, DrawOnFirstLoss { count: 2 }],
+        BurnOnFirstBanish { .. } => [BurnOnFirstBanish { amount }],
+        HalveFirstBattleDamage => [HalveFirstBattleDamage],
+        BoostOnFirstGraveyardLeave { .. } => [BoostOnFirstGraveyardLeave { amount }],
+        HealUnder { .. } => [HealUnder { life: 4000, amount }],
+        NegateFirstSpell => [NegateFirstSpell],
+        SendOnFirstPower { .. } => [SendOnFirstPower { count: 1, filter: filter() }],
+        EnergyOnPower { .. } => [EnergyOnPower { amount: 1 }],
+        HealOnBanishedReturn { .. } => [HealOnBanishedReturn { amount, filter: filter() }],
+        RecoverOnFirstPower { .. } => [RecoverOnFirstPower { count: 1, filter: filter() }],
     )
 }
 
@@ -134,7 +146,7 @@ pub(super) fn add(book: &mut Book) {
 
     let mut c = book.content.clone();
     // What they do is not the data's.
-    c.archetypes[0].powers[0].action = Action::Draw(2);
+    c.archetypes[0].powers[0].actions = vec![Action::Draw(2)];
     c.relics[0].effect = Some(RelicEffect::HealAtStart { amount: 300 });
     let sexton = c.cards.id("sexton");
     let (class, relic) = (&c.archetypes[0], &c.relics[0]);

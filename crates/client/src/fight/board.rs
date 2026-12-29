@@ -2,12 +2,13 @@
 
 use crate::fight::sync::{Area, Home, Want};
 use crate::input::Clickable;
+use crate::layout;
 use crate::look::card;
 use crate::look::icons::Icons;
 use crate::look::theme;
 use crate::state::Fight;
 use crate::target::{Row, Target};
-use crate::{Playing, Step, fight, place};
+use crate::{Playing, Step, place};
 use bevy::prelude::*;
 use presenter::Who;
 use presenter::Zone;
@@ -18,8 +19,8 @@ struct Board;
 
 pub fn plugin(app: &mut App) {
     // With the first table, not before: the zones are the enemy's.
-    let first_or_relaid = has_table.and_then(fight::relaid);
-    app.add_systems(Update, spawn.run_if(first_or_relaid).in_set(Step::Lay));
+    let first = has_table.and_then(run_once);
+    app.add_systems(Update, spawn.run_if(first).in_set(Step::Lay));
 }
 
 pub fn wanted(f: &Fight) -> Vec<Want> {
@@ -36,12 +37,12 @@ pub fn wanted(f: &Fight) -> Vec<Want> {
         let field = std::iter::once((Zone::Field, &side.field_spell));
         for (zone, c) in monsters.chain(spells).chain(field) {
             let Some(c) = c else { continue };
-            let rect = f.layout.zone(who, zone, g.zones(who, zone));
-            let angle = card::turn(&c.view, f.layout);
+            let rect = layout::zone(who, zone, g.zones(who, zone));
+            let angle = card::turn(&c.view);
             let rect = if angle == 0.0 {
                 rect
             } else {
-                f.layout.sideways(rect)
+                layout::sideways(rect)
             };
             let home = Home { rect, angle, z: 2 };
             let mut w = Want::staged(f, Area::Field, Target::Field(who, zone), c, home);
@@ -50,7 +51,7 @@ pub fn wanted(f: &Fight) -> Vec<Want> {
         }
         for (i, c) in side.played.iter().enumerate() {
             let home = Home {
-                rect: f.layout.played(who, i),
+                rect: layout::preview_card(),
                 angle: 0.0,
                 z: 20 + i as i32,
             };
@@ -67,23 +68,16 @@ fn has_table(playing: Res<Playing>) -> bool {
 }
 
 /// The rows take the drops; the zones are only drawn.
-/// Once, with the first fight, and again when the layout changes.
-fn spawn(
-    mut commands: Commands,
-    playing: Res<Playing>,
-    icons: Res<Icons>,
-    old: Query<Entity, With<Board>>,
-) {
-    let layout = playing.layout;
+/// Once, with the first fight.
+fn spawn(mut commands: Commands, playing: Res<Playing>, icons: Res<Icons>) {
     let Some(g) = playing.session.bout.table() else {
         return;
     };
-    fight::clear(&mut commands, &old);
     for who in [Who::Enemy, Who::Player] {
         for row in [Row::Monsters, Row::SpellTraps, Row::Field] {
             commands.spawn((
                 Board,
-                place(layout.row(who, row)),
+                place(layout::row(who, row)),
                 Clickable(Target::Row(who, row)),
                 GlobalZIndex(0),
             ));
@@ -107,7 +101,7 @@ fn spawn(
                             border_radius: BorderRadius::all(px(9.0)),
                             align_items: AlignItems::Center,
                             justify_content: JustifyContent::Center,
-                            ..place(layout.zone(who, zone, n))
+                            ..place(layout::zone(who, zone, n))
                         },
                         BackgroundColor(theme::ZONE),
                         BorderColor::all(theme::ZONE_EDGE),
@@ -116,7 +110,7 @@ fn spawn(
                     ))
                     .with_child(icons.node(
                         presenter::Icon::for_zone(zone),
-                        layout.pick(44.0, 32.0),
+                        44.0,
                         theme::ZONE_EDGE,
                     ));
             }

@@ -78,7 +78,7 @@ impl Game {
     /// `UsePower`: the current power goes on the chain.
     pub(super) fn use_power(&mut self, choice: Option<Target>) {
         let pw = self.powers[self.power].clone();
-        self.board.player.energy -= self.rules.energy.power_cost;
+        self.board.player.energy -= self.power_cost(&pw);
         self.emit(GameEvent::Activated {
             who: Who::Player,
             card: None,
@@ -90,9 +90,10 @@ impl Game {
         self.note(LogEntry::UsesPower {
             power: pw.id.clone(),
         });
-        let r = Resolution::new(Who::Player, None, choice, None).then(vec![pw.action]);
+        let r = Resolution::new(Who::Player, None, choice, None).then(pw.actions);
         // A power has no trigger of its own: `Ignition` says when it is used.
         self.add_link(ChainLink::new(LinkKind::Power, Trigger::Ignition, r));
+        self.gear_on_power();
     }
 
     /// `ActivateSet`: your set trap answers what you are asked about, or your set quick-play spell is used.

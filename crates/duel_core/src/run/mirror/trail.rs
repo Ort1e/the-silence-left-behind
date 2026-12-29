@@ -53,12 +53,21 @@ impl Choice {
         match self {
             Choice::Equip(ids) => run.equip(c, ids)?,
             Choice::StartOn(id) => run.start_on(id)?,
+            &Choice::Raise(stat) => run.raise(c, stat)?,
+            Choice::Branch(id, stat) => run.choose_branch(c, id, *stat)?,
+            Choice::Wear(id) => run.wear(c, id)?,
+            Choice::TakeOff(id) => run.take_off(c, id)?,
+            &Choice::TakeGear(slot) => run.take_gear(c, slot)?,
+            Choice::BuyGear => run.buy_gear(c)?,
+            Choice::SellGear(id) => run.sell_gear(c, id)?,
             &Choice::Node(node) => match run.map.node(node).ok_or("no such node")?.kind {
                 NodeKind::Chest => run.open_chest(c, node)?,
                 NodeKind::Rest => run.open_rest(node)?,
                 NodeKind::Event => run.open_event(node)?,
                 NodeKind::Reminder => run.open_reminder(c, node)?,
-                NodeKind::Fight | NodeKind::Boss => return run.enter(c, node, true).map(Some),
+                NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
+                    return run.enter(c, node, true).map(Some);
+                }
             },
             Choice::Take(slots) => run.take(c, slots)?,
             Choice::TakeRelic => run.take_chest_relic()?,

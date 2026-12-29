@@ -86,9 +86,7 @@ pub(super) fn verbs(
     });
     let at = match (home, fight.picking.held()) {
         (Some(r), _) => Some(Vec2::new(r.center().x - 80.0, r.min.y)),
-        (None, Some(Target::Power)) => {
-            Some(fight.layout.table().player_bar.max - Vec2::new(160.0, 100.0))
-        }
+        (None, Some(Target::Power)) => Some(layout::TABLE.player_bar.max - Vec2::new(160.0, 100.0)),
         _ => None,
     };
     let now = ShownVerbs { buttons, at };
@@ -97,13 +95,12 @@ pub(super) fn verbs(
     }
     clear(&mut commands, &panels, Panel::Verbs);
     if let (false, Some(at)) = (now.buttons.is_empty(), now.at) {
-        let layout = fight.layout;
-        let (each, rise, least) = layout.pick((46.0, 66.0, 80.0), (66.0, 24.0, 44.0));
+        let (each, rise, least) = (46.0, 66.0, 80.0);
         // Larger text makes taller buttons.
         let height = each * theme::text_factor() * now.buttons.len() as f32;
         // Hand cards rise when held.
         let top = (at.y - height - rise).max(least);
-        let min = Vec2::new(at.x.clamp(10.0, layout.screen().x - 170.0), top);
+        let min = Vec2::new(at.x.clamp(10.0, layout::TABLE.screen.x - 170.0), top);
         commands
             .spawn((
                 Panel::Verbs,

@@ -14,6 +14,7 @@ Run(
         Go(Boss),
         Win,
         Upgrade("soaring_spire"),
+        Leave,
         ClimbTo(Named("trapdoor")),
         Go(Named("trapdoor")),
         Expect((at: Event, biome: "old_theater")),

@@ -2,6 +2,8 @@
 (
     name: "Dirgewrought",
     intro: "Someone used to hum this. You remember the tune, and not the voice.",
+    title: "The Listener",
+    presentation: "Death is fuel. Funeral music and clockwork call the fallen back, only to spend them again.",
     powers: {
         "overture": "Overture",
         "requiem": "Requiem",

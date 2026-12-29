@@ -1,6 +1,7 @@
 //! The run map (docs/design/game-design.md, "Run structure"): floors of nodes linked upward,
 //! one boss on top. Numbers in `data/rules.ron` (`map`).
 
+mod elites;
 mod enemies;
 mod events;
 mod kinds;
@@ -15,6 +16,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum NodeKind {
     Fight,
+    /// A harder fight, against an enemy wearing a piece of gear; not always avoidable (`rules.map.elites`).
+    Elite,
     /// No fight; a floor can hold events and fights (`rules.map.events`).
     Event,
     /// A relic, no fight (every node of `rules.map.chest_floor`).
@@ -24,6 +27,13 @@ pub enum NodeKind {
     /// No fight; a shop where memory shards buy cards, a relic and a removal (`rules.map.reminders`).
     Reminder,
     Boss,
+}
+
+impl NodeKind {
+    /// An enemy is fought there.
+    pub fn fights(self) -> bool {
+        matches!(self, NodeKind::Fight | NodeKind::Elite | NodeKind::Boss)
+    }
 }
 
 /// A node: (floor, index in that floor).
@@ -134,6 +144,14 @@ impl Map {
         ids.sort_unstable();
         events::name_events(&mut out, &ids, &mut rng)?;
         enemies::name_enemies(&mut out, &enemies, &mut rng)?;
+        let wears = |id: &&str| {
+            c.gear
+                .iter()
+                .any(|g| g.signature_of.as_deref() == Some(*id))
+        };
+        let wearers: Vec<&str> = enemies.iter().copied().filter(wears).collect();
+        let above_chest = rules.chest_floor.map_or(0, |f| f + 1);
+        elites::place_elites(&mut out, above_chest, &wearers, rules.elites, &mut rng);
         Ok(Map { floors: out, width })
     }
 

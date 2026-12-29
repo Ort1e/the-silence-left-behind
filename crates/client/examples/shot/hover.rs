@@ -8,7 +8,7 @@ use duel_core::{Who, Zone};
 pub fn hover(fight: &Fight, mode: Option<&str>) -> Target {
     match mode {
         Some("setup") => Target::Screen(Go::Setup(SetupGo::AddCard(0))),
-        Some("map") => Target::Screen(Go::Run(RunGo::Node((0, 0)))),
+        Some("map" | "elite:map") => Target::Screen(Go::Run(RunGo::Node((0, 0)))),
         Some("collection") => Target::Screen(Go::Over(OverGo::Look(0))),
         Some("rundeck" | "fightdeck") => {
             let first = fight.session.run_deck().first().map(|&(id, _)| id);

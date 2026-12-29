@@ -1,0 +1,14 @@
+// Lantern, Memory branch: less life, and a card.
+#![enable(implicit_some)]
+(
+    rule: "A branch can trade a part of the root for something else",
+    doc: "docs/design/traveler.md#the-power-tree",
+    class: "lychgate",
+    powers: ["lantern"],
+    branches: [("lantern", Memory)],
+    board: (player: (life: 5000, hand: [], deck: ["sill"], energy: 3)),
+    steps: [
+        Do(Power()),
+        Expect((player: (life: 5600, hand: ["sill"]))),
+    ],
+)

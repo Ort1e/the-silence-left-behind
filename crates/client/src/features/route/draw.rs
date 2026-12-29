@@ -1,6 +1,6 @@
 //! The route of a record: the map as it was, the way taken, and what happened at the stop picked.
 
-use crate::layout::route::{PHONE_STOP, PHONE_TABS, PHONE_TITLE, STOP, TABS, TITLE, route_area};
+use crate::layout::route::{STOP, TABS, TITLE, route_area};
 use crate::look::button::button;
 use crate::look::icons::Icons;
 use crate::look::panel;
@@ -16,7 +16,7 @@ use presenter::text::Challenge;
 use presenter::{Map, NodeRef};
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    frame::base(c, f);
+    frame::base(c);
     let s = &f.session;
     let Some(route) = &s.mirror.route() else {
         return;
@@ -24,28 +24,19 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let Some(leg) = route.legs.get(route.leg) else {
         return;
     };
-    let (layout, compact) = (f.layout, f.layout.compact());
     let title = s.say(if route.bot {
         Challenge::BotRoute
     } else {
         Challenge::YourRoute
     });
-    c.spawn((
-        place(layout.pick(TITLE, PHONE_TITLE)),
-        crate::look::shrink::Shrink,
-        Pickable::IGNORE,
-    ))
-    .with_child(text(
-        title,
-        layout.pick(theme::SCREEN, theme::TITLE),
-        theme::selected(),
-    ));
+    c.spawn((place(TITLE), crate::look::shrink::Shrink, Pickable::IGNORE))
+        .with_child(text(title, theme::SCREEN, theme::selected()));
     let tabs = Node {
-        flex_direction: layout.pick(FlexDirection::Column, FlexDirection::Row),
-        align_items: layout.pick(AlignItems::Start, AlignItems::Center),
+        flex_direction: FlexDirection::Column,
+        align_items: AlignItems::Start,
         row_gap: px(8.0),
         column_gap: px(8.0),
-        ..place(layout.pick(TABS, PHONE_TABS))
+        ..place(TABS)
     };
     c.spawn((tabs, crate::look::shrink::Shrink, Pickable::IGNORE))
         .with_children(|c| {
@@ -69,17 +60,12 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         });
     map_of(c, f, icons, (&leg.map, &leg.path));
     let lines = s.stop_lines();
-    let size = layout.pick(theme::BODY, theme::NOTE);
-    c.spawn(panel::padded(layout.pick(STOP, PHONE_STOP)))
-        .with_children(|c| {
-            if compact {
-                c.spawn(text(lines.join("  ·  "), size, theme::TEXT));
-            } else {
-                for line in lines {
-                    c.spawn(text(line, size, theme::TEXT));
-                }
-            }
-        });
+    let size = theme::BODY;
+    c.spawn(panel::padded(STOP)).with_children(|c| {
+        for line in lines {
+            c.spawn(text(line, size, theme::TEXT));
+        }
+    });
     let replay = Go::Route(Route::Replay);
     let main = f.can(replay).then(|| {
         let label = if route.bot {
@@ -94,21 +80,14 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
 
 /// The leg's map, whole on the screen.
 fn map_of(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, (map, path): (&Map, &[NodeRef])) {
-    let layout = f.layout;
     let drawn = Drawn {
         map,
+        ranks: &[],
         path,
         at: None,
         go: |node| Go::Route(Route::Stop(node)),
-        // A phone's first and last floor keep room for their names.
-        area: layout.pick(route_area(layout), inside(route_area(layout), 50.0)),
+        area: route_area(),
         live: false,
     };
     nodes::draw(c, f, icons, &drawn);
-}
-
-/// `area` without `by` at its left and right.
-fn inside(area: Rect, by: f32) -> Rect {
-    let by = Vec2::new(by, 0.0);
-    Rect::from_corners(area.min + by, area.max - by)
 }

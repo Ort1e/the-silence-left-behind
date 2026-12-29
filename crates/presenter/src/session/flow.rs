@@ -16,10 +16,12 @@ pub struct RunFlow {
     card_pick: Option<CardId>,
     /// Reminder screen: the deck is shown, to pick the card to remove.
     removing: bool,
+    /// Reminder: the bag is shown, to sell a piece.
+    selling: bool,
     /// End of a won run: the cards whose flavor text it revealed.
     revealed: Vec<CardId>,
     /// End of a won run: what it unlocked for good.
-    unlocked: Option<Unlock>,
+    unlocked: Vec<Unlock>,
     /// What `run` races against, until it is recorded.
     challenge: Option<Challenge>,
     /// The record opened on the comparison.
@@ -53,8 +55,8 @@ impl RunFlow {
         &self.revealed
     }
 
-    pub fn unlocked(&self) -> Option<&Unlock> {
-        self.unlocked.as_ref()
+    pub fn unlocked(&self) -> &[Unlock] {
+        &self.unlocked
     }
 
     pub fn challenge_over(&self) -> Option<&ChallengeOver> {
@@ -88,6 +90,7 @@ impl RunFlow {
             self.rest_step(),
             Some(RestStep::Swap | RestStep::Offer { .. })
         ) || self.removing
+            || self.selling
             || self.run.as_ref().is_some_and(Run::event_can_go_back)
     }
 
@@ -150,6 +153,17 @@ impl RunFlow {
         self.picked.clear();
         self.card_pick = None;
         self.removing = false;
+        self.selling = false;
+    }
+
+    pub fn selling(&self) -> bool {
+        self.selling
+    }
+
+    /// Shows the bag or the shelves, nothing picked.
+    pub(super) fn set_selling(&mut self, selling: bool) {
+        self.forget_picks();
+        self.selling = selling;
     }
 
     /// Picks or unpicks an offer slot, `max` at most.
@@ -201,6 +215,7 @@ impl RunFlow {
         match choice {
             Choice::Take(slots) => self.picked = slots.clone(),
             Choice::Upgrade(slot) => self.picked = vec![*slot],
+            Choice::TakeGear(slot) => self.picked = slot.iter().copied().collect(),
             Choice::BuyCard(slot) => self.picked = vec![*slot],
             // The relic's shelf follows the cards'.
             Choice::BuyRelic => {
@@ -208,6 +223,13 @@ impl RunFlow {
                     return false;
                 };
                 self.picked = vec![stock.cards.len()];
+            }
+            // The piece's shelf follows the relic's.
+            Choice::BuyGear => {
+                let Some(RunState::Shop(stock)) = self.run.as_ref().map(|r| &r.state) else {
+                    return false;
+                };
+                self.picked = vec![stock.cards.len() + usize::from(stock.relic.is_some())];
             }
             // The deck opens with the card picked, as when you pay for a removal.
             Choice::BuyRemoval(id) => {
@@ -267,7 +289,7 @@ impl RunFlow {
     }
 
     /// What the run that just ended revealed and unlocked.
-    pub(super) fn set_prizes(&mut self, revealed: Vec<CardId>, unlocked: Option<Unlock>) {
+    pub(super) fn set_prizes(&mut self, revealed: Vec<CardId>, unlocked: Vec<Unlock>) {
         self.revealed = revealed;
         self.unlocked = unlocked;
     }
@@ -292,7 +314,7 @@ impl RunFlow {
         self.run = run;
     }
 
-    pub fn set_unlocked(&mut self, unlocked: Option<Unlock>) {
+    pub fn set_unlocked(&mut self, unlocked: Vec<Unlock>) {
         self.unlocked = unlocked;
     }
 

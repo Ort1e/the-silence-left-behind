@@ -66,7 +66,7 @@ fn a_run_that_can_not_be_read_is_dropped_alone() {
 #[test]
 fn a_newer_save_stays_as_it_is() {
     let dir = Folder::new("newer");
-    let text = "(version: 3, revealed: {\"a\": 1})";
+    let text = "(version: 4, revealed: {\"a\": 1})";
     dir.put(text);
     let mut k = Keeper::open(dir.store());
     assert!(k.notice.is_some() && !k.can_write());

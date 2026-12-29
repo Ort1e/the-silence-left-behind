@@ -2,7 +2,7 @@
 //! they started. The session is ahead of it; `Fight` hands it the table to read.
 
 use super::revision::Revision;
-use crate::layout::{Effect, Layout, Stage};
+use crate::layout::{Effect, Stage};
 use crate::stage;
 use presenter::view::{EventView, OddsView, Table};
 use presenter::{Cue, Speed};
@@ -59,10 +59,6 @@ impl Playback {
     #[cfg(test)]
     pub(crate) fn next_at(&self) -> f64 {
         self.next_at
-    }
-
-    pub(super) fn set_layout(&mut self, layout: Layout) {
-        self.stage.layout = layout;
     }
 
     /// Something is still being shown: no question is asked yet.
@@ -131,7 +127,7 @@ impl Playback {
     }
 
     /// Another fight (or none): forgets what waited, and builds its board from the first events.
-    pub(super) fn open(&mut self, table: Option<Table>, events: Vec<EventView>, layout: Layout) {
+    pub(super) fn open(&mut self, table: Option<Table>, events: Vec<EventView>) {
         self.effects.clear();
         self.cues.clear();
         self.queue.clear();
@@ -142,7 +138,6 @@ impl Playback {
             return;
         };
         self.stage = Stage::opening(g, &events);
-        self.stage.layout = layout;
         self.queue = events.into();
         self.unsettled = true;
         self.own = false;

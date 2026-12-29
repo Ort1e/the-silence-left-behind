@@ -4,6 +4,7 @@ Run(
     rule: "A run starts with its class's starter relic, which the chest never gives",
     doc: "docs/design/game-design.md#run-structure",
     class: "lychgate",
+    doctrines: ["lychgate"],
     seeds: 5,
     steps: [
         Expect((relics: 1)),

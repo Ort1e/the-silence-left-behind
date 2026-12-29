@@ -1,6 +1,6 @@
 //! Monster actions: summons, materials, and removal.
 
-use crate::card::{CardId, Filter, Zones};
+use crate::card::{Action, CardId, Filter, Zones};
 use crate::game::{Deed, LogEntry};
 use crate::game::{Game, How, Pile, Target, Who, Zone};
 
@@ -19,12 +19,21 @@ impl Game {
         }
     }
 
-    /// `CortegeSummonFromGraveyard`: the picked Cortege, its materials banished from your graveyard.
-    pub(super) fn cortege_summon_from_graveyard(&mut self, choice: Option<CardId>) {
+    /// `CortegeSummonFromGraveyard` and its eased words (`summon`): the picked Cortege, its materials banished from
+    /// your graveyard.
+    pub(super) fn cortege_summon_from_graveyard(
+        &mut self,
+        choice: Option<CardId>,
+        summon: &Action,
+    ) {
         let Some(cortege) = choice else { return };
-        let Some(mut idx) = self.graveyard_cortege_materials(cortege) else {
+        let Some(materials) = self.graveyard_cortege_materials(cortege, summon) else {
             return;
         };
+        let mut idx: Vec<usize> = materials
+            .into_iter()
+            .filter_map(|(banished, i)| (!banished).then_some(i))
+            .collect();
         idx.sort_unstable_by(|a, b| b.cmp(a));
         let gone: Vec<CardId> = idx
             .into_iter()
@@ -39,10 +48,18 @@ impl Game {
         {
             let (cortege, from) = self.take(Who::Player, Pile::Extra, pos);
             self.summon(Who::Player, cortege, How::Special, from);
-            self.on_cortege_summon();
+            self.on_cortege_summon(Who::Player);
         }
         // Unlike a cost, after the summon: the materials' effects wait for the Cortege.
         self.graveyard_banished(Who::Player, &gone);
+    }
+
+    /// `TargetTurnAtk`: the monster `choice`, if it is on the field, gains ATK this turn.
+    pub(super) fn boost_target(&mut self, w: Who, choice: Option<CardId>, amount: i32) {
+        let monsters = self.side_mut(w).monsters.iter_mut().flatten();
+        if let Some(m) = monsters.filter(|m| Some(m.card) == choice).last() {
+            m.turn_boost += amount;
+        }
     }
 
     /// `MustNormalSummon`: your effect's card must be normal summoned.

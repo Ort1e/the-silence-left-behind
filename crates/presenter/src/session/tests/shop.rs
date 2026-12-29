@@ -1,6 +1,7 @@
 //! The Reminder's screen: buying from a shelf, paying to remove a card, leaving.
 
 use super::*;
+use crate::session::Shelved;
 use duel_core::run::{NodeKind, RunState, Shelf, ShopStock};
 
 /// A run on the map, then at a Reminder with two cards on sale.
@@ -18,7 +19,11 @@ fn at_the_reminder(shards: u32) -> Session {
             neutral: false,
         })
         .collect();
-    run.state = RunState::Shop(ShopStock { cards, relic: None });
+    run.state = RunState::Shop(ShopStock {
+        cards,
+        relic: None,
+        gear: Some(("plain_scarf".to_owned(), 50)),
+    });
     s.screen = Screen::Shop;
     s
 }
@@ -76,4 +81,29 @@ fn a_map_node_opens_the_reminder() {
     run.map.floors[node.0][node.1].kind = NodeKind::Reminder;
     s.pick_node(node);
     assert_eq!(s.screen, Screen::Shop);
+}
+
+#[test]
+fn a_piece_is_bought_and_a_spare_is_sold() {
+    let mut s = at_the_reminder(60);
+    let run = s.flow.run_mut().expect("a run");
+    run.gear.bag.push("road_map".to_owned());
+    assert_eq!(s.shelved(2), Some(Shelved::Gear));
+    assert_eq!(s.shelved(3), Some(Shelved::Spare("road_map".to_owned())));
+    s.pick_shelf(2);
+    s.buy();
+    let run = s.flow.run().expect("a run");
+    assert_eq!(run.gear.worn, ["plain_scarf"], "its slot was empty");
+    assert_eq!(run.shards, 10);
+    s.toggle_bag();
+    // The shelf of the piece is gone: the spare moved up.
+    s.pick_shelf(2);
+    s.buy();
+    let run = s.flow.run().expect("a run");
+    assert!(run.gear.bag.is_empty());
+    assert_eq!(run.shards, 25);
+    assert!(s.can_open_bag(), "the way back from an empty bag");
+    s.toggle_bag();
+    assert!(!s.can_open_bag(), "nothing to sell");
+    assert!(s.error.is_none(), "{:?}", s.error);
 }

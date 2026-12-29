@@ -53,8 +53,6 @@ pub struct Settings {
     pub answers: Answers,
     /// The window fills the screen (not on the web).
     pub fullscreen: bool,
-    /// The long-press hint was shown, at the first touch: it is shown only once.
-    pub touch_hint: bool,
     /// The records show Mirror Bot's results beside the player's.
     pub show_mirror: bool,
     /// The size of every text.
@@ -124,7 +122,6 @@ impl Default for Settings {
             speed: Speed::Slow,
             answers: Answers::Always,
             fullscreen: false,
-            touch_hint: false,
             show_mirror: false,
             text_size: TextSize::Normal,
             reduced_motion: false,

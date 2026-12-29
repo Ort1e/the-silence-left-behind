@@ -16,6 +16,11 @@ impl Game {
         link.aimed = self.target_serial(&link.resolution);
         let answered = self.queue.window.take();
         debug_assert!(answered.is_none() || w == Who::Player);
+        // The activation of a spell: not the later effect of one in play.
+        let spell = link.resolution.card.filter(|&c| {
+            let activation = link.kind != LinkKind::Effect || link.trigger == Trigger::OnActivate;
+            activation && self.card(c).kind.is_spell()
+        });
         let chain = self
             .queue
             .chain
@@ -25,6 +30,9 @@ impl Game {
         chain.passes = 0;
         chain.numbered |= chain.links.len() > 1;
         self.tell_chain(false);
+        if let Some(card) = spell {
+            self.gear_on_spell(w, card);
+        }
     }
 
     /// The `serial` of the monster `r` targets, if it targets one.

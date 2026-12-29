@@ -29,8 +29,8 @@ fn laid_out(fight: Fight) -> (App, Entity) {
     laid_out_in(fight, (1920, 1080))
 }
 
-/// A window of this size: a low one has the phone's layout.
-pub(super) fn laid_out_in(mut fight: Fight, size: (u32, u32)) -> (App, Entity) {
+/// A window of this size.
+pub(in crate::tests) fn laid_out_in(mut fight: Fight, size: (u32, u32)) -> (App, Entity) {
     // The tutorial is offered once: these tests start as a player who has seen it.
     fight.session.keeper.save.progress.tutorial_done = true;
     // The analytics prompt is one-time: these tests start as a player who declined.
@@ -80,17 +80,6 @@ pub(super) fn laid_out_in(mut fight: Fight, size: (u32, u32)) -> (App, Entity) {
         .write_message(GamepadConnectionEvent::new(pad, connected));
     frames(&mut app, 3);
     (app, pad)
-}
-
-/// The display options a test reads are those its own app wrote: the phone's text floor follows the
-/// window, also when a wide window comes after a phone on the same thread.
-#[test]
-fn a_test_app_keeps_its_layout_on_the_tests_thread() {
-    for (size, phone) in [((844, 390), true), ((1920, 1080), false)] {
-        let fight = Fight::open(test_content().clone(), true).instant();
-        let _app = laid_out_in(fight, size);
-        assert_eq!(crate::look::theme::text_floor() > 0.0, phone, "{size:?}");
-    }
 }
 
 pub(super) fn frames(app: &mut App, n: usize) {

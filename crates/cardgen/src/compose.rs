@@ -30,6 +30,8 @@ pub struct CardSpec<'a> {
     pub rarity: Option<Rarity>,
     /// A white SVG and its tint, centred in the window of a card with no picture of its own.
     pub icon: Option<(&'a [u8], [u8; 3])>,
+    /// A smaller one over the icon's lower right corner, on a dark plate.
+    pub mark: Option<(&'a [u8], [u8; 3])>,
     /// A white SVG (a star, rings) and the number beside it, in a badge at the window's top left.
     pub level: Option<(&'a [u8], u8)>,
 }
@@ -74,6 +76,10 @@ pub fn compose(spec: &CardSpec, width: u32) -> Option<Rgba> {
         let x = ((l + r) * w / 2.0) as i32 - icon.width as i32 / 2;
         let y = ((t + b) * h / 2.0) as i32 - icon.height as i32 / 2;
         card.draw_scaled(&icon, Rect::of(&icon, x, y));
+        if let Some((svg, tint)) = spec.mark {
+            let corner = (x + icon.width as i32, y + icon.height as i32);
+            mark(&mut card, svg, tint, corner);
+        }
     }
     let whole = Rect::of(&card, 0, 0);
     card.draw_scaled(&frame_layer, whole);
@@ -91,6 +97,23 @@ pub fn compose(spec: &CardSpec, width: u32) -> Option<Rgba> {
         ink(spec.rarity),
     );
     Some(card)
+}
+
+/// The mark, centred on the icon's lower right corner.
+fn mark(card: &mut Rgba, svg: &[u8], tint: [u8; 3], (x, y): (i32, i32)) {
+    let side = (0.18 * card.width as f32) as u32;
+    let (x, y) = (x - side as i32 / 2, y - side as i32 / 2);
+    let plate = Rect {
+        x,
+        y,
+        w: side,
+        h: side,
+    };
+    card.fill_rect(plate, [20, 20, 25], 0.85);
+    let pad = side / 10;
+    if let Some(icon) = cache::icon(svg, side - 2 * pad, tint) {
+        card.draw_scaled(&icon, Rect::of(&icon, x + pad as i32, y + pad as i32));
+    }
 }
 
 /// The badge's right edge, as a share of the card's width.
@@ -149,6 +172,7 @@ mod tests {
                 stats: true,
                 rarity: None,
                 icon: None,
+                mark: None,
                 level: None,
             },
             600,
@@ -161,6 +185,7 @@ mod tests {
                 stats: true,
                 rarity: None,
                 icon: None,
+                mark: None,
                 level: None,
             },
             600,
@@ -180,6 +205,7 @@ mod tests {
                 stats: false,
                 rarity: None,
                 icon: None,
+                mark: None,
                 level: None,
             },
             600,
@@ -192,6 +218,7 @@ mod tests {
                 stats: false,
                 rarity: None,
                 icon: None,
+                mark: None,
                 level: None,
             },
             600,
@@ -208,6 +235,7 @@ mod tests {
             stats: false,
             rarity,
             icon,
+            mark: None,
             level: None,
         };
         let svg: &[u8] = br#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="white"/></svg>"#;
@@ -232,6 +260,7 @@ mod tests {
                 stats: false,
                 rarity: None,
                 icon: None,
+                mark: None,
                 level,
             };
             compose(&spec, 400).expect("frame")
@@ -249,6 +278,7 @@ mod tests {
             stats: true,
             rarity: None,
             icon: None,
+            mark: None,
             level: None,
         };
         let card = compose(&spec, 600).expect("frame");
@@ -266,6 +296,7 @@ mod tests {
             stats: false,
             rarity: None,
             icon: None,
+            mark: None,
             level: None,
         };
         let with = compose(&spec, 600).expect("frame");

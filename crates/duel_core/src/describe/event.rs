@@ -1,6 +1,6 @@
 //! The text of the events' choices and of what they gave.
 
-use super::{action_text, capitalize};
+use super::{actions_text, capitalize};
 use crate::content::{Content, EventChoice, EventOutcome, Gain};
 use crate::lang::Language;
 use crate::lang::phrases::{GainPhrase, OutcomePhrase};
@@ -104,7 +104,7 @@ pub fn gain_text(l: &Language, c: &Content, archetype: &str, gain: &Gain) -> Str
             match a.and_then(|a| a.powers.iter().find(|p| p.id == *id)) {
                 Some(p) => GainPhrase::PowerUnlocked {
                     power: c.power_name(l.lang, p).to_owned(),
-                    action: capitalize(&action_text(l, &p.action)),
+                    action: capitalize(&actions_text(l, &p.actions)),
                 },
                 None => GainPhrase::PowerUnknown { power: id.clone() },
             }

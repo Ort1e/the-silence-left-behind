@@ -1,0 +1,20 @@
+// Seed 2: the Reminder shows one piece. A bag piece sells for its rarity's price; nothing sells elsewhere.
+#![enable(implicit_some)]
+Run(
+    seed: 3,
+    rule: "A Reminder sells one piece of gear the run lacks, and buys the pieces of the bag",
+    doc: "docs/design/traveler.md#gear",
+    gear: ["walking_staff", "road_knife"],
+    shards: 300,
+    steps: [
+        Expect((bag: ["road_knife"], shards: 300)),
+        Cannot(SellGear("road_knife")),
+        ClimbTo(Reminder),
+        Go(Reminder),
+        Cannot(SellGear("walking_staff")),
+        SellGear("road_knife"),
+        Expect((bag: [])),
+        BuyGear,
+        Cannot(BuyGear),
+    ],
+)

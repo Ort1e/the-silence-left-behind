@@ -3,6 +3,7 @@
 use super::walk::menu;
 use super::*;
 use crate::input::pad::Cursor;
+use crate::target::{Go, NavGo, SetupGo};
 use bevy::window::PrimaryWindow;
 use presenter::Screen;
 
@@ -34,4 +35,26 @@ fn the_mouse_hides_the_focus() {
     );
     press(&mut app, pad, GamepadButton::South);
     assert_eq!(fight(&mut app).session.screen, Screen::NewRun);
+}
+
+#[test]
+fn the_seed_is_typed_on_screen() {
+    let (mut app, _) = menu();
+    let mut f = fight(&mut app);
+    f.click(Target::Screen(Go::Nav(NavGo::NewRun)));
+    for _ in 0..25 {
+        f.click(Target::Screen(Go::Setup(SetupGo::SeedErase)));
+    }
+    assert_eq!(f.session.setup.seed, "");
+    assert!(!f.can(Go::Setup(SetupGo::StartRun)), "no seed yet");
+    for d in [4, 2] {
+        f.click(Target::Screen(Go::Setup(SetupGo::SeedDigit(d))));
+    }
+    assert_eq!(f.session.setup.seed, "42");
+    f.click(Target::Screen(Go::Setup(SetupGo::SeedErase)));
+    assert_eq!(f.session.setup.seed, "4");
+    for _ in 0..25 {
+        f.click(Target::Screen(Go::Setup(SetupGo::SeedDigit(1))));
+    }
+    assert_eq!(f.session.setup.seed.len(), 20);
 }

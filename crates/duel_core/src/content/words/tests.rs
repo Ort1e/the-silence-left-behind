@@ -189,7 +189,11 @@ fn a_text_in_a_definition_is_an_error() {
             "id: \"sexton\",",
             &["name", "flavor", "text", "hint"][..],
         ),
-        (class, "starter: (", &["name", "intro"]),
+        (
+            class,
+            "starter: (",
+            &["name", "intro", "title", "presentation"],
+        ),
         (class, "id: \"overture\",", &["name"]),
         (class, "id: \"silent_score\",", &["name", "text"]),
         ("enemies/ringborn/enemy.ron", "life_points: ", &["name"]),

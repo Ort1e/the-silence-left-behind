@@ -3,7 +3,6 @@
 
 use super::{app, fight, test_content};
 use crate::input::roles::{ROLES, Role};
-use crate::layout::Layout;
 use crate::state::Fight;
 use crate::target::{Go, Key, NavGo, OverGo, RunGo};
 use crate::tests::kit::{go, run};
@@ -23,7 +22,7 @@ enum Back {
 }
 
 /// Every screen, with what Esc does and whether Start opens the run menu.
-const TABLE: [(Screen, Back, bool); 25] = [
+const TABLE: [(Screen, Back, bool); 27] = [
     (Screen::Menu, Back::Nothing, false),
     (Screen::NewRun, Back::Leaves, false),
     (Screen::TutorialOffer, Back::Leaves, false),
@@ -41,6 +40,7 @@ const TABLE: [(Screen, Back, bool); 25] = [
     (Screen::Credits, Back::Leaves, false),
     (Screen::Map, Back::Menu, true),
     (Screen::Inventory, Back::Leaves, true),
+    (Screen::Traveler, Back::Leaves, true),
     (Screen::Fight, Back::Menu, true),
     (Screen::Reward, Back::Menu, true),
     (Screen::Chest, Back::Menu, true),
@@ -48,6 +48,7 @@ const TABLE: [(Screen, Back, bool); 25] = [
     (Screen::Event, Back::Menu, true),
     (Screen::Shop, Back::Menu, true),
     (Screen::Upgrade, Back::Menu, true),
+    (Screen::Gear, Back::Menu, true),
     (Screen::RunOver, Back::Menu, true),
 ];
 
@@ -110,6 +111,7 @@ fn the_table_lists_every_screen_once() {
         | Screen::Setup
         | Screen::Map
         | Screen::Inventory
+        | Screen::Traveler
         | Screen::Fight
         | Screen::Reward
         | Screen::Chest
@@ -117,6 +119,7 @@ fn the_table_lists_every_screen_once() {
         | Screen::Event
         | Screen::Shop
         | Screen::Upgrade
+        | Screen::Gear
         | Screen::RunOver
         | Screen::Options
         | Screen::Help
@@ -189,7 +192,6 @@ fn start_and_m_open_the_run_menu_on_every_screen_of_a_run() {
 #[test]
 fn the_run_menu_lists_its_items_and_back_returns_to_it_from_each() {
     let mut app = run(2);
-    fight(&mut app).set_layout(Layout::Compact);
     press(&mut app, Key::Menu);
     let items: Vec<_> = fight(&mut app)
         .run_menu_items()
@@ -198,22 +200,13 @@ fn the_run_menu_lists_its_items_and_back_returns_to_it_from_each() {
         .collect();
     for go in [
         Go::Over(OverGo::RunMenu),
-        Go::Over(OverGo::Deck),
-        Go::Over(OverGo::Log),
         Go::Nav(NavGo::Options),
-        Go::Nav(NavGo::Guide),
         Go::Over(OverGo::Report),
         Go::Over(OverGo::Abandon),
     ] {
         assert!(items.contains(&crate::target::Target::Screen(go)), "{go:?}");
     }
-    for go in [
-        Go::Over(OverGo::Deck),
-        Go::Over(OverGo::Log),
-        Go::Nav(NavGo::Options),
-        Go::Nav(NavGo::Guide),
-        Go::Over(OverGo::Report),
-    ] {
+    for go in [Go::Nav(NavGo::Options), Go::Over(OverGo::Report)] {
         press(&mut app, Key::Menu);
         if !fight(&mut app).run_menu_over() {
             press(&mut app, Key::Menu);

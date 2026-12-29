@@ -216,9 +216,7 @@ impl Game {
                 card: m.card,
             });
         }
-        if !self.piloted(w) {
-            self.on_own_monster_destroyed();
-        }
+        self.on_own_monster_destroyed(w);
         // Its side's traps may answer (`responses/an_enemy_trap_answers_its_monster_destroyed`).
         self.was_destroyed(w, c);
         if self.piloted(w) {

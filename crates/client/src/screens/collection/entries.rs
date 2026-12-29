@@ -4,28 +4,27 @@
 use super::GAP;
 use crate::input::Clickable;
 use crate::input::scroll::{self, Memory, Reveals, Scrollable};
-use crate::layout::collection::{GRID, PHONE};
+use crate::layout::collection::GRID;
 use crate::look::hit_box;
+use crate::look::icons::Icons;
 use crate::look::panel;
 use crate::look::theme::{self, text};
 use crate::screens::setup::label;
-use crate::state::Fight;
 use crate::target::{Go, NavGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::math::Rect;
 use bevy::prelude::*;
-use presenter::view::{CollectionView, Entry, Page};
+use presenter::view::{Entry, Page};
 
-/// The powers, then the relics.
+/// The page's titled entry lists (powers and relics, or a binder's pieces and sets).
 pub fn list(
     c: &mut ChildSpawnerCommands,
-    f: &Fight,
-    v: &CollectionView,
+    icons: &Icons,
     (number, page): (usize, &Page),
     at: &Memory,
 ) {
-    let width = f.layout.pick(420.0, 224.0);
-    let room = f.layout.pick(GRID, PHONE.grid);
+    let width = 420.0;
+    let room = GRID;
     let area = Rect::new(
         room.min.x,
         room.min.y,
@@ -41,19 +40,16 @@ pub fn list(
     ));
     let list_id = list.id();
     list.with_children(|c| {
-        label(c, v.powers.clone());
-        grid(c, |c| {
-            for (i, e) in page.powers.iter().enumerate() {
-                entry(c, e, i, (f, width));
-            }
-        });
-        label(c, v.relics.clone());
-        let first = page.powers.len();
-        grid(c, |c| {
-            for (i, e) in page.relics.iter().enumerate() {
-                entry(c, e, first + i, (f, width));
-            }
-        });
+        let mut offset = 0;
+        for (heading, entries) in &page.lists {
+            label(c, heading.clone());
+            grid(c, |c| {
+                for (i, e) in entries.iter().enumerate() {
+                    entry(c, icons, e, offset + i, width);
+                }
+            });
+            offset += entries.len();
+        }
     });
     scroll::bar(c, area, list_id);
 }
@@ -74,17 +70,32 @@ fn grid(c: &mut ChildSpawnerCommands, fill: impl FnOnce(&mut ChildSpawnerCommand
     .with_children(fill);
 }
 
-/// A power or relic: its name and whether it is had; pointed at, its text.
-fn entry(c: &mut ChildSpawnerCommands, e: &Entry, i: usize, (f, width): (&Fight, f32)) {
+/// A power, relic, piece or set: its name and whether it is had; pointed at, its text.
+fn entry(c: &mut ChildSpawnerCommands, icons: &Icons, e: &Entry, i: usize, width: f32) {
     let color = if e.on { theme::TEXT } else { theme::MUTED };
-    let name = f.layout.pick(theme::TITLE, theme::BODY);
-    let line = f.layout.pick(theme::BODY_S, theme::LABEL);
+    let name = theme::TITLE;
+    let line = theme::BODY_S;
+    let row = e.piece.is_some();
     c.spawn((
         Node {
             width: px(width),
-            min_height: px(f.layout.pick(84.0, 70.0)),
-            flex_direction: FlexDirection::Column,
-            justify_content: JustifyContent::Center,
+            min_height: px(84.0),
+            flex_direction: if row {
+                FlexDirection::Row
+            } else {
+                FlexDirection::Column
+            },
+            align_items: if row {
+                AlignItems::Center
+            } else {
+                AlignItems::Stretch
+            },
+            justify_content: if row {
+                JustifyContent::FlexStart
+            } else {
+                JustifyContent::Center
+            },
+            column_gap: px(10.0),
             padding: UiRect::axes(px(12.0), px(6.0)),
             border: px(2.0).all(),
             border_radius: BorderRadius::all(px(8.0)),
@@ -96,7 +107,22 @@ fn entry(c: &mut ChildSpawnerCommands, e: &Entry, i: usize, (f, width): (&Fight,
         Clickable(Target::Screen(Go::Nav(NavGo::Entry(i)))),
     ))
     .with_children(|c| {
-        c.spawn(text(e.name.clone(), name, color));
-        c.spawn(text(e.line.clone(), line, theme::MUTED));
+        if let Some((icon, rarity)) = e.piece {
+            let tint = rarity.map_or(theme::MUTED, |r| theme::rarity_color(Some(r)));
+            c.spawn(icons.node(icon, 36.0, tint));
+        }
+        let mut column = c.spawn((
+            Node {
+                flex_direction: FlexDirection::Column,
+                justify_content: JustifyContent::Center,
+                flex_shrink: 1.0,
+                ..default()
+            },
+            Pickable::IGNORE,
+        ));
+        column.with_children(|c| {
+            c.spawn(text(e.name.clone(), name, color));
+            c.spawn(text(e.line.clone(), line, theme::MUTED));
+        });
     });
 }

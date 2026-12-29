@@ -3,7 +3,6 @@
 use super::kit::{faults, go, key, unreached};
 use super::pad::{frames, laid_out_in, wait_for_cards};
 use super::{app, fight, test_content};
-use crate::layout::Layout;
 use crate::screens::EventChoiceCard as Choice;
 use crate::state::Fight;
 use crate::target::{Go, Key, RunGo, Target};
@@ -13,6 +12,8 @@ use duel_core::content::{Branch, EventChoice, EventOutcome, EventPage, Odds};
 use duel_core::run::{EventState, RunState};
 use presenter::Screen;
 use presenter::save::TextSize;
+
+use crate::tests::every_screen::cells::WINDOW;
 
 /// The Hollow Well with four choices, as many as a page holds: a cost and a curse, a roll, a price too dear,
 /// and a page that goes on.
@@ -71,9 +72,7 @@ fn faults_at(content: Content, id: &str, size: (u32, u32)) -> Vec<String> {
     f.session.switch_language();
     f.session.set_text_size(TextSize::Larger);
     let (mut app, _) = laid_out_in(at(f, id), size);
-    if size.1 < 520 {
-        fight(&mut app).set_layout(Layout::Compact);
-    }
+
     frames(&mut app, 3);
     wait_for_cards(&mut app);
     frames(&mut app, 2);
@@ -87,12 +86,10 @@ fn faults_at(content: Content, id: &str, size: (u32, u32)) -> Vec<String> {
 fn every_event_and_a_crowded_one_fit() {
     let mut bad = Vec::new();
     // French at the largest text is the longest there is.
-    for size in [(1920, 1080), (844, 390)] {
-        for e in &test_content().events {
-            bad.extend(faults_at(test_content().clone(), &e.id, size));
-        }
-        bad.extend(faults_at(crowded(), "hollow_well", size));
+    for e in &test_content().events {
+        bad.extend(faults_at(test_content().clone(), &e.id, WINDOW));
     }
+    bad.extend(faults_at(crowded(), "hollow_well", WINDOW));
     assert!(bad.is_empty(), "{} faults:\n{}", bad.len(), bad.join("\n"));
 }
 
@@ -147,23 +144,21 @@ fn with_reduced_motion_the_result_is_there_at_once() {
 
 #[test]
 fn at_the_usual_text_size_no_word_of_a_choice_is_shrunk() {
-    for size in [(1920, 1080), (844, 390)] {
-        for e in &test_content().events {
-            let f = Fight::open(test_content().clone(), true).instant();
-            let (mut app, _) = laid_out_in(at(f, &e.id), size);
-            frames(&mut app, 3);
-            wait_for_cards(&mut app);
-            frames(&mut app, 2);
-            let w = app.world_mut();
-            let mut cards = w.query_filtered::<Entity, With<Choice>>();
-            let mut children = w.query::<&Children>();
-            let mut held: Vec<Entity> = cards.iter(w).collect();
-            assert!(!held.is_empty(), "{}", e.id);
-            while let Some(part) = held.pop() {
-                let shrunk = crate::look::shrink::requested(w, part);
-                assert!(shrunk.is_none(), "{} {size:?}: {shrunk:?}", e.id);
-                held.extend(children.get(w, part).into_iter().flatten().copied());
-            }
+    for e in &test_content().events {
+        let f = Fight::open(test_content().clone(), true).instant();
+        let (mut app, _) = laid_out_in(at(f, &e.id), WINDOW);
+        frames(&mut app, 3);
+        wait_for_cards(&mut app);
+        frames(&mut app, 2);
+        let w = app.world_mut();
+        let mut cards = w.query_filtered::<Entity, With<Choice>>();
+        let mut children = w.query::<&Children>();
+        let mut held: Vec<Entity> = cards.iter(w).collect();
+        assert!(!held.is_empty(), "{}", e.id);
+        while let Some(part) = held.pop() {
+            let shrunk = crate::look::shrink::requested(w, part);
+            assert!(shrunk.is_none(), "{} {shrunk:?}", e.id);
+            held.extend(children.get(w, part).into_iter().flatten().copied());
         }
     }
 }

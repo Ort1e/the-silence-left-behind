@@ -160,7 +160,9 @@ pub(crate) enum LogEntry {
         card: Option<CardId>,
         negated: bool,
     },
+    /// A relic or a piece of gear of `who` acts.
     Relic {
+        who: Who,
         relic: String,
         did: RelicDid,
     },
@@ -250,15 +252,42 @@ pub(crate) enum Note {
 #[derive(Debug, Clone)]
 pub(crate) enum RelicDid {
     Weakens(i32),
-    Sends { cards: Vec<CardId>, banished: bool },
-    Heals { gain: i32, left: i32 },
+    Sends {
+        cards: Vec<CardId>,
+        banished: bool,
+    },
+    Heals {
+        gain: i32,
+        left: i32,
+    },
     LessDamage(i32),
     Draws(i32),
     Burns(i32),
     Sets(CardId),
     LessLife(i32),
-    Boosts { card: CardId, amount: i32 },
-    Energizes { amount: u32, energy: u32, max: u32 },
+    Boosts {
+        card: CardId,
+        amount: i32,
+    },
+    Energizes {
+        amount: u32,
+        energy: u32,
+        max: u32,
+    },
+    /// This other side's monster has that much less ATK.
+    Saps {
+        card: CardId,
+        amount: i32,
+    },
+    /// The other side's spell is negated.
+    Negates(CardId),
+    /// A piloted side's next pool comes at once.
+    NextPool,
+    /// A piloted side plays this many more spells or traps at its next turn.
+    ExtraPlay(i32),
+    /// Its monsters gain this much ATK until the end of the turn.
+    Rallies(i32),
+    Recovers(Vec<CardId>),
 }
 
 /// A monster as the other side reads it, when the line was noted.

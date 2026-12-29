@@ -3,7 +3,7 @@
 
 use super::Drag;
 use crate::target::Target;
-use presenter::{Item, Selection, Verb};
+use presenter::{CardId, Item, Selection, Verb};
 
 #[derive(Default)]
 pub struct Picking {
@@ -15,6 +15,9 @@ pub struct Picking {
     drag: Option<Drag>,
     /// The card whose panel stays, so that its words can be pointed at.
     pinned: Option<Target>,
+    /// The last card pointed at, whose panel stays once the pointer leaves it, and which card it was:
+    /// another card at the same place is not it.
+    kept: Option<(Target, Option<CardId>)>,
 }
 
 impl Picking {
@@ -36,6 +39,19 @@ impl Picking {
 
     pub(crate) fn pin(&mut self, at: Option<Target>) {
         self.pinned = at;
+    }
+
+    pub fn kept(&self) -> Option<(Target, Option<CardId>)> {
+        self.kept
+    }
+
+    pub(crate) fn keep(&mut self, at: Target, card: Option<CardId>) {
+        self.kept = Some((at, card));
+    }
+
+    /// Closes the kept panel.
+    pub(crate) fn forget(&mut self) {
+        self.kept = None;
     }
 
     pub fn drag(&self) -> Option<Drag> {
@@ -90,6 +106,8 @@ impl Picking {
     pub(super) fn reset(&mut self, mine: Option<Selection>) {
         *self = Picking {
             selection: mine,
+            // The panel outlives the actions.
+            kept: self.kept,
             ..Picking::default()
         };
     }

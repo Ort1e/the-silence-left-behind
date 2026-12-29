@@ -15,6 +15,7 @@ Run(
         WinWith(3000),
         // The boss's upgrade must be taken before the run goes on: Soaring Spire.
         Upgrade("soaring_spire"),
+        Leave,
         Expect((at: Map, biome: "old_theater")),
         ClimbTo(Boss),
         Go(Boss),

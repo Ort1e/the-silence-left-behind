@@ -1,6 +1,6 @@
 //! The run map: the way to the boss, alone at its end, over the biome's scene. It scrolls, and opens on where
 //! the run stands. In the run frame (`frame.rs`) without its Panel: RunBar, legend, DetailBox, ActionBar with
-//! Back (the run menu: nothing to go back to here).
+//! Back (the run menu: nothing to go back to here), and the traveler's page while a point waits.
 
 mod legend;
 mod links;
@@ -10,7 +10,7 @@ pub use legend::Legend;
 pub use nodes::EnemyLabel;
 
 use super::{frame, scene};
-use crate::input::scroll::{self, Memory, Reveals, Scrollable, Sideways};
+use crate::input::scroll::{self, Memory, Reveals, Scrollable};
 use crate::layout::map;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
@@ -30,26 +30,25 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     let Some(view) = MapView::of(&f.session) else {
         return;
     };
-    let l = f.layout;
-    scene::parts(c, l, &SceneView::of(&f.session, "map"));
+    scene::parts(c, &SceneView::of(&f.session, "map"));
     scene::veil(c, VEIL);
-    frame::bar_strip(c, f);
-    let size = l.pick(theme::HEADING_L, theme::BODY_L);
+    frame::bar_strip(c);
+    let size = theme::HEADING_L;
     c.spawn((
         Node {
             justify_content: JustifyContent::Center,
-            ..place(map::title(l))
+            ..place(map::title())
         },
         Pickable::IGNORE,
         crate::look::shrink::Shrink,
     ))
     .with_child(text(view.title.clone(), size, theme::GLOW));
     if let Some(intro) = view.intro.clone() {
-        let size = l.pick(theme::BODY, theme::NOTE);
+        let size = theme::BODY;
         c.spawn((
             Node {
                 justify_content: JustifyContent::Center,
-                ..place(map::intro(l))
+                ..place(map::intro())
             },
             Pickable::IGNORE,
             crate::look::shrink::Shrink,
@@ -62,23 +61,21 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     legend::draw(c, f, icons);
     scrolled(c, f, icons, &view, at);
     frame::run_bar(c, f, icons);
-    // Nothing to go back to: Back opens the run menu. The map has no main action.
-    frame::action_bar(c, f, icons, Target::Screen(Go::Over(OverGo::RunMenu)), None);
-    if let Some(words) = view.give_up {
+    // Nothing to go back to: Back opens the run menu. A main button only while a point waits.
+    let traveler = Target::Screen(Go::Run(RunGo::Traveler));
+    let main = view.traveler.map(|words| (words, traveler));
+    frame::action_bar(c, f, icons, Target::Screen(Go::Over(OverGo::RunMenu)), main);
+    if let Some(words) = view.first_hint.or(view.give_up) {
         let node = Node {
             justify_content: JustifyContent::Center,
             align_items: AlignItems::Center,
-            ..place(map::hint(l))
+            ..place(map::hint())
         };
         c.spawn((node, crate::look::shrink::Shrink, Pickable::IGNORE))
-            .with_child(text(
-                words,
-                l.pick(theme::LABEL, theme::SMALL),
-                theme::MUTED,
-            ));
+            .with_child(text(words, theme::LABEL, theme::MUTED));
     }
     // Last, over the nodes.
-    super::fit_detail(super::detail_box(c, l), map::detail(l, false));
+    super::detail_box(c);
 }
 
 /// The map in its scrolled view, open on where the run stands.
@@ -89,33 +86,26 @@ fn scrolled(
     view: &MapView,
     memory: &Memory,
 ) {
-    let l = f.layout;
     let floors = view.map.floors.len();
-    let (size, area) = map::content(l, floors);
+    let (size, area) = map::content(floors);
     let floor = view.path.last().map_or(0, |n| n.0);
     let offset = if memory.0 == scroll::map_key(&f.session) {
         memory.1
     } else {
-        map::start(l, floor, floors)
+        map::start(floor, floors)
     };
-    let (overflow, position) = if l.compact() {
-        (Overflow::scroll_x(), Vec2::new(offset, 0.0))
-    } else {
-        (Overflow::scroll_y(), Vec2::new(0.0, offset))
-    };
+    let (overflow, position) = (Overflow::scroll_y(), Vec2::new(0.0, offset));
     let mut window = c.spawn((
         Node {
             overflow,
-            ..place(map::view(l))
+            ..place(map::view())
         },
         ScrollPosition(position),
         Scrollable,
         Reveals,
         Pickable::IGNORE,
     ));
-    if l.compact() {
-        window.insert(Sideways);
-    }
+
     window.with_children(|c| {
         let whole = Node {
             width: px(size.x),
@@ -126,6 +116,7 @@ fn scrolled(
         c.spawn((whole, Pickable::IGNORE)).with_children(|c| {
             let drawn = Drawn {
                 map: view.map,
+                ranks: &view.ranks,
                 path: view.path,
                 at: view.at,
                 go: |n| Go::Run(RunGo::Node(n)),
@@ -136,11 +127,7 @@ fn scrolled(
         });
     });
     let window = window.id();
-    if l.compact() {
-        scroll::bar_under(c, map::view(l), window);
-    } else {
-        scroll::bar(c, map::view(l), window);
-    }
+    scroll::bar(c, map::view(), window);
 }
 
 pub fn about(f: &Fight, at: NodeRef) -> Option<[String; 3]> {

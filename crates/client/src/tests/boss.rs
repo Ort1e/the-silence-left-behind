@@ -10,6 +10,8 @@ use bevy::ui::UiGlobalTransform;
 use duel_core::Lang;
 use presenter::Cue;
 
+use crate::tests::every_screen::cells::WINDOW;
+
 fn opening(enemy: &str) -> (Vec<Effect>, Vec<Cue>) {
     let c = test_content();
     let mut f = Fight::new(c.clone(), start(c, enemy, 1, false), true);
@@ -135,54 +137,52 @@ fn assert_banner_fits(w: &World, inner: Entity, text: Entity, context: &str) {
 #[test]
 fn boss_banner_text_stays_inside_its_content() {
     let c = test_content();
-    for window in [(1920, 1080), (844, 390)] {
-        for lang in [Lang::En, Lang::Fr] {
-            for enemy in ["tragedy", "verdant_verdict"] {
-                let mut f = Fight::new(c.clone(), start(c, enemy, 1, false), true);
-                while f.session.lang() != lang {
-                    f.session.switch_language();
-                }
-                let (mut app, _) = super::pad::laid_out_in(f, window);
-                for _ in 0..2 {
-                    app.update();
-                }
-                let (inner, text) = {
-                    let w = app.world_mut();
-                    let banners: Vec<Entity> = {
-                        let mut q =
-                            w.query_filtered::<Entity, (With<Passing>, Without<EntranceScene>)>();
-                        q.iter(w).collect()
-                    };
-                    assert_eq!(banners.len(), 1, "{window:?} {lang:?} {enemy}");
-                    let banner = banners[0];
-                    let inner = w.get::<Children>(banner).expect("banner child")[0];
-                    let texts: Vec<Entity> = {
-                        let mut q = w.query_filtered::<Entity, With<Text>>();
-                        q.iter(w)
-                            .filter(|&e| {
-                                std::iter::successors(Some(e), |&e| {
-                                    w.get::<ChildOf>(e).map(ChildOf::parent)
-                                })
-                                .any(|a| a == banner)
-                            })
-                            .collect()
-                    };
-                    assert_eq!(texts.len(), 1, "{window:?} {lang:?} {enemy}");
-                    (inner, texts[0])
+    for lang in [Lang::En, Lang::Fr] {
+        for enemy in ["tragedy", "verdant_verdict"] {
+            let mut f = Fight::new(c.clone(), start(c, enemy, 1, false), true);
+            while f.session.lang() != lang {
+                f.session.switch_language();
+            }
+            let (mut app, _) = super::pad::laid_out_in(f, WINDOW);
+            for _ in 0..2 {
+                app.update();
+            }
+            let (inner, text) = {
+                let w = app.world_mut();
+                let banners: Vec<Entity> = {
+                    let mut q =
+                        w.query_filtered::<Entity, (With<Passing>, Without<EntranceScene>)>();
+                    q.iter(w).collect()
                 };
-                for size in [38.0, 47.5, 57.0] {
-                    app.world_mut()
-                        .get_mut::<TextFont>(text)
-                        .expect("banner font")
-                        .font_size = FontSize::Px(size);
-                    app.update();
-                    assert_banner_fits(
-                        app.world(),
-                        inner,
-                        text,
-                        &format!("{window:?} {lang:?} {enemy} at {size}px"),
-                    );
-                }
+                assert_eq!(banners.len(), 1, "{lang:?} {enemy}");
+                let banner = banners[0];
+                let inner = w.get::<Children>(banner).expect("banner child")[0];
+                let texts: Vec<Entity> = {
+                    let mut q = w.query_filtered::<Entity, With<Text>>();
+                    q.iter(w)
+                        .filter(|&e| {
+                            std::iter::successors(Some(e), |&e| {
+                                w.get::<ChildOf>(e).map(ChildOf::parent)
+                            })
+                            .any(|a| a == banner)
+                        })
+                        .collect()
+                };
+                assert_eq!(texts.len(), 1, "{lang:?} {enemy}");
+                (inner, texts[0])
+            };
+            for size in [38.0, 47.5, 57.0] {
+                app.world_mut()
+                    .get_mut::<TextFont>(text)
+                    .expect("banner font")
+                    .font_size = FontSize::Px(size);
+                app.update();
+                assert_banner_fits(
+                    app.world(),
+                    inner,
+                    text,
+                    &format!("{lang:?} {enemy} at {size}px"),
+                );
             }
         }
     }

@@ -20,7 +20,7 @@ use presenter::Icon;
 use presenter::text::{Help, Hud, Route, Stop};
 use presenter::view::RunBarView;
 
-/// The RunBar (the phone's chip).
+/// The RunBar.
 #[derive(Component)]
 pub struct RunBar;
 
@@ -33,31 +33,29 @@ pub struct FightBar;
 pub struct ActionBar;
 
 /// The Panel and the bars' strips, under everything else.
-pub fn base(c: &mut ChildSpawnerCommands, f: &Fight) {
-    let l = f.layout;
+pub fn base(c: &mut ChildSpawnerCommands) {
     c.spawn((
-        panel::bundle(crate::layout::panel::area(l)),
+        panel::bundle(crate::layout::panel::area()),
         Pickable::IGNORE,
     ));
-    bar_strip(c, f);
+    bar_strip(c);
 }
 
 /// The strip of the ActionBar alone, over a scene.
-pub fn bar_strip(c: &mut ChildSpawnerCommands, f: &Fight) {
-    let bar = action_bar::bar(f.layout);
+pub fn bar_strip(c: &mut ChildSpawnerCommands) {
+    let bar = action_bar::bar();
     c.spawn((ActionBar, strip(bar, 0.0), Pickable::IGNORE));
 }
 
 /// The column of a stop of the run: centered in the Panel, between the bars.
-pub fn column<'a>(c: &'a mut ChildSpawnerCommands, f: &Fight) -> EntityCommands<'a> {
-    let l = f.layout;
+pub fn column<'a>(c: &'a mut ChildSpawnerCommands) -> EntityCommands<'a> {
     let node = Node {
         flex_direction: FlexDirection::Column,
         align_items: AlignItems::Center,
         justify_content: JustifyContent::Center,
-        row_gap: px(l.pick(sizes::SPACE_L, sizes::SPACE_S)),
+        row_gap: px(sizes::SPACE_L),
         overflow: Overflow::clip(),
-        ..place(crate::layout::panel::inner(l))
+        ..place(crate::layout::panel::inner())
     };
     c.spawn((node, Shrink, Pickable::IGNORE))
 }
@@ -114,6 +112,16 @@ fn button_at(
     });
 }
 
+/// A third button of the ActionBar, between Back and the main action.
+pub fn middle_button(c: &mut ChildSpawnerCommands, icons: &Icons, (label, target): (&str, Target)) {
+    let size = theme::BAR;
+    let room = action_bar::middle();
+    let back = action_bar::back();
+    let at = Rect::from_center_size(room.center(), back.size());
+    let label = Some((label, size));
+    button_at(c, (at, target), Role::Secondary, (icons, None), label);
+}
+
 /// Back at the left, always there; the main action at the right, when the screen has one.
 pub fn action_bar(
     c: &mut ChildSpawnerCommands,
@@ -123,31 +131,28 @@ pub fn action_bar(
     main: Option<(String, Target)>,
 ) {
     let label = f.session.say(Route::BackEsc);
-    action_bar_as(c, f, icons, (label, back), main);
+    action_bar_as(c, icons, (label, back), main);
 }
 
 /// The same, with other words on Back (Resume, over a fight).
 pub fn action_bar_as(
     c: &mut ChildSpawnerCommands,
-    f: &Fight,
     icons: &Icons,
     (label, back): (String, Target),
     main: Option<(String, Target)>,
 ) {
-    let l = f.layout;
-    let size = l.pick(theme::BAR, theme::LABEL);
-    let label = f.keyless(label);
+    let size = theme::BAR;
     let icon = (icons, Role::Back.icon());
     button_at(
         c,
-        (action_bar::back(l), back),
+        (action_bar::back(), back),
         Role::Back,
         icon,
         Some((&label, size)),
     );
     if let Some((label, target)) = main {
         let icon = (icons, Role::Main.icon());
-        let at = action_bar::main(l);
+        let at = action_bar::main();
         button_at(c, (at, target), Role::Main, icon, Some((&label, size)));
     }
 }
@@ -162,7 +167,7 @@ pub fn look_at_board(c: &mut ChildSpawnerCommands, f: &Fight) {
     let node = Node {
         justify_content: JustifyContent::Center,
         align_items: AlignItems::Center,
-        ..place(action_bar::middle(f.layout))
+        ..place(action_bar::middle())
     };
     c.spawn((node, Pickable::IGNORE))
         .with_children(|c| button(c, &label, target, theme::BODY));
@@ -171,36 +176,30 @@ pub fn look_at_board(c: &mut ChildSpawnerCommands, f: &Fight) {
 /// A screen with nothing to go back to (the start menu): its own buttons in the places of Back and the main action.
 pub fn ends(
     c: &mut ChildSpawnerCommands,
-    f: &Fight,
     icons: &Icons,
     (left, right): ((String, Target), (String, Target)),
 ) {
-    let l = f.layout;
-    let size = l.pick(theme::BAR, theme::LABEL);
-    for (at, (words, target)) in [(action_bar::back(l), left), (action_bar::main(l), right)] {
+    let size = theme::BAR;
+    for (at, (words, target)) in [(action_bar::back(), left), (action_bar::main(), right)] {
         let label = Some((words.as_str(), size));
         button_at(c, (at, target), Role::Secondary, (icons, None), label);
     }
 }
 
 /// The title of a screen, top left of the Panel.
-pub fn title(c: &mut ChildSpawnerCommands, f: &Fight, words: String) {
-    heading(c, f, &words, "");
+pub fn title(c: &mut ChildSpawnerCommands, words: String) {
+    heading(c, &words, "");
 }
 
 /// The title of a screen, and under it a line that says what to do (left out when empty).
-pub fn heading(c: &mut ChildSpawnerCommands, f: &Fight, words: &str, line: &str) {
-    let l = f.layout;
-    let at = l.pick(
-        Rect::new(40.0, 84.0, 1880.0, 200.0),
-        Rect::new(10.0, 8.0, 1160.0, 70.0),
-    );
-    let size = l.pick(theme::SCREEN, theme::HEADING);
+pub fn heading(c: &mut ChildSpawnerCommands, words: &str, line: &str) {
+    let at = Rect::new(40.0, 84.0, 1880.0, 200.0);
+    let size = theme::SCREEN;
     let mut area = c.spawn((
         Node {
             flex_direction: FlexDirection::Column,
-            row_gap: px(l.pick(sizes::SPACE_S, 2.0)),
-            align_items: l.pick(AlignItems::FlexStart, AlignItems::Center),
+            row_gap: px(sizes::SPACE_S),
+            align_items: AlignItems::FlexStart,
             ..crate::place(at)
         },
         Shrink,
@@ -215,13 +214,9 @@ pub fn heading(c: &mut ChildSpawnerCommands, f: &Fight, words: &str, line: &str)
 }
 
 /// The big centered name over a menu's buttons.
-pub fn banner(c: &mut ChildSpawnerCommands, f: &Fight, words: &str) {
-    let l = f.layout;
-    let at = l.pick(
-        Rect::new(160.0, 170.0, 1760.0, 300.0),
-        Rect::new(10.0, 8.0, 1160.0, 70.0),
-    );
-    let size = l.pick(theme::LOGO, theme::SCREEN);
+pub fn banner(c: &mut ChildSpawnerCommands, words: &str) {
+    let at = Rect::new(160.0, 170.0, 1760.0, 300.0);
+    let size = theme::LOGO;
     c.spawn((
         Node {
             flex_direction: FlexDirection::Column,
@@ -236,7 +231,7 @@ pub fn banner(c: &mut ChildSpawnerCommands, f: &Fight, words: &str) {
 
 /// A layer over a screen: the Panel and an ActionBar with Back only; the screen under keeps its own bars.
 pub fn overlay(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, back: Go) {
-    base(c, f);
+    base(c);
     action_bar(c, f, icons, Target::Screen(back), None);
 }
 
@@ -246,20 +241,18 @@ pub type Turn = Option<(String, Target)>;
 /// The Pager in the middle of the ActionBar: a button each way where there is a page to go to, and the label.
 pub fn pager(
     c: &mut ChildSpawnerCommands,
-    f: &Fight,
     icons: &Icons,
     (older, newer): (Turn, Turn),
     label: &str,
 ) {
-    let l = f.layout;
-    let size = l.pick(theme::BAR, theme::LABEL);
-    for (at, go) in [(pager::older(l), older), (pager::newer(l), newer)] {
+    let size = theme::BAR;
+    for (at, go) in [(pager::older(), older), (pager::newer(), newer)] {
         if let Some((words, target)) = go {
             let role = Role::Secondary;
             button_at(c, (at, target), role, (icons, None), Some((&words, size)));
         }
     }
-    plain(c, pager::label(l), (icons, None), (label, size));
+    plain(c, pager::label(), (icons, None), (label, size));
 }
 
 /// What the run is at (life, floor, relics, powers) and the buttons of the run.
@@ -275,19 +268,18 @@ pub fn fight_bar(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
 
 fn bar(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, fight: bool) {
     let run = RunBarView::of(&f.session);
-    let l = f.layout;
-    let radius = l.pick(0.0, theme::RADIUS_PILL);
-    c.spawn((RunBar, strip(run_bar::bar(l), radius), Pickable::IGNORE));
-    let size = l.pick(theme::BODY_S, theme::NOTE);
-    for &i in run_bar::infos(l, fight) {
+    let radius = 0.0;
+    c.spawn((RunBar, strip(run_bar::bar(), radius), Pickable::IGNORE));
+    let size = theme::BODY_S;
+    for &i in run_bar::infos(fight) {
         let (Some(run), false) = (&run, i == Info::Enemy) else {
             continue;
         };
-        let r = run_bar::info(l, i);
-        let words = info_text(run, f.layout.compact(), i).to_owned();
+        let r = run_bar::info(i);
+        let words = info_text(run, i).to_owned();
         let icon = (icons, i.icon());
-        match (l.compact(), i) {
-            (false, Info::Relics | Info::Powers) => {
+        match i {
+            Info::Relics | Info::Powers => {
                 let target = Target::Screen(match i {
                     Info::Relics => Go::Over(OverGo::Relics),
                     _ => Go::Run(RunGo::Inventory),
@@ -297,12 +289,12 @@ fn bar(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, fight: bool) {
             _ => plain(c, r, icon, (&words, size)),
         }
     }
-    for &a in Action::shown(l) {
-        let Some(r) = run_bar::action(l, a) else {
+    for &a in Action::shown() {
+        let Some(r) = run_bar::action(a) else {
             continue;
         };
         let (words, target) = action(f, a);
-        let label = l.pick(Some((words.as_str(), size)), None);
+        let label = Some((words.as_str(), size));
         let icon = (icons, Some(a.icon()));
         button_at(c, (r, target), Role::Secondary, icon, label);
     }
@@ -334,13 +326,10 @@ fn plain(
         });
 }
 
-fn info_text(run: &RunBarView, compact: bool, i: Info) -> &str {
+fn info_text(run: &RunBarView, i: Info) -> &str {
     match i {
-        Info::Life if compact => &run.life_short,
         Info::Life => &run.life,
-        Info::Floor if compact => &run.floor_short,
         Info::Floor => &run.floor,
-        Info::Shards if compact => &run.shards_short,
         Info::Shards => &run.shards,
         Info::Relics => &run.relics,
         Info::Powers => &run.powers,

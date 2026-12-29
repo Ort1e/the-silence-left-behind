@@ -62,7 +62,7 @@ fn an_unknown_tag_or_race_is_an_error() {
             &why,
         );
     }
-    let power = format!("powers: [(id: \"x\", action: SearchDeck({tagged})), ");
+    let power = format!("powers: [(id: \"x\", actions: [SearchDeck({tagged})]), ");
     refused(
         CLASS,
         "powers: [",

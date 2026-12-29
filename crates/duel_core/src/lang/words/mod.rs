@@ -26,6 +26,10 @@ pub(crate) struct CardWords {
 pub(crate) struct ArchetypeWords {
     pub(crate) name: String,
     pub(crate) intro: String,
+    /// The traveler's title on the selection screen: "The Listener".
+    pub(crate) title: String,
+    /// The Doctrine in a few lines, on the selection screen (docs/lore/doctrines/).
+    pub(crate) presentation: String,
     pub(crate) powers: Names,
     pub(crate) relics: Names,
     /// The text of the draft relics.
@@ -44,6 +48,8 @@ pub(crate) struct GenericWords {
     pub(crate) staples: Cards,
     pub(crate) relics: Names,
     pub(crate) drafts: Names,
+    pub(crate) gear: Names,
+    pub(crate) gear_sets: Names,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -82,6 +88,8 @@ pub(crate) struct Words {
     pub(crate) relics: BTreeMap<String, String>,
     /// The text of the draft relics.
     pub(crate) drafts: BTreeMap<String, String>,
+    pub(crate) gear: BTreeMap<String, String>,
+    pub(crate) gear_sets: BTreeMap<String, String>,
     pub(crate) events: BTreeMap<String, EventWords>,
     pub(crate) biomes: BTreeMap<String, BiomeWords>,
 }

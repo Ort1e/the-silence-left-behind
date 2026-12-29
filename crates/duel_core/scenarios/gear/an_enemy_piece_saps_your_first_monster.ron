@@ -1,0 +1,12 @@
+// The same Gavel on the enemy: your Knight comes at 500 ATK, and a second Knight at its own 1000 (the Sexton, still in hand).
+#![enable(implicit_some)]
+(
+    rule: "What a piece does in a fight, it does for the side that wears it",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    enemy_gear: ["gavel_of_the_verdict"],
+    board: (player: (hand: ["knight", "sexton"])),
+    steps: [
+        Do(Summon(card: "knight")),
+        Expect((player: (atk: [("knight", 500)]))),
+    ],
+)

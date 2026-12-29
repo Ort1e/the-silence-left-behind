@@ -8,6 +8,7 @@ Run(
     rule: "A relic can give life back to the run after each won fight, up to the maximum",
     doc: "docs/design/class-lychgate.md#relics",
     class: "lychgate",
+    doctrines: ["lychgate"],
     steps: [
         Expect((start_life: 8000)),
         Go(Fight),

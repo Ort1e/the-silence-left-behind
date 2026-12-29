@@ -256,9 +256,24 @@ pub struct CardDef {
     /// without one it picks an icon from the role, kind or race. The engine ignores it.
     #[serde(default)]
     pub icon: Option<String>,
+    /// The card's own picture until it has artwork (instead of `icon`). The engine and the measures ignore it.
+    #[serde(default)]
+    pub look: Option<Look>,
     /// From `data/enemies/` (set by the loader): it uses all its triggers, and it has no rarity.
     #[serde(skip)]
     pub enemy: bool,
+}
+
+/// What tells a card from the others on screen.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Look {
+    /// Its picture: a file of `crates/presenter/assets/icons/`.
+    pub icon: String,
+    /// A small icon over the picture's corner: what the card does.
+    pub mark: String,
+    /// The picture's color, a name of `presenter/src/tint.rs`: its family.
+    pub tint: String,
 }
 
 /// All known cards. Cards are referred to by their index (`CardId`).

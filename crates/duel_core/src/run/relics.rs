@@ -54,7 +54,7 @@ impl Run {
             RelicEffect::MoreShards { percent } => Some(*percent),
             _ => None,
         });
-        let n = n + n * more / 100;
+        let n = n + n * (more + self.memory_shards_percent(c)) / 100;
         self.shards += n;
         n
     }
@@ -74,7 +74,7 @@ impl Run {
             RelicEffect::MoreOffered { count } => Some(u32::from(*count)),
             _ => None,
         });
-        c.rules.reward.offered + more as usize
+        c.rules.reward.offered + more as usize + self.memory_offered(c)
     }
 
     /// The reward rules of this run: `MorePicks` raises `picks`.

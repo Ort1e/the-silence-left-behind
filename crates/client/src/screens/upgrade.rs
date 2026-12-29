@@ -11,9 +11,9 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let Some(view) = UpgradeView::of(&f.session) else {
         return;
     };
-    scene::behind(c, f, &view.scene);
-    frame::bar_strip(c, f);
-    frame::heading(c, f, &view.title, &view.line);
+    scene::behind(c, &view.scene);
+    frame::bar_strip(c);
+    frame::heading(c, &view.title, &view.line);
     cards::draw_offer(c, f, icons, &view.offer, |i, _| Go::Run(RunGo::Upgrade(i)));
     frame::run_bar(c, f, icons);
     frame::look_at_board(c, f);

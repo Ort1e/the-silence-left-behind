@@ -9,6 +9,35 @@ A release's first bullet, above the categories, sums it up; the game shows it un
 
 ## Unreleased
 
+## 1.11.0-beta - 2026-12-29
+
+*Carried From Home*
+
+- The road becomes your own: your traveler grows, wears what they carried from home, and keeps it from one run to the next.
+
+### Content
+
+- Your traveler grows during a run: winning fights gives points to place in Vigor, Focus or Memory.
+- Each power now has two branches that change what it does, opened by your traveler's points and gear.
+- Your traveler can wear gear: a tool, a garb and a token, found on bosses and at the Reminder, swapped between fights or sold. Some pieces are stronger together.
+- Enemies grow stronger along the road, and the map shows how much before you choose your path.
+- Elite fights: harder, marked on the map, and not always possible to walk around. An elite wears a piece of gear and uses it against you; beat it and the piece is yours.
+- Rare pieces of gear change how a fight goes, and each Doctrine has a set of its own.
+- Each traveler now keeps a binder: every piece of gear shown to them stays in it for good, and can be read in the Collection.
+- A new run can set out with a piece from the binder.
+- Beat a boss to temper what you wear: the piece is stronger for good.
+- Winning opens a harder difficulty level for that traveler, chosen as you set out.
+
+### Changes
+
+- A new run now asks who sets out: each traveler has a portrait, their Doctrine and their best run. In a new save, a second one joins after your first run.
+- Phones and touch screens are no longer supported: play with a mouse and keyboard, or a controller.
+- In a fight, questions and what is happening are now written on the right, so the card you read on the left stays whole. A card activating from the board appears there at once instead of flying.
+- In a fight, the last card you pointed at stays on the left until you point at another (Esc or right click closes it). A long text scrolls, with the mouse wheel too, instead of getting smaller.
+- In a fight, a card you read is now shown whole, with its picture and numbers, above its text. A card being activated is read in that same place on the left.
+- Cards you can play from your graveyard or another pile are now as large as your hand, on their own tray named after the pile, clearly apart from your hand.
+- Until their artwork arrives, your cards are easier to tell apart: each has its own picture, in its family's color, with a small mark that says what it does.
+
 ## 1.10.0 - 2026-12-28
 
 *Dress Rehearsal*

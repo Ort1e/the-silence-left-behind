@@ -19,7 +19,8 @@
         rarity: Common,                 // Common, Uncommon, Rare, Unique (sets its power budget)
         archetypes: ["my_archetype"],   // names used by filters, e.g. (archetype: Some("my_archetype"))
         race: Some("machine"),
-        // icon: Some("gears"),         // optional: a file of crates/presenter/assets/icons/ (else the role's icon)
+        // look: Some((icon: "gears", mark: "cycle", tint: "brass")), // its own picture (one per card), what it does,
+        //                              // its family's color (presenter/src/tint.rs); else icon: Some("gears"), or its role's
         level: 4,                       // level 4 or lower: max 1900 ATK / 1900 DEF (data/balance/balance_rules.ron)
         atk: 1000,                      // in a band of its role (role_bands in data/balance/balance_rules.ron)
         def: 1000,

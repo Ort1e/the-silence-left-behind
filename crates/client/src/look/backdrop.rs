@@ -91,11 +91,15 @@ fn tint(f: &Fight) -> Color {
     match screen {
         None if boss => lights.boss,
         None => lights.fight,
-        Some(Screen::Map | Screen::Inventory | Screen::Route) => lights.map,
+        Some(Screen::Map | Screen::Traveler | Screen::Inventory | Screen::Route) => lights.map,
         Some(Screen::Chest | Screen::Rest | Screen::Event | Screen::Shop) => lights.site,
-        Some(Screen::Reward | Screen::Upgrade | Screen::RunOver | Screen::ChallengeOver) => {
-            lights.end
-        }
+        Some(
+            Screen::Reward
+            | Screen::Upgrade
+            | Screen::Gear
+            | Screen::RunOver
+            | Screen::ChallengeOver,
+        ) => lights.end,
         Some(
             Screen::Menu
             | Screen::NewRun

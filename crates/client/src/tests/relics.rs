@@ -3,7 +3,6 @@
 use super::kit;
 use super::{app, fight, start, test_content};
 use crate::fight::hud::preview_text;
-use crate::layout::Layout;
 use crate::state::Fight;
 use crate::target::Target;
 use crate::tests::kit::{run, walk_to_fight};
@@ -11,12 +10,12 @@ use bevy::prelude::*;
 use presenter::view;
 
 fn targets(app: &mut App) -> Vec<Target> {
-    let relic = |t: &Target| matches!(t, Target::Relic(_) | Target::Relics);
+    let relic = |t: &Target| matches!(t, Target::Relic(_));
     kit::targets(app).into_iter().filter(relic).collect()
 }
 
 /// A run with its starter relic and one more, at its first fight.
-fn fight_with_a_relic() -> (App, String) {
+fn fight_with_a_relic() -> App {
     let mut app = run(21);
     let (id, name, text) = {
         let f = fight(&mut app);
@@ -37,21 +36,14 @@ fn fight_with_a_relic() -> (App, String) {
     let told = preview_text(&fight(&mut app), Target::Relic(1)).expect("a preview");
     assert_eq!(told.name, name);
     assert_eq!(told.body, text);
-    (app, name)
+    app
 }
 
 #[test]
 fn a_run_fight_shows_its_relics() {
-    let (mut app, name) = fight_with_a_relic();
+    let mut app = fight_with_a_relic();
     assert_eq!(targets(&mut app), [Target::Relic(0), Target::Relic(1)]);
     assert!(!fight(&mut app).answers(Target::Relic(0)), "only read");
-    // A phone: one chip for all, its preview lists them.
-    fight(&mut app).set_layout(Layout::Compact);
-    app.update();
-    app.update();
-    assert_eq!(targets(&mut app), [Target::Relics]);
-    let all = preview_text(&fight(&mut app), Target::Relics).expect("a preview");
-    assert!(all.body.contains(&name), "{}", all.body);
 }
 
 #[test]

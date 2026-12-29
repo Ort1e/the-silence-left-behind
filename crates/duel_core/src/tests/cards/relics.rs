@@ -85,7 +85,7 @@ fn music_box_fills_the_graveyard_before_the_opening_hand() {
 #[test]
 fn metronome_gives_energy_on_the_first_cortege_of_the_turn_only() {
     let mut g = quiet(21, true);
-    g.relics = vec![relic(test_content(), "broken_metronome")];
+    g.board.player.perks.owned = vec![relic(test_content(), "broken_metronome")];
     assert_eq!(g.board.player.energy, 1);
     cortege_wound_lullaby(&mut g, 0);
     assert_eq!(g.board.player.energy, 2, "first Cortege: +1");
@@ -93,7 +93,7 @@ fn metronome_gives_energy_on_the_first_cortege_of_the_turn_only() {
     assert_eq!(g.board.player.energy, 2, "second Cortege: nothing");
     // Capped at the max.
     let mut g = quiet(21, true);
-    g.relics = vec![relic(test_content(), "broken_metronome")];
+    g.board.player.perks.owned = vec![relic(test_content(), "broken_metronome")];
     g.board.player.energy = g.rules.energy.max;
     cortege_wound_lullaby(&mut g, 0);
     assert_eq!(g.board.player.energy, g.rules.energy.max);
@@ -104,7 +104,7 @@ fn tuning_fork_raises_mill_costs() {
     let mut g = quiet(5, true);
     let brass_lament = id(&g, "brass_lament");
     assert_eq!(g.mill_amount(Who::Player, 2), 2);
-    g.relics = vec![relic(test_content(), "tuning_fork")];
+    g.board.player.perks.owned = vec![relic(test_content(), "tuning_fork")];
     assert_eq!(g.mill_amount(Who::Player, 2), 3);
     assert_eq!(g.mill_amount(Who::Enemy, 2), 2);
     g.board.player.hand = vec![brass_lament];

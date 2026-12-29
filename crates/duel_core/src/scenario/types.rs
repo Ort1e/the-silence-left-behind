@@ -1,6 +1,7 @@
 //! The fight scenario file format: the board, the steps, the moves and the checks.
 
 use crate::content::Pool;
+use crate::run::Stat;
 use serde::Deserialize;
 
 /// One rule, checked on one board.
@@ -27,9 +28,18 @@ pub struct Scenario {
     /// Power ids of the loadout (empty: the run's starting powers).
     #[serde(default)]
     pub powers: Vec<String>,
+    /// The powers played as one of their branches: `[("overture", Focus)]`.
+    #[serde(default)]
+    pub branches: Vec<(String, Stat)>,
     /// Relic ids.
     #[serde(default)]
     pub relics: Vec<String>,
+    /// Pieces of gear you wear, by id.
+    #[serde(default)]
+    pub gear: Vec<String>,
+    /// Pieces the enemy wears.
+    #[serde(default)]
+    pub enemy_gear: Vec<String>,
     /// Cards that exist only in this scenario, written as in `data/` (a word no card of `data/` uses yet). Their names
     /// are their ids.
     #[serde(default)]
@@ -55,6 +65,9 @@ pub struct Scenario {
     /// A fight on a floor below the run's chest (`Setup::before_chest`).
     #[serde(default)]
     pub before_chest: bool,
+    /// The enemy's rank (`Setup::enemy_rank`).
+    #[serde(default)]
+    pub enemy_rank: u32,
     /// The fight as it was dealt, for the rules of its start: no board is placed (`board` must be left out), the
     /// hands, life points and field spells stay as the fight's opening made them; with `first: Enemy`, its first
     /// turn played its real pools. The enemy's later turns play `enemy_turn` as usual.

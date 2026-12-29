@@ -1,4 +1,4 @@
-//! What the device pass reads of a frame (`crate::probe`).
+//! What the web pass reads of a frame (`crate::probe`).
 
 use super::event::rolling;
 use super::kit::go;
@@ -24,14 +24,13 @@ fn read(app: &mut App) -> String {
 #[test]
 fn the_snapshot_names_the_screen_its_targets_and_the_next_nodes() {
     let fight = Fight::open(test_content().clone(), false).instant();
-    let (mut app, _) = laid_out_in(fight, (844, 390));
+    let (mut app, _) = laid_out_in(fight, (1920, 1080));
     wait_for_cards(&mut app);
     let menu = read(&mut app);
     assert!(
         menu.starts_with("{\"frame\":7,\"screen\":\"Menu\",\"run\":\"\","),
         "{menu}"
     );
-    assert!(menu.contains("\"compact\":true"), "{menu}");
     assert!(
         menu.contains("{\"name\":\"Screen(Nav(NewRun))\",\"on\":true,\"x\":"),
         "{menu}"

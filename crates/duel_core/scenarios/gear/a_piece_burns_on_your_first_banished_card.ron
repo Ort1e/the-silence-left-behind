@@ -1,0 +1,14 @@
+// The Raven Cloak: Finale banishes Sexton from your graveyard, and the enemy takes 400.
+#![enable(implicit_some)]
+(
+    rule: "A piece can damage the other side the first time each fight one of your cards is banished",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    powers: ["finale"],
+    branches: [("finale", Focus)],
+    gear: ["raven_cloak"],
+    board: (player: (graveyard: ["sexton"], extra: ["lullaby_engine"], energy: 3), enemy: (life: 5000)),
+    steps: [
+        Do(Power(target: Card("lullaby_engine"))),
+        Expect((player: (banished: ["sexton"]), enemy: (life: 4600))),
+    ],
+)

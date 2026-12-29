@@ -2,6 +2,8 @@
 (
     name: "Forgeglas",
     intro: "Quelqu'un fredonnait cet air. Vous vous souvenez de l'air, et pas de la voix.",
+    title: "L'Écouteur",
+    presentation: "La mort est un combustible. Musique funèbre et rouages rappellent les disparus, pour les consumer encore.",
     powers: {
         "overture": "Ouverture",
         "requiem": "Requiem",

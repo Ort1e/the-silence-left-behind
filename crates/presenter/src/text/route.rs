@@ -7,6 +7,8 @@ pub enum Route {
     Seed,
     RandomSeed,
     ReplacesRun,
+    /// Before the difficulty levels of the chosen traveler.
+    Difficulty,
     Start,
     Back,
     BackEsc,
@@ -26,6 +28,10 @@ pub enum Route {
     AbandonBody,
     FightNode,
     BossNode,
+    EliteNode,
+    /// The piece of gear an elite or a boss wears.
+    Wears { name: String, effect: String },
+    FirstElite,
     ChestTitle,
     ChestBody,
     EventTitle,
@@ -41,8 +47,54 @@ pub enum Route {
     Remembered,
     PowerUnlocked { power: String },
     DoctrineUnlocked { doctrine: String },
+    TravelerClosed,
+    StartingPower { power: String },
+    BestFloor { floor: usize },
+    BestWon,
     NoFight,
     CantStart,
+    /// The traveler's page and its button on the map.
+    Traveler,
+    TravelerWaiting { n: u32 },
+    TravelerPoints { n: u32 },
+    TravelerNoPoint { fights: u32 },
+    TravelerNote,
+    TravelerPlace,
+    /// On the map, when the run's first point waits.
+    TravelerFirstPoint,
+    /// On the map, while a branch is open and none was ever chosen.
+    TravelerFirstBranch,
+    TreeButton,
+    TreeNote,
+    TreeRoot,
+    TreeBranch { stat: String },
+    TreeCost { n: u32 },
+    /// A power's text with its own cost after it.
+    TreeWithCost { text: String, n: u32 },
+    TreeNeeds { at: u32, stat: String },
+    TreeWaiting { at: u32, stat: String },
+    TreeActive,
+    TreeChoose { title: String },
+    /// On the map, while the run owns its first piece of gear.
+    TravelerFirstPiece,
+    /// Said when the first ranked enemies are ahead.
+    FirstRank,
+    /// A node's rank, and what it adds (`RankLife`, `RankAttack`, `RankPools`, joined).
+    Rank { n: u32, what: String },
+    RankLife { percent: u32 },
+    RankAttack { n: i32 },
+    RankPools { n: u32 },
+    StatVigor,
+    StatFocus,
+    StatMemory,
+    StatVigorEach { life: i32 },
+    StatFocusEach,
+    StatMemoryEach { percent: u32 },
+    StatVigorRest { at: u32, percent: u32 },
+    StatFocusEnergy { at: u32, energy: u32 },
+    StatMemoryOffer { at: u32, cards: usize },
+    StatMemoryRemoval { at: u32 },
+    StatReached { line: String },
 }}
 
 #[cfg(test)]

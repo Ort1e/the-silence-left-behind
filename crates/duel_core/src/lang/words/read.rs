@@ -63,7 +63,21 @@ impl Languages {
     }
 
     pub fn relic_name<'a>(&'a self, lang: Lang, id: &'a str) -> &'a str {
-        self.text(lang, |w| w.relics.get(id)).unwrap_or(id)
+        // A piece of gear or a set that acts in a fight is named like a relic.
+        let found = self.text(lang, |w| {
+            let gear = || w.gear.get(id).or_else(|| w.gear_sets.get(id));
+            w.relics.get(id).or_else(gear)
+        });
+        found.unwrap_or(id)
+    }
+
+    /// A piece of gear.
+    pub fn gear_name<'a>(&'a self, lang: Lang, id: &'a str) -> &'a str {
+        self.text(lang, |w| w.gear.get(id)).unwrap_or(id)
+    }
+
+    pub fn gear_set_name<'a>(&'a self, lang: Lang, id: &'a str) -> &'a str {
+        self.text(lang, |w| w.gear_sets.get(id)).unwrap_or(id)
     }
 
     pub fn enemy_name<'a>(&'a self, lang: Lang, id: &'a str) -> &'a str {

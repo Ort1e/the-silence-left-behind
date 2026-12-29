@@ -1,6 +1,5 @@
 //! One card: a dark tile in its hand-drawn frame (one per family), a big icon, its numbers.
 
-use crate::layout::Layout;
 use crate::look::frames;
 use crate::look::theme::{self, text};
 use crate::place;
@@ -73,14 +72,9 @@ pub fn beat(c: Color, t: f32) -> BoxShadow {
     BoxShadow::new(c, px(0.0), px(0.0), px(spread), px(blur))
 }
 
-/// How a card on the field is turned: a monster in defense lies on its side. On a phone it stays
-/// upright, to be read: it says it defends.
-pub fn turn(v: &CardView, layout: Layout) -> f32 {
-    if v.attack_position || layout.compact() {
-        0.0
-    } else {
-        -FRAC_PI_2
-    }
+/// How a card on the field is turned: a monster in defense lies on its side.
+pub fn turn(v: &CardView) -> f32 {
+    if v.attack_position { 0.0 } else { -FRAC_PI_2 }
 }
 
 /// The name shown: a hidden card has none of its own.
@@ -159,9 +153,25 @@ pub fn pips(c: &mut ChildSpawnerCommands, r: Rarity) {
     }
 }
 
+/// The pips alone, in a row of their own.
+pub fn pip_row(c: &mut ChildSpawnerCommands, r: Rarity) {
+    let row = Node {
+        align_items: AlignItems::Center,
+        column_gap: px(4.0),
+        ..default()
+    };
+    c.spawn((row, Pickable::IGNORE))
+        .with_children(|c| pips(c, r));
+}
+
 /// The word and the pips, under the name in a detail text.
 pub fn rarity_line(c: &mut ChildSpawnerCommands, f: &Fight, r: Option<Rarity>) {
     let Some(r) = r else { return };
+    rarity_word(c, &f.session.say(CardWord::rarity(r)), r);
+}
+
+/// `rarity_line` with the word already said.
+pub fn rarity_word(c: &mut ChildSpawnerCommands, word: &str, r: Rarity) {
     c.spawn((
         Node {
             align_items: AlignItems::Center,
@@ -172,8 +182,11 @@ pub fn rarity_line(c: &mut ChildSpawnerCommands, f: &Fight, r: Option<Rarity>) {
     ))
     .with_children(|c| {
         pips(c, r);
-        let word = f.session.say(CardWord::rarity(r));
-        c.spawn(text(word, theme::NOTE, theme::rarity_color(Some(r))));
+        c.spawn(text(
+            word.to_owned(),
+            theme::NOTE,
+            theme::rarity_color(Some(r)),
+        ));
     });
 }
 

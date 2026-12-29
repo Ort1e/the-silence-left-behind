@@ -12,7 +12,7 @@ fn document() -> Option<Document> {
     web_sys::window().and_then(|w| w.document())
 }
 
-/// The browser can put the page in fullscreen (an iPhone can't).
+/// The browser can put the page in fullscreen.
 pub fn available() -> bool {
     document().is_some_and(|d| d.fullscreen_enabled())
 }

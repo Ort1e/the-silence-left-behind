@@ -1,0 +1,10 @@
+// At level 2 the first fights, rank 0 in the base game, are rank 2.
+#![enable(implicit_some)]
+Run(
+    rule: "Each difficulty level gives every enemy one more rank",
+    doc: "docs/design/traveler.md#enemies-scale",
+    level: 2,
+    steps: [
+        Expect((rank: 2)),
+    ],
+)

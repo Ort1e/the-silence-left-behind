@@ -26,6 +26,22 @@ pub(super) fn put_stop(s: &mut Session, mode: &str, named: Option<&str>) {
                 let stock = shop_stock(s, relic.map(|r| r.id.clone()));
                 (RunState::Shop(stock), Screen::Shop)
             }
+            // `bossgear`: the boss's three pieces, one picked.
+            "bossgear" => {
+                let offer = ["storm_lamp", "road_boots", "pressed_flower"];
+                s.flow.set_picked(vec![1]);
+                (
+                    RunState::Gear(offer.map(str::to_owned).to_vec()),
+                    Screen::Gear,
+                )
+            }
+            // `sell`: the Reminder's selling side, a piece picked.
+            "sell" => {
+                give_gear(&mut run);
+                run.shards = 90;
+                let stock = shop_stock(s, relic.map(|r| r.id.clone()));
+                (RunState::Shop(stock), Screen::Shop)
+            }
             "rest" | "prepare" | "rested" => {
                 run.start_life = 600;
                 (RunState::Rest(RestStep::Choose), Screen::Rest)
@@ -55,7 +71,7 @@ pub(super) fn put_stop(s: &mut Session, mode: &str, named: Option<&str>) {
             "over" => {
                 // What a win of a save with a locked class would tell.
                 s.flow
-                    .set_unlocked(Some(duel_core::run::Unlock::Doctrine("lychgate".into())));
+                    .set_unlocked(vec![duel_core::run::Unlock::Doctrine("lychgate".into())]);
                 // And the texts it reveals: the class's next ones, and some of the cards met.
                 let met = s.content.cards_from("enemies/thornledger");
                 let ids = met.iter().map(|&c| s.content.cards.get(c).id.clone());
@@ -72,6 +88,13 @@ pub(super) fn put_stop(s: &mut Session, mode: &str, named: Option<&str>) {
         (run.state, s.screen) = (state, screen);
         s.flow.set_run(Some(run));
     }
+}
+
+/// Three pieces worn and three in the bag.
+pub(super) fn give_gear(run: &mut duel_core::run::Run) {
+    let ids = |all: &[&str]| all.iter().map(|id| (*id).to_owned()).collect();
+    run.gear.worn = ids(&["road_knife", "road_boots", "road_map"]);
+    run.gear.bag = ids(&["storm_lamp", "patched_coat", "pressed_flower"]);
 }
 
 /// An event the second biome alone holds.
@@ -107,5 +130,6 @@ fn shop_stock(s: &Session, relic: Option<String>) -> ShopStock {
             })
             .collect(),
         relic: relic.map(|id| (id, 140)),
+        gear: Some(("storm_lamp".to_owned(), 80)),
     }
 }

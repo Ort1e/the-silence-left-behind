@@ -14,6 +14,7 @@ pub use show::show;
 
 use crate::card::Rarity;
 use crate::content::Content;
+use crate::run::Stat;
 use serde::Deserialize;
 
 /// One rule of the run, checked on the run of each seed asked.
@@ -55,6 +56,21 @@ pub struct RunScenario {
     /// Relics the run owns from the start, besides the starter.
     #[serde(default)]
     pub relics: Vec<String>,
+    /// Stat points the run holds to place from the start.
+    #[serde(default)]
+    pub points: u32,
+    /// Gear the run owns from the start, by id: worn if its slot is empty, else in the bag.
+    #[serde(default)]
+    pub gear: Vec<String>,
+    /// The pieces of the save's binder, each with its tempering: the run's first pieces are offered among them.
+    #[serde(default)]
+    pub binder: Vec<(String, u8)>,
+    /// The difficulty level of the run.
+    #[serde(default)]
+    pub level: u32,
+    /// Memory shards held from the start.
+    #[serde(default)]
+    pub shards: u32,
     /// What is done in the run and checked, in order.
     pub steps: Vec<RunStep>,
 }
@@ -89,6 +105,8 @@ fn one() -> u64 {
 pub enum Place {
     /// A fight node.
     Fight,
+    /// An elite node.
+    Elite,
     /// An event node (no fight).
     Event,
     /// A chest node (a relic).
@@ -108,7 +126,8 @@ pub enum RunStep {
     /// Go to a node of that kind among the next ones (the leftmost), and start it: a fight begins, an event shows
     /// its choices, a chest opens, a rest site asks.
     Go(Place),
-    /// Climb until a node of that kind is among the next ones (not entered), going through each node plainly: a
+    /// Climb until a node of that kind is among the next ones (not entered), going around elites when it can and through
+    /// each node plainly: a
     /// fight won with no damage and no card taken, an event's choice that only gives life (or its first one that
     /// doesn't end the run), a chest opened, a rest taken.
     ClimbTo(Place),
@@ -146,6 +165,20 @@ pub enum RunStep {
     Equip(Vec<String>),
     /// The power the next fights start on.
     StartOn(String),
+    /// A stat point placed.
+    Raise(Stat),
+    /// The branch of an owned power chosen; `None`: back to its root.
+    Branch(String, Option<Stat>),
+    /// The piece in this slot of the offer (from 0), the run's first or a boss's; `Leave` takes none.
+    TakeGear(usize),
+    /// A piece of the bag worn.
+    Wear(String),
+    /// A worn piece put in the bag.
+    TakeOff(String),
+    /// At the Reminder: buys the piece of gear on sale.
+    BuyGear,
+    /// At the Reminder: sells a piece of the bag.
+    SellGear(String),
     /// The game is closed and opened again: the run is saved and read back.
     Reload,
     /// The game is closed at the next node of that kind, before it ends, then opened again.
@@ -185,6 +218,8 @@ pub enum RunAt {
     Shop,
     /// Choosing a boss upgrade.
     Upgrade,
+    /// Choosing a boss's piece of gear.
+    Gear,
     /// The run is won.
     Won,
     /// The run is lost.
@@ -204,6 +239,8 @@ pub struct RunExpect {
     pub next: Option<Vec<Place>>,
     /// How many next nodes there are.
     pub choices: Option<usize>,
+    /// The enemy rank of the next nodes (they share a floor).
+    pub rank: Option<u32>,
     /// The life points the next fight starts with.
     pub start_life: Option<i32>,
     /// Cards in the run's deck (Vestiges included), and cards not in it.
@@ -216,12 +253,32 @@ pub struct RunExpect {
     pub relics: Option<usize>,
     /// The memory shards held.
     pub shards: Option<u32>,
+    /// The pieces worn, as a set.
+    pub worn: Option<Vec<String>>,
+    /// The pieces in the bag, as a set.
+    pub bag: Option<Vec<String>>,
+    /// The run's Vigor, Focus and Memory, gear and sets counted.
+    pub stats: Option<(i32, i32, i32)>,
+    /// Pieces the run adds to the binder, at least these, each with its tempering.
+    pub records: Option<Vec<(String, u8)>>,
+    /// How many pieces are on offer, the run's first or a boss's (0: none).
+    pub gear_offered: Option<usize>,
+    /// Stat points to place.
+    pub points: Option<u32>,
+    /// The maximum life.
+    pub max_life: Option<i32>,
+    /// The energy the next fight starts with.
+    pub fight_energy: Option<u32>,
+    /// What removing a card at a Reminder costs now.
+    pub removal_price: Option<u32>,
     /// The powers owned, as a set.
     pub powers: Option<Vec<String>>,
     /// The powers brought to the next fight, as a set.
     pub equipped: Option<Vec<String>>,
     /// The power the next fight starts on.
     pub starts_on: Option<String>,
+    /// The powers the next fight plays as a branch, as a set.
+    pub branches: Option<Vec<(String, Stat)>>,
     /// The card reward on offer.
     pub offer: Option<OfferExpect>,
     /// The cards a rest site offers for the swapped one.

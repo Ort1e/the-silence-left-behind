@@ -134,7 +134,7 @@ fn every_text(c: &Content) -> Vec<(String, String)> {
         }
     }
     let powers = c.archetypes.iter().flat_map(|a| &a.powers);
-    out.extend(powers.map(|p| both(&|l| action_text(c.language(l), &p.action))));
+    out.extend(powers.map(|p| both(&|l| actions_text(c.language(l), &p.actions))));
     let relics = c.archetypes.iter().flat_map(|a| &a.relics);
     let relics = relics.chain(&c.relics).filter(|r| r.implemented());
     out.extend(relics.map(|r| both(&|l| c.relic_text(l, r))));

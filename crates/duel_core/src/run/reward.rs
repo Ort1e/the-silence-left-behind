@@ -133,3 +133,13 @@ pub fn take_rewards(
     }
     Ok(out)
 }
+
+impl super::Run {
+    /// A card reward offer, drawn now.
+    pub(super) fn reward_state(&mut self, c: &Content) -> Result<super::RunState, String> {
+        let extra = self.vestiges_len(c);
+        let offered = self.reward_offered(c);
+        let offer = reward_offer_of(c, &self.archetype, extra, offered, &mut self.rng)?;
+        Ok(super::RunState::Reward(offer))
+    }
+}

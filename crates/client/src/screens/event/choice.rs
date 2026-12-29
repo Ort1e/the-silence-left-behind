@@ -9,7 +9,6 @@ use crate::look::icons::Icons;
 use crate::look::panel;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, text};
-use crate::state::Fight;
 use crate::target::{Go, RunGo, Target};
 use crate::{Draw, Playing, place};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -36,18 +35,16 @@ pub(super) fn card(choice: &ChoiceOption) -> Option<presenter::CardId> {
 
 pub(super) fn draw(
     c: &mut ChildSpawnerCommands,
-    f: &Fight,
     icons: &Icons,
     (i, count): (usize, usize),
     choice: &ChoiceOption,
 ) {
-    let l = f.layout;
-    let at = layout::choice(l, i, count);
+    let at = layout::choice(i, count);
     let refused = choice.refused.is_some();
-    let pad = l.pick(sizes::SPACE_M, sizes::SPACE_S);
+    let pad = sizes::SPACE_M;
     let node = Node {
         flex_direction: FlexDirection::Column,
-        row_gap: px(l.pick(sizes::SPACE_S, 2.0)),
+        row_gap: px(sizes::SPACE_S),
         padding: px(pad).all(),
         overflow: Overflow::clip(),
         ..panel::node(at)
@@ -66,19 +63,19 @@ pub(super) fn draw(
         Shrink,
     ))
     .with_children(|c| {
-        let size = l.pick(theme::TITLE, theme::BODY_S);
+        let size = theme::TITLE;
         let color = if refused { theme::MUTED } else { theme::TEXT };
         c.spawn(text(choice.label.clone(), size, color));
-        rows(c, f, icons, &choice.rows, refused);
+        rows(c, icons, &choice.rows, refused);
         if let Some(view) = &choice.odds {
-            odds::sides(c, f, icons, view, refused);
+            odds::sides(c, icons, view, refused);
         }
         for (line, color) in [
             (&choice.refused, theme::MUTED),
             (&choice.kills, theme::error()),
         ] {
             if let Some(line) = line {
-                let size = l.pick(theme::BODY_S, theme::SMALL);
+                let size = theme::BODY_S;
                 c.spawn(text(line.clone(), size, color));
             }
         }
@@ -98,15 +95,8 @@ pub(super) fn color(role: EffectRole) -> Color {
     }
 }
 
-pub(super) fn rows(
-    c: &mut ChildSpawnerCommands,
-    f: &Fight,
-    icons: &Icons,
-    rows: &[EffectRow],
-    refused: bool,
-) {
-    let l = f.layout;
-    let side = l.pick(30.0, 22.0);
+pub(super) fn rows(c: &mut ChildSpawnerCommands, icons: &Icons, rows: &[EffectRow], refused: bool) {
+    let side = 30.0;
     for row in rows {
         let color = if refused {
             theme::MUTED
@@ -142,7 +132,7 @@ pub(super) fn rows(
                 min_width: px(0.0),
                 ..default()
             };
-            let size = l.pick(theme::BODY_S, theme::SMALL);
+            let size = theme::BODY_S;
             c.spawn((words, text(row.text.clone(), size, color)));
         });
     }

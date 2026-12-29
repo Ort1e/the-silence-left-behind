@@ -96,7 +96,7 @@ fn the_preview_text_reads_cards_and_hints() {
             }
             // Face down: only the hint, no type line, no rarity, no flavor.
             let told = preview_text(&f, t).expect("the hint is told");
-            assert!(told.kind.is_empty() && told.rarity.is_none() && told.flavor.is_none());
+            assert!(told.kind.is_empty() && told.face.is_none() && told.flavor.is_none());
         }
     }
 }

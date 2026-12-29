@@ -1,0 +1,23 @@
+// Rank 4: pool 2, its turns 4 to 6, starts on its turn 3.
+#![enable(implicit_some)]
+(
+    rule: "An enemy of rank 4 reaches its next pool one turn earlier",
+    doc: "docs/design/traveler.md#enemies-scale",
+    against: "burrowers",
+    enemy_rank: 4,
+    board: (
+        player: (deck: [], life: 100000),
+    ),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: []))),
+        Do(EndTurn),
+        Expect((turn: 4, enemy: (monsters: ["rb_toothbearer"]))),
+    ],
+)

@@ -1,0 +1,12 @@
+// Rank 1: +10% life. The Burrowers have 8000.
+#![enable(implicit_some)]
+(
+    rule: "An enemy of rank 1 or more starts with 10% more life",
+    doc: "docs/design/traveler.md#enemies-scale",
+    against: "burrowers",
+    enemy_rank: 1,
+    opening: true,
+    steps: [
+        Expect((enemy: (life: 8800))),
+    ],
+)

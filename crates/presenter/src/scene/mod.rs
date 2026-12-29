@@ -46,6 +46,15 @@ const WATER: [u8; 3] = [112, 164, 170];
 const PAPER: [u8; 3] = [196, 176, 140];
 const BRASS: [u8; 3] = [170, 124, 74];
 
+/// A traveler's picture and its color, by their Doctrine's id; any other: the one still to come.
+pub fn portrait(archetype: &str) -> (Icon, [u8; 3]) {
+    match archetype {
+        "dirgewrought" => (Icon::Violin, BRASS),
+        "lychgate" => (Icon::OldLantern, WATER),
+        _ => (Icon::Person, STONE),
+    }
+}
+
 /// What a scene shows, by an event's, a boss's or a moment's id; `None`: the frame alone.
 pub fn subject(id: &str) -> Option<&'static [Part]> {
     events::subject(id).or_else(|| moments::subject(id))

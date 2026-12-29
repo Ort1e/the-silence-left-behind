@@ -68,6 +68,28 @@ pub enum RunGo {
     SkipRelic,
     /// The map's inventory button.
     Inventory,
+    /// The map's button to the traveler's page.
+    Traveler,
+    /// Traveler page: picks or unpicks the stat at this place (`Stat::ALL`).
+    Stat(usize),
+    /// Traveler page: puts the point in the picked stat.
+    PlacePoint,
+    /// Traveler page: shows the Power tree.
+    Tree,
+    /// The Power tree: shows the run's power at this place.
+    TreePower(usize),
+    /// The Power tree: picks or unpicks this place (the root, then the branches).
+    TreeBranch(usize),
+    /// The Power tree: chooses what is picked.
+    ChooseBranch,
+    /// The boss's piece of gear in this slot of the offer.
+    Found(usize),
+    /// The traveler's page: the piece at this place (the three slots, then the bag).
+    Piece(usize),
+    /// Wears the picked piece, or takes it off.
+    ChangeGear,
+    /// Reminder: shows the bag to sell from it, or the shelves again.
+    SellGear,
     /// The fight's button to pick the powers again, before the first move.
     ChangePowers,
     /// Event screen: takes a choice.
@@ -226,6 +248,8 @@ pub enum SetupGo {
     SeedDigit(u8),
     SeedErase,
     Class(usize),
+    /// A difficulty level of the chosen traveler, on a new run.
+    Level(u32),
     Enemy(usize),
     /// A reward card added to the starter of a single fight.
     AddCard(usize),

@@ -9,6 +9,7 @@ impl Run {
     /// after the last one. Arriving, the starting life goes up to `life.biome_heal_percent` of the maximum.
     pub(super) fn after_boss(&mut self, c: &Content) -> Result<RunState, String> {
         if c.last_biome(self.biome) {
+            self.temper_on_win();
             return Ok(RunState::Won);
         }
         let next = self.biome + 1;
@@ -16,7 +17,8 @@ impl Run {
         self.biome = next;
         self.path.clear();
         self.committed = None;
-        let max = c.rules.player_life_points;
+        self.renew_free_removal();
+        let max = self.max_life(c);
         let healed = max * c.rules.life.biome_heal_percent as i32 / 100;
         self.start_life = self.start_life.max(healed.min(max));
         Ok(RunState::Map)

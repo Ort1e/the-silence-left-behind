@@ -1,4 +1,4 @@
-//! Scrolling: the wheel and a finger's drag move a `Scrollable` node (up and down, or across with `Sideways`);
+//! Scrolling: the wheel and a controller's stick move a `Scrollable` node (up and down, or across with `Sideways`);
 //! its `Bar` thumb follows.
 //! The layout clamps the position itself, so a system only adds to it.
 
@@ -6,12 +6,15 @@ use crate::Playing;
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::input::gamepad::{Gamepad, GamepadAxis};
 use bevy::input::mouse::{MouseScrollUnit, MouseWheel};
-use bevy::input::touch::{TouchInput, TouchPhase};
 use bevy::prelude::*;
 
 /// A node whose content scrolls, up and down unless it is `Sideways`.
 #[derive(Component)]
 pub struct Scrollable;
+
+/// A `Scrollable` whose place is not kept over a redraw: a panel beside a screen's own list.
+#[derive(Component)]
+pub struct Unremembered;
 
 /// A `Scrollable` whose content scrolls left and right.
 #[derive(Component)]
@@ -64,7 +67,7 @@ pub struct Memory(pub usize, pub f32);
 pub fn plugin(app: &mut App) {
     app.init_resource::<Memory>()
         .init_resource::<Reveal>()
-        .add_systems(Update, (wheel, drag, stick, reveal, follow).chain());
+        .add_systems(Update, (wheel, stick, reveal, follow).chain());
 }
 
 fn wheel(mut wheel: MessageReader<MouseWheel>, mut q: Query<Scrolled, With<Scrollable>>) {
@@ -110,34 +113,6 @@ fn stick(pads: Query<&Gamepad>, time: Res<Time>, mut q: Query<Scrolled, With<Scr
     }
 }
 
-/// A finger dragged up moves the content up, dragged left moves it left.
-fn drag(
-    mut touches: MessageReader<TouchInput>,
-    scale: Res<UiScale>,
-    mut last: Local<Vec<(u64, Vec2)>>,
-    mut q: Query<Scrolled, With<Scrollable>>,
-) {
-    for t in touches.read() {
-        match t.phase {
-            TouchPhase::Started => last.push((t.id, t.position)),
-            TouchPhase::Moved => {
-                if let Some((_, at)) = last.iter_mut().find(|(id, _)| *id == t.id) {
-                    let by = (*at - t.position) / scale.0.max(0.01);
-                    *at = t.position;
-                    for (mut p, sideways) in &mut q {
-                        if sideways {
-                            p.x = (p.x + by.x).max(0.0);
-                        } else {
-                            p.y = (p.y + by.y).max(0.0);
-                        }
-                    }
-                }
-            }
-            TouchPhase::Ended | TouchPhase::Canceled => last.retain(|(id, _)| *id != t.id),
-        }
-    }
-}
-
 /// How far to move along one axis for `at` to lie `MARGIN` inside `view`.
 fn short(at: (f32, f32), view: (f32, f32)) -> f32 {
     (at.0 - MARGIN - view.0).min(0.0) + (at.1 + MARGIN - view.1).max(0.0)
@@ -176,15 +151,23 @@ fn reveal(
     }
 }
 
+/// What a bar follows: the last part says its place is not kept.
+type Followed = (
+    &'static ScrollPosition,
+    &'static ComputedNode,
+    Has<Sideways>,
+    Has<Unremembered>,
+);
+
 /// The thumb's size and place along its track, from what is scrolled.
 fn follow(
-    scrolled: Query<(&ScrollPosition, &ComputedNode, Has<Sideways>), With<Scrollable>>,
+    scrolled: Query<Followed, With<Scrollable>>,
     mut thumbs: Query<(&Thumb, &mut Node)>,
     mut memory: ResMut<Memory>,
     fight: Res<Playing>,
 ) {
     for (Thumb(of), mut node) in &mut thumbs {
-        let Ok((pos, c, sideways)) = scrolled.get(*of) else {
+        let Ok((pos, c, sideways, unremembered)) = scrolled.get(*of) else {
             continue;
         };
         let along = |v: Vec2| if sideways { v.x } else { v.y };
@@ -201,6 +184,9 @@ fn follow(
             } else {
                 (node.height, node.top) = (size, start);
             }
+        }
+        if unremembered {
+            continue;
         }
         let s = &fight.0.session;
         memory.0 = match s.screen {

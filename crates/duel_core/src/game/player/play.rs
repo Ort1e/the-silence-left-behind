@@ -69,7 +69,7 @@ impl Game {
         }
         let (c, from) = self.take(Who::Player, Pile::Extra, extra);
         self.summon(Who::Player, c, How::Special, from);
-        self.on_cortege_summon();
+        self.on_cortege_summon(Who::Player);
     }
 
     /// `EffigySummon`: the materials leave the field and are attached to the summoned Effigy.

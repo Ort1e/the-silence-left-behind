@@ -1,9 +1,9 @@
-//! The fixed parts of the HUD: the enemy bar, the player's bar and power, the buttons on the side. A
-//! phone has bigger buttons in a grid, with Cancel and Log among them.
+//! The fixed parts of the HUD: the enemy bar, the player's bar and power, the buttons on the side.
 
-use super::{LifeFill, Line, PowerBox, Preview};
+use super::{LifeFill, Line, PowerBox, Preview, PreviewBar};
 use crate::input::Clickable;
-use crate::layout::Layout;
+use crate::input::scroll::{self, Scrollable, Unremembered};
+use crate::layout;
 use crate::layout::run_bar::{self, Info};
 use crate::layout::sizes;
 use crate::look::button::button_node;
@@ -14,8 +14,8 @@ use crate::look::shrink::Shrink;
 use crate::look::theme::{self, text};
 use crate::look::z;
 use crate::screens::frame;
-use crate::target::{Go, OverGo, RunGo, Target, Watch};
-use crate::{Playing, fight, place};
+use crate::target::{Go, RunGo, Target, Watch};
+use crate::{Playing, place};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
 use presenter::Icon;
@@ -29,35 +29,51 @@ pub(super) struct Hud;
 #[derive(Component)]
 pub(super) struct SideButtons;
 
-pub(super) fn spawn(
-    mut commands: Commands,
-    playing: Res<Playing>,
-    icons: Res<Icons>,
-    old: Query<Entity, With<Hud>>,
-) {
-    fight::clear(&mut commands, &old);
-    let layout = playing.layout;
+pub(super) fn spawn(mut commands: Commands, playing: Res<Playing>, icons: Res<Icons>) {
     run_bar(&mut commands, &playing, &icons);
-    player_bar(&mut commands, &icons, layout);
-    side_buttons(&mut commands, layout);
-    commands.spawn((
+    player_bar(&mut commands, &icons);
+    side_buttons(&mut commands);
+    preview_panel(&mut commands);
+}
+
+/// The pointed card's panel, which scrolls when its text is long, and its bar.
+fn preview_panel(commands: &mut Commands) {
+    let area = layout::TABLE.preview;
+    let panel = commands.spawn((
         Hud,
         Preview,
+        Scrollable,
+        Unremembered,
         Node {
             flex_direction: FlexDirection::Column,
-            row_gap: px(layout.pick(10.0, 6.0)),
-            padding: px(layout.pick(16.0, 12.0)).all(),
-            overflow: Overflow::clip(),
-            ..panel::node(layout.preview(false))
+            row_gap: px(10.0),
+            padding: px(16.0).all(),
+            overflow: Overflow::scroll_y(),
+            ..panel::node(area)
         },
         BackgroundColor(theme::PANEL),
         BorderColor::all(theme::PANEL_EDGE),
-        GlobalZIndex(layout.pick(z::PREVIEW_WIDE, z::PREVIEW_PHONE)),
+        GlobalZIndex(z::PREVIEW),
         Visibility::Hidden,
         Pickable::IGNORE,
-        // A long card with many effects on it shrinks to fit.
-        Shrink,
     ));
+    let panel = panel.id();
+    // Inside the panel's right edge, in its padding.
+    let right = area.max.x - scroll::BAR - scroll::GAP - 2.0;
+    let beside = Rect::new(area.min.x, area.min.y + 8.0, right, area.max.y - 8.0);
+    commands
+        .spawn((
+            Hud,
+            PreviewBar,
+            Node {
+                position_type: PositionType::Absolute,
+                ..default()
+            },
+            GlobalZIndex(z::PREVIEW),
+            Visibility::Hidden,
+            Pickable::IGNORE,
+        ))
+        .with_children(|c| scroll::bar(c, beside, panel));
 }
 
 /// The RunBar on top; the enemy's slot is filled here, with the parts that follow the fight.
@@ -73,7 +89,7 @@ fn run_bar(commands: &mut Commands, playing: &Playing, icons: &Icons) {
                 .table()
                 .map(|g| g.act_notches())
                 .unwrap_or_default();
-            enemy_slot(c, icons, f.layout, &notches);
+            enemy_slot(c, icons, &notches);
         });
 }
 
@@ -134,19 +150,11 @@ fn life_bar(
     });
 }
 
-/// A button of the HUD, as tall as `height` says (a bar's buttons don't get a phone's usual one).
+/// A button of the HUD, as tall as `height` says.
 /// The button that leaves a "Show me", among the fight's own (`hud::stop_button` adds it then).
-pub(super) fn stop(c: &mut ChildSpawnerCommands, layout: Layout) {
+pub(super) fn stop(c: &mut ChildSpawnerCommands) {
     let target = Target::Screen(Go::Watch(Watch::Stop));
-    let width = layout.table().side_buttons.width();
-    let node = match layout.compact() {
-        true => Node {
-            width: px((width - GAP) / 2.0),
-            min_height: px(44.0),
-            ..default()
-        },
-        false => Node::default(),
-    };
+    let node = Node::default();
     let id = fixed(c, target, Line::Stop, node, theme::BODY);
     c.commands().entity(id).insert(super::StopButton);
 }
@@ -175,8 +183,8 @@ fn fixed(
 }
 
 /// The enemy's slot of the RunBar: its name and whose turn it is above its life.
-fn enemy_slot(c: &mut ChildSpawnerCommands, icons: &Icons, layout: Layout, notches: &[u32]) {
-    let slot = run_bar::info(layout, Info::Enemy);
+fn enemy_slot(c: &mut ChildSpawnerCommands, icons: &Icons, notches: &[u32]) {
+    let slot = run_bar::info(Info::Enemy);
     let node = Node {
         flex_direction: FlexDirection::Column,
         justify_content: JustifyContent::Center,
@@ -185,7 +193,7 @@ fn enemy_slot(c: &mut ChildSpawnerCommands, icons: &Icons, layout: Layout, notch
         overflow: Overflow::clip(),
         ..place(slot)
     };
-    let size = layout.pick(theme::LABEL, theme::TINY);
+    let size = theme::LABEL;
     c.spawn((node, Shrink, Pickable::IGNORE))
         .with_children(|c| {
             c.spawn((
@@ -207,31 +215,30 @@ fn enemy_slot(c: &mut ChildSpawnerCommands, icons: &Icons, layout: Layout, notch
                     text("", size - 1.0, theme::MUTED),
                     TextLayout::no_wrap(),
                 ));
+                // The piece the enemy wears, on the name's line: the slot has no third one.
+                super::relics::spawn_row(c, Who::Enemy);
             });
-            let bar = layout.pick(
-                (slot.width() - 2.0 * sizes::SPACE_S, 24.0, 17.0),
-                (slot.width() - 2.0 * sizes::SPACE_S, 20.0, 14.0),
-            );
+            let bar = (slot.width() - 2.0 * sizes::SPACE_S, 24.0, 17.0);
             life_bar(c, icons, (Who::Enemy, theme::ENEMY), bar, notches);
         });
 }
 
-fn player_bar(commands: &mut Commands, icons: &Icons, layout: Layout) {
+fn player_bar(commands: &mut Commands, icons: &Icons) {
     commands
         .spawn((
             Hud,
             Shrink,
             Node {
                 flex_direction: FlexDirection::Column,
-                row_gap: px(layout.pick(10.0, 6.0)),
-                ..place(layout.table().player_bar)
+                row_gap: px(10.0),
+                ..place(layout::TABLE.player_bar)
             },
             Pickable::IGNORE,
         ))
         .with_children(|c| {
-            let you = layout.pick(theme::TITLE, theme::BODY);
+            let you = theme::TITLE;
             c.spawn((Line::You, text("", you, theme::player())));
-            let size = layout.pick((330.0, 34.0, 20.0), (250.0, 32.0, 20.0));
+            let size = (330.0, 34.0, 20.0);
             life_bar(c, icons, (Who::Player, theme::player()), size, &[]);
             c.spawn((Line::Fatigue, text("", theme::NOTE, theme::error())));
             c.spawn((
@@ -244,7 +251,7 @@ fn player_bar(commands: &mut Commands, icons: &Icons, layout: Layout) {
                 Node {
                     flex_direction: FlexDirection::Column,
                     row_gap: px(4.0),
-                    padding: px(layout.pick(10.0, 8.0)).all(),
+                    padding: px(10.0).all(),
                     border: px(theme::EDGE).all(),
                     border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
                     ..default()
@@ -259,11 +266,11 @@ fn player_bar(commands: &mut Commands, icons: &Icons, layout: Layout) {
                 c.spawn((Line::Energy, text("", theme::NOTE, theme::energy())));
                 c.spawn((Line::PowerText, text("", theme::NOTE, theme::MUTED)));
             });
-            super::relics::spawn_row(c);
+            super::relics::spawn_row(c, presenter::Who::Player);
         });
 }
 
-fn side_buttons(commands: &mut Commands, layout: Layout) {
+fn side_buttons(commands: &mut Commands) {
     // Two lines when they are many: End turn, the last, ends the lower one.
     let wide = Node {
         flex_wrap: FlexWrap::Wrap,
@@ -272,28 +279,11 @@ fn side_buttons(commands: &mut Commands, layout: Layout) {
         justify_content: JustifyContent::End,
         column_gap: px(8.0),
         row_gap: px(8.0),
-        ..place(layout.table().side_buttons)
-    };
-    let grid = Node {
-        flex_wrap: FlexWrap::Wrap,
-        align_content: AlignContent::FlexStart,
-        row_gap: px(GAP),
-        column_gap: px(GAP),
-        ..place(layout.table().side_buttons)
+        ..place(layout::TABLE.side_buttons)
     };
     commands
-        .spawn((
-            Hud,
-            SideButtons,
-            Shrink,
-            layout.pick(wide, grid),
-            Pickable::IGNORE,
-        ))
+        .spawn((Hud, SideButtons, Shrink, wide, Pickable::IGNORE))
         .with_children(|c| {
-            if layout.compact() {
-                phone_buttons(c, layout.table().side_buttons.width());
-                return;
-            }
             for (target, line, size) in [
                 (Target::Next, Line::Next, theme::BODY),
                 (Target::Skip, Line::Skip, theme::BODY),
@@ -309,53 +299,4 @@ fn side_buttons(commands: &mut Commands, layout: Layout) {
                 let _ = fixed(c, target, line, Node::default(), size);
             }
         });
-}
-
-/// Between two buttons of a phone's grid.
-const GAP: f32 = 4.0;
-
-/// Two a row, End turn alone under them, as wide as both.
-fn phone_buttons(c: &mut ChildSpawnerCommands, width: f32) {
-    let half = (width - GAP) / 2.0;
-    // The answers' label is the longer one: it gets more of the row, so it fits on one line.
-    let (pace, answers) = ((width - GAP) * 0.44, (width - GAP) * 0.56);
-    // Their labels are long for half a row: a thin padding keeps them on one line.
-    let thin = UiRect::axes(px(4.0), px(4.0));
-    for (target, line, size, w) in [
-        (Target::Next, Line::Next, theme::BODY, half),
-        (Target::Skip, Line::Skip, theme::BODY, half),
-        (Target::Cancel, Line::Cancel, theme::BODY, half),
-        (
-            Target::Screen(Go::Over(OverGo::Log)),
-            Line::Log,
-            theme::BODY,
-            half,
-        ),
-        (Target::Speed, Line::Speed, theme::NOTE, pace),
-        (Target::Answers, Line::Answers, theme::NOTE, answers),
-        (
-            Target::Screen(Go::Run(RunGo::ChangePowers)),
-            Line::ChangePowers,
-            theme::NOTE,
-            width,
-        ),
-        (Target::EndTurn, Line::EndTurn, theme::TITLE, width),
-    ] {
-        let node = Node {
-            width: px(w),
-            min_height: px(match target {
-                Target::Speed | Target::Answers | Target::Screen(Go::Run(RunGo::ChangePowers)) => {
-                    34.0
-                }
-                Target::EndTurn => 52.0,
-                _ => 44.0,
-            }),
-            padding: match target {
-                Target::Speed | Target::Answers => thin,
-                _ => UiRect::DEFAULT,
-            },
-            ..default()
-        };
-        let _ = fixed(c, target, line, node, size);
-    }
 }

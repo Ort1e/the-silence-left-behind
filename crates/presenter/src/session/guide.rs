@@ -1,5 +1,5 @@
 //! The help screen ("the guide" in the code, apart from the controls' `Screen::Help`): the sections of
-//! `data/help.ron`, one at a time, each one page that scrolls (the wheel or a finger).
+//! `data/help.ron`, one at a time, each one page that scrolls (with the wheel).
 
 use super::{Screen, Session};
 use duel_core::content::HelpSection;

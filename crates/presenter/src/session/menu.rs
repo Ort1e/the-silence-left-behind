@@ -52,6 +52,13 @@ impl Session {
 
     /// Class and seed of a new run.
     pub fn open_new_run(&mut self) {
+        let playable = crate::view::playable(self);
+        if !playable.iter().any(|a| a.id == self.setup.archetype)
+            && let Some(first) = playable.first().map(|a| a.id.clone())
+        {
+            self.setup.archetype = first;
+            self.setup.load_archetype(&self.content);
+        }
         self.setup.seed = self.draw_seed().to_string();
         self.setup.error = None;
         self.screen = match self.tutorial_done() {

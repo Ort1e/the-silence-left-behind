@@ -4,9 +4,8 @@
 /// Behind the fight's board, when a screen is not over it.
 pub const BACKDROP_UNDER: i32 = -10;
 
-/// The fight's reading panel for a hovered card: a wide screen's, a phone's.
-pub const PREVIEW_WIDE: i32 = 40;
-pub const PREVIEW_PHONE: i32 = 90;
+/// The fight's reading panel for a hovered card.
+pub const PREVIEW: i32 = 30;
 
 /// The prompt: its bar, then the buttons and panels over the board.
 pub const PROMPT_BAR: i32 = 20;
@@ -42,8 +41,6 @@ pub const TOOLS: i32 = SCREEN + 31;
 /// The options' choice list: the click-away shade, then the panel.
 pub const DROPDOWN_SHADE: i32 = SCREEN + 32;
 pub const DROPDOWN: i32 = SCREEN + 33;
-/// A hint box, over the run menu.
-pub const HINT: i32 = SCREEN + 35;
 /// The confirm dialog: its shade, its box, its buttons. Over a hint.
 pub const CONFIRM_SHADE: i32 = SCREEN + 40;
 pub const CONFIRM: i32 = SCREEN + 41;
@@ -65,7 +62,8 @@ mod tests {
         let order = [
             BACKDROP_UNDER,
             PROMPT_BAR,
-            PREVIEW_WIDE,
+            PREVIEW,
+            CHAIN_MARK,
             CARD_RAISED,
             CARD_MOVING,
             CARD_ATTACKING,
@@ -86,7 +84,6 @@ mod tests {
             TOOLS,
             DROPDOWN_SHADE,
             DROPDOWN,
-            HINT,
             CONFIRM_SHADE,
             CONFIRM,
             CONFIRM_BUTTONS,
@@ -100,8 +97,6 @@ mod tests {
 
     #[test]
     fn some_levels_are_shared_on_purpose() {
-        // The phone's preview sits at the prompt's end; the drawer at its tags.
-        assert_eq!(PREVIEW_PHONE, PROMPT_END);
         assert_eq!(DRAWER, PROMPT_TAGS);
     }
 }

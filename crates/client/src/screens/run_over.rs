@@ -1,6 +1,6 @@
 //! The end of a run.
 
-use super::{frame, scene};
+use super::{frame, scene, unlocked};
 use crate::layout::sizes;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
@@ -10,7 +10,7 @@ use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
 use presenter::view::RunOverView;
 
-/// Cards remembered, one above the other: the phone has no room for more.
+/// Cards remembered, one above the other.
 const COLUMN: usize = 3;
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
@@ -21,17 +21,17 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         true => theme::selected(),
         false => theme::error(),
     };
-    scene::draw(c, f, &view.scene);
-    let size = f.layout.pick(theme::HERO, theme::SCREEN);
-    scene::head(c, f).with_children(|c| {
+    scene::draw(c, &view.scene);
+    let size = theme::HERO;
+    scene::head(c).with_children(|c| {
         c.spawn(text(view.title, size, color));
         c.spawn((
             text(view.line, theme::TITLE, theme::TEXT),
             TextLayout::justify(Justify::Center),
         ));
     });
-    scene::foot(c, f).with_children(|c| {
-        if let Some(says) = view.unlocked {
+    scene::foot(c).with_children(|c| {
+        for says in view.unlocked {
             c.spawn(text(says, theme::TITLE, theme::selected()));
         }
         if let Some(line) = view.remembered {
@@ -58,6 +58,9 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             }
         });
     });
+    if let Some(met) = &view.met {
+        unlocked::arrival(c, icons, met);
+    }
     frame::run_bar(c, f, icons);
     frame::look_at_board(c, f);
     let to_menu = (view.to_menu, Target::Screen(Go::Nav(NavGo::Menu)));

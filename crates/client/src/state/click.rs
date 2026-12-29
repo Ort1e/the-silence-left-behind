@@ -188,6 +188,7 @@ impl Fight {
 
     /// Esc or right click: closes the topmost thing only.
     pub fn cancel(&mut self) {
+        self.picking.forget();
         self.touched();
         if self.picking.take_drag().is_some_and(|d| d.live) || self.picking.held().is_some() {
             self.cancel_selection();
@@ -197,6 +198,9 @@ impl Fight {
     }
 
     pub fn key(&mut self, k: Key) {
+        if k == Key::Cancel {
+            self.picking.forget();
+        }
         // A pinned panel goes first: Esc only lets it go.
         if k != Key::Read && self.picking.pinned().is_some() {
             self.picking.pin(None);

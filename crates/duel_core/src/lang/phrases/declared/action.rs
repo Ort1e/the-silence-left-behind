@@ -32,6 +32,7 @@ pub(crate) enum ActionPhrase<'a> {
     NegateEffect,
     QuickGraveyardEffects { card: Cards<'a> },
     AddBanishedToHand { card: Cards<'a> },
+    PickBanishedToHand { card: Cards<'a> },
     SetFromDeck { card: Cards<'a> },
     SetFromDeckOrGraveyard { card: Cards<'a> },
     /// `zones`: of the group `Zones`.
@@ -47,6 +48,9 @@ pub(crate) enum ActionPhrase<'a> {
     DetachInstead,
     UnequipInstead,
     CortegeSummonFromGraveyard,
+    CortegeSummonFewer,
+    CortegeSummonBanished,
+    TargetTurnAtk { n: i32 },
     BanishFromOpponentGraveyard,
     BanishTopOfDeck { n: u8 },
     MillTopOfDeck { n: u8 },

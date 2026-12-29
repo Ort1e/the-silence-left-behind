@@ -17,12 +17,15 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     let line = if over { &view.deck_line } else { &view.line };
     // The deck is read on the plain Panel, the offer over its scene.
     if over {
-        frame::base(c, f);
+        frame::base(c);
     } else {
-        scene::behind(c, f, &view.scene);
-        frame::bar_strip(c, f);
+        scene::behind(c, &view.scene);
+        frame::bar_strip(c);
     }
-    frame::heading(c, f, &view.title, line);
+    frame::heading(c, &view.title, line);
+    if let Some(spoils) = view.spoils.as_ref().filter(|_| !over) {
+        super::spoils::chip(c, icons, spoils);
+    }
     if over {
         cards::draw_deck(
             c,

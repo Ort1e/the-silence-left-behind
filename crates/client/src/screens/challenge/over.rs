@@ -14,8 +14,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight) {
     let Some(v) = ChallengeOverView::of(&f.session, crate::VERSION) else {
         return;
     };
-    frame::column(c, f).with_children(|c| {
-        let size = f.layout.pick(theme::HERO, theme::SCREEN);
+    frame::column(c).with_children(|c| {
+        let size = theme::HERO;
         c.spawn(text(v.title, size, theme::TEXT));
         let color = match v.outcome {
             Some(Ordering::Greater) => theme::selected(),

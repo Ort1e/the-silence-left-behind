@@ -3,7 +3,6 @@
 use super::fight;
 use super::kit::texts;
 use crate::input::Clickable;
-use crate::layout::Layout;
 use crate::layout::run_bar::Action;
 use crate::layout::{action_bar, run_bar};
 use crate::screens::frame::RunBar;
@@ -77,73 +76,63 @@ fn the_doctrines_line_shows_until_the_first_node() {
 #[test]
 fn the_map_has_its_run_bar_and_back_at_the_spec_rects_in_both_layouts() {
     let mut app = run(2);
-    for l in [Layout::Wide, Layout::Compact] {
-        fight(&mut app).set_layout(l);
-        app.update();
-        let w = app.world_mut();
-        let mut q = w.query::<(Entity, &RunBar)>();
-        let bars = q.iter(w).filter(|(e, _)| !in_fight_bar(w, *e)).count();
-        assert_eq!(bars, 1, "{l:?}: the run bar");
-        let shown = buttons(&mut app);
-        // Nothing to go back to on the map: Back opens the run menu, and there is no main action.
-        let menu = Target::Screen(Go::Over(OverGo::RunMenu));
-        let backs: Vec<Rect> = shown.iter().filter(|b| b.0 == menu).map(|b| b.1).collect();
-        assert!(
-            backs.contains(&action_bar::back(l)),
-            "{l:?}: Back at its rect"
-        );
-        for a in Action::shown(l) {
-            let spot = run_bar::action(l, *a).expect("a button of the bar");
-            let go = match a {
-                Action::Deck => Go::Over(OverGo::Deck),
-                Action::Log => Go::Over(OverGo::Log),
-                Action::Help => Go::Nav(NavGo::Guide),
-                Action::Menu => Go::Over(OverGo::RunMenu),
-            };
-            let there: Vec<Rect> = shown
-                .iter()
-                .filter(|b| b.0 == Target::Screen(go))
-                .map(|b| b.1)
-                .collect();
-            assert!(there.contains(&spot), "{l:?}: {a:?}");
-        }
-        // Overlaps, and the rest of the frame: `every_screen`.
+    let w = app.world_mut();
+    let mut q = w.query::<(Entity, &RunBar)>();
+    let bars = q.iter(w).filter(|(e, _)| !in_fight_bar(w, *e)).count();
+    assert_eq!(bars, 1, "the run bar");
+    let shown = buttons(&mut app);
+    // Nothing to go back to on the map: Back opens the run menu, and there is no main action.
+    let menu = Target::Screen(Go::Over(OverGo::RunMenu));
+    let backs: Vec<Rect> = shown.iter().filter(|b| b.0 == menu).map(|b| b.1).collect();
+    assert!(backs.contains(&action_bar::back()), "Back at its rect");
+    for a in Action::shown() {
+        let spot = run_bar::action(*a).expect("a button of the bar");
+        let go = match a {
+            Action::Deck => Go::Over(OverGo::Deck),
+            Action::Log => Go::Over(OverGo::Log),
+            Action::Help => Go::Nav(NavGo::Guide),
+            Action::Menu => Go::Over(OverGo::RunMenu),
+        };
+        let there: Vec<Rect> = shown
+            .iter()
+            .filter(|b| b.0 == Target::Screen(go))
+            .map(|b| b.1)
+            .collect();
+        assert!(there.contains(&spot), "{a:?}");
     }
+    // Overlaps, and the rest of the frame: `every_screen`.
 }
 
 /// On the start, the middle and the last floor: every node to pick is in the scrolled view.
 #[test]
 fn the_map_opens_with_the_nodes_to_pick_in_view() {
-    for l in [Layout::Wide, Layout::Compact] {
-        for steps in [0, 5, 11] {
-            let mut app = run(4);
-            {
-                let mut f = fight(&mut app);
-                f.set_layout(l);
-                let run = f.session.flow.run_mut().expect("a run");
-                for _ in 0..steps {
-                    let next = run.choices()[0];
-                    run.path.push(next);
-                }
-                f.touched();
+    for steps in [0, 5, 11] {
+        let mut app = run(4);
+        {
+            let mut f = fight(&mut app);
+            let run = f.session.flow.run_mut().expect("a run");
+            for _ in 0..steps {
+                let next = run.choices()[0];
+                run.path.push(next);
             }
-            app.update();
-            app.update();
-            let choices = fight(&mut app).session.flow.run().expect("a run").choices();
-            let w = app.world_mut();
-            let mut q = w.query::<(Entity, &Clickable, &ComputedNode, &UiGlobalTransform)>();
-            let mut seen = 0;
-            for (e, c, n, g) in q.iter(w) {
-                let Target::Screen(Go::Run(RunGo::Node(at))) = c.0 else {
-                    continue;
-                };
-                if choices.contains(&at) {
-                    seen += 1;
-                    let out = scrolled_out(w, e, rect(n, g));
-                    assert!(!out, "{l:?}, {steps} steps: {at:?} out of view");
-                }
-            }
-            assert_eq!(seen, choices.len(), "{l:?}, {steps} steps");
+            f.touched();
         }
+        app.update();
+        app.update();
+        let choices = fight(&mut app).session.flow.run().expect("a run").choices();
+        let w = app.world_mut();
+        let mut q = w.query::<(Entity, &Clickable, &ComputedNode, &UiGlobalTransform)>();
+        let mut seen = 0;
+        for (e, c, n, g) in q.iter(w) {
+            let Target::Screen(Go::Run(RunGo::Node(at))) = c.0 else {
+                continue;
+            };
+            if choices.contains(&at) {
+                seen += 1;
+                let out = scrolled_out(w, e, rect(n, g));
+                assert!(!out, "{steps} steps: {at:?} out of view");
+            }
+        }
+        assert_eq!(seen, choices.len(), "{steps} steps");
     }
 }

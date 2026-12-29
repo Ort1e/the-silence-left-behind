@@ -43,7 +43,7 @@ pub(super) fn over_the_game(fight: &mut Fight, mode: &str) -> bool {
             fight.click(Target::Screen(Go::Nav(NavGo::Notes)));
             fight.session.pages.set_news(mode == "news");
         }
-        // The help from Options > Touch.
+        // The help from Options > Controls.
         "help" => help(fight),
         "maphelp" => {
             screen(fight, "map");
@@ -56,8 +56,10 @@ pub(super) fn over_the_game(fight: &mut Fight, mode: &str) -> bool {
             fight.click(Target::Screen(Go::Over(OverGo::RunMenu)));
         }
         "report" | "reportsaved" => report(fight, mode),
-        "touchhint" => fight.finger_touched(),
-        "collection" | "collectionrelics" => {
+        "collection" | "collectionrelics" | "binder" => {
+            if mode == "binder" {
+                super::fill_binders(&mut fight.session);
+            }
             fight.session.open_menu();
             fight.click(Target::Screen(Go::Nav(NavGo::Collection)));
             let view = presenter::view::collection(&fight.session);
@@ -66,7 +68,13 @@ pub(super) fn over_the_game(fight: &mut Fight, mode: &str) -> bool {
                 .pages
                 .iter()
                 .position(|p| p.rows.is_empty() && !p.enemy);
-            if let Some(i) = relics.filter(|_| mode == "collectionrelics") {
+            // The binders follow the relics' page.
+            let page = match mode {
+                "collectionrelics" => relics,
+                "binder" => relics.map(|i| i + 1),
+                _ => None,
+            };
+            if let Some(i) = page {
                 fight.click(Target::Screen(Go::Nav(NavGo::CollectionPage(i))));
             }
         }

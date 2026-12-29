@@ -8,7 +8,6 @@ mod scene;
 pub use launch::start;
 pub use scene::{EntranceScene, entrance};
 
-use crate::layout::Layout;
 use crate::look::card;
 use crate::look::card_face;
 use crate::look::icons::Icons;
@@ -168,7 +167,7 @@ fn pose(r: Rect, size: Vec2) -> Pose {
 
 fn ghost(
     commands: &mut Commands,
-    (icons, voice, layout): (&Icons, Voice, Layout),
+    (icons, voice): (&Icons, Voice),
     view: &presenter::view::CardView,
     mut passing: Passing,
 ) {
@@ -186,7 +185,7 @@ fn ghost(
             UiTransform::from_scale(Vec2::splat(from.scale)),
         ))
         .insert(Pickable::IGNORE)
-        .with_children(|c| card_face::face(c, icons, voice, view, (size, layout)));
+        .with_children(|c| card_face::face(c, icons, voice, view, size));
 }
 
 /// A text that rises and fades.

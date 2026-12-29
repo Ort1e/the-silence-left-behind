@@ -1,6 +1,7 @@
 //! The controls of Mirror Bot's replay: where the player's buttons are in a fight, along the bottom elsewhere.
 
-use crate::layout::watch::{BAR, PHONE_BAR};
+use crate::layout;
+use crate::layout::watch::BAR;
 use crate::look::button::button;
 use crate::look::theme::{self, text};
 use crate::look::z;
@@ -69,9 +70,9 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Bar
     }
     let fighting = f.screen().is_none();
     let area = if fighting {
-        f.layout.table().side_buttons
+        layout::TABLE.side_buttons
     } else {
-        f.layout.pick(BAR, PHONE_BAR)
+        BAR
     };
     let node = Node {
         flex_wrap: FlexWrap::Wrap,
@@ -101,7 +102,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Bar
         ))
         .with_children(|c| {
             // A fight's question bar says it already.
-            if !fighting && !f.layout.compact() {
+            if !fighting {
                 c.spawn(text(v.watching, theme::BODY, theme::MUTED));
             }
             let skip = fighting.then_some((v.skip, Watch::Skip));

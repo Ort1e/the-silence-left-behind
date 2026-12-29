@@ -2,6 +2,8 @@
 (
     name: "Mortseuil",
     intro: "Vous avez laissé une porte ouverte, un jour. Vous ne savez plus de quel côté vous étiez.",
+    title: "La Veilleuse",
+    presentation: "La mort est une porte. Les morts sont seulement de l'autre côté, et le sang ouvre le passage.",
     powers: {
         "knock": "Heurt",
         "lantern": "Lanterne",

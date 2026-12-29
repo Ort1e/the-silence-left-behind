@@ -2,6 +2,7 @@
 
 mod analytics;
 mod answers;
+mod binder;
 mod challenge;
 mod collection;
 mod console;
@@ -15,6 +16,7 @@ mod route;
 mod save;
 mod shop;
 mod story;
+mod traveler;
 mod tutorial;
 mod unlock;
 mod watch;
@@ -141,6 +143,7 @@ fn whole_runs() {
                 Screen::Shop => s.leave_shop(),
                 Screen::Rest => play_rest(&mut s),
                 Screen::Event => play_event(&mut s),
+                Screen::Gear => s.take_gear(),
                 Screen::Upgrade => {
                     s.take_upgrade();
                     assert_eq!(s.screen, Screen::Upgrade, "nothing picked");
@@ -365,6 +368,7 @@ fn a_skipped_fight_is_a_win() {
             Screen::Shop => s.leave_shop(),
             Screen::Rest => play_rest(&mut s),
             Screen::Event => play_event(&mut s),
+            Screen::Gear => s.take_gear(),
             Screen::Upgrade => {
                 s.flow.pick_upgrade(0);
                 s.take_upgrade();

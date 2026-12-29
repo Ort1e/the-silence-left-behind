@@ -2,7 +2,7 @@
 
 use super::{Panel, clear, panel};
 use crate::Playing;
-use crate::layout::Layout;
+use crate::layout;
 use crate::look::button::button;
 use crate::look::theme::{self, text};
 use crate::look::z;
@@ -14,21 +14,20 @@ pub(super) fn picker(
     fight: Res<Playing>,
     mut commands: Commands,
     panels: Query<(Entity, &Panel)>,
-    mut shown: Local<(usize, String, Layout)>,
+    mut shown: Local<(usize, String)>,
 ) {
     let n = fight.picker().len();
     let question = fight.prompt().text;
-    let layout = fight.layout;
-    if shown.0 == n && (n == 0 || (shown.1 == question && shown.2 == layout)) {
+    if shown.0 == n && (n == 0 || shown.1 == question) {
         return;
     }
-    *shown = (n, question.clone(), layout);
+    *shown = (n, question.clone());
     clear(&mut commands, &panels, Panel::Picker);
     if n > 0 {
         commands
             .spawn((
                 Panel::Picker,
-                panel(layout.picker_panel(n)),
+                panel(layout::picker_panel(n)),
                 BackgroundColor(theme::PANEL),
                 BorderColor::all(theme::target()),
                 GlobalZIndex(z::PROMPT_PICKER),
@@ -41,16 +40,16 @@ pub(super) fn choices(
     fight: Res<Playing>,
     mut commands: Commands,
     panels: Query<(Entity, &Panel)>,
-    mut shown: Local<(Layout, Vec<Choice>)>,
+    mut shown: Local<Vec<Choice>>,
 ) {
     let list = fight.choices();
-    if shown.0 == fight.layout && shown.1 == list {
+    if *shown == list {
         return;
     }
     clear(&mut commands, &panels, Panel::Choices);
     if !list.is_empty() {
         let half = Vec2::new(330.0, 40.0 + 70.0 * list.len() as f32);
-        let mid = fight.layout.screen() / 2.0;
+        let mid = layout::TABLE.screen / 2.0;
         commands
             .spawn((
                 Panel::Choices,
@@ -76,5 +75,5 @@ pub(super) fn choices(
                 }
             });
     }
-    *shown = (fight.layout, list);
+    *shown = list;
 }

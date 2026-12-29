@@ -79,7 +79,7 @@ fn draft(g: &Game, enemy: &str, seed: u64, m: &ScenarioMove, expect: &str) -> St
         .current_power()
         .map(|p| format!("{:?}", p.id))
         .unwrap_or_default();
-    let relics: Vec<String> = g.relics.iter().map(|r| format!("{:?}", r.id)).collect();
+    let relics: Vec<String> = g.relics().iter().map(|r| format!("{:?}", r.id)).collect();
     format!(
         "// DRAFT from a random game: {enemy}, seed {seed}, your turn {turn}. Trim the board to what the rule needs,\n\
          // write the rule and its doc, and check the Expect against the rule: it is what the engine does today.\n\

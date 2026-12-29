@@ -17,6 +17,7 @@ pub struct Legend;
 pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let kinds = [
         (NodeKind::Fight, Help::LegendFight),
+        (NodeKind::Elite, Help::LegendElite),
         (NodeKind::Boss, Help::LegendBoss),
         (NodeKind::Chest, Help::LegendChest),
         (NodeKind::Event, Help::LegendEvent),
@@ -24,24 +25,11 @@ pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         (NodeKind::Reminder, Help::LegendReminder),
     ];
     let say = |h: Help| f.session.say(h);
-    let compact = f.layout.compact();
-    let mut panel = c.spawn(crate::look::panel::padded(crate::layout::map::legend(
-        f.layout,
-    )));
+    let mut panel = c.spawn(crate::look::panel::padded(crate::layout::map::legend()));
     panel.insert(Legend);
-    if compact {
-        panel.entry::<Node>().and_modify(|mut n| {
-            n.flex_direction = FlexDirection::Row;
-            n.flex_wrap = FlexWrap::Wrap;
-            n.column_gap = px(18.0);
-            n.row_gap = px(0.0);
-            n.padding = UiRect::axes(px(10.0), px(2.0));
-        });
-    }
+
     panel.with_children(|c| {
-        if !compact {
-            c.spawn(text(say(Help::Legend), theme::BODY, theme::GLOW));
-        }
+        c.spawn(text(say(Help::Legend), theme::BODY, theme::GLOW));
         for (kind, name) in kinds {
             key(c, fill(kind), (icons, Icon::for_node(kind)), say(name));
         }

@@ -26,18 +26,18 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
             (scene, title)
         }
     };
-    scene::draw(c, f, picture);
-    scene::head(c, f).with_children(|c| {
+    scene::draw(c, picture);
+    scene::head(c).with_children(|c| {
         c.spawn(centered(title.clone(), theme::SCREEN, theme::player()));
     });
-    scene::foot(c, f).with_children(|c| match &view {
+    scene::foot(c).with_children(|c| match &view {
         RestView::Done { gain, .. } => {
             c.spawn(centered(gain.clone(), theme::TITLE, theme::player()));
         }
         RestView::Choose { rest, prepare, .. } => {
-            c.spawn((row(f), Pickable::IGNORE)).with_children(|c| {
+            c.spawn((row(), Pickable::IGNORE)).with_children(|c| {
                 for ((label, does), go) in [(rest, RunGo::Rest), (prepare, RunGo::Prepare)] {
-                    c.spawn((half(f), Pickable::IGNORE)).with_children(|c| {
+                    c.spawn((half(), Pickable::IGNORE)).with_children(|c| {
                         button(c, label, Target::Screen(Go::Run(go)), theme::TITLE);
                         c.spawn(centered(does.clone(), theme::BODY, theme::TEXT));
                     });
@@ -55,17 +55,17 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
 }
 
 /// The two choices side by side.
-fn row(f: &Fight) -> Node {
+fn row() -> Node {
     Node {
-        column_gap: px(f.layout.pick(sizes::SPACE_L * 4.0, sizes::SPACE_L)),
+        column_gap: px(sizes::SPACE_L * 4.0),
         ..default()
     }
 }
 
 /// A choice: its button over what it does.
-fn half(f: &Fight) -> Node {
+fn half() -> Node {
     Node {
-        width: px(f.layout.pick(520.0, 360.0)),
+        width: px(520.0),
         flex_direction: FlexDirection::Column,
         align_items: AlignItems::Center,
         row_gap: px(sizes::SPACE_S),

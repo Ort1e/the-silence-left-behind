@@ -14,6 +14,7 @@ impl Fight {
             && match s.screen {
                 Screen::Map
                 | Screen::Inventory
+                | Screen::Traveler
                 | Screen::Event
                 | Screen::Chest
                 | Screen::Rest

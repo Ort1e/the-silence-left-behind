@@ -13,43 +13,25 @@ use bevy::prelude::*;
 use presenter::view::{InventoryPower, InventoryView};
 
 const WIDTH: f32 = 760.0;
-const PHONE_WIDTH: f32 = 360.0;
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let Some(v) = InventoryView::of(&f.session) else {
         return;
     };
-    frame::base(c, f);
-    frame::column(c, f).with_children(|c| {
-        c.spawn(text(
-            v.title,
-            f.layout.pick(theme::SCREEN, theme::HEADING),
-            theme::selected(),
-        ));
+    frame::base(c);
+    frame::column(c).with_children(|c| {
+        c.spawn(text(v.title, theme::SCREEN, theme::selected()));
         c.spawn(text(v.equip, theme::BODY, theme::MUTED));
         let each = |c: &mut ChildSpawnerCommands| {
             for (i, p) in v.powers.iter().enumerate() {
-                let width = f.layout.pick(WIDTH, PHONE_WIDTH);
+                let width = WIDTH;
                 power(c, (i, width), p);
             }
         };
-        // A phone has them in rows.
-        if f.layout.compact() {
-            let rows = Node {
-                flex_wrap: FlexWrap::Wrap,
-                justify_content: JustifyContent::Center,
-                column_gap: px(8.0),
-                row_gap: px(8.0),
-                align_self: AlignSelf::Stretch,
-                ..default()
-            };
-            c.spawn((rows, Pickable::IGNORE)).with_children(each);
-        } else {
-            each(c);
-        }
+        each(c);
     });
     frame::run_bar(c, f, icons);
-    let done = f.keyless(v.done);
+    let done = v.done;
     let main = Some((done, Target::Screen(Go::Setup(SetupGo::StartFight))));
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), main);
 }

@@ -1,0 +1,13 @@
+// The Iron Latch on the enemy: your direct attack with Knight takes 500, not 1000.
+#![enable(implicit_some)]
+(
+    rule: "A piece halves the battle damage of the side that wears it",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    enemy_gear: ["iron_latch"],
+    board: (player: (monsters: ["knight"]), enemy: (life: 5000)),
+    steps: [
+        Do(Attack(attacker: "knight")),
+        Expect((enemy: (life: 4500))),
+    ],
+)

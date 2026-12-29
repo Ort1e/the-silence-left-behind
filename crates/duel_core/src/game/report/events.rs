@@ -240,6 +240,7 @@ impl Game {
     /// `w`'s `card` moves, face up.
     pub(in crate::game) fn emit_move(&mut self, w: Who, card: CardId, from: Spot, to: Spot) {
         self.emit_faced(w, card, [from, to], false);
+        self.gear_on_move(w, card, from, to);
     }
 
     /// `w`'s `card` moves, face down.

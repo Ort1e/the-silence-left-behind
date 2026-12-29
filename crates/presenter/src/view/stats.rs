@@ -62,6 +62,7 @@ fn effect_line(voice: Voice, i: Influence) -> String {
                 Cause::ThisTurn => CardWord::ThisTurn { what },
                 Cause::Changed => CardWord::SetByEffect { what },
                 Cause::Cycle => CardWord::PoolsLooped { what },
+                Cause::Rank => CardWord::FromRank { what },
                 Cause::Relics => CardWord::FromRelics { what },
             })
         }

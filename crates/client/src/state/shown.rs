@@ -1,7 +1,6 @@
 //! What the state puts on screen besides the board: shelf, picker, drawers, buttons. The question bar is in `question.rs`.
 
 use super::Fight;
-use crate::layout::Layout;
 use crate::target::{Pile, Target};
 use presenter::nav::Sheet;
 use presenter::text::Ask;
@@ -67,8 +66,7 @@ impl Fight {
             | Target::Played(..)
             | Target::Row(..)
             | Target::Life(_)
-            | Target::Relic(_)
-            | Target::Relics => false,
+            | Target::Relic(_) => false,
             t if t.item(self.session.bout.table()).is_some() => self.glows(t),
             _ => !matches!(t, Target::Hand(_) | Target::Field(..)),
         }
@@ -157,12 +155,11 @@ impl Fight {
             .collect()
     }
 
-    /// What is shown over the held card: its verbs, and on the wide screen a Cancel (the phone's button grid has its
-    /// own).
+    /// What is shown over the held card: its verbs, and a Cancel.
     pub fn held_buttons(&self) -> Vec<(String, Target)> {
         let mut out = self.verb_buttons();
         let held = self.picking.held().is_some() && self.picking.dragging().is_none();
-        if held && self.layout == Layout::Wide {
+        if held {
             out.push((self.session.say(Ask::Cancel), Target::Cancel));
         }
         out

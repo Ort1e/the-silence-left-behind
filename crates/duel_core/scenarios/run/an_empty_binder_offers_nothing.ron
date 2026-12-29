@@ -1,0 +1,9 @@
+// A new save: no offer, nothing worn.
+#![enable(implicit_some)]
+Run(
+    rule: "With an empty binder a run starts with no gear and no choice",
+    doc: "docs/design/traveler.md#the-collection",
+    steps: [
+        Expect((gear_offered: 0, worn: [], bag: [])),
+    ],
+)

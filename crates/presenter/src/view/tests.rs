@@ -282,15 +282,12 @@ fn collection_view_powers_and_relics_page() {
     let session = crate::session::Session::new(content, Some(0));
     let view = crate::view::collection::collection(&session);
     // Find the powers and relics page
-    let pr_page = view
-        .pages
-        .iter()
-        .find(|p| !p.powers.is_empty() || !p.relics.is_empty());
+    let pr_page = view.pages.iter().find(|p| !p.lists.is_empty());
     assert!(pr_page.is_some(), "should have a powers/relics page");
     let pr_page = pr_page.unwrap();
-    assert!(!pr_page.powers.is_empty() || !pr_page.relics.is_empty());
+    assert!(!pr_page.lists.is_empty());
     // Entries should have names
-    for entry in pr_page.powers.iter().chain(&pr_page.relics) {
+    for entry in pr_page.lists.iter().flat_map(|(_, es)| es) {
         assert!(!entry.name.is_empty(), "entry should have a name");
     }
 }

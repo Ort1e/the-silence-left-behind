@@ -1,7 +1,7 @@
 //! The save: the run is kept each time it is back on the map, and once it goes to a node.
 
+use super::Session;
 use super::journal::End;
-use super::{Screen, Session};
 use crate::save::{Keeper, Store};
 use duel_core::RunResult;
 use duel_core::run::{NodeRef, RunSave, RunState, unlock};
@@ -11,6 +11,7 @@ impl Session {
     pub fn keep_in(&mut self, store: Store) {
         self.keeper = Keeper::open(store);
         self.speed = self.keeper.save.settings.speed;
+        self.keeper.upgrade(&self.content);
         // Unlocks this data doesn't know any more are left out.
         let progress = &mut self.keeper.save.progress;
         progress.unlocked = unlock::known_unlocks(&self.content, &progress.unlocked);
@@ -47,7 +48,7 @@ impl Session {
                 self.bout.forget_record();
                 self.pages.set_inventory(None);
                 self.error = None;
-                self.screen = Screen::Map;
+                self.screen = self.map_screen();
                 self.see_run();
                 self.resume_journal();
             }
@@ -111,15 +112,27 @@ impl Session {
         progress.revealed.extend(ids.clone());
         // The story may tell of a card never met: the collection turns it up, or its text couldn't be read.
         progress.seen.extend(ids);
-        let unlocked =
-            won.and_then(|r| unlock::next_unlock(&self.content, &r.archetype, &progress.unlocked));
+        // Won or lost, a first run opens its Doctrines; then a win unlocks its own thing.
+        let mut unlocked = match honest {
+            true => unlock::run_end_unlocks(&self.content, &progress.unlocked),
+            false => Vec::new(),
+        };
         progress.unlocked.extend(unlocked.clone());
+        let next =
+            won.and_then(|r| unlock::next_unlock(&self.content, &r.archetype, &progress.unlocked));
+        progress.unlocked.extend(next.clone());
+        unlocked.splice(0..0, next);
+        if let Some(run) = self.flow.run().filter(|_| honest)
+            && let Some(result) = RunResult::of(run)
+        {
+            progress.keep_best(&run.archetype, result);
+        }
         self.flow.set_prizes(revealed, unlocked);
         let saved = self.keeper.save.run.take();
         if saved.is_some()
             || closed
             || !self.flow.revealed().is_empty()
-            || self.flow.unlocked().is_some()
+            || !self.flow.unlocked().is_empty()
         {
             self.keeper.write();
         }

@@ -53,7 +53,7 @@ impl RunSave {
         if !run.rng.is_valid() {
             return Err("its random numbers are damaged".to_owned());
         }
-        let full = c.rules.player_life_points;
+        let full = run.max_life(c);
         if !(1..=full).contains(&run.start_life) {
             return Err(format!("{} life points, not 1 to {full}", run.start_life));
         }
@@ -83,7 +83,7 @@ fn check_map(map: &Map, c: &Content) -> Result<(), String> {
                 return Err(format!("floor {f} of its map is damaged"));
             }
             match n.kind {
-                NodeKind::Fight | NodeKind::Boss if c.enemy(&n.enemy).is_none() => {
+                kind if kind.fights() && c.enemy(&n.enemy).is_none() => {
                     return Err(format!("unknown enemy '{}'", n.enemy));
                 }
                 NodeKind::Event if c.event(&n.event).is_none() => {
@@ -131,6 +131,13 @@ fn check_powers(run: &Run, c: &Content) -> Result<(), String> {
     {
         return Err(format!("its last power '{id}' is not owned"));
     }
+    let no_branch = |(id, stat): &(&String, &crate::run::Stat)| {
+        let power = a.powers.iter().find(|p| p.id == **id);
+        !run.powers.contains(id) || power.and_then(|p| p.branch(**stat)).is_none()
+    };
+    if let Some((id, stat)) = run.branches.iter().find(no_branch) {
+        return Err(format!("power '{id}' can't have its {stat:?} branch"));
+    }
     // The rules of the powers screen.
     run.clone().equip(c, &run.equipped)
 }
@@ -141,6 +148,7 @@ fn check_fight(run: &Run, c: &Content) -> Result<(), String> {
         add: run.cards.clone(),
         remove: run.removed.clone(),
         powers: run.equipped.clone(),
+        branches: run.active_branches(c),
         relics: run.relics.clone(),
         ..Setup::default()
     };

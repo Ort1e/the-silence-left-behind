@@ -1,0 +1,19 @@
+// The run holds 1 point. It can't be placed during a fight or its card reward; back on the map it goes into Vigor,
+// and then there is none left.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "A stat point is placed on the map, never during a fight or its reward, and only if there is one",
+    doc: "docs/design/traveler.md#stats",
+    points: 1,
+    steps: [
+        Go(Fight),
+        Cannot(Raise(Vigor)),
+        Win,
+        Cannot(Raise(Vigor)),
+        Take([]),
+        Raise(Vigor),
+        Expect((points: 0)),
+        Cannot(Raise(Vigor)),
+    ],
+)

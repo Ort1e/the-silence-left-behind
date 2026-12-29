@@ -2,7 +2,6 @@
 
 use super::{Panel, clear, panel};
 use crate::fight::outcome_scene;
-use crate::layout::Layout;
 use crate::look::button::button;
 use crate::look::theme::{self, text};
 use crate::look::z;
@@ -24,13 +23,13 @@ pub(super) fn end(
     fight: Res<Playing>,
     mut commands: Commands,
     panels: Query<(Entity, &Panel)>,
-    mut shown: Local<(Layout, Option<Outcome>)>,
+    mut shown: Local<Option<Outcome>>,
 ) {
     let now = outcome(&fight);
-    if *shown == (fight.layout, now) {
+    if *shown == now {
         return;
     }
-    *shown = (fight.layout, now);
+    *shown = now;
     clear(&mut commands, &panels, Panel::End);
     let Some(o) = now else { return };
     let (title, color) = match o {
@@ -39,7 +38,7 @@ pub(super) fn end(
     };
     outcome_scene::spawn(&mut commands, &fight, o).insert(Panel::End);
     // Under the subject of the scene.
-    let mid = crate::layout::event::foot(fight.layout).center();
+    let mid = crate::layout::event::foot().center();
     let half = Vec2::new(360.0, 90.0);
     // A run's fight goes on by itself: only the word, and a click skips the wait.
     if fight.session.ends_by_itself() {

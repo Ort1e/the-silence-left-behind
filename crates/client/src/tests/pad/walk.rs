@@ -20,9 +20,8 @@ const ARROWS: [(GamepadButton, Dir); 4] = [
 
 /// What can be focused now.
 pub fn spots(app: &mut App) -> Vec<Spot> {
-    let layout = fight(app).layout;
     let mut state: SystemState<Spots> = SystemState::new(app.world_mut());
-    state.get(app.world()).expect("spots").all(layout)
+    state.get(app.world()).expect("spots").all()
 }
 
 /// The shortest D-pad pushes from the focused box to each box they lead to.

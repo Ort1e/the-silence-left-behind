@@ -8,11 +8,14 @@ fn at_boss(run: &mut Run, life: i32) {
     run.state = RunState::Fight;
 }
 
-/// Beats the boss and takes the first upgrade if one is offered.
+/// Beats the boss, takes the first upgrade if one is offered and no gear.
 fn beat_boss(c: &Content, run: &mut Run) {
     run.finish(c, Outcome::Won, 1000).unwrap();
     if let RunState::Upgrade(_) = run.state {
         run.upgrade(c, 0).unwrap();
+    }
+    if let RunState::Gear(_) = run.state {
+        run.take_gear(c, None).unwrap();
     }
 }
 

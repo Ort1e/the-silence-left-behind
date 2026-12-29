@@ -58,6 +58,9 @@ pub struct CardView {
     /// Its effects are negated for as long as it stays face-up on the field.
     pub negated: bool,
     pub icon: Icon,
+    /// The small icon over the corner of `icon`, and the color of `icon` (else its kind's).
+    pub mark: Option<Icon>,
+    pub tint: Option<[u8; 3]>,
     /// Level stars (main-deck monsters, Accord, Amalgam) or Effigy rank; 0 for the rest.
     pub level: u8,
     pub cortege_rating: u8,
@@ -124,6 +127,8 @@ impl CardView {
             cannot_attack: false,
             negated: false,
             icon: Icon::for_card(d),
+            mark: d.look.as_ref().and_then(|l| Icon::from_name(&l.mark)),
+            tint: d.look.as_ref().and_then(|l| crate::tint::tint(&l.tint)),
             level: if monster { d.level } else { 0 },
             cortege_rating: d.cortege_rating,
             rarity: rarity(d),

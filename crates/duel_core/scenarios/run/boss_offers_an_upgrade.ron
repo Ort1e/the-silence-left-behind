@@ -14,6 +14,7 @@ Run(
         Expect((at: Upgrade, upgrades: 2)),
         // Soaring Spire, the upgrade of Unfinished Spire.
         Upgrade("soaring_spire"),
+        Leave,
         Expect((at: Map, biome: "old_theater", deck_has: ["soaring_spire"], deck_lacks: ["unfinished_spire"])),
     ],
 )

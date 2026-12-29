@@ -203,7 +203,7 @@ fn the_chain_numbers_its_links_where_their_cards_are() {
         let stage = f.playback.stage_mut();
         stage.chain = chain;
         stage.resolving = true;
-        chain_mark::marks(f.playback.stage(), f.layout)
+        chain_mark::marks(f.playback.stage())
     };
     let number = |number, now, cancelled| Number {
         number,

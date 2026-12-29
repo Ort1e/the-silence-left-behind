@@ -1,0 +1,14 @@
+// The Watcher, 3 pieces: Lantern brings a banished Wick back to the hand, and you recover 200 LP on top of the 1000.
+#![enable(implicit_some)]
+(
+    rule: "A set can answer a banished card coming back, once a turn, and bring one back on your first Power",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    class: "lychgate",
+    powers: ["lantern"],
+    gear: ["watch_bell", "night_mantle", "name_read_aloud"],
+    board: (player: (life: 5000, hand: [], banished: ["wick"], energy: 3)),
+    steps: [
+        Do(Power()),
+        Expect((player: (life: 6200, hand: ["wick"], banished: []))),
+    ],
+)

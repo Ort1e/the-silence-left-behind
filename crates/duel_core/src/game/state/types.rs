@@ -1,5 +1,6 @@
 //! The fight's data types: sides, zones, targets, actions, windows, steps.
 
+use super::Perks;
 use crate::card::{CardId, Filter, Trigger};
 use crate::content::{PowerDef, RelicDef};
 
@@ -61,6 +62,8 @@ pub struct FieldMonster {
     /// ATK bonus to this monster until the end of the turn it was given in. Example: Hunter's Charm on the first
     /// summon each turn (`battle/a_bonus_for_this_turn_ends_with_it`).
     pub turn_boost: i32,
+    /// ATK a piece of the other side took from it (`WeakenFirstSummon`), while it stays.
+    pub atk_lost: i32,
     /// Summoned since its side's turn began: an Amalgam needs one material that isn't.
     pub fresh: bool,
     /// Can't change its battle position this turn: it was normal summoned or set, or has changed it already.
@@ -91,6 +94,7 @@ impl FieldMonster {
             cannot_attack_next: 0,
             extra_attack_used: false,
             turn_boost: 0,
+            atk_lost: 0,
             fresh: false,
             position_fixed: false,
             lost_boosts: 0,
@@ -120,6 +124,8 @@ pub struct FieldSpellTrap {
 #[derive(Debug, Clone, Default)]
 pub struct Side {
     pub life_points: i32,
+    /// What this side heals up to (a piloted side: its `EnemyDef`'s life points instead).
+    pub(crate) max_life: i32,
     /// The top of the deck is the end of the vector.
     pub deck: Vec<CardId>,
     pub hand: Vec<CardId>,
@@ -144,8 +150,8 @@ pub struct Side {
     pub(in crate::game) used_once_per_turn: Vec<CardId>,
     /// `OnLifePaid` and `OnLifeRegained` effects used this turn: each card name has one of each.
     pub(in crate::game) used_life_triggers: Vec<(CardId, Trigger)>,
-    /// Once-per-turn relics used since either turn began.
-    pub(in crate::game) used_relics_this_turn: Vec<String>,
+    /// Relics and pieces of gear.
+    pub(crate) perks: Perks,
     /// Cards whose once-per-fight effect was used.
     pub(in crate::game) used_once_per_fight: Vec<CardId>,
     /// A Cortege summon happened since your turn began: what "the first Cortege summon each turn" counts.
@@ -165,6 +171,7 @@ impl Side {
     pub fn new(life_points: i32, zones: usize) -> Self {
         Side {
             life_points,
+            max_life: life_points,
             monsters: vec![None; zones],
             spell_traps: vec![None; zones],
             ..Default::default()
@@ -251,16 +258,26 @@ pub struct PlayerSetup {
     pub first_power: Option<usize>,
     /// The run's relics (passive bonuses).
     pub relics: Vec<RelicDef>,
+    /// What the enemy's pieces of gear do.
+    pub enemy_perks: Vec<RelicDef>,
     /// `None` picks at random from the seed.
     pub player_first: Option<bool>,
     /// Starting life points; `None` = `rules.player_life_points` (a run lowers it).
     pub life_points: Option<i32>,
+    /// The most life the player heals to; `None` = `rules.player_life_points`.
+    pub max_life: Option<i32>,
+    /// Power energy at the start.
+    pub energy: u32,
     /// Run the enemy turn one `step()` at a time (the front end) instead of inside `apply`.
     pub stepping: bool,
     /// The last pool the enemy plays from (0 = the first); `None` = all of them (`Setup::before_chest`).
     pub last_pool: Option<usize>,
     /// Enemy turns per pool (its biome's `pool_turns`); `None` = 3.
     pub pool_turns: Option<u32>,
+    /// ATK its rank adds to the enemy's monsters.
+    pub enemy_attack: i32,
+    /// Turns by which its rank brings the enemy's later pools forward.
+    pub pools_early: u32,
 }
 
 /// What you are asked to answer: the last link of the chain, or what happened before it has any (an attack, one of

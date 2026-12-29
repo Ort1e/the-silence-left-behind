@@ -146,6 +146,10 @@ fn stop(app: &mut App, pad: Entity, seed: u64) {
             go(app, pad, Go::Run(RunGo::Reward(0)));
             go(app, pad, Go::Run(RunGo::Take));
         }
+        Screen::Gear => {
+            go(app, pad, Go::Run(RunGo::Found(0)));
+            go(app, pad, Go::Run(RunGo::Take));
+        }
         Screen::Upgrade => {
             go(app, pad, Go::Run(RunGo::Upgrade(0)));
             go(app, pad, Go::Run(RunGo::Take));

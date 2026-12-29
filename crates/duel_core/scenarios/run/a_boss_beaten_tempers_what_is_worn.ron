@@ -1,0 +1,13 @@
+// The Walking Staff is worn when the first boss falls: it is now +1 in the binder.
+#![enable(implicit_some)]
+Run(
+    rule: "Beating a boss tempers the pieces worn, and the pieces it shows are recorded",
+    doc: "docs/design/traveler.md#the-collection",
+    gear: ["walking_staff"],
+    steps: [
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Expect((records: [("walking_staff", 1)])),
+    ],
+)

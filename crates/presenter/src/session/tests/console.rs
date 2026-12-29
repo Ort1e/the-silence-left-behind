@@ -127,7 +127,7 @@ fn a_cheated_run_unlocks_and_reveals_nothing() {
         run.state = RunState::Won;
         run.cheated = cheated;
         s.end_run();
-        (s.flow.unlocked().is_some(), !s.flow.revealed().is_empty())
+        (!s.flow.unlocked().is_empty(), !s.flow.revealed().is_empty())
     };
     assert!(
         end(false).0 || end(false).1,

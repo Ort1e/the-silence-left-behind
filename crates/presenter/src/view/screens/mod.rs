@@ -7,6 +7,9 @@ mod challenge;
 mod effects;
 mod end;
 mod event;
+mod gear;
+mod tree;
+pub use tree::{BranchCard, TreeView};
 mod guide;
 mod map;
 mod menu;
@@ -15,22 +18,25 @@ mod scene;
 mod setup;
 mod shop;
 mod single_fight;
+mod stats;
 mod stops;
 
 pub use bar::RunBarView;
 pub use cards::{CardAbout, DeckPick, OfferCard, card_view, deck_views};
 pub use challenge::{ChallengeOverView, RecordRow, RecordsView, ResetRecordsView, WatchView};
 pub use effects::{EffectCard, EffectRole, EffectRow};
-pub use end::{Revealed, RunOverView};
+pub use end::{Met, Revealed, RunOverView};
 pub use event::{ChoiceOption, EventStopView, OddsView};
+pub use gear::{GearOfferView, PieceView, slot_icon, slot_name};
 pub use guide::{GuideLine, GuidePage, GuideView};
 pub use map::{MapView, NodeAbout, node_about};
 pub use menu::{ErrorView, MenuView};
-pub use offers::{RewardView, UpgradeView};
+pub use offers::{RewardView, Spoils, UpgradeView};
 pub use scene::SceneView;
-pub use setup::{ClassSeedView, InventoryPower, InventoryView, NewRunView};
+pub use setup::{ClassSeedView, InventoryPower, InventoryView, NewRunView, TravelerView};
 pub use shop::{ShopItem, ShopView};
 pub use single_fight::{About, SingleFightView, power_about};
+pub use stats::{PieceSlot, StatCard, StatsView};
 pub use stops::{ChestView, RelicFound, RestView, StopView};
 
 use crate::Session;
@@ -74,9 +80,14 @@ impl ScreenView {
         };
         match &run.state {
             RunState::Reward(offer) | RunState::Upgrade(offer) => v.offered = offer.len(),
+            RunState::Gear(offer) => v.offered = offer.len(),
+            RunState::Map => v.offered = run.gear_offered().map_or(0, <[String]>::len),
             RunState::Chest(found) => v.chest_full = found.is_some(),
             RunState::Shop(stock) => {
-                v.offered = stock.cards.len() + usize::from(stock.relic.is_some());
+                v.offered = stock.cards.len()
+                    + usize::from(stock.relic.is_some())
+                    + usize::from(stock.gear.is_some())
+                    + run.gear.bag.len();
             }
             RunState::Event(e) => {
                 v.event_over = e.step == EventStep::Done;

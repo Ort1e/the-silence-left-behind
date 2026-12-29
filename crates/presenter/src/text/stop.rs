@@ -13,6 +13,9 @@ super::keys::keys! { "Stop";
 pub enum Stop {
     Victory,
     DeckLine { size: usize },
+    /// A beaten elite's piece, or the shards in its place.
+    SpoilsPiece { name: String },
+    SpoilsShards { n: u32 },
     TakeUpTo { picks: usize },
     TakeNothing,
     TakeOne,
@@ -20,6 +23,7 @@ pub enum Stop {
     TakeRelic { name: String },
     LeaveRelic,
     BossBeaten,
+    SettingOut,
     UpgradeHint,
     PickUpgrade,
     Campfire,

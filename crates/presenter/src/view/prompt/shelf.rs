@@ -3,7 +3,7 @@
 use super::Asking;
 use crate::Item;
 use crate::view::CardView;
-use duel_core::describe::action_text;
+use duel_core::describe::actions_text;
 use duel_core::{Game, Prompt as Asked, Who};
 
 /// A card of a pile shown next to the hand (or in the picker).
@@ -71,7 +71,7 @@ impl Asking<'_> {
                 Item::PowerSlot(s) => g.powers().get(s).map(|p| ChoiceView {
                     item: i,
                     title: voice.power(p),
-                    text: action_text(voice.language(), &p.action),
+                    text: actions_text(voice.language(), &p.actions),
                 }),
                 _ => None,
             })

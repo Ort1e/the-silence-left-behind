@@ -1,6 +1,6 @@
 //! What no class owns: `data/generic.ron`.
 
-use super::{Content, RelicDef};
+use super::{Content, GearDef, GearSet, RelicDef};
 use crate::card::{CardDef, CardId, Rarity};
 use serde::{Deserialize, Serialize};
 
@@ -12,6 +12,10 @@ pub const GENERIC: &str = "generic";
 pub struct GenericDef {
     pub staples: Vec<CardDef>,
     pub relics: Vec<RelicDef>,
+    #[serde(default)]
+    pub gear: Vec<GearDef>,
+    #[serde(default)]
+    pub gear_sets: Vec<GearSet>,
 }
 
 impl Content {

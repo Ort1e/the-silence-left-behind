@@ -1,5 +1,6 @@
 //! Walks the game to the screen a picture is of.
 
+mod elite;
 mod over;
 mod place;
 mod walk;
@@ -13,6 +14,10 @@ use walk::{pick_card, relics, start_run, to_first_fight, walk, walk_map};
 
 /// Puts another screen on.
 pub fn screen(fight: &mut Fight, mode: &str) {
+    if let Some(at) = mode.strip_prefix("elite:") {
+        elite::elite(fight, at);
+        return;
+    }
     if over_the_game(fight, mode) {
         return;
     }
@@ -48,13 +53,20 @@ fn stop(fight: &mut Fight, asked: &str) {
     if ![
         "menu",
         "newrun",
+        "travelers",
+        "levels",
+        "firstpiece",
         "reset",
         "setup",
         "map",
+        "traveler",
+        "mappoint",
         "reward",
         "deckpanel",
         "chest",
         "shop",
+        "bossgear",
+        "sell",
         "loadout",
         "rest",
         "prepare",
@@ -81,9 +93,26 @@ fn stop(fight: &mut Fight, asked: &str) {
         over_first_fight(fight, mode);
         return;
     }
-    put_stop(&mut fight.session, mode, named);
+    // `firstpiece`: a run that has just set out is at its stop already.
+    if mode != "firstpiece" {
+        put_stop(&mut fight.session, mode, named);
+    }
+    // `mappoint`: the map with a point waiting.
+    if mode == "mappoint" {
+        if let Some(run) = fight.session.flow.run_mut() {
+            run.stats.points = 1;
+        }
+        fight.session.screen = presenter::Screen::Map;
+    }
     if mode == "map" {
         walk_map(&mut fight.session, named, choice);
+    }
+    if mode == "sell" {
+        fight.click(Target::Screen(Go::Run(RunGo::SellGear)));
+    }
+    // `traveler`: points to place; `traveler:pick`: steps reached and a stat picked; `traveler:gear`: a piece picked.
+    if mode == "traveler" {
+        traveler_as(&mut fight.session, named);
     }
     if mode == "loadout" {
         loadout(fight);
@@ -94,8 +123,65 @@ fn stop(fight: &mut Fight, asked: &str) {
     }
 }
 
+/// The traveler's page as `named` asks: `pick`, `gear` or `tree`.
+fn traveler_as(s: &mut Session, named: Option<&str>) {
+    traveler(s, named == Some("pick"));
+    if named == Some("tree") {
+        tree(s);
+    }
+    if named == Some("gear") {
+        if let Some(run) = s.flow.run_mut() {
+            place::give_gear(run);
+        }
+        s.pick_piece(3);
+    }
+}
+
+/// The traveler's page of a run with points.
+fn traveler(s: &mut Session, pick: bool) {
+    if let Some(run) = s.flow.run_mut() {
+        run.stats.points = 2;
+        if pick {
+            (run.stats.vigor, run.stats.focus, run.stats.memory) = (6, 3, 3);
+        }
+    }
+    s.open_traveler();
+    if pick {
+        s.pick_stat(presenter::Stat::Memory);
+    }
+}
+
+/// The Power tree with every power, Focus reached and Vigor not quite, a branch picked.
+fn tree(s: &mut Session) {
+    if let Some(run) = s.flow.run_mut() {
+        let class = s.content.archetype(&run.archetype);
+        run.powers = class.map_or_else(Vec::new, |a| {
+            a.powers.iter().map(|p| p.id.clone()).collect()
+        });
+        (run.stats.focus, run.stats.memory) = (3, 0);
+    }
+    s.open_tree();
+    s.pick_branch(1);
+}
+
+/// Every level open and half of each binder recorded, some of it tempered.
+pub(super) fn fill_binders(s: &mut Session) {
+    let c = s.content.clone();
+    for class in &c.rules.doctrines {
+        let found = c.gear.iter().filter(|g| c.finds(class, g));
+        let pieces = found.step_by(2).zip([0, 1, 2].into_iter().cycle());
+        let binder = duel_core::run::Binder {
+            pieces: pieces.map(|(g, t)| (g.id.clone(), t)).collect(),
+            level: c.rules.ranks.levels,
+        };
+        s.keeper.save.progress.binders.insert(class.clone(), binder);
+    }
+}
+
 /// A new run, seen from where `mode` starts.
 fn start_for(s: &mut Session, mode: &str) {
+    // A new run asks about the tutorial until it is done.
+    s.keeper.save.progress.tutorial_done = true;
     match mode {
         "menu" => {
             s.setup.seed = "42".into();
@@ -111,6 +197,30 @@ fn start_for(s: &mut Session, mode: &str) {
             } else {
                 s.ask_reset();
             }
+        }
+        "travelers" => {
+            let lychgate = duel_core::run::Unlock::Doctrine("lychgate".into());
+            s.keeper.save.progress.unlocked.push(lychgate);
+            let best = duel_core::run::challenge::RunResult {
+                won: false,
+                floors: 14,
+                life: 0,
+            };
+            s.keeper
+                .save
+                .progress
+                .best
+                .insert("dirgewrought".into(), best);
+            s.open_new_run();
+        }
+        "levels" => {
+            fill_binders(s);
+            s.open_new_run();
+        }
+        "firstpiece" => {
+            fill_binders(s);
+            s.setup.seed = "42".into();
+            s.start_run();
         }
         "setup" => s.open_setup(),
         _ => start_run(s),

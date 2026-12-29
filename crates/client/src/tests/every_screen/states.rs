@@ -72,9 +72,8 @@ fn question(c: &Content, app: &mut App, lang: Lang) -> Vec<String> {
                 (no.to_owned(), Target::Cancel),
             ],
         };
-        let layout = fight(app).layout;
         app.world_mut()
-            .run_system_once(move |mut commands: Commands| spawn_bar(&mut commands, layout, &p))
+            .run_system_once(move |mut commands: Commands| spawn_bar(&mut commands, &p))
             .expect("spawned");
         super::calm(app);
         bad.extend(text::cut(app));

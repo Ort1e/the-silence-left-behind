@@ -1,0 +1,15 @@
+// The Gavel worn by you: Toothbearer (1100) is summoned at 600, and Knight (1000) beats it.
+#![enable(implicit_some)]
+(
+    rule: "A piece can take ATK from the first monster the other side summons each fight",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    gear: ["gavel_of_the_verdict"],
+    board: (player: (monsters: ["knight"]), enemy: (life: 5000)),
+    enemy_turn: (monsters: ["rb_toothbearer"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (atk: [("rb_toothbearer", 600)]))),
+        Do(Attack(attacker: "knight", target: "rb_toothbearer")),
+        Expect((enemy: (life: 4600, monsters: []))),
+    ],
+)

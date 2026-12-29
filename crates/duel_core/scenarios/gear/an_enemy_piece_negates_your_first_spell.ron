@@ -1,0 +1,13 @@
+// The Marked Script on the enemy: your Opening does nothing, the deck keeps its Sill.
+#![enable(implicit_some)]
+(
+    rule: "A negated spell is spent: its effect never happens",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    class: "lychgate",
+    enemy_gear: ["marked_script"],
+    board: (player: (hand: ["opening"], deck: ["sill"])),
+    steps: [
+        Do(Spell(card: "opening")),
+        Expect((player: (hand: [], graveyard: ["opening"], banished: [], deck_size: 1))),
+    ],
+)

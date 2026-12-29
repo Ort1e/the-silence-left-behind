@@ -30,7 +30,7 @@ fn the_unlocks_are_kept_and_a_reset_erases_them() {
     ];
     k.save.progress.unlocked = unlocked.clone();
     k.write();
-    assert!(dir.text().is_some_and(|t| t.contains("version: 2")));
+    assert!(dir.text().is_some_and(|t| t.contains("version: 3")));
     let mut back = Keeper::open(dir.store());
     assert_eq!(back.save.progress.unlocked, unlocked);
     assert!(back.holds_something());
@@ -52,7 +52,6 @@ fn the_settings_survive_a_reset_but_analytics_is_asked_again() {
         speed: Speed::Fast,
         answers: Answers::WorthIt,
         fullscreen: true,
-        touch_hint: true,
         text_size: TextSize::Larger,
         reduced_motion: true,
         colorblind: true,

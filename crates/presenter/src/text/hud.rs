@@ -21,8 +21,6 @@ pub enum Hud {
     BarLife { life: i32, max: i32 },
     /// The run bar: the floor reached, in this biome.
     BarFloor { n: usize, biome: String },
-    /// The run bar's chip on a phone: the floor reached.
-    BarFloorShort { n: usize },
     /// The run bar: the memory shards held.
     Shards { n: u32 },
     /// The run bar: how many powers the run has.
@@ -86,10 +84,10 @@ pub enum Hud {
     PhaseStart,
     PhaseMain,
     PhaseBattle,
-    /// The run's relics, behind one chip on a phone.
+    /// How many relics the run has.
+    /// What a piece of gear is called in the preview.
+    GearPiece,
     RelicsCount { n: usize },
-    /// A relic among the others: its name, then its text.
-    RelicLine { name: String, text: String },
 }}
 
 impl Hud {

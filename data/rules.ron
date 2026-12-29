@@ -31,10 +31,12 @@
     ),
 
     // The playable Doctrines (archetype ids), in the order of the class list; the first is the default class.
-    // The ones of `doctrines_at_start` are playable in a new save; each other is unlocked by a win once the
-    // powers of the one before are all unlocked (none yet: Lychgate is playable from the start).
+    // The ones of `doctrines_at_start` are playable in a new save; those of `doctrines_after_first_run` once a run
+    // has ended, won or lost. Any other is unlocked by a win once the powers of the one before are all unlocked
+    // (none yet).
     doctrines: ["dirgewrought", "lychgate"],
-    doctrines_at_start: ["dirgewrought", "lychgate"],
+    doctrines_at_start: ["dirgewrought"],
+    doctrines_after_first_run: ["lychgate"],
 
     // Flavor texts that beating the boss reveals, among the cards met in the run that belong to no Doctrine.
     // And those of the class played, in the order of its `story` (archetype.ron). The texts of a Doctrine met only as an
@@ -55,6 +57,27 @@
     // player_life_points (100: full life; never lowered; a difficulty level may lower it).
     life: (loss_percent: 25, rest_percent: 30, biome_heal_percent: 100),
 
+    // The traveler (docs/design/traveler.md, "Stats"): a point every `fights_per_point` won fights, placed in Vigor
+    // (+`life` maximum and current life a point; at the second step a rest site gives `rest_percent`), Focus (nothing but
+    // its steps: a fight starts with `focus_energy`) or Memory (+`shards_percent` memory shards a point; `offered` more
+    // cards at the first step; at the second, one free card removal at a Reminder in each biome).
+    stats: (
+        fights_per_point: 2,
+        steps: (3, 6),
+        vigor: (life: 200, rest_percent: 45),
+        focus_energy: (1, 2),
+        memory: (shards_percent: 5, offered: 1),
+    ),
+
+    // Enemy ranks (docs/design/traveler.md, "Enemies scale"): `per_biome` for each biome behind, `after_chest` from
+    // the chest's floor on, `per_level` for each difficulty level (up to `levels`). Rank N gives the first N `steps`
+    // together; past the list, one rank of nothing (the elite's gear), then the steps again.
+    ranks: (per_biome: 2, after_chest: 1, elite: 2, per_level: 1, levels: 3, steps: [Life(10), Attack(50), Attack(50), PoolsEarly(1)]),
+
+    // The traveler's gear (data/generic.ron): a boss offers `boss_offered` pieces, to take one. At a Reminder a piece
+    // costs `price`, and a piece of the bag sells for `sell` (by rarity: common, uncommon, rare).
+    gear: (boss_offered: 3, price: (50, 80, 120), sell: (10, 15, 25), elite_shards: 30),
+
     // Run map, the same for every biome: `paths` random walks up `floors` floors of `width` columns (each step moves
     // at most one column); the cells they visit are the nodes, then one boss on top.
     // Every node of `chest_floor` (0 = bottom) is a chest instead: a class relic, no fight.
@@ -67,6 +90,8 @@
     map: (
         floors: 12, width: 4, paths: 3, chest_floor: Some(5), rest_floor: Some(11), events: (3, 4), reminders: (1, 2),
         pools_before_chest: Some(2),
+        // Elites, above the chest: fights against an enemy wearing its signature piece; each map draws 0 to `nodes`.
+        elites: (nodes: 4),
     ),
 
     // Deck building (checked by `devtools check`).

@@ -1,0 +1,14 @@
+// Ranks 2 and 3: +50 ATK each. A Ringborn Toothbearer has 1100.
+#![enable(implicit_some)]
+(
+    rule: "An enemy of rank 3 gives its monsters 100 more ATK, 50 from rank 2 and 50 from rank 3",
+    doc: "docs/design/traveler.md#enemies-scale",
+    against: "burrowers",
+    enemy_rank: 3,
+    board: (
+        enemy: (monsters: ["rb_toothbearer"]),
+    ),
+    steps: [
+        Expect((enemy: (atk: [("rb_toothbearer", 1200)]))),
+    ],
+)

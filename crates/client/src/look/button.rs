@@ -8,32 +8,7 @@ use crate::target::Target;
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
-use bevy::ui::UiSystems;
 use presenter::Icon;
-
-/// On a phone, as tall as a finger needs: 44 CSS px at the scale of an 844x390 screen.
-const TOUCH: f32 = 62.0;
-/// And a menu's: its screens are only 540 high.
-const TOUCH_BIG: f32 = 62.0;
-
-pub fn plugin(app: &mut App) {
-    app.add_systems(PostUpdate, touch_size.before(UiSystems::Layout));
-}
-
-/// A button without a height of its own gets a finger's on a phone, and a menu's gets less than on
-/// the wide screen.
-fn touch_size(fight: Res<Playing>, mut added: Query<&mut Node, Added<Button>>) {
-    if !fight.layout.compact() {
-        return;
-    }
-    for mut node in &mut added {
-        node.min_height = match node.min_height {
-            Val::Auto => px(TOUCH),
-            Val::Px(h) if h > TOUCH_BIG => px(TOUCH_BIG),
-            set => set,
-        };
-    }
-}
 
 /// What a button does, which sets its look (`docs/design/ui/system.md` section 2). One label per role:
 /// Back, Confirm, Cancel.
@@ -113,7 +88,7 @@ pub struct Roled(pub Role);
 #[derive(Component)]
 pub struct Main;
 
-/// A button of a menu, easy to touch, in a column that stretches it.
+/// A button of a menu, in a column that stretches it.
 pub fn big<'a>(c: &'a mut ChildSpawnerCommands, label: &str, target: Target) -> EntityCommands<'a> {
     let mut b = c.spawn((
         Node {

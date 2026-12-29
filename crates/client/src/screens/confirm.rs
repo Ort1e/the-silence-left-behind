@@ -2,6 +2,7 @@
 //! (left, focused first) and the action (danger role). A click beside the box is Cancel.
 
 use crate::input::Clickable;
+use crate::layout;
 use crate::layout::confirm_dialog::Answer;
 use crate::layout::sizes;
 use crate::look::button::{Role, button_node};
@@ -31,12 +32,11 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Dia
     let Some(d) = fight.confirm_dialog() else {
         return;
     };
-    let l = fight.layout;
     let say = |t: Route| fight.session.say(t);
     // Behind the box: dims the screen, and a click on it cancels.
     commands.spawn((
         Dialog,
-        place(Rect::from_corners(Vec2::ZERO, l.screen())),
+        place(Rect::from_corners(Vec2::ZERO, layout::TABLE.screen)),
         BackgroundColor(theme::DIM),
         Clickable(Target::Screen(Go::Over(OverGo::AbandonNo))),
         GlobalZIndex(z::CONFIRM_SHADE),
@@ -48,7 +48,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Dia
                 flex_direction: FlexDirection::Column,
                 row_gap: px(sizes::SPACE_L),
                 padding: px(sizes::SPACE_L).all(),
-                ..panel::node(crate::layout::confirm_dialog::area(l))
+                ..panel::node(crate::layout::confirm_dialog::area())
             },
             BackgroundColor(theme::PANEL),
             BorderColor::all(theme::PANEL_EDGE),
@@ -70,7 +70,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Dia
             say(Route::Abandon),
         ),
     ] {
-        let rect = crate::layout::confirm_dialog::button(l, answer);
+        let rect = crate::layout::confirm_dialog::button(answer);
         let role = d.role(answer);
         commands
             .spawn((

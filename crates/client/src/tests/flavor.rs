@@ -47,7 +47,7 @@ fn the_end_of_a_won_run_lists_what_it_revealed() {
     let card = s.content.cards.id("lyre_wraith");
     s.flow.set_revealed(vec![card]);
     s.flow
-        .set_unlocked(Some(duel_core::run::Unlock::Power("requiem".into())));
+        .set_unlocked(vec![duel_core::run::Unlock::Power("requiem".into())]);
     let id = s.content.cards.get(card).id.clone();
     s.keeper.save.progress.revealed.insert(id);
     let name = s.content.cards.name(card).to_owned();

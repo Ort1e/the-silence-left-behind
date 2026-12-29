@@ -80,7 +80,7 @@ fn check_path(map: &Map, e: &MapExpect, p: &[NodeRef]) -> Result<(), String> {
         }
     };
     if let Some(r) = e.fights {
-        within("fights", count(NodeKind::Fight), r)?;
+        within("fights", count(NodeKind::Fight) + count(NodeKind::Elite), r)?;
     }
     if let Some(r) = e.events {
         within("events", count(NodeKind::Event), r)?;

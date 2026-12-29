@@ -28,22 +28,22 @@ fn link(c: &mut ChildSpawnerCommands, f: &Fight, run: &Drawn, from: NodeRef, to:
     let taken = run.path.windows(2).any(|w| w[0] == from && w[1] == to);
     let next = run.at == Some(from) && f.can((run.go)(to));
     let (color, size) = if taken {
-        (theme::player(), f.layout.pick(11.0, 8.0))
+        (theme::player(), 11.0)
     } else if next {
-        (theme::GLOW, f.layout.pick(9.0, 7.0))
+        (theme::GLOW, 9.0)
     } else {
-        (theme::PANEL_EDGE, f.layout.pick(7.0, 5.0))
+        (theme::PANEL_EDGE, 7.0)
     };
-    let a = center(f.layout, run.area, run.map, from);
-    let b = center(f.layout, run.area, run.map, to);
+    let a = center(run.area, run.map, from);
+    let b = center(run.area, run.map, to);
     let way = (b - a).normalize_or_zero();
     // A route's map is tight: its dots come closer to the nodes.
     let clear = if run.live { CLEAR } else { CLEAR / 2.0 };
-    let first = radius(f.layout, run.map, run.area, start.kind) + clear;
-    let last = a.distance(b) - radius(f.layout, run.map, run.area, end.kind) - clear;
+    let first = radius(run.map, run.area, start.kind) + clear;
+    let last = a.distance(b) - radius(run.map, run.area, end.kind) - clear;
     let room = (last - first).max(0.0);
     // Evenly spread from one node to the other.
-    let gaps = (room / f.layout.pick(18.0, 13.0)).round().max(1.0);
+    let gaps = (room / 18.0).round().max(1.0);
     for k in 0..=gaps as usize {
         let p = a + way * (first + room * k as f32 / gaps);
         c.spawn((

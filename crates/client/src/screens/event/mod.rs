@@ -9,9 +9,9 @@ mod result;
 #[cfg(test)]
 pub use choice::Choice;
 
-use super::{cards, detail_box, fit_detail, frame, scene};
+use super::{cards, detail_box, frame, scene};
 use crate::input::scroll::Memory;
-use crate::layout::{detail_box as detail_layout, event as layout};
+use crate::layout::event as layout;
 use crate::look::icons::Icons;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, centered};
@@ -40,9 +40,9 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
             story,
             choices,
         } => {
-            scene::draw(c, f, &scene);
+            scene::draw(c, &scene);
             match f.playback.roll() {
-                Some(roll) => odds::draw(c, f, icons, (&name, roll)),
+                Some(roll) => odds::draw(c, icons, (&name, roll)),
                 None => choose(c, f, icons, (&name, &story), &choices),
             }
         }
@@ -52,11 +52,11 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
             story,
             gains,
         } => {
-            scene::draw(c, f, &scene);
+            scene::draw(c, &scene);
             match f.playback.roll() {
-                Some(roll) => odds::draw(c, f, icons, (&name, roll)),
+                Some(roll) => odds::draw(c, icons, (&name, roll)),
                 None => {
-                    head(c, f, (&name, &story));
+                    head(c, (&name, &story));
                     result::draw(c, f, icons, &gains);
                     frame::run_bar(c, f, icons);
                     frame::leave(c, f, icons);
@@ -67,19 +67,18 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
 }
 
 /// The title and the story, over the scene's dark top.
-fn head(c: &mut ChildSpawnerCommands, f: &Fight, (name, story): (&str, &str)) {
-    let l = f.layout;
+fn head(c: &mut ChildSpawnerCommands, (name, story): (&str, &str)) {
     let node = Node {
         flex_direction: FlexDirection::Column,
         align_items: AlignItems::Center,
-        row_gap: px(l.pick(8.0, 2.0)),
-        ..place(layout::head(l))
+        row_gap: px(8.0),
+        ..place(layout::head())
     };
     c.spawn((node, Shrink, Pickable::IGNORE))
         .with_children(|c| {
-            let size = l.pick(theme::SCREEN, theme::TITLE);
+            let size = theme::SCREEN;
             c.spawn(centered(name.to_owned(), size, theme::GLOW));
-            let size = l.pick(theme::BODY_L, theme::SMALL);
+            let size = theme::BODY_L;
             c.spawn(centered(story.to_owned(), size, theme::TEXT));
         });
 }
@@ -91,21 +90,16 @@ fn choose(
     words: (&str, &str),
     choices: &[ChoiceOption],
 ) {
-    head(c, f, words);
+    head(c, words);
     for (i, picked) in choices.iter().enumerate() {
-        choice::draw(c, f, icons, (i, choices.len()), picked);
+        choice::draw(c, icons, (i, choices.len()), picked);
     }
     frame::run_bar(c, f, icons);
     frame::action_bar(c, f, icons, Target::Screen(Go::Over(OverGo::RunMenu)), None);
-    // A named card is read whole beside the pointer's side.
+    // A named card is read whole in the detail box.
     let named = |x: &ChoiceOption| choice::card(x).is_some();
     if choices.iter().any(named) {
-        let l = f.layout;
-        let mut e = detail_box(c, l);
-        e.insert((super::Sides::of(l), super::Floating));
-        if !l.compact() {
-            fit_detail(e, detail_layout::area(l, false));
-        }
+        detail_box(c).insert(super::Floating);
     }
 }
 

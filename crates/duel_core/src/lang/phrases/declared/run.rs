@@ -35,6 +35,18 @@ pub(crate) enum RelicPhrase<'a> {
     MorePicks { n: u8 },
     ReminderDiscount { n: u32 },
     LifeCarried { n: u32 },
+    WeakenFirstSummon { n: i32 },
+    FullEnergyUnder { life: i32 },
+    DrawOnFirstLoss { n: u8 },
+    BurnOnFirstBanish { n: i32 },
+    HalveFirstBattleDamage,
+    BoostOnFirstGraveyardLeave { n: i32 },
+    HealUnder { n: i32, life: i32 },
+    NegateFirstSpell,
+    SendOnFirstPower { n: u8, card: Cards<'a> },
+    EnergyOnPower { n: u32 },
+    HealOnBanishedReturn { n: i32, card: Cards<'a> },
+    RecoverOnFirstPower { n: u8, card: Cards<'a> },
 }}
 
 phrases! { "Outcome";

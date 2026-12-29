@@ -10,13 +10,13 @@ pub mod focus;
 pub mod help;
 mod menu;
 mod overlay;
-mod phone;
 mod picking;
 mod play;
 mod playback;
 mod question;
 mod revision;
 mod screens;
+mod seed;
 mod shown;
 #[cfg(test)]
 mod tests;
@@ -35,7 +35,6 @@ pub use screens::{has_fullscreen, play_quits};
 pub use shown::{Choice, ShelfCard};
 pub use watch::Replay;
 
-use crate::layout::Layout;
 use crate::target::Target;
 use presenter::nav::Navigation;
 use presenter::{CardId, Content, Setup};
@@ -70,8 +69,6 @@ pub struct Fight {
     pub playback: Playback,
     /// What is open over the screen: the deck, the journal, the run menu, a pile…
     pub nav: Navigation,
-    /// The long-press hint, shown once at the first touch (`help.rs`).
-    pub touch_hint: bool,
     /// The controls while Mirror Bot is watched (`watch.rs`).
     pub replay: Replay,
     pub end_dismissed: bool,
@@ -82,10 +79,6 @@ pub struct Fight {
     /// Life left by the dev button, before its limits.
     /// Life points at the start of the fight (player, enemy): the full bars.
     pub full_life: [i32; 2],
-    /// Chosen by the window's size (`layout/`).
-    pub layout: Layout,
-    /// A finger has touched the screen: what only a keyboard does gets a button.
-    pub fingers: bool,
     /// A controller has been used: the same goes for it.
     pub controller: bool,
     /// Bumped at each change: the screen redraws when it did.
@@ -121,14 +114,11 @@ impl Fight {
             picking: Picking::default(),
             playback: Playback::default(),
             nav: Navigation::default(),
-            touch_hint: false,
             replay: Replay::default(),
             end_dismissed: false,
             silent: muted,
             quit: false,
             full_life: [0, 0],
-            layout: Layout::default(),
-            fingers: false,
             controller: false,
             rev: Revision::default(),
         };
@@ -139,6 +129,7 @@ impl Fight {
     /// A new fight is on screen: nothing open over it.
     pub(crate) fn opened(&mut self) {
         self.nav.clear();
+        self.picking.forget();
         self.end_dismissed = false;
         if let Some(g) = self.session.bout.table() {
             self.full_life = g.life();

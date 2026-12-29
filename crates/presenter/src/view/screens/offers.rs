@@ -1,11 +1,12 @@
 //! The cards offered after a fight: the reward, and the upgrades of a boss.
 
 use super::cards::{OfferCard, deck_views};
+use super::gear::PieceView;
 use super::scene::SceneView;
-use crate::Session;
 use crate::scene::moments;
 use crate::text::{Challenge, Stop};
 use crate::view::CardView;
+use crate::{Icon, Session};
 use duel_core::run::RunState;
 
 pub struct RewardView {
@@ -20,6 +21,33 @@ pub struct RewardView {
     pub deck: Vec<CardView>,
     /// The main button's words; none while a replay is watched.
     pub take: Option<String>,
+    /// What a beaten elite left.
+    pub spoils: Option<Spoils>,
+}
+
+/// A beaten elite's piece, or the shards in its place.
+pub struct Spoils {
+    /// The piece's picture; none for shards.
+    pub icon: Option<Icon>,
+    pub words: String,
+}
+
+impl Spoils {
+    fn of(s: &Session) -> Option<Spoils> {
+        match s.flow.run()?.gear.spoils.as_ref()? {
+            duel_core::run::Spoils::Piece(id) => {
+                let piece = PieceView::of(s, s.content.piece(id)?);
+                Some(Spoils {
+                    icon: Some(piece.icon),
+                    words: s.say(Stop::SpoilsPiece { name: piece.name }),
+                })
+            }
+            &duel_core::run::Spoils::Shards(n) => Some(Spoils {
+                icon: None,
+                words: s.say(Stop::SpoilsShards { n }),
+            }),
+        }
+    }
 }
 
 impl RewardView {
@@ -38,6 +66,7 @@ impl RewardView {
             })
         };
         Some(RewardView {
+            spoils: Spoils::of(s),
             scene: SceneView::of(s, moments::REWARD),
             title: s.say(Stop::Victory),
             line,

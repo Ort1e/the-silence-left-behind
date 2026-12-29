@@ -11,7 +11,7 @@ use presenter::Icon;
 pub enum State {
     #[default]
     Normal,
-    /// Under the mouse or the finger.
+    /// Under the mouse.
     Pointed,
     /// Has the controller's or Tab's focus.
     Focused,

@@ -1,7 +1,11 @@
 //! Archetype powers earned during the run (docs/design/game-design.md, "Rewards & powers").
 
-use super::{Run, RunState};
+use super::{Run, RunState, Stat};
 use crate::content::Content;
+use std::collections::BTreeMap;
+
+/// The branch chosen for a power, by its id.
+pub type Branches = BTreeMap<String, Stat>;
 
 impl Run {
     /// The powers an event can still give: unlocked in the save, not owned by the run yet.
@@ -46,6 +50,50 @@ impl Run {
         }
         self.last_power = Some(id.to_owned());
         Ok(())
+    }
+
+    /// Chooses the branch of an owned power, or its root (`None`). A branch needs its stat at the first step; losing
+    /// the points later plays the root and keeps the choice.
+    pub fn choose_branch(
+        &mut self,
+        c: &Content,
+        id: &str,
+        stat: Option<Stat>,
+    ) -> Result<(), String> {
+        if self.state != RunState::Map {
+            return Err("powers are chosen between fights".to_owned());
+        }
+        if !self.powers.iter().any(|p| p == id) {
+            return Err(format!("power '{id}' isn't owned"));
+        }
+        let Some(stat) = stat else {
+            self.branches.remove(id);
+            return Ok(());
+        };
+        let powers = c.archetype(&self.archetype).map(|a| &a.powers);
+        let found = powers.and_then(|p| p.iter().find(|p| p.id == id));
+        if found.and_then(|p| p.branch(stat)).is_none() {
+            return Err(format!("power '{id}' has no {stat:?} branch"));
+        }
+        if self.steps_reached(c, stat) == 0 {
+            let need = self.steps(c).0;
+            return Err(format!("it needs {need} points in {stat:?}"));
+        }
+        self.branches.insert(id.to_owned(), stat);
+        Ok(())
+    }
+
+    /// The branch `id` is played as now: the chosen one, if its stat still reaches it.
+    pub fn active_branch(&self, c: &Content, id: &str) -> Option<Stat> {
+        let stat = *self.branches.get(id)?;
+        (self.steps_reached(c, stat) > 0).then_some(stat)
+    }
+
+    /// `active_branch` of every power that has one.
+    pub fn active_branches(&self, c: &Content) -> Vec<(String, Stat)> {
+        let ids = self.branches.keys();
+        ids.filter_map(|id| Some((id.clone(), self.active_branch(c, id)?)))
+            .collect()
     }
 
     /// The power the next fight starts on (`crate::starting_power`).

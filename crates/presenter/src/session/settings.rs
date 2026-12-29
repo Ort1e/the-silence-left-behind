@@ -58,16 +58,6 @@ impl Session {
         self.set_answers(self.settings().answers.next());
     }
 
-    /// The long-press hint is due: never shown yet.
-    pub fn touch_hint_due(&self) -> bool {
-        !self.settings().touch_hint
-    }
-
-    /// The long-press hint was shown: never again.
-    pub fn saw_touch_hint(&mut self) {
-        self.change(|s| s.touch_hint = true);
-    }
-
     pub fn set_show_mirror(&mut self, show: bool) {
         self.change(|s| s.show_mirror = show);
     }

@@ -4,7 +4,7 @@
 use super::GAP;
 use crate::input::Clickable;
 use crate::input::scroll::{self, Memory, Scrollable};
-use crate::layout::collection::{PHONE, WIDE};
+use crate::layout::collection::{GRID, LABEL, PER_ROW};
 use crate::look::card;
 use crate::look::card_face;
 use crate::look::hit_box;
@@ -28,8 +28,7 @@ pub fn cards(
     (number, page): (usize, &Page),
     at: &Memory,
 ) {
-    let places = f.layout.pick(&WIDE, &PHONE);
-    let (grid, per_row) = (places.grid, places.per_row);
+    let (grid, per_row) = (GRID, PER_ROW);
     let inner = grid.width() - scroll::BAR - GAP - 2.0 * MARGIN;
     // The whole frame, never cropped: 3:4, the height follows the width.
     let width = ((inner - (per_row - 1) as f32 * GAP) / per_row as f32).floor();
@@ -56,10 +55,10 @@ pub fn cards(
     let list_id = list.id();
     list.with_children(|c| {
         for row in &page.rows {
-            if let Some(heading) = row.heading.as_ref().filter(|_| places.label > 0.0) {
+            if let Some(heading) = row.heading.as_ref() {
                 c.spawn((
                     Node {
-                        height: px(places.label),
+                        height: px(LABEL),
                         flex_shrink: 0.0,
                         ..default()
                     },
@@ -98,5 +97,5 @@ fn slot(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, v: &CardView, si
             Clickable(Target::Screen(Go::Over(OverGo::Look(id)))),
         ));
     }
-    e.with_children(|c| card_face::face(c, icons, f.session.voice(), v, (size, f.layout)));
+    e.with_children(|c| card_face::face(c, icons, f.session.voice(), v, size));
 }

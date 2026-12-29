@@ -3,6 +3,7 @@
 use crate::Playing;
 use crate::fight::sync::{Area, Home, Slot, Staged};
 use crate::input::{DragOffset, Hover};
+use crate::layout;
 use crate::look::z;
 use crate::motion::effects::Acts;
 use bevy::ecs::query::QueryData;
@@ -144,15 +145,20 @@ pub fn arrange(
 ) {
     let Pointing { hover, offset } = pointing;
     let dragging = fight.picking.dragging();
-    let base = fight.layout.pick(HOVER_RISE, HOVER_RISE / 3.0);
-    let bottom = fight.layout.screen().y;
+    let base = HOVER_RISE;
+    let bottom = layout::TABLE.screen.y;
     for mut card in &mut cards {
         let (slot, home, staged) = (card.slot, card.home, card.staged);
         let motion = &mut card.motion;
         // A monster that attacks stays in its zone, an arrow leaves it.
         let dragged = dragging == Some(slot.target) && slot.area != Area::Field;
-        let raised = slot.area == Area::Hand
-            && (hover.0 == Some(slot.target) || fight.picking.held() == Some(slot.target));
+        // A held tray card stays down when not pointed: it would hide the tray's title.
+        let pointed = hover.0 == Some(slot.target);
+        let raised = match slot.area {
+            Area::Hand => pointed || fight.picking.held() == Some(slot.target),
+            Area::Shelf => pointed,
+            _ => false,
+        };
         // A pointed hand card below the screen's edge rises until it is whole; it only grows (instead of
         // moving) by what keeps its bottom edge under the pointer. A held one that is not pointed rises a
         // little only, off the zones it may go to.

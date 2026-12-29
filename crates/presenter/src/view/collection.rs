@@ -1,14 +1,15 @@
 //! The collection screen: every card of the classes, the generic cards and the enemies' cards, a page each,
 //! grouped by rarity; a card not seen yet is a face-down slot. Then the powers (locked or not) and the relics.
 
-use super::{CardView, deck_key, relic_text};
+use super::{CardView, binder, deck_key, relic_text};
+use crate::Icon;
 use crate::session::Session;
 use crate::text::{CardWord, Collection};
 use duel_core::CardId;
 use duel_core::Rarity;
 use duel_core::content::{ArchetypeDef, EnemyDef};
 use duel_core::content::{GENERIC, RelicDef};
-use duel_core::describe::{action_text, capitalize};
+use duel_core::describe::{actions_text, capitalize};
 use duel_core::run::unlock::{playable_doctrines, unlocked_powers};
 
 /// One row of a page: the cards of a rarity (`None`: an enemy's, which have none).
@@ -31,14 +32,16 @@ pub struct Entry {
     pub text: String,
     /// Unlocked, or found.
     pub on: bool,
+    /// A piece's picture, in its rarity's color; a shadow without one, until the piece is found.
+    pub piece: Option<(Icon, Option<Rarity>)>,
 }
 
 #[derive(Debug, Clone)]
 pub struct Page {
     pub name: String,
     pub rows: Vec<RarityRow>,
-    pub powers: Vec<Entry>,
-    pub relics: Vec<Entry>,
+    /// The titled lists of a page without cards: powers and relics, or a binder's pieces and sets.
+    pub lists: Vec<(String, Vec<Entry>)>,
     /// The page of an enemy.
     pub enemy: bool,
     pub seen: usize,
@@ -66,8 +69,6 @@ pub struct CollectionView {
     pub hint: String,
     /// The label over the enemies' tabs.
     pub enemies: String,
-    pub powers: String,
-    pub relics: String,
 }
 
 /// The classes the save can play: the only ones the collection tells about.
@@ -86,7 +87,7 @@ fn cards_of(s: &Session, source: &str) -> Vec<CardId> {
 }
 
 /// The cards an enemy plays: those found in its pools, without a draft, each once.
-fn pool_cards(s: &Session, e: &EnemyDef) -> Vec<CardId> {
+pub(super) fn pool_cards(s: &Session, e: &EnemyDef) -> Vec<CardId> {
     let mut cards: Vec<CardId> = e
         .pools
         .iter()
@@ -137,8 +138,7 @@ fn page(s: &Session, name: String, cards: &[CardId], enemy: bool) -> Page {
     Page {
         name,
         rows: rows.collect(),
-        powers: vec![],
-        relics: vec![],
+        lists: vec![],
         enemy,
         seen: seen.count(),
         all: cards.len(),
@@ -163,6 +163,7 @@ fn relic(s: &Session, r: &RelicDef) -> Entry {
             String::new()
         },
         on,
+        piece: None,
     }
 }
 
@@ -181,8 +182,9 @@ pub fn powers(s: &Session) -> Vec<Entry> {
                     true => Collection::Unlocked,
                     false => Collection::Locked,
                 }),
-                text: capitalize(&action_text(s.voice().language(), &p.action)),
+                text: capitalize(&actions_text(s.voice().language(), &p.actions)),
                 on,
+                piece: None,
             });
         }
     }
@@ -196,16 +198,21 @@ pub fn relics(s: &Session) -> Vec<Entry> {
     all.map(|r| relic(s, r)).collect()
 }
 
-/// The powers, then the relics: the order of the entries of the powers page.
+/// The entries of the open list page (powers and relics, or a binder).
 pub fn entries(s: &Session) -> Vec<Entry> {
-    let mut all = powers(s);
-    all.extend(relics(s));
-    all
+    let view = collection(s);
+    let Some(page) = view.pages.get(view.at) else {
+        return vec![];
+    };
+    page.lists
+        .iter()
+        .flat_map(|(_, es)| es.iter().cloned())
+        .collect()
 }
 
-/// How many pages: the classes, the generic cards, the powers and relics, the enemies.
+/// How many pages: the classes, the generic cards, the powers and relics, the binders, the enemies.
 pub fn page_count(s: &Session) -> usize {
-    playable(s).len() + 2 + s.content.enemies.len()
+    2 * playable(s).len() + 2 + s.content.enemies.len()
 }
 
 fn powers_and_relics(s: &Session) -> Page {
@@ -217,8 +224,10 @@ fn powers_and_relics(s: &Session) -> Page {
         rows: vec![],
         seen,
         all: entries.count(),
-        powers,
-        relics,
+        lists: vec![
+            (s.say(Collection::Powers), powers),
+            (s.say(Collection::Relics), relics),
+        ],
         enemy: false,
     }
 }
@@ -243,6 +252,7 @@ pub fn collection(s: &Session) -> CollectionView {
     }
     add(&mut pages, s.say(Collection::Generic), GENERIC, false);
     pages.push(powers_and_relics(s));
+    pages.extend(playable(s).into_iter().map(|a| binder::page(s, a)));
     for e in &c.enemies {
         let cards = pool_cards(s, e);
         pages.push(page(s, s.voice().enemy(e), &cards, true));
@@ -276,7 +286,5 @@ pub fn collection(s: &Session) -> CollectionView {
         title: s.say(Collection::Title),
         hint: s.say(Collection::Hint),
         enemies: s.say(Collection::Enemies),
-        powers: s.say(Collection::Powers),
-        relics: s.say(Collection::Relics),
     }
 }

@@ -151,17 +151,31 @@ impl Game {
     pub(in crate::game) fn battle_damage(&mut self, w: Who, amount: i32) {
         let mut left = amount;
         if amount > 0
-            && !self.piloted(w)
-            && let Some((relic, less)) = self.use_relic(|e| match e {
+            && let Some((relic, less)) = self.use_relic(w, |e| match e {
                 RelicEffect::ReduceFirstBattleDamage { amount } => Some(*amount),
                 _ => None,
             })
         {
             left = (amount - less).max(0);
             self.note(LogEntry::Relic {
+                who: w,
                 relic,
                 did: RelicDid::LessDamage(amount - left),
             });
+        }
+        if left > 0
+            && let Some((relic, _)) = self.use_relic(w, |e| match e {
+                RelicEffect::HalveFirstBattleDamage => Some(0),
+                _ => None,
+            })
+        {
+            let kept = left / 2;
+            self.note(LogEntry::Relic {
+                who: w,
+                relic,
+                did: RelicDid::LessDamage(left - kept),
+            });
+            left = kept;
         }
         self.damage(w, left);
     }

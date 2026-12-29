@@ -17,6 +17,7 @@ fn at(run: &Run) -> RunAt {
         RunState::Event(_) => RunAt::Event,
         RunState::Shop(_) => RunAt::Shop,
         RunState::Upgrade(_) => RunAt::Upgrade,
+        RunState::Gear(_) => RunAt::Gear,
         RunState::Won => RunAt::Won,
         RunState::Lost => RunAt::Lost,
     }
@@ -119,6 +120,16 @@ fn expect_where(c: &Content, run: &Run, e: &RunExpect) -> Result<(), String> {
             return Err(format!("in biome `{now}` instead of `{b}`"));
         }
     }
+    if let Some(want) = e.rank
+        && let Some(node) = run.choices().first()
+    {
+        let got = run.rank(c, *node);
+        if got != want {
+            return Err(format!(
+                "the next enemies have rank {got} instead of {want}"
+            ));
+        }
+    }
     if let Some(f) = e.floor {
         let floor = run.at().map_or(0, |a| a.0 + 1);
         if floor != f {
@@ -153,6 +164,74 @@ fn expect_where(c: &Content, run: &Run, e: &RunExpect) -> Result<(), String> {
             "next fight starts at {} LP instead of {l}",
             run.start_life
         ));
+    }
+    expect_stats(c, run, e)?;
+    expect_gear(c, run, e)
+}
+
+/// The pieces owned, and what the run's stats come to.
+fn expect_gear(c: &Content, run: &Run, e: &RunExpect) -> Result<(), String> {
+    for (what, want, got) in [
+        ("worn", &e.worn, &run.gear.worn),
+        ("in the bag", &e.bag, &run.gear.bag),
+    ] {
+        if let Some(want) = want
+            && set(want) != set(got)
+        {
+            return Err(format!("{got:?} {what} instead of {want:?}"));
+        }
+    }
+    if let Some(want) = e.stats {
+        let [v, f, m] = crate::run::Stat::ALL.map(|s| run.stat(c, s));
+        if (v, f, m) != want {
+            return Err(format!("stats {:?} instead of {want:?}", (v, f, m)));
+        }
+    }
+    if let Some(want) = &e.records {
+        let got = run.earned().cloned().unwrap_or_default();
+        if let Some((id, t)) = want.iter().find(|(id, t)| got.get(id) != Some(t)) {
+            return Err(format!("'{id}' isn't recorded at +{t}: {got:?}"));
+        }
+    }
+    if let Some(want) = e.gear_offered {
+        let got = run.gear_offered().map_or(0, <[String]>::len);
+        if got != want {
+            return Err(format!("{got} pieces on offer instead of {want}"));
+        }
+    }
+    Ok(())
+}
+
+/// What the stats make of the run.
+fn expect_stats(c: &Content, run: &Run, e: &RunExpect) -> Result<(), String> {
+    let checks = [
+        (
+            "points to place",
+            e.points.map(i64::from),
+            i64::from(run.stats.points),
+        ),
+        (
+            "maximum life",
+            e.max_life.map(i64::from),
+            i64::from(run.max_life(c)),
+        ),
+        (
+            "energy at the start of a fight",
+            e.fight_energy.map(i64::from),
+            i64::from(run.start_energy(c)),
+        ),
+        (
+            "shards to remove a card",
+            e.removal_price.map(i64::from),
+            i64::from(run.removal_price(c)),
+        ),
+    ];
+    for (what, want, got) in checks {
+        if let Some(want) = want
+            && want != got
+        {
+            return Err(format!("{what}: {got} instead of {want}"));
+        }
     }
     Ok(())
 }
@@ -193,6 +272,12 @@ fn expect_owned(c: &Content, run: &Run, e: &RunExpect) -> Result<(), String> {
             run.relics.len(),
             run.relics
         ));
+    }
+    if let Some(b) = &e.branches {
+        let active = run.active_branches(c);
+        if active.len() != b.len() || b.iter().any(|x| !active.contains(x)) {
+            return Err(format!("branches {active:?} instead of {b:?}"));
+        }
     }
     if let Some(p) = &e.powers
         && set(&run.powers) != set(p)

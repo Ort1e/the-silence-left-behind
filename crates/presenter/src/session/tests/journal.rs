@@ -34,6 +34,7 @@ fn step(s: &mut Session, label: &str) {
             s.toggle_reward(0);
             s.take_rewards();
         }
+        Screen::Gear => s.take_gear(),
         Screen::Upgrade => {
             s.flow.pick_upgrade(0);
             s.take_upgrade();

@@ -1,8 +1,10 @@
-//! The route screen of a record, with the controller, on a wide screen and a phone.
+//! The route screen of a record, with the controller.
 
 use super::*;
 use crate::tests::kit::all_reached;
 use presenter::Screen;
+
+use crate::tests::every_screen::cells::WINDOW;
 
 /// A run given up after its first node, then its route.
 fn reached(size: (u32, u32)) {
@@ -27,6 +29,5 @@ fn reached(size: (u32, u32)) {
 
 #[test]
 fn everything_on_the_route_is_reached() {
-    reached((1920, 1080));
-    reached((844, 390));
+    reached(WINDOW);
 }

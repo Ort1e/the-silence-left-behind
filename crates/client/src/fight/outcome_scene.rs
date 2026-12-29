@@ -1,5 +1,6 @@
 //! The scene behind "Victory!" and "Defeat.": the boss's own after a boss, else the moment's.
 
+use crate::layout;
 use crate::look::theme;
 use crate::look::z;
 use crate::place;
@@ -30,7 +31,7 @@ pub(super) fn spawn<'a>(
     } else {
         lights.fight
     };
-    let screen = Rect::from_corners(Vec2::ZERO, f.layout.screen());
+    let screen = Rect::from_corners(Vec2::ZERO, layout::TABLE.screen);
     let mut over = commands.spawn((
         Node {
             overflow: Overflow::clip(),
@@ -39,6 +40,6 @@ pub(super) fn spawn<'a>(
         BackgroundColor(light),
         GlobalZIndex(z::PROMPT_END - 1),
     ));
-    over.with_children(|c| scene::parts(c, f.layout, &picture));
+    over.with_children(|c| scene::parts(c, &picture));
     over
 }

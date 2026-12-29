@@ -35,12 +35,17 @@ pub struct PoolAi {
     pub(in crate::game) reserved: Vec<CardId>,
     /// Spells and traps played this turn: an extra one (a draw) is never the same card.
     pub(in crate::game) played: Vec<CardId>,
+    /// Spells or traps its next turn plays on top of the one (`DrawOnFirstLoss`).
+    pub(in crate::game) extra_plays: u32,
     /// The last pool it may play from (`PlayerSetup::last_pool`); `None` = all.
     pub(crate) last_pool: Option<usize>,
     /// Enemy turns per pool (`PlayerSetup::pool_turns`).
     pub(in crate::game) pool_turns: u32,
     /// Its `acts_at_life` thresholds passed so far: the pools it plays ahead of the turns.
     pub(in crate::game) acts_passed: u32,
+    /// What its rank gives (`PlayerSetup::enemy_attack`, `pools_early`).
+    pub(in crate::game) rank_attack: i32,
+    pub(in crate::game) pools_early: u32,
 }
 
 impl PoolAi {
@@ -57,9 +62,12 @@ impl PoolAi {
             same_spot_shown: false,
             reserved: Vec::new(),
             played: Vec::new(),
+            extra_plays: 0,
             last_pool: None,
             pool_turns: crate::content::DEFAULT_POOL_TURNS,
             acts_passed: 0,
+            rank_attack: 0,
+            pools_early: 0,
         }
     }
 
@@ -72,6 +80,7 @@ impl PoolAi {
     /// passed are pools it plays ahead of the turns.
     fn pool_at(&self, turn: u32) -> (usize, u32) {
         let skip = u32::from(self.next_pool_early) + self.acts_passed;
+        let turn = turn + self.pools_early;
         let (pool, cycles) = self.def.rotation.at(turn, skip, self.pool_turns);
         (pool.min(self.last_pool.unwrap_or(usize::MAX)), cycles)
     }

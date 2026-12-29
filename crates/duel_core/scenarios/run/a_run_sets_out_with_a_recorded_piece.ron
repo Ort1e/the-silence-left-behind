@@ -1,0 +1,14 @@
+// Four pieces in the binder: three are offered, and no way is open until one is taken or all are left.
+#![enable(implicit_some)]
+Run(
+    rule: "A run starts with one piece chosen among three of the binder, and that piece is never sold",
+    doc: "docs/design/traveler.md#the-collection",
+    binder: [("walking_staff", 1), ("plain_scarf", 0), ("blank_letter", 0), ("patched_coat", 0)],
+    shards: 300,
+    steps: [
+        Expect((gear_offered: 3, choices: 0, worn: [])),
+        TakeGear(0),
+        Expect((gear_offered: 0)),
+        ClimbTo(Reminder),
+    ],
+)

@@ -22,6 +22,7 @@ fn screen(s: Screen) -> &'static str {
         Screen::Setup => "single fight",
         Screen::Map => "map",
         Screen::Inventory => "inventory",
+        Screen::Traveler => "traveler",
         Screen::Fight => "fight",
         Screen::Reward => "reward",
         Screen::Chest => "chest",
@@ -29,6 +30,7 @@ fn screen(s: Screen) -> &'static str {
         Screen::Event => "event",
         Screen::Shop => "shop",
         Screen::Upgrade => "upgrade",
+        Screen::Gear => "boss gear",
         Screen::RunOver => "run over",
         Screen::Options => "options",
         Screen::Help => "help",
@@ -52,7 +54,7 @@ fn overlay(o: Covering) -> &'static str {
 }
 
 /// Every screen, for the test below. A new variant already fails to build in `screen`; add it here too.
-const ALL: [Screen; 25] = [
+const ALL: [Screen; 27] = [
     Screen::Menu,
     Screen::NewRun,
     Screen::TutorialOffer,
@@ -64,6 +66,7 @@ const ALL: [Screen; 25] = [
     Screen::Setup,
     Screen::Map,
     Screen::Inventory,
+    Screen::Traveler,
     Screen::Fight,
     Screen::Reward,
     Screen::Chest,
@@ -71,6 +74,7 @@ const ALL: [Screen; 25] = [
     Screen::Event,
     Screen::Shop,
     Screen::Upgrade,
+    Screen::Gear,
     Screen::RunOver,
     Screen::Options,
     Screen::Help,

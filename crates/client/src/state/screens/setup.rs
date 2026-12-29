@@ -80,6 +80,9 @@ impl Fight {
                     }
                 })
             }
+            SetupGo::Level(n) => when(self.setting_run() && n <= s.open_level(), move |f| {
+                f.session.pick_level(n);
+            }),
             SetupGo::Enemy(i) => when(single && i < s.content.enemies.len(), move |f| {
                 let s = &mut f.session;
                 if let Some(e) = s.content.enemies.get(i) {

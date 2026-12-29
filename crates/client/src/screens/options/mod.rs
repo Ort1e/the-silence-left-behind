@@ -6,7 +6,7 @@ use super::setup::{choice, label};
 use super::{column, frame};
 use crate::input::Clickable;
 use crate::input::scroll::{self, Memory, Scrollable};
-use crate::layout::options::{CHOICES, PHONE_CHOICES};
+use crate::layout::options::CHOICES;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
 use crate::look::{hit_box, panel};
@@ -48,21 +48,20 @@ fn window_mode(fight: Res<Playing>, mut windows: Query<&mut Window, With<Primary
 }
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
-    frame::base(c, f);
+    frame::base(c);
     let s = &f.session;
     let say = |o: Options| s.say(o);
     let paused = s.paused();
-    let layout = f.layout;
     let title = if paused {
         Options::Paused
     } else {
         Options::Title
     };
-    frame::title(c, f, say(title));
+    frame::title(c, say(title));
     if paused {
         paused_hint(c, f);
     }
-    let choices = layout.pick(CHOICES, PHONE_CHOICES);
+    let choices = CHOICES;
     let area = Rect::new(
         choices.min.x,
         choices.min.y,
@@ -87,10 +86,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
 fn paused_hint(c: &mut ChildSpawnerCommands, f: &Fight) {
     let hint = Rect::new(160.0, 160.0, 1760.0, 200.0);
     let words = f.session.say(Options::PausedHint);
-    c.spawn(column(
-        f.layout.pick(hint, Rect::new(10.0, 72.0, 1160.0, 102.0)),
-    ))
-    .with_child(text(words, theme::BODY, theme::MUTED));
+    c.spawn(column(hint))
+        .with_child(text(words, theme::BODY, theme::MUTED));
 }
 
 /// One setting on one line: its name, then its control on the right.
@@ -126,7 +123,7 @@ fn selector(c: &mut ChildSpawnerCommands, word: &str, p: OptionPick) {
     choice(c, word, Go::Over(OverGo::OptionsPick(p)));
 }
 
-/// Sound, then language, motion and touch.
+/// Sound, then language, motion and the controls.
 fn sound_settings(c: &mut ChildSpawnerCommands, f: &Fight) {
     let s = &f.session;
     let say = |o: Options| s.say(o);
@@ -143,8 +140,8 @@ fn sound_settings(c: &mut ChildSpawnerCommands, f: &Fight) {
         };
         selector(c, &word, OptionPick::Motion);
     });
-    line(c, say(Options::Touch), |c| {
-        choice(c, &say(Options::TouchControls), Go::Nav(NavGo::Controls));
+    line(c, say(Options::Controls), |c| {
+        choice(c, &say(Options::ControlsShow), Go::Nav(NavGo::Controls));
     });
 }
 
@@ -215,13 +212,7 @@ fn bars(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         s.say(Report::Open),
         Target::Screen(Go::Over(OverGo::Report)),
     ));
-    frame::action_bar_as(
-        c,
-        f,
-        icons,
-        (back, Target::Screen(Go::Nav(NavGo::Back))),
-        main,
-    );
+    frame::action_bar_as(c, icons, (back, Target::Screen(Go::Nav(NavGo::Back))), main);
 }
 
 /// The music's level: one box per step, and the percentage.
@@ -249,7 +240,7 @@ fn level_box(c: &mut ChildSpawnerCommands, f: &Fight, go: Go) {
         (true, true) => theme::MUTED,
         _ => theme::BUTTON,
     };
-    let size = crate::layout::options::level(f.layout);
+    let size = crate::layout::options::level();
     c.spawn((
         Node {
             width: px(size.x),
@@ -285,5 +276,5 @@ fn volume(c: &mut ChildSpawnerCommands, f: &Fight) {
     } else {
         Options::Mute
     };
-    choice(c, &f.keyless(s.say(mute)), Go::Set(OptionGo::Mute));
+    choice(c, &s.say(mute), Go::Set(OptionGo::Mute));
 }

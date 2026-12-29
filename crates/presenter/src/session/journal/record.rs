@@ -34,6 +34,7 @@ fn title(c: &Content, run: &Run, at: NodeRef) -> String {
     };
     match n.kind {
         NodeKind::Fight => format!("Floor {floor}: fight against {}", enemy(c, &n.enemy)),
+        NodeKind::Elite => format!("Floor {floor}: elite, {}", enemy(c, &n.enemy)),
         NodeKind::Boss => format!("Floor {floor}: the boss, {}", enemy(c, &n.enemy)),
         NodeKind::Event => {
             let name = c

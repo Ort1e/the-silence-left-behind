@@ -1,7 +1,7 @@
 //! The run's journal over every screen (L, or the Log button): a page of its lines, the buttons to turn
 //! the pages. Its lines are English (`presenter::session::journal`).
 
-use crate::layout::journal::{CONSOLE, PAGE, PHONE_PAGE};
+use crate::layout::journal::{CONSOLE, PAGE};
 use crate::look::icons::Icons;
 use crate::look::panel;
 use crate::look::theme::{self, text};
@@ -24,21 +24,13 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         Screen::Fight => Journal::HintFight,
         _ => Journal::Hint,
     };
-    // The hint is about keys: a phone has the buttons below.
-    let hint = match f.layout.compact() {
-        true => String::new(),
-        false => s.say(hint),
-    };
-    frame::heading(c, f, &s.say(Journal::Title), &hint);
+    let hint = s.say(hint);
+    frame::heading(c, &s.say(Journal::Title), &hint);
     let rows = f.log_rows();
     let (page, pages) = f.log_page();
-    let area = f.layout.pick(PAGE, PHONE_PAGE);
+    let area = PAGE;
     let mut lines = c.spawn(panel::padded(area));
-    if f.layout.compact() {
-        lines
-            .entry::<Node>()
-            .and_modify(|mut n| n.row_gap = px(2.0));
-    }
+
     lines.with_children(|c| {
         if rows.is_empty() {
             c.spawn(text(s.say(Journal::Empty), theme::BODY, theme::MUTED));
@@ -59,9 +51,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             ));
         }
     });
-    if !f.layout.compact() {
-        console(c, f);
-    }
+    console(c, f);
     let older = (page > 0).then(|| {
         (
             s.say(Journal::Older),
@@ -76,7 +66,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         )
     });
     let label = s.say(Journal::Page { n, all: pages });
-    frame::pager(c, f, icons, (older, newer), &label);
+    frame::pager(c, icons, (older, newer), &label);
 }
 
 /// The console: the last answers, then the line being typed.

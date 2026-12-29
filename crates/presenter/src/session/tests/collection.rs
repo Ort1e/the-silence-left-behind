@@ -68,26 +68,27 @@ fn a_new_save_has_seen_only_the_starters() {
     let powers = view
         .pages
         .iter()
-        .find(|p| p.rows.is_empty())
+        .find(|p| p.name == s.say(crate::text::Collection::PowersAndRelics))
         .expect("the powers page");
-    // Only a class's starter relic is known from the start.
+    // One page lists the powers of every class the save can play, another the relics.
     let starters = ["Ferryman's Obol", "Mourner's Bell"];
     let known = |r: &&crate::view::Entry| r.on;
     assert!(
-        powers
-            .relics
+        powers.lists[1]
+            .1
             .iter()
             .filter(known)
             .all(|r| starters.contains(&r.name.as_str()))
     );
     assert!(
-        powers
-            .relics
+        powers.lists[1]
+            .1
             .iter()
             .filter(|r| !r.on)
             .all(|r| r.text.is_empty())
     );
-    assert!(view.cards_seen.contains(&format!("{} of", all.len())));
+    // Counted over the pages shown: not those of a locked class.
+    assert!(view.cards_seen.contains(&format!("{} of", wanted.len())));
 }
 
 /// Seen in the offer is enough, and the save keeps it.
@@ -187,32 +188,30 @@ fn every_power_is_locked_or_unlocked() {
         let view = collection(s);
         view.pages
             .into_iter()
-            .find(|p| p.rows.is_empty())
+            .find(|p| p.name == s.say(crate::text::Collection::PowersAndRelics))
             .expect("the powers page")
     };
-    // One page lists the powers of every class.
+    // One page lists the powers of every class the save can play.
     let classes = s.content.archetypes.clone();
     let fresh = page(&s);
-    assert_eq!(
-        fresh.powers.len(),
-        classes.iter().map(|a| a.powers.len()).sum::<usize>()
-    );
-    let on = fresh.powers.iter().filter(|p| p.on).count();
+    let fresh_powers = &fresh.lists[0].1;
+    assert_eq!(fresh_powers.len(), classes[0].powers.len());
+    let on = fresh_powers.iter().filter(|p| p.on).count();
     assert_eq!(
         on,
-        classes
-            .iter()
-            .map(|a| a.starting_powers().len() + a.unlocked_at_start.len())
-            .sum::<usize>(),
-        "basic + new save's"
+        classes[0].starting_powers().len() + classes[0].unlocked_at_start.len(),
+        "the first class's basic + new save's: the other is locked"
     );
-    assert!(fresh.powers.iter().all(|p| !p.text.is_empty()));
+    assert!(fresh_powers.iter().all(|p| !p.text.is_empty()));
     let mut all = Vec::new();
     for a in &classes {
         all.extend(every_unlock(&s.content, &a.id));
     }
     s.keeper.save.progress.unlocked = all;
-    assert!(page(&s).powers.iter().all(|p| p.on), "an all-unlocked save");
+    assert!(
+        page(&s).lists[0].1.iter().all(|p| p.on),
+        "an all-unlocked save"
+    );
 }
 
 /// An enemy's page is "???" until one of its cards was seen: its name tells what is ahead.
@@ -300,7 +299,7 @@ fn an_unmet_enemy_is_hidden_and_a_doctrine_is_not_counted_twice() {
     let total: usize = view
         .pages
         .iter()
-        .filter(|p| !p.enemy && p.powers.is_empty())
+        .filter(|p| !p.enemy && p.lists.is_empty())
         .map(|p| p.all)
         .sum();
     let enemy_only: usize = s
@@ -314,4 +313,54 @@ fn an_unmet_enemy_is_hidden_and_a_doctrine_is_not_counted_twice() {
     // The counter is "seen of all": its `all` is the classes' and generic cards plus the enemies' own.
     let all = format!("{}", total + enemy_only);
     assert!(view.cards_seen.contains(&all), "{}", view.cards_seen);
+}
+
+#[test]
+fn a_binder_page_lists_every_piece_and_tracks_what_is_found() {
+    let mut s = Session::new(test_content().clone(), None);
+    let gear_heading = s.say(crate::text::Gear::Heading);
+    let binder_idx = collection(&s)
+        .pages
+        .iter()
+        .position(|p| p.lists.first().is_some_and(|(h, _)| h == &gear_heading))
+        .expect("a binder page");
+    s.pages.show_collection_page(binder_idx);
+    let empty = &collection(&s).pages[binder_idx];
+    assert_eq!(empty.seen, 0);
+    assert!(empty.all > 0);
+    assert!(
+        empty.lists[0]
+            .1
+            .iter()
+            .all(|e| !e.on && e.piece.is_some_and(|(_, r)| r.is_none()))
+    );
+    let piece = s
+        .content
+        .gear
+        .iter()
+        .find(|g| s.content.finds("dirgewrought", g))
+        .expect("a piece")
+        .id
+        .clone();
+    s.keeper
+        .save
+        .progress
+        .binders
+        .entry("dirgewrought".to_owned())
+        .or_default()
+        .pieces
+        .insert(piece, 1);
+    let found = &collection(&s).pages[binder_idx];
+    assert_eq!(found.seen, 1);
+    let kept = found.lists[0]
+        .1
+        .iter()
+        .find(|e| e.on)
+        .expect("the found piece");
+    assert!(kept.piece.is_some_and(|(_, r)| r.is_some()));
+    assert!(kept.text.contains(&s.say(crate::text::Gear::Tempered)));
+    assert_eq!(
+        crate::view::entries(&s).len(),
+        found.lists.iter().map(|(_, es)| es.len()).sum::<usize>()
+    );
 }

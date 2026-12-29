@@ -1,9 +1,9 @@
 //! The daily run: the same seed, class and unlocks for everyone on one UTC day (`docs/DECISIONS.md`, 2026-12-22).
 //! The clock is read by the caller; here a day is a number of seconds, so the same day gives the same run everywhere.
 
-use super::Unlock;
+use super::{Pieces, Start, Unlock};
 use crate::content::Content;
-use crate::rng::mix;
+use crate::rng::{Rng, mix};
 
 const DAY_SECS: u64 = 86_400;
 /// Seeds are drawn below this, like the ones a player's new run draws.
@@ -50,16 +50,29 @@ impl Day {
         mix(self.year * 10_000 + self.month * 100 + self.day) % SEEDS
     }
 
-    /// The class of the day: the Doctrines playable from the start, one after the other.
+    /// The class of the day: every Doctrine, one after the other, whatever the save has unlocked.
     pub fn class(&self, c: &Content) -> Option<String> {
-        let at_start = &c.rules.doctrines_at_start;
+        let all = &c.rules.doctrines;
         let n = usize::try_from(self.number).ok()?;
-        at_start.get(n.checked_rem(at_start.len())?).cloned()
+        all.get(n.checked_rem(all.len())?).cloned()
     }
 
-    /// What everyone starts with: nothing unlocked, as a new save.
-    pub fn unlocks(&self) -> Vec<Unlock> {
-        Vec::new()
+    /// The pieces everyone chooses the first one among: three of `class`'s, drawn by the day, untempered, level 0.
+    pub fn start(&self, c: &Content, class: &str) -> Start {
+        let found = c.gear.iter().filter(|g| c.finds(class, g));
+        let mut left: Vec<&str> = found.map(|g| g.id.as_str()).collect();
+        let mut rng = Rng::new(mix(self.seed()));
+        let mut pieces = Pieces::new();
+        while pieces.len() < 3 && !left.is_empty() {
+            pieces.insert(left.swap_remove(rng.below(left.len())).to_owned(), 0);
+        }
+        Start { pieces, level: 0 }
+    }
+
+    /// What everyone starts with: every Doctrine, and no power a win unlocks.
+    pub fn unlocks(&self, c: &Content) -> Vec<Unlock> {
+        let all = c.rules.doctrines.iter();
+        all.map(|d| Unlock::Doctrine(d.clone())).collect()
     }
 }
 
@@ -73,6 +86,16 @@ mod tests {
         assert_eq!(day.label(), "2000-02-29");
         assert_eq!(Day::of(1_798_761_599).label(), "2026-12-31");
         assert_eq!(Day::of(0).label(), "1970-01-01");
+    }
+
+    /// Whatever a save has unlocked: everyone plays the same class, a locked one too.
+    #[test]
+    fn the_days_take_every_doctrine_in_turn() {
+        let c = crate::test_support::test_content();
+        let of = |day: u64| Day::of(day * 86_400).class(c).expect("a class");
+        let mut two = [of(20_000), of(20_001)];
+        two.sort();
+        assert_eq!(two, ["dirgewrought", "lychgate"]);
     }
 
     #[test]

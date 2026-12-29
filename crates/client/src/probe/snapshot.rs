@@ -1,4 +1,4 @@
-//! One frame as JSON: the screen, whether it is still moving, and what can be touched where. `scroll` is
+//! One frame as JSON: the screen, whether it is still moving, and what can be clicked where. `scroll` is
 //! each list's position and how far it goes.
 
 use crate::Playing;
@@ -14,7 +14,7 @@ use bevy::prelude::*;
 use bevy::ui::UiGlobalTransform;
 use bevy::window::PrimaryWindow;
 
-type Touchable = (
+type Spot = (
     Entity,
     &'static Clickable,
     &'static ComputedNode,
@@ -30,10 +30,10 @@ type List = (
 /// A card's text: a screen's box, or the fight's preview.
 type Told = Or<(With<Detail>, With<Preview>)>;
 
-/// The laid-out boxes: what can be touched, and what scrolls.
+/// The laid-out boxes: what can be clicked, and what scrolls.
 #[derive(SystemParam)]
 pub struct Shown<'w, 's> {
-    clickables: Query<'w, 's, Touchable>,
+    clickables: Query<'w, 's, Spot>,
     parents: Query<'w, 's, &'static ChildOf>,
     lists: Query<'w, 's, List, With<Scrollable>>,
     texts: Query<'w, 's, &'static InheritedVisibility, Told>,
@@ -46,7 +46,7 @@ fn rect(n: &ComputedNode, g: &UiGlobalTransform) -> Rect {
 }
 
 impl Shown<'_, '_> {
-    /// The part of an entity's box that can be touched, in the page's pixels: inside the window and the
+    /// The part of an entity's box that can be clicked, in the page's pixels: inside the window and the
     /// lists it scrolls with.
     fn seen(&self, e: Entity, mut at: Rect) -> Option<Rect> {
         for up in self.parents.iter_ancestors(e) {
@@ -117,7 +117,6 @@ pub fn json(frame: u64, fight: &Playing, icons: &Icons, hover: &Hover, shown: &S
         format!("\"run\":{:?}", state.unwrap_or_default()),
         format!("\"floor\":{}", run.map_or(0, |r| r.path.len())),
         format!("\"deck\":{}", run.map_or(0, |r| r.cards.len())),
-        format!("\"compact\":{}", fight.layout.compact()),
         format!("\"journal\":{}", fight.log_over()),
         format!("\"preparing\":{}", icons.baked().pending()),
         format!("\"busy\":{busy}"),

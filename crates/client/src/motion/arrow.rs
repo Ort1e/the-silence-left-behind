@@ -1,6 +1,7 @@
 //! The arrow: from a held card that waits for its target to the pointer, or from an enemy attacker to its target.
 
 use crate::input::PointerAt;
+use crate::layout;
 use crate::look::theme;
 use crate::look::z;
 use crate::state::Fight;
@@ -60,7 +61,7 @@ fn center(f: &Fight, who: Who, z: usize) -> Option<Vec2> {
 
 fn middle(f: &Fight, who: Who, zone: Zone) -> Option<Vec2> {
     let n = f.session.bout.table()?.zones(who, zone);
-    Some(f.layout.zone(who, zone, n).center())
+    Some(layout::zone(who, zone, n).center())
 }
 
 /// The held card attacks, or is about to.
@@ -76,7 +77,7 @@ pub fn ends(f: &Fight, pointer: Option<Vec2>) -> Option<(Vec2, Vec2)> {
     if let Some((attacker, target)) = f.attack_window().filter(|_| !f.choosing()) {
         let to = match target {
             Some(t) => center(f, Who::Player, t)?,
-            None => f.layout.life(Who::Player),
+            None => layout::life(Who::Player),
         };
         return Some((center(f, Who::Enemy, attacker)?, to));
     }

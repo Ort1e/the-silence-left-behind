@@ -26,6 +26,34 @@ impl Lacks {
 }
 
 impl Words {
+    /// The classes' own texts, and their powers' names.
+    fn missing_classes(&self, c: &Content, optional: &Words, out: &mut Lacks) {
+        for a in &c.archetypes {
+            let file = format!("archetypes/{}/archetype.ron", a.id);
+            let words = self.archetype(&a.id);
+            out.need(words.map(|w| &w.name), &file, &a.id, "name");
+            let has = optional.archetype(&a.id);
+            // Only those the English file gives.
+            let texts = [
+                (has.map(|w| &w.intro), words.map(|w| &w.intro), "intro"),
+                (has.map(|w| &w.title), words.map(|w| &w.title), "title"),
+                (
+                    has.map(|w| &w.presentation),
+                    words.map(|w| &w.presentation),
+                    "presentation",
+                ),
+            ];
+            for (english, text, field) in texts {
+                if english.is_some_and(|t| !t.is_empty()) {
+                    out.need(text, &file, &a.id, field);
+                }
+            }
+            for p in &a.powers {
+                out.need(self.powers.get(&p.id), &file, &p.id, "name");
+            }
+        }
+    }
+
     /// What isn't there of everything the player can read. `drafts`: theirs too. `optional`: the English,
     /// for the texts that a card or a class may not have (the others don't look at it).
     fn missing(&self, c: &Content, drafts: bool, optional: &Words) -> Vec<Missing> {
@@ -47,18 +75,7 @@ impl Words {
                 out.need(words.map(|w| &w.text), &file, &d.id, "text");
             }
         }
-        for a in &c.archetypes {
-            let file = format!("archetypes/{}/archetype.ron", a.id);
-            let words = self.archetype(&a.id);
-            out.need(words.map(|w| &w.name), &file, &a.id, "name");
-            let intro = optional.archetype(&a.id);
-            if intro.is_some_and(|w| !w.intro.is_empty()) {
-                out.need(words.map(|w| &w.intro), &file, &a.id, "intro");
-            }
-            for p in &a.powers {
-                out.need(self.powers.get(&p.id), &file, &p.id, "name");
-            }
-        }
+        self.missing_classes(c, optional, &mut out);
         let class = c.archetypes.iter().flat_map(|a| {
             let file = format!("archetypes/{}/archetype.ron", a.id);
             a.relics.iter().map(move |r| (file.clone(), r))
@@ -72,6 +89,12 @@ impl Words {
             if r.draft {
                 out.need(self.drafts.get(&r.id), &file, &r.id, "text in `drafts`");
             }
+        }
+        for g in &c.gear {
+            out.need(self.gear.get(&g.id), "generic.ron", &g.id, "name");
+        }
+        for s in &c.gear_sets {
+            out.need(self.gear_sets.get(&s.id), "generic.ron", &s.id, "name");
         }
         for e in &c.enemies {
             let file = format!("enemies/{}/enemy.ron", e.id);

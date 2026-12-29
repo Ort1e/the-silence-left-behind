@@ -2,6 +2,7 @@
 //! card removal for memory shards. The shelves are drawn from the node's own rng, so a resumed save shows the same ones.
 
 use super::chest::relics_to_find;
+use super::record;
 use super::reward::reward_pool;
 use super::{NodeKind, NodeRef, Run, RunState};
 use crate::card::{CardId, Rarity};
@@ -24,6 +25,8 @@ pub struct ShopStock {
     pub cards: Vec<Shelf>,
     /// A relic id and its price; `None` if none was left or it was bought.
     pub relic: Option<(String, u32)>,
+    /// A piece of gear and its price; `None` if the run has them all or it was bought.
+    pub gear: Option<(String, u32)>,
 }
 
 /// Why something on sale can't be bought now.
@@ -72,11 +75,21 @@ impl Run {
         }
         let price = self.reminder_price(c, rules.relic_price);
         let relic = self.pick_relic(&relics_to_find(c, a)).map(|id| (id, price));
-        Ok(ShopStock { cards, relic })
+        let mut pieces = self.missing_gear(c);
+        self.rng.shuffle(&mut pieces);
+        let gear = pieces.pop().map(|id| {
+            record(&mut self.gear.found, &id, 0);
+            let price = self.gear_price(c, &id);
+            (id, price)
+        });
+        Ok(ShopStock { cards, relic, gear })
     }
 
     /// What removing a card costs now: the first price, plus the rise for each card removed already.
     pub fn removal_price(&self, c: &Content) -> u32 {
+        if self.free_removal(c) {
+            return 0;
+        }
         let (first, rise) = c.rules.shop.removal_price;
         self.reminder_price(c, first + rise * self.removals_paid)
     }
@@ -119,6 +132,17 @@ impl Run {
         (self.shards < shelf.price).then_some(Refusal::Shards)
     }
 
+    /// Buys the piece of gear on sale.
+    pub fn buy_gear(&mut self, c: &Content) -> Result<(), String> {
+        let (id, price) = self.stock()?.gear.clone().ok_or("no gear on sale")?;
+        self.pay(price)?;
+        self.gain_gear(c, &id);
+        if let RunState::Shop(s) = &mut self.state {
+            s.gear = None;
+        }
+        Ok(())
+    }
+
     /// Buys the relic on sale.
     pub fn buy_relic(&mut self) -> Result<(), String> {
         let (id, price) = self.stock()?.relic.clone().ok_or("no relic on sale")?;
@@ -136,10 +160,16 @@ impl Run {
         if !self.removable(c).contains(&card) {
             return Err(format!("card {card} can't be removed"));
         }
+        let free = self.free_removal(c);
         let price = self.removal_price(c);
         self.pay(price)?;
         self.remove_card(c, card)?;
-        self.removals_paid += 1;
+        // A free one doesn't raise the next price.
+        if free {
+            self.use_free_removal();
+        } else {
+            self.removals_paid += 1;
+        }
         Ok(())
     }
 

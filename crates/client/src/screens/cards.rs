@@ -1,17 +1,16 @@
-//! The card lists of the run screens: an offer, the run's deck. On a phone, whole 3:4 cards in a
-//! grid (scrollable for the deck); a long press reads a card in the detail box, not shrunk under it.
+//! The card lists of the run screens: an offer, the run's deck.
 
-use super::{column, detail_box, fit_detail, frame};
+use super::{column, detail_box, frame};
 use crate::input::Clickable;
-use crate::input::scroll::{self, Memory};
-use crate::layout::cards::{DECK, PHONE_GRID, PHONE_PER_ROW, detail};
+use crate::input::scroll::Memory;
+use crate::layout;
+use crate::layout::cards::DECK;
 use crate::look::card;
 use crate::look::card_face;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::terms;
 use crate::look::theme::{self, centered, text};
-use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, NavGo, OverGo, RunGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -24,11 +23,8 @@ const COLUMN: f32 = 340.0;
 const CARD: Vec2 = Vec2::new(200.0, 270.0);
 
 const PER_ROW: usize = 8;
-/// A deck card on a wide screen, 3:4 as the artwork.
+/// A deck card 3:4 as the artwork.
 const DECK_CARD: Vec2 = Vec2::new(135.0, 180.0);
-
-/// Room kept around the phone's cards inside the grid: their shadow and edge glow stay visible.
-const MARGIN: f32 = 10.0;
 
 /// What a card list is drawn from.
 #[derive(Clone, Copy)]
@@ -45,13 +41,7 @@ pub fn draw_offer(
     offer: &[OfferCard],
     go: impl Fn(usize, CardId) -> Go,
 ) {
-    let layout = f.layout;
-    if layout.compact() {
-        offer_phone(c, f, icons, offer, go);
-        fit_detail(detail_box(c, layout), detail(layout, false));
-        return;
-    }
-    let screen = layout.screen().x;
+    let screen = layout::TABLE.screen.x;
     // Narrower columns for an offer longer than usual (`MoreOffered`).
     let step = COLUMN.min(screen / offer.len().max(1) as f32);
     let (top, under) = (220.0, (520.0, 900.0));
@@ -89,53 +79,16 @@ pub fn draw_offer(
     }
 }
 
-/// A phone's offer: whole 3:4 cards, centered in the grid, five a row at most; a short last row
-/// is centered too. A long press reads a card in the detail box.
-fn offer_phone(
-    c: &mut ChildSpawnerCommands,
-    f: &Fight,
-    icons: &Icons,
-    offer: &[OfferCard],
-    go: impl Fn(usize, CardId) -> Go,
-) {
-    let area = PHONE_GRID;
-    let per_row = offer.len().clamp(1, PHONE_PER_ROW);
-    let rows = offer.len().div_ceil(per_row);
-    let gap = scroll::GAP;
-    let width = ((area.width() - 2.0 * MARGIN - (per_row - 1) as f32 * gap) / per_row as f32)
-        .min((area.height() - 2.0 * MARGIN - (rows - 1) as f32 * gap) / rows as f32 * 3.0 / 4.0)
-        .min(230.0)
-        .floor();
-    let size = Vec2::new(width, (width * 4.0 / 3.0).round());
-    let block = rows as f32 * size.y + (rows - 1) as f32 * gap;
-    let top = area.min.y + (area.height() - block) / 2.0;
-    for (i, offered) in offer.iter().enumerate() {
-        let (id, view) = (offered.id, &offered.view);
-        let (col, row) = (i % per_row, i / per_row);
-        let in_row = (offer.len() - row * per_row).min(per_row);
-        let row_w = in_row as f32 * size.x + (in_row - 1) as f32 * gap;
-        let x = area.min.x + (area.width() - row_w) / 2.0 + col as f32 * (size.x + gap);
-        let y = top + row as f32 * (size.y + gap);
-        let min = Vec2::new(x, y);
-        let r = Rect::from_corners(min, min + size);
-        face(c, f, icons, view, (r, go(i, id)));
-        super::challenge::watch::mark(c, f, r, f.session.flow.picked().contains(&i));
-    }
-}
-
-/// One card per name, `go` on a click; on a wide screen the rows overlap when the deck is big.
+/// One card per name, `go` on a click; the rows overlap when the deck is big.
 pub fn draw_deck(
     c: &mut ChildSpawnerCommands,
     on: Shown,
     deck: &[CardView],
     go: impl Fn(CardId) -> Go,
-    at: &Memory,
+    _at: &Memory,
 ) {
     let Shown { f, icons } = on;
-    let layout = f.layout;
-    if layout.compact() {
-        deck_phone(c, on, deck, go, at);
-    } else {
+    {
         let per_row = PER_ROW;
         let across = (DECK.width() - DECK_CARD.x) / (per_row as f32 - 1.0);
         let rows = deck.len().div_ceil(per_row);
@@ -154,62 +107,7 @@ pub fn draw_deck(
             );
         }
     }
-    fit_detail(detail_box(c, layout), detail(layout, false));
-}
-
-/// A phone's deck: whole 3:4 cards in a scrollable grid, five a row. The scroll stays where it was
-/// over a redraw; a long press reads a card in the detail box.
-fn deck_phone(
-    c: &mut ChildSpawnerCommands,
-    on: Shown,
-    deck: &[CardView],
-    go: impl Fn(CardId) -> Go,
-    at: &Memory,
-) {
-    let f = on.f;
-    let area = PHONE_GRID;
-    let per_row = PHONE_PER_ROW;
-    let inner = area.width() - scroll::BAR - scroll::GAP - 2.0 * MARGIN;
-    // The whole frame, never cropped: 3:4, the height follows the width.
-    let width = ((inner - (per_row - 1) as f32 * scroll::GAP) / per_row as f32).floor();
-    let size = Vec2::new(width, (width * 4.0 / 3.0).round());
-    let key = scroll::screen_key(f.session.screen);
-    let top = if at.0 == key { at.1 } else { 0.0 };
-    let view_area = Rect::new(
-        area.min.x,
-        area.min.y,
-        area.max.x - scroll::BAR - scroll::GAP,
-        area.max.y,
-    );
-    let mut list = c.spawn((
-        Node {
-            flex_direction: FlexDirection::Column,
-            row_gap: px(scroll::GAP),
-            padding: px(MARGIN).all(),
-            overflow: Overflow::scroll_y(),
-            ..place(view_area)
-        },
-        ScrollPosition(Vec2::new(0.0, top)),
-        scroll::Scrollable,
-        Pickable::IGNORE,
-    ));
-    let list_id = list.id();
-    list.with_children(|c| {
-        let wrap = Node {
-            flex_wrap: FlexWrap::Wrap,
-            column_gap: px(scroll::GAP),
-            row_gap: px(scroll::GAP),
-            flex_shrink: 0.0,
-            ..default()
-        };
-        c.spawn((wrap, Pickable::IGNORE)).with_children(|c| {
-            for view in deck {
-                let Some(id) = view.card else { continue };
-                clickable(c, on, view, (card::flowing(size), size), go(id));
-            }
-        });
-    });
-    scroll::bar(c, view_area, list_id);
+    detail_box(c);
 }
 
 /// The run's deck, to pick the card to remove or swap.
@@ -218,8 +116,8 @@ fn draw_pick(c: &mut ChildSpawnerCommands, on: Shown, title: &str, pick: &DeckPi
         true => Go::Run(RunGo::PickCard(id)),
         false => Go::Over(OverGo::Look(id)),
     };
-    frame::base(c, on.f);
-    frame::heading(c, on.f, title, &pick.hint);
+    frame::base(c);
+    frame::heading(c, title, &pick.hint);
     draw_deck(c, on, &pick.deck, go, at);
 }
 
@@ -235,8 +133,8 @@ pub fn draw_stop(
     match card {
         StopView::Pick(pick) => draw_pick(c, on, title, pick, at),
         StopView::Offer { line, offer, .. } => {
-            frame::base(c, f);
-            frame::heading(c, f, title, line);
+            frame::base(c);
+            frame::heading(c, title, line);
             draw_offer(c, f, icons, offer, |_, id| Go::Run(RunGo::PickCard(id)));
         }
     }
@@ -281,7 +179,7 @@ fn clickable<'a>(
         Clickable(Target::Screen(go)),
     ));
     card.with_children(|c| {
-        card_face::face(c, icons, f.session.voice(), view, (size, f.layout));
+        card_face::face(c, icons, f.session.voice(), view, size);
         if chosen {
             picked_badge(c, icons, size);
         }

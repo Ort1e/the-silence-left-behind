@@ -1,0 +1,19 @@
+// One fight won: no point yet. A second one won: 1 point to place.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "Every two won fights give a stat point, to place for the rest of the run",
+    doc: "docs/design/traveler.md#stats",
+    steps: [
+        Expect((points: 0)),
+        Go(Fight),
+        Win,
+        Take([]),
+        Expect((points: 0)),
+        ClimbTo(Fight),
+        Go(Fight),
+        Win,
+        Take([]),
+        Expect((points: 1)),
+    ],
+)

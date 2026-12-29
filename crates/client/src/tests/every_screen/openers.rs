@@ -1,5 +1,9 @@
 //! Every screen, overlay and fight state, and how to open it from the start menu (fixed seeds).
 
+use super::elite;
+use super::gear::{
+    binder_page, boss_gear, first_piece, levels, piece_picked, selling, tree_picked,
+};
 use super::{fight, settle};
 use crate::target::{ChallengeGo, Go, NavGo, OverGo, Pile, Route, RunGo, SetupGo, Target};
 use bevy::prelude::*;
@@ -21,8 +25,6 @@ pub(super) enum Group {
 pub(super) struct Case {
     pub name: &'static str,
     pub group: Group,
-    /// Laid out on a phone too.
-    pub phone: bool,
     /// From the start menu to where it opens from.
     pub before: fn(&mut App),
     /// Opens it; again after Esc, for the leak check.
@@ -43,7 +45,6 @@ const fn case(
     Case {
         name,
         group,
-        phone: true,
         before,
         open,
         shows,
@@ -62,16 +63,18 @@ pub(super) const CASES: &[Case] = &[
         with(a, |s| s.set_analytics(presenter::save::AnalyticsConsent::Unasked));
     }, ("Menu", "Menu")),
     case("new run", M, none, |a| tap(a, Go::Nav(NavGo::NewRun)), ("NewRun", "Menu")),
+    case("new run, levels", M, none, levels, ("NewRun", "Menu")),
     case("tutorial offer", M, none, unseen_tutorial, ("TutorialOffer", "NewRun")),
     case("new run, seed refused", M, |a| tap(a, Go::Nav(NavGo::NewRun)), refused, ("NewRun", "Menu")),
-    // Dev builds only, and wide only: no phone variant.
-    Case { phone: false, ..case("single fight", M, none, setup, ("Setup", "Menu")) },
+    // Dev builds only.
+    case("single fight", M, none, setup, ("Setup", "Menu")),
     case("options", M, none, |a| tap(a, Go::Nav(NavGo::Options)), ("Options", "Menu")),
     case("help", M, |a| tap(a, Go::Nav(NavGo::Options)), |a| tap(a, Go::Nav(NavGo::Controls)), ("Help", "Options")),
     case("guide", M, none, |a| tap(a, Go::Nav(NavGo::Guide)), ("Guide", "Menu")),
     case("notes", M, none, |a| tap(a, Go::Nav(NavGo::Notes)), ("Notes", "Menu")),
     case("credits", M, none, |a| tap(a, Go::Nav(NavGo::Credits)), ("Credits", "Menu")),
     case("collection", M, none, |a| tap(a, Go::Nav(NavGo::Collection)), ("Collection", "Menu")),
+    case("collection, binder", M, none, binder_page, ("Collection", "Menu")),
     case("records", M, recorded, |a| tap(a, Go::Challenge(ChallengeGo::Records)), ("ChallengeRecords", "Menu")),
     case("record", M, records, |a| tap(a, Go::Challenge(ChallengeGo::Record(0))), ("ChallengeOver", "ChallengeRecords")),
     case("route", M, record, route, ("Route", "ChallengeOver")),
@@ -80,7 +83,15 @@ pub(super) const CASES: &[Case] = &[
     case("error", M, none, broken, ("Fight", "Fight")),
     // The stops of a run.
     case("map", R, none, map, ("Map", "Map+tools")),
+    case("first piece", R, none, first_piece, ("Gear", "Gear+tools")),
     case("inventory", R, map, |a| tap(a, Go::Run(RunGo::Inventory)), ("Inventory", "Map")),
+    case("map, point to place", R, none, map_point, ("Map", "Map+tools")),
+    case("map, elite pointed at", R, map, elite::pointed_at, ("Map", "Map+tools")),
+    case("traveler", R, map_point, |a| tap(a, Go::Run(RunGo::Traveler)), ("Traveler", "Map")),
+    case("traveler, point picked", R, map, point_picked, ("Traveler", "Map")),
+    case("traveler, power tree", R, map, tree_picked, ("Traveler", "Traveler")),
+    case("traveler, piece picked", R, map, piece_picked, ("Traveler", "Map")),
+    case("traveler, rare picked", R, map, elite::rare_picked, ("Traveler", "Map")),
     case("event", R, map, |a| event(a, EventStep::Choose), ("Event", "Event+tools")),
     case("event, card removed", R, map, |a| event(a, EventStep::Remove), ("Event", "Event")),
     case("event, card given", R, map, staple, ("Event", "Event+tools")),
@@ -93,10 +104,13 @@ pub(super) const CASES: &[Case] = &[
     case("chest", R, map, chest, ("Chest", "Chest+tools")),
     case("shop", R, map, shop, ("Shop", "Shop+tools")),
     case("shop, card removal", R, map, removal, ("Shop", "Shop")),
+    case("shop, selling", R, map, selling, ("Shop", "Shop")),
     case("reward", R, to_fight, win, ("Reward", "Reward+tools")),
     case("upgrade", R, to_fight, upgrade, ("Upgrade", "Upgrade+tools")),
+    case("reward, elite piece", R, map, elite::beaten, ("Reward", "Reward+tools")),
+    case("boss gear", R, to_fight, boss_gear, ("Gear", "Gear+tools")),
     case("run over", R, to_fight, lose, ("RunOver", "RunOver+tools")),
-    // What opens over a stop. Clicked where a phone has no chip for it: Esc then closes it
+    // What opens over a stop. Clicked even where no button shows it: Esc then closes it
     // rather than going back to the run menu.
     case("deck", O, map, |a| click(a, Target::Screen(Go::Over(OverGo::Deck))), ("Map+deck", "Map")),
     case("journal", O, map, |a| tap(a, Go::Over(OverGo::Log)), ("Map+log", "Map")),
@@ -109,6 +123,7 @@ pub(super) const CASES: &[Case] = &[
     case("run menu over a fight", O, to_fight, |a| tap(a, Go::Over(OverGo::RunMenu)), ("Fight+tools", "Fight")),
     // A fight: its HUD, the prompt of a held card, a pile, its end.
     case("fight", F, map, fight_node, ("Fight", "Fight+tools")),
+    case("fight, elite", F, map, elite::fought, ("Fight", "Fight+tools")),
     case("fight, card held", F, to_fight, held, ("Fight", "Fight")),
     case("fight, pile", F, to_fight, |a| click(a, Target::Pile(Pile::Deck)), ("Fight", "Fight")),
     case("board", F, to_fight, board, ("Reward+board", "Reward")),
@@ -123,7 +138,7 @@ fn unseen_tutorial(app: &mut App) {
 }
 
 /// Clicks a screen button that must be drawn and do something.
-fn tap(app: &mut App, go: Go) {
+pub(super) fn tap(app: &mut App, go: Go) {
     crate::tests::kit::go(app, go);
     settle(app);
 }
@@ -155,6 +170,23 @@ fn map(app: &mut App) {
     tap(app, Go::Nav(NavGo::NewRun));
     with(app, |s| s.setup.seed = SEED.into());
     tap(app, Go::Setup(SetupGo::StartRun));
+}
+
+/// A run on its map with a point waiting.
+fn map_point(app: &mut App) {
+    map(app);
+    with(app, |s| s.flow.run_mut().expect("a run").stats.points = 1);
+}
+
+/// The traveler's page with every step reached and a stat picked: the most it says.
+fn point_picked(app: &mut App) {
+    with(app, |s| {
+        let run = s.flow.run_mut().expect("a run");
+        (run.stats.vigor, run.stats.focus, run.stats.memory) = (6, 3, 6);
+        run.stats.points = 12;
+    });
+    tap(app, Go::Run(RunGo::Traveler));
+    tap(app, Go::Run(RunGo::Stat(2)));
 }
 
 /// A run given up after its first node: a record.
@@ -285,7 +317,7 @@ fn chest(app: &mut App) {
 }
 
 /// The Reminder with full shelves and the shards to buy from them.
-fn shop(app: &mut App) {
+pub(super) fn shop(app: &mut App) {
     with(app, |s| {
         let cards: Vec<_> = (0..5)
             .map(|card| Shelf {
@@ -297,7 +329,8 @@ fn shop(app: &mut App) {
         let relic = Some((s.content.relics[0].id.clone(), 140));
         let run = s.flow.run_mut().expect("a run");
         run.shards = 100;
-        run.state = RunState::Shop(ShopStock { cards, relic });
+        let gear = Some(("storm_lamp".to_owned(), 80));
+        run.state = RunState::Shop(ShopStock { cards, relic, gear });
         s.screen = Screen::Shop;
     });
 }
@@ -347,7 +380,7 @@ pub(super) fn reward(app: &mut App) {
     win(app);
 }
 
-fn win(app: &mut App) {
+pub(super) fn win(app: &mut App) {
     with(app, |s| s.win_fight(20));
 }
 

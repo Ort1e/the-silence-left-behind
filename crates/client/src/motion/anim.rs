@@ -42,11 +42,10 @@ fn tick(
     let voice = fight.session.voice();
     let pace = stage::pace(fight.session.speed, fight.playback.stage().turn) as f32;
     for e in effects {
-        let layout = fight.layout;
         if let Effect::Entrance { id, .. } = &e {
             effects::entrance(&mut commands, &fight, id, pace);
         }
-        effects::start(&mut commands, &mut acts, (&icons, voice, layout), e, pace);
+        effects::start(&mut commands, &mut acts, (&icons, voice), e, pace);
     }
     // The most important sound of the frame is heard.
     if let (Some(cue), Some(sound)) = (cues.into_iter().max(), sound) {

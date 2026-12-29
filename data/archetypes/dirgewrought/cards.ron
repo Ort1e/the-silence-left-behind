@@ -8,6 +8,7 @@
     // ---------- Main deck monsters ----------
     (
         id: "sexton",
+        look: Some((icon: "spade", mark: "dig-hole", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -26,6 +27,7 @@
     ),
     (
         id: "lyre_wraith",
+        look: Some((icon: "lyre", mark: "stack", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Uncommon,
@@ -44,6 +46,7 @@
     ),
     (
         id: "clangbone",
+        look: Some((icon: "gong", mark: "tombstone", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -62,6 +65,7 @@
     ),
     (
         id: "brass_lament",
+        look: Some((icon: "trumpet", mark: "magnifying-glass", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Uncommon,
@@ -80,6 +84,7 @@
     ),
     (
         id: "pipewraith",
+        look: Some((icon: "bagpipes", mark: "wolf-trap", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -98,6 +103,7 @@
     ),
     (
         id: "knell_golem",
+        look: Some((icon: "golem-head", mark: "broken-skull", tint: "brass")),
         kind: Monster,
         role: Some(Answer),
         rarity: Common,
@@ -116,6 +122,7 @@
     ),
     (
         id: "viol_shade",
+        look: Some((icon: "violin", mark: "card-pick", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -130,6 +137,7 @@
     ),
     (
         id: "knight",
+        look: Some((icon: "visored-helm", mark: "dig-hole", tint: "brass")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -152,6 +160,7 @@
     // Slow and heavy: tributes, high stats, field effects. No graveyard effects except Scepter of Silence.
     (
         id: "chalice_of_hush",
+        look: Some((icon: "holy-grail", mark: "magnifying-glass", tint: "silver")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -170,6 +179,7 @@
     ),
     (
         id: "scepter_of_silence",
+        look: Some((icon: "wizard-staff", mark: "burning-embers", tint: "silver")),
         kind: Monster,
         role: Some(Boss),
         rarity: Uncommon,
@@ -194,6 +204,7 @@
     ),
     (
         id: "crown_of_ash",
+        look: Some((icon: "jewel-crown", mark: "broken-skull", tint: "silver")),
         kind: Monster,
         role: Some(Boss),
         rarity: Uncommon,
@@ -208,6 +219,7 @@
     ),
     (
         id: "hollow_plate",
+        look: Some((icon: "breastplate", mark: "broadsword", tint: "silver")),
         kind: Monster,
         role: Some(Beater),
         rarity: Common,
@@ -220,6 +232,7 @@
     ),
     (
         id: "aegis_of_hush",
+        look: Some((icon: "shield-echoes", mark: "shield", tint: "silver")),
         kind: Monster,
         role: Some(Wall),
         rarity: Common,
@@ -236,6 +249,7 @@
     ),
     (
         id: "heirs_of_ash",
+        look: Some((icon: "family-tree", mark: "tombstone", tint: "silver")),
         kind: Spell,
         role: Some(Resource),
         rarity: Common,
@@ -250,6 +264,7 @@
 
     (
         id: "ash_remembers",
+        look: Some((icon: "burning-book", mark: "vortex", tint: "silver")),
         kind: Spell,
         role: Some(Resource),
         rarity: Common,
@@ -263,6 +278,7 @@
     ),
     (
         id: "regalia_clash",
+        look: Some((icon: "sword-clash", mark: "broken-skull", tint: "silver")),
         kind: Spell,
         role: Some(Answer),
         rarity: Uncommon,
@@ -274,6 +290,7 @@
     (
         // Common removal: a set trap or a field spell, paid from the graveyard.
         id: "rest",
+        look: Some((icon: "night-sleep", mark: "broken-skull", tint: "brass")),
         kind: Spell,
         role: Some(Answer),
         rarity: Common,
@@ -283,6 +300,7 @@
     (
         // Common monster removal: dearer than Regalia Clash (Uncommon, a mill).
         id: "staccato",
+        look: Some((icon: "drum", mark: "broken-skull", tint: "brass")),
         kind: Spell,
         role: Some(Answer),
         rarity: Common,
@@ -291,6 +309,7 @@
     ),
     (
         id: "reprise",
+        look: Some((icon: "musical-score", mark: "cycle", tint: "brass")),
         kind: Spell,
         role: Some(Resource),
         rarity: Common,
@@ -311,6 +330,7 @@
     ),
     (
         id: "unfinished_spire",
+        look: Some((icon: "stone-tower", mark: "broadsword", tint: "brass")),
         kind: FieldSpell,
         role: Some(Enabler),
         rarity: Unique,                 // the deck's key card: starter only, never a reward
@@ -341,6 +361,7 @@
     // Its two upgrades (boss reward).
     (
         id: "soaring_spire",
+        look: Some((icon: "stone-tower", mark: "broadsword", tint: "brass")),
         kind: FieldSpell,
         role: Some(Enabler),
         rarity: Unique,
@@ -370,6 +391,7 @@
     ),
     (
         id: "buried_spire",
+        look: Some((icon: "stone-tower", mark: "broadsword", tint: "brass")),
         kind: FieldSpell,
         role: Some(Enabler),
         rarity: Unique,
@@ -397,6 +419,7 @@
     // ---------- Traps ----------
     (
         id: "downbeat",
+        look: Some((icon: "metronome", mark: "shield", tint: "brass")),
         kind: Trap,
         role: Some(Protection),
         rarity: Common,
@@ -408,6 +431,7 @@
     ),
     (
         id: "fermata",
+        look: Some((icon: "pause-button", mark: "shield", tint: "brass")),
         kind: Trap,
         role: Some(Protection),
         rarity: Common,
@@ -416,6 +440,7 @@
     ),
     (
         id: "swell",
+        look: Some((icon: "sound-waves", mark: "interdiction", tint: "brass")),
         kind: Trap,
         role: Some(Answer),
         rarity: Uncommon,
@@ -430,6 +455,7 @@
     // ---------- Vestiges ----------
     (
         id: "lullaby_engine",
+        look: Some((icon: "music-spell", mark: "magnifying-glass", tint: "violet")),
         kind: Cortege,
         role: Some(Resource),
         rarity: Common,
@@ -454,6 +480,7 @@
     ),
     (
         id: "drowned_cantor",
+        look: Some((icon: "water-splash", mark: "dig-hole", tint: "violet")),
         kind: Cortege,
         role: Some(Resource),
         rarity: Uncommon,
@@ -470,6 +497,7 @@
     ),
     (
         id: "wound_lullaby",
+        look: Some((icon: "clockwork", mark: "wolf-trap", tint: "violet")),
         kind: Cortege,
         role: Some(Resource),
         rarity: Rare,
@@ -490,6 +518,7 @@
     ),
     (
         id: "maestro_of_dust",
+        look: Some((icon: "top-hat", mark: "broken-skull", tint: "violet")),
         kind: Cortege,
         role: Some(Boss),
         rarity: Rare,
@@ -510,6 +539,7 @@
     ),
     (
         id: "evening_verse",
+        look: Some((icon: "scroll-quill", mark: "crowned-skull", tint: "violet")),
         kind: Effigy,
         role: Some(Boss),
         rarity: Rare,
@@ -542,6 +572,7 @@
     // exceptions to the class rule that spells and traps have no graveyard effect).
     (
         id: "masque_hollow_lead",
+        look: Some((icon: "drama-masks", mark: "dig-hole", tint: "rose")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -560,6 +591,7 @@
     ),
     (
         id: "masque_understudy",
+        look: Some((icon: "hood", mark: "stack", tint: "rose")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -578,6 +610,7 @@
     ),
     (
         id: "masque_gilded_visor",
+        look: Some((icon: "duality-mask", mark: "broadsword", tint: "rose")),
         kind: Monster,
         role: Some(Beater),
         rarity: Common,
@@ -596,6 +629,7 @@
     ),
     (
         id: "masque_missed_cue",
+        look: Some((icon: "mute", mark: "shield", tint: "rose")),
         kind: Trap,
         role: Some(Protection),
         rarity: Common,
@@ -611,6 +645,7 @@
     ),
     (
         id: "masque_fallen_prop",
+        look: Some((icon: "rose", mark: "interdiction", tint: "rose")),
         kind: Trap,
         role: Some(Answer),
         rarity: Uncommon,
@@ -626,6 +661,7 @@
     ),
     (
         id: "masque_curtain_call",
+        look: Some((icon: "theater", mark: "tombstone", tint: "rose")),
         kind: Trap,
         role: Some(Answer),
         rarity: Rare,
@@ -642,6 +678,7 @@
     ),
     (
         id: "masque_empty_stage",
+        look: Some((icon: "wooden-chair", mark: "broadsword", tint: "rose")),
         kind: ContinuousSpell,
         role: Some(Enabler),
         rarity: Uncommon,
@@ -660,6 +697,7 @@
     ),
     (
         id: "masque_last_bow",
+        look: Some((icon: "domino-mask", mark: "crowned-skull", tint: "rose")),
         kind: Effigy,
         role: Some(Boss),
         rarity: Rare,

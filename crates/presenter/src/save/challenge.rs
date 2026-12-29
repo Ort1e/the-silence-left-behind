@@ -43,10 +43,14 @@ impl ChallengeSave {
             .collect()
     }
 
-    /// The current records of the class, best result first (`compare`); equal ones in the order played.
+    /// The current records of the class, the highest level first, then the best result (`compare`); equal ones in
+    /// the order played.
     pub fn ranking(&self, now: Stamp, archetype: &str) -> Vec<&Record> {
         let mut out = self.current(now, archetype);
-        out.sort_by(|a, b| compare(b.player, a.player));
+        out.sort_by(|a, b| {
+            let level = b.start.level.cmp(&a.start.level);
+            level.then_with(|| compare(b.player, a.player))
+        });
         out
     }
 
@@ -120,6 +124,7 @@ mod tests {
             seed: 1,
             archetype: archetype.to_owned(),
             unlocks: Vec::new(),
+            start: Default::default(),
             stamp,
             day: None,
             player,
@@ -220,6 +225,7 @@ mod tests {
             seed: 5,
             archetype: "dirgewrought".to_owned(),
             unlocks: Vec::new(),
+            start: Default::default(),
             stamp: Stamp::now(&c),
             day: None,
             mirror: Some(result(false, 3, 0)),

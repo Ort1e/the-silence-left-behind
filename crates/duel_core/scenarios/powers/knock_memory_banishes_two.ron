@@ -1,0 +1,15 @@
+// Knock, Memory branch: two monsters leave the deck.
+#![enable(implicit_some)]
+(
+    rule: "A branch can repeat its action",
+    doc: "docs/design/traveler.md#the-power-tree",
+    class: "lychgate",
+    powers: ["knock"],
+    branches: [("knock", Memory)],
+    board: (player: (deck: ["wick", "sill"], energy: 3)),
+    steps: [
+        Do(Power()),
+        Do(Pick("wick")),
+        Expect((player: (banished: ["wick", "sill"], deck_size: 0))),
+    ],
+)

@@ -42,7 +42,9 @@ impl Game {
         self.board.player.banished_this_turn.clear();
         self.board.enemy.banished_this_turn.clear();
         self.board.player.used_life_triggers.clear();
-        self.board.player.used_relics_this_turn.clear();
+        for side in [&mut self.board.player, &mut self.board.enemy] {
+            side.perks.used_this_turn.clear();
+        }
         self.board.player.summoned_this_turn = false;
     }
 

@@ -1,19 +1,18 @@
-//! Pointer, keys, controller (`pad/`) and fingers (`touch.rs`) to `Fight` calls. No rules here.
+//! Pointer, keys and controller (`pad/`) to `Fight` calls. No rules here.
 
 pub mod hover;
 pub mod pad;
 pub mod roles;
 pub mod scroll;
-pub mod touch;
 
+use crate::fight::hud::preview_text;
 use crate::fight::sync::Slot;
-use crate::layout::Layout;
+use crate::layout;
 use crate::look::terms::Told;
-use crate::screens::Detail;
+use crate::screens;
 use crate::state::Fight;
 use crate::target::{Key, Target};
 use crate::{Playing, Read, Step};
-use bevy::ecs::system::SystemParam;
 use bevy::picking::events::{
     PointerClick, PointerDrag, PointerDragDrop, PointerDragEnd, PointerDragStart, PointerOut,
     PointerOver,
@@ -62,49 +61,21 @@ pub fn plugin(app: &mut App) {
             Update,
             (scale.in_set(Read::Scale), (typing, keys).chain()).in_set(Step::Input),
         )
-        .add_plugins((touch::plugin, pad::plugin, scroll::plugin));
-}
-
-/// What a click reads of the screen.
-#[derive(SystemParam)]
-struct OnScreen<'w, 's> {
-    clickables: Query<'w, 's, &'static Clickable>,
-    slots: Query<'w, 's, &'static Slot>,
-    details: Query<'w, 's, (), With<Detail>>,
-    swipes: Res<'w, touch::Swipes>,
-    parents: Query<'w, 's, &'static ChildOf>,
-    scrolls: Query<'w, 's, (), With<scroll::Scrollable>>,
+        .add_plugins((pad::plugin, scroll::plugin));
 }
 
 fn click(
     e: On<PointerClick>,
-    screen: OnScreen,
+    clickables: Query<&Clickable>,
+    slots: Query<&Slot>,
     mut fight: ResMut<Playing>,
     mut clicked: ResMut<Clicked>,
 ) {
-    let OnScreen {
-        clickables: q,
-        slots,
-        details,
-        swipes,
-        parents,
-        scrolls,
-    } = screen;
-    let scrolled = || {
-        let mut up = parents.iter_ancestors(e.event_target());
-        swipes.swiped(e.pointer.id) && up.any(|a| scrolls.contains(a))
-    };
     if e.button == PointerButton::Primary
-        && let Ok(c) = q.get(e.event_target())
-        && !scrolled()
+        && let Ok(c) = clickables.get(e.event_target())
     {
-        // A long press reads: the panel stays for the taps on its words.
-        if touch::reading(e.pointer.id, e.duration, &fight, c.0, !details.is_empty()) {
-            fight.picking.pin(Some(c.0));
-        } else {
-            clicked.0 = slots.get(e.event_target()).ok().copied();
-            fight.click(c.0);
-        }
+        clicked.0 = slots.get(e.event_target()).ok().copied();
+        fight.click(c.0);
     }
 }
 
@@ -144,10 +115,6 @@ fn drag(
     mut offset: ResMut<DragOffset>,
 ) {
     if e.button == PointerButton::Primary && q.contains(e.event_target()) {
-        let live = fight.picking.drag().is_some_and(|d| d.live);
-        if !live && touch::shaking(e.pointer.id, e.distance) {
-            return;
-        }
         // Drag distances are in window pixels.
         offset.0 = e.distance / scale.0;
         fight.drag_move(offset.0.length());
@@ -177,19 +144,11 @@ fn drag_end(
 
 fn scale(
     window: Query<&Window, With<PrimaryWindow>>,
-    mut fight: ResMut<Playing>,
     mut scale: ResMut<UiScale>,
     mut at: ResMut<PointerAt>,
 ) {
     let Ok(w) = window.single() else { return };
-    // The window's size chooses the layout (a phone turned or entering fullscreen changes it).
-    if w.width() > 0.0 && w.height() > 0.0 {
-        let wanted = Layout::for_window(w.width(), w.height());
-        if fight.bypass_change_detection().layout != wanted {
-            fight.set_layout(wanted);
-        }
-    }
-    let k = fight.layout.scale(w.width(), w.height());
+    let k = layout::scale(w.width(), w.height());
     if k > 0.0 && scale.0 != k {
         scale.0 = k;
     }
@@ -262,9 +221,17 @@ fn typing(
     }
 }
 
+/// Is there a text to read on `t`: a card of the fight, or a screen's target that a detail box tells.
+fn readable(f: &Fight, t: Target) -> bool {
+    match t {
+        Target::Screen(go) => screens::about(f, go).is_some(),
+        t => preview_text(f, t).is_some(),
+    }
+}
+
 /// Pins the panel of what is pointed at, or lets the pinned one go.
 pub(super) fn pin(fight: &mut Fight, at: Option<Target>) {
-    let at = at.filter(|&t| fight.picking.pinned().is_none() && touch::readable(fight, t));
+    let at = at.filter(|&t| fight.picking.pinned().is_none() && readable(fight, t));
     fight.picking.pin(at);
 }
 
@@ -302,7 +269,7 @@ fn keys(
     }
     if mouse.just_pressed(MouseButton::Right) {
         // With nothing to close, on a card: pins its panel.
-        let reads = hover.0.is_some_and(|t| touch::readable(&fight, t));
+        let reads = hover.0.is_some_and(|t| readable(&fight, t));
         if reads && !fight.can_cancel() && fight.picking.pinned().is_none() {
             pin(&mut fight, hover.0);
         } else {

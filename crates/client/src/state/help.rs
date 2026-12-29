@@ -1,9 +1,8 @@
 //! The help screen, opened from the options: the keys of `input`, the controller's buttons, what the
-//! pointer does. And the long-press hint, shown once at the first touch in a fight.
+//! pointer does.
 
 use super::Fight;
 use crate::target::{Does, Key};
-use presenter::Screen;
 use presenter::text::Help;
 
 /// Each key the player can press, its name and what it does, in the order of the help.
@@ -50,7 +49,7 @@ pub const PAD: [PadLine; 12] = [
     (&[Does::Key(Key::Read)], Help::PadReadName, Help::Read),
 ];
 
-/// What the pointer (or a finger) does.
+/// What the pointer does.
 const POINTER: [Help; 3] = [Help::Drag, Help::Point, Help::Beside];
 
 impl Fight {
@@ -72,24 +71,5 @@ impl Fight {
             .iter()
             .map(|h| self.session.say(h.clone()))
             .collect()
-    }
-
-    /// A finger touched the screen: the first time ever in a fight, the long-press hint shows until
-    /// the next touch, and the save remembers it was shown. Nothing is redrawn for it (no `touched`): the
-    /// button under the finger must stay to get its click.
-    pub fn finger_touched(&mut self) {
-        self.fingers = true;
-        if self.touch_hint {
-            self.touch_hint = false;
-        } else if self.session.screen == Screen::Fight && self.session.touch_hint_due() {
-            self.touch_hint = true;
-            self.session.saw_touch_hint();
-        }
-    }
-
-    /// The long-press hint, while it is shown: it is about the fight's cards, and covers other screens.
-    pub fn touch_hint(&self) -> Option<String> {
-        (self.touch_hint && self.session.screen == Screen::Fight)
-            .then(|| self.session.say(Help::TouchHint))
     }
 }

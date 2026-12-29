@@ -217,6 +217,10 @@ impl Game {
             QueuedStep::Quick(w),
             QueuedStep::SpellOrTrap(w),
         ]);
+        let more = std::mem::take(&mut self.ai_mut(w).extra_plays);
+        for _ in 0..more {
+            self.queue.steps.push_back(QueuedStep::SpellOrTrap(w));
+        }
         self.queue
             .steps
             .extend((0..zones).map(|z| QueuedStep::Position(w, z)));

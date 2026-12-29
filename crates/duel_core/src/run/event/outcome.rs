@@ -20,12 +20,12 @@ pub enum Risk {
 impl Run {
     /// The starting life after `change`: 0 to the maximum.
     fn life_after(&self, c: &Content, change: i32) -> i32 {
-        (self.start_life + change).clamp(0, c.rules.player_life_points)
+        (self.start_life + change).clamp(0, self.max_life(c))
     }
 
     /// Can this choice lose the run?
     pub fn choice_risk(&self, c: &Content, choice: &EventChoice) -> Risk {
-        let max = c.rules.player_life_points;
+        let max = self.max_life(c);
         // The life left, `None` once it reached 0.
         let after = |life: i32, outcomes: &[EventOutcome]| {
             outcomes.iter().try_fold(life, |life, o| match o {

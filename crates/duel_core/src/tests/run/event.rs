@@ -120,10 +120,10 @@ fn events_only_replace_fights() {
         for (na, nb) in a.floors.iter().flatten().zip(b.floors.iter().flatten()) {
             assert_eq!((na.column, &na.next), (nb.column, &nb.next), "seed {seed}");
             if matches!(na.kind, NodeKind::Event | NodeKind::Reminder) {
-                assert_eq!((nb.kind, na.enemy.as_str()), (NodeKind::Fight, ""));
+                assert!(nb.kind.fights() && na.enemy.is_empty(), "seed {seed}");
             } else {
                 // The enemies are drawn after the events.
-                assert_eq!(na.kind, nb.kind, "seed {seed}");
+                assert_eq!(na.kind.fights(), nb.kind.fights(), "seed {seed}");
             }
         }
     }

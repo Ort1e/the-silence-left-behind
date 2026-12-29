@@ -1,4 +1,4 @@
-//! The help screen (from the options), the map's legend, the seed in the fight's HUD, the long-press hint.
+//! The help screen (from the options), the map's legend, the seed in the fight's HUD.
 
 use super::kit::{key, texts};
 use super::{app, fight, start, test_content};
@@ -60,9 +60,9 @@ fn the_help_lists_the_controllers_buttons() {
     assert!(shows(&mut app, Help::Controller) && shows(&mut app, Help::PadMove));
 }
 
-/// Help is reached from Options > Touch and returns to Options.
+/// Help is reached from Options > Controls and returns to Options.
 #[test]
-fn the_help_opens_from_touch_options_and_esc_closes_it() {
+fn the_help_opens_from_options_and_esc_closes_it() {
     let mut app = run(2);
     go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::Controls));
@@ -136,25 +136,4 @@ fn enter_fight(app: &mut App) {
     fight(app).click(Target::Screen(Go::Run(RunGo::Node(node))));
     fight(app).click(Target::Screen(Go::Setup(SetupGo::StartFight)));
     assert_eq!(fight(app).session.screen, Screen::Fight, "a run fight");
-}
-
-/// The first touch ever in a fight shows the hint until the next one; the save remembers it was shown.
-#[test]
-fn the_touch_hint_is_shown_once() {
-    let mut app = run(2);
-    fight(&mut app).finger_touched();
-    assert_eq!(fight(&mut app).touch_hint(), None, "not on the map");
-    assert!(fight(&mut app).session.touch_hint_due());
-    enter_fight(&mut app);
-    fight(&mut app).finger_touched();
-    let hint = fight(&mut app).session.say(Help::TouchHint);
-    assert_eq!(fight(&mut app).touch_hint(), Some(hint.clone()));
-    app.update();
-    assert!(texts(&mut app).contains(&hint));
-    fight(&mut app).finger_touched();
-    app.update();
-    assert!(!texts(&mut app).contains(&hint));
-    assert!(!fight(&mut app).session.touch_hint_due());
-    fight(&mut app).finger_touched();
-    assert_eq!(fight(&mut app).touch_hint(), None, "never again");
 }

@@ -1,9 +1,10 @@
 //! The phases of the turn shown (start, main, battle): the current one lit in the color of whose turn it is.
 
+use crate::layout;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, text};
 use crate::state::Revision;
-use crate::{Playing, Step, fight, place};
+use crate::{Playing, Step, place};
 use bevy::prelude::*;
 use presenter::Phase;
 use presenter::Who;
@@ -24,21 +25,19 @@ pub(crate) struct Pill(pub Phase);
 pub(crate) struct Phases;
 
 pub fn plugin(app: &mut App) {
-    app.add_systems(Update, spawn.run_if(fight::relaid).in_set(Step::Lay))
+    app.add_systems(Update, spawn.run_if(run_once).in_set(Step::Lay))
         .add_systems(Update, show.in_set(Step::Draw));
 }
 
-fn spawn(mut commands: Commands, playing: Res<Playing>, old: Query<Entity, With<Phases>>) {
-    fight::clear(&mut commands, &old);
-    let layout = playing.layout;
+fn spawn(mut commands: Commands) {
     commands
         .spawn((
             Phases,
             Shrink,
             Node {
                 flex_direction: FlexDirection::Column,
-                row_gap: px(layout.pick(10.0, 2.0)),
-                ..place(layout.table().phases)
+                row_gap: px(10.0),
+                ..place(layout::TABLE.phases)
             },
             Pickable::IGNORE,
         ))
@@ -48,12 +47,12 @@ fn spawn(mut commands: Commands, playing: Res<Playing>, old: Query<Entity, With<
                     Pill(phase),
                     Shrink,
                     Node {
-                        height: px(layout.pick(42.0, 21.0)),
+                        height: px(42.0),
                         flex_shrink: 0.0,
                         align_items: AlignItems::Center,
                         justify_content: JustifyContent::Center,
                         border: px(2.0).all(),
-                        border_radius: BorderRadius::all(px(layout.pick(21.0, 10.5))),
+                        border_radius: BorderRadius::all(px(21.0)),
                         ..default()
                     },
                     BackgroundColor(theme::PANEL),
@@ -74,11 +73,8 @@ fn show(
     if seen.replace(fight.revision()) == Some(fight.revision()) {
         return;
     }
-    // A phone's pills are small: only the current one is boxed, the others don't look like buttons.
-    let (idle_fill, idle_edge) = fight.layout.pick(
-        (theme::PANEL, theme::PANEL_EDGE),
-        (Color::NONE, Color::NONE),
-    );
+    // Only the current one is boxed: the others don't look like buttons.
+    let (idle_fill, idle_edge) = (theme::PANEL, theme::PANEL_EDGE);
     let side = match fight.playback.stage().turn {
         Some(Who::Enemy) => theme::ENEMY,
         _ => theme::player(),

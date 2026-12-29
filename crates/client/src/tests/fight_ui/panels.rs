@@ -1,12 +1,17 @@
 //! The bars and panels around the cards: the phases, the piles, the question bar, the preview.
 
 use super::super::kit;
+use super::super::pad::laid_out_in;
 use super::*;
-use crate::fight::hud::preview_text;
+use crate::fight::hud::PreviewBar;
+use crate::fight::hud::{PanelCard, preview_text};
 use crate::fight::piles::{self, Count};
 use crate::fight::prompt::Panel;
 use crate::input::Hover;
+use crate::target::Key;
 use crate::target::Pile;
+use bevy::input::mouse::{MouseScrollUnit, MouseWheel};
+use duel_core::CardId;
 use presenter::text::Hud;
 
 /// The phase pills: one lit, in the color of whose turn it is, labelled in the session's words.
@@ -49,9 +54,9 @@ fn every_pile_chip_shows_its_name_and_count() {
             })
             .collect::<Vec<_>>()
     };
-    let touch = kit::targets(&mut app);
+    let clickable = kit::targets(&mut app);
     for (p, _, _) in &labels {
-        assert!(touch.contains(&Target::Pile(*p)), "{p:?}");
+        assert!(clickable.contains(&Target::Pile(*p)), "{p:?}");
     }
     let w = app.world_mut();
     let mut q = w.query::<(&Count, &Text)>();
@@ -139,17 +144,25 @@ fn the_prompt_bar_follows_the_prompt_and_the_held_card() {
     assert_prompt_shown(&mut app);
 }
 
-/// The preview panel shows the pointed card's text, and hides when the pointer leaves.
+/// The card drawn at the top of the panel.
+fn panel_card(app: &mut App) -> Option<CardId> {
+    let w = app.world_mut();
+    let mut q = w.query::<&PanelCard>();
+    q.iter(w).next().and_then(|c| c.0)
+}
+
+/// The preview panel shows the pointed card's text, stays when the pointer leaves, and Esc closes it.
 #[test]
 fn the_preview_panel_follows_the_pointer() {
     let mut app = started_app();
     let t = Target::Hand(0);
     let told = preview_text(&fight(&mut app), t).expect("the hand card is told");
+    let first = fight(&mut app).card_at(t);
     app.world_mut().resource_mut::<Hover>().0 = Some(t);
     app.update();
     let (vis, texts) = preview_state(&mut app);
     assert_eq!(vis, Visibility::Inherited);
-    assert!(texts.contains(&told.name), "{}", told.name);
+    assert_eq!(panel_card(&mut app), first, "{}", told.name);
     if !told.body.is_empty() {
         assert!(texts.contains(&told.body));
     }
@@ -159,5 +172,85 @@ fn the_preview_panel_follows_the_pointer() {
     app.world_mut().resource_mut::<Hover>().0 = None;
     app.update();
     let (vis, _) = preview_state(&mut app);
-    assert_eq!(vis, Visibility::Hidden);
+    assert_eq!(vis, Visibility::Inherited);
+    assert_eq!(panel_card(&mut app), first, "{}", told.name);
+    // Pointing at a button keeps it too; another card takes its place.
+    app.world_mut().resource_mut::<Hover>().0 = Some(Target::EndTurn);
+    app.update();
+    assert_eq!(panel_card(&mut app), first);
+    let other = Target::Hand(1);
+    let second = fight(&mut app).card_at(other);
+    app.world_mut().resource_mut::<Hover>().0 = Some(other);
+    app.update();
+    app.world_mut().resource_mut::<Hover>().0 = None;
+    app.update();
+    assert_eq!(panel_card(&mut app), second);
+    fight(&mut app).key(Key::Cancel);
+    app.update();
+    assert_eq!(preview_state(&mut app).0, Visibility::Hidden);
+}
+
+/// The kept panel goes when another card takes its card's place.
+#[test]
+fn the_kept_panel_goes_with_its_card() {
+    let mut app = started_app();
+    let first = fight(&mut app).card_at(Target::Hand(0));
+    assert!(first.is_some(), "a card in hand");
+    app.world_mut().resource_mut::<Hover>().0 = Some(Target::Hand(0));
+    app.update();
+    app.world_mut().resource_mut::<Hover>().0 = None;
+    fight(&mut app).picking.keep(Target::Hand(0), None);
+    app.update();
+    assert_eq!(preview_state(&mut app).0, Visibility::Hidden);
+}
+
+/// The tray shows only when a pile has a card to play, and is named after the pile.
+#[test]
+fn the_tray_names_the_piles_of_its_cards() {
+    let mut app = started_app();
+    let w = app.world_mut();
+    let mut q = w.query_filtered::<Entity, With<piles::Tray>>();
+    let shelf = fight(&mut app).shelf();
+    assert_eq!(
+        piles::tray_piles(&fight(&mut app)).is_empty(),
+        shelf.is_empty()
+    );
+    let w = app.world_mut();
+    assert_eq!(q.iter(w).count(), usize::from(!shelf.is_empty()));
+}
+
+/// A text longer than the panel keeps its size and scrolls with the wheel, wherever the pointer is.
+#[test]
+fn a_long_card_text_scrolls_with_the_wheel() {
+    let c = test_content();
+    let start = start(c, &c.enemies[0].id.clone(), 42, false);
+    let (mut app, _) = laid_out_in(Fight::new(c.clone(), start, true).instant(), (1920, 1080));
+    app.world_mut().resource_mut::<Hover>().0 = Some(Target::Hand(0));
+    app.update();
+    // A low panel stands for a long card.
+    let panel = {
+        let w = app.world_mut();
+        let mut q = w.query_filtered::<(Entity, &mut Node), With<Preview>>();
+        let (e, mut node) = q.single_mut(w).expect("one preview panel");
+        node.height = px(80.0);
+        e
+    };
+    for _ in 0..3 {
+        app.update();
+    }
+    app.world_mut().write_message(MouseWheel {
+        unit: MouseScrollUnit::Line,
+        x: 0.0,
+        y: -1.0,
+        window: Entity::PLACEHOLDER,
+        phase: bevy::input::touch::TouchPhase::Moved,
+    });
+    for _ in 0..2 {
+        app.update();
+    }
+    let w = app.world_mut();
+    let at = w.get::<ScrollPosition>(panel).expect("it scrolls").y;
+    assert!(at > 0.0, "the wheel moved nothing");
+    let mut bars = w.query_filtered::<&Visibility, With<PreviewBar>>();
+    assert_eq!(*bars.single(w).expect("one bar"), Visibility::Inherited);
 }

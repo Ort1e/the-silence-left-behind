@@ -24,16 +24,8 @@ struct RefitNeeded(bool);
 
 /// One step smaller.
 const STEP: f32 = 0.92;
-/// No text gets smaller than this (design pixels); the phone's floor is higher.
+/// No text gets smaller than this (design pixels).
 const SMALLEST: f32 = 11.0;
-/// The smallest size in this layout.
-fn smallest(layout: crate::layout::Layout) -> f32 {
-    if layout.compact() {
-        SMALLEST.max(super::theme::PHONE_FLOOR)
-    } else {
-        SMALLEST
-    }
-}
 /// A glyph's picture has a margin around it (physical pixels).
 const INK: f32 = 3.0;
 /// What may stick out by rounding (physical pixels).
@@ -71,7 +63,7 @@ fn refit(world: &mut World) {
 #[cfg(test)]
 pub(crate) fn at_floor(w: &World, e: Entity) -> bool {
     w.get::<Asked>(e).is_some()
-        && matches!(w.get::<TextFont>(e), Some(f) if f.font_size == FontSize::Px(smallest(w.resource::<crate::Playing>().layout)))
+        && matches!(w.get::<TextFont>(e), Some(f) if f.font_size == FontSize::Px(SMALLEST))
 }
 
 /// The size requested before shrinking, for the same-frame regression test.
@@ -181,7 +173,6 @@ struct Fonts<'w, 's> {
 }
 
 fn shrink(
-    fight: Res<crate::Playing>,
     boxes: Query<(Entity, &ComputedNode, &UiGlobalTransform), Shrinking>,
     held: Held,
     mut fonts: Fonts,
@@ -199,7 +190,7 @@ fn shrink(
             let FontSize::Px(size) = font.font_size else {
                 continue;
             };
-            let smaller = (size * STEP).max(smallest(fight.layout));
+            let smaller = (size * STEP).max(SMALLEST);
             if smaller < size {
                 if asked.is_none() {
                     fonts.commands.entity(e).insert(Asked(font.font_size));

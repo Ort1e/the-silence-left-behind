@@ -10,7 +10,7 @@ const MOST_MET: usize = 6;
 fn check_no_repeat(map: &Map, at: NodeRef, met: &[&str], label: &str) {
     let n = map.node(at).unwrap();
     let mut met = met.to_vec();
-    if n.kind == NodeKind::Fight {
+    if matches!(n.kind, NodeKind::Fight | NodeKind::Elite) {
         assert!(
             !met.contains(&n.enemy.as_str()),
             "{label}: {} twice",
@@ -36,12 +36,12 @@ fn no_path_meets_an_enemy_twice() {
             check_no_repeat(&map, (0, i), &[], &format!("seed {seed}"));
         }
         for n in map.floors.iter().flatten() {
-            let fight = matches!(n.kind, NodeKind::Fight | NodeKind::Boss);
+            let fight = n.kind.fights();
             assert_eq!(fight, c.enemy(&n.enemy).is_some(), "{n:?}");
             if let Some(e) = c.enemy(&n.enemy) {
                 assert_eq!(e.boss, n.kind == NodeKind::Boss, "seed {seed}: {n:?}");
             }
-            if n.kind == NodeKind::Fight {
+            if matches!(n.kind, NodeKind::Fight | NodeKind::Elite) {
                 *held.entry(n.enemy.clone()).or_default() += 1;
             }
         }
@@ -72,7 +72,9 @@ fn fights_of_a_floor_mostly_differ() {
     let (mut several, mut differ) = (0, 0);
     for seed in 0..200 {
         for floor in Map::generate(c, seed).unwrap().floors {
-            let fights = floor.iter().filter(|n| n.kind == NodeKind::Fight);
+            let fights = floor
+                .iter()
+                .filter(|n| matches!(n.kind, NodeKind::Fight | NodeKind::Elite));
             let enemies: Vec<&str> = fights.map(|n| n.enemy.as_str()).collect();
             let distinct: HashSet<&str> = enemies.iter().copied().collect();
             several += usize::from(enemies.len() > 1);

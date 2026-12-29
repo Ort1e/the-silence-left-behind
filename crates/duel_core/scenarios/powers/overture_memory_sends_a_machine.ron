@@ -1,0 +1,13 @@
+// Overture, Memory branch: it also sends a Machine from the deck to the graveyard.
+#![enable(implicit_some)]
+(
+    rule: "A branch can add a second action",
+    doc: "docs/design/traveler.md#the-power-tree",
+    powers: ["overture"],
+    branches: [("overture", Memory)],
+    board: (player: (graveyard: ["sexton"], deck: ["knell_golem"], energy: 3)),
+    steps: [
+        Do(Power(target: Card("sexton"))),
+        Expect((player: (monsters: ["sexton"], graveyard: ["knell_golem"], deck_size: 0))),
+    ],
+)

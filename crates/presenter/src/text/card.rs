@@ -40,6 +40,7 @@ pub enum CardWord {
     ThisTurn { what: String },
     SetByEffect { what: String },
     PoolsLooped { what: String },
+    FromRank { what: String },
     FromRelics { what: String },
     AtkChange { n: String },
     DefChange { n: String },

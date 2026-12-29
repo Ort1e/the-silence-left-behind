@@ -1,7 +1,6 @@
-//! The nodes of a map: floors bottom to top, or left to right on a phone. The links are in `links.rs`.
+//! The nodes of a map: floors bottom to top. The links are in `links.rs`.
 
 use crate::input::Clickable;
-use crate::layout::Layout;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
@@ -15,8 +14,6 @@ use presenter::{Map, NodeKind, NodeRef};
 
 /// Height of an enemy label.
 const LABEL: f32 = 26.0;
-/// Widest a phone's gets: under its node, never past the gap between two floors.
-const PHONE_LABEL: f32 = 104.0;
 const CHEST: Color = Color::srgb(0.54, 0.42, 0.14);
 const EVENT: Color = Color::srgb(0.47, 0.37, 0.68);
 const REST: Color = Color::srgb(0.18, 0.49, 0.31);
@@ -24,6 +21,8 @@ const REST: Color = Color::srgb(0.18, 0.49, 0.31);
 /// A map to draw: the run's own, or one of a route.
 pub(crate) struct Drawn<'a> {
     pub map: &'a Map,
+    /// The enemy rank of each floor; none for a record.
+    pub ranks: &'a [u32],
     /// The nodes visited, bottom first.
     pub path: &'a [NodeRef],
     /// Where the run stands, if it can go on from there.
@@ -48,37 +47,27 @@ pub fn beat(time: Res<Time>, mut halos: Query<&mut BorderColor, With<Halo>>) {
 }
 
 /// Where a node is drawn.
-pub(super) fn center(layout: Layout, area: Rect, map: &Map, at: NodeRef) -> Vec2 {
+pub(super) fn center(area: Rect, map: &Map, at: NodeRef) -> Vec2 {
     let floors = map.floors.len().max(2) as f32;
     let width = map.width.max(1) as f32;
     let column = map.node(at).filter(|n| n.kind != NodeKind::Boss);
     let up = at.0 as f32 / (floors - 1.0);
-    if layout.compact() {
-        // The outer columns sit on the area's edges: a name fits between two rows.
-        let across = match column {
-            Some(n) if map.width > 1 => n.column as f32 / (width - 1.0),
-            _ => 0.5,
-        };
-        return area.min + area.size() * Vec2::new(up, across);
-    }
+
     let across = column.map_or(0.5, |n| (n.column as f32 + 0.5) / width);
     area.min + area.size() * Vec2::new(across, 1.0 - up)
 }
 
 /// The radius of a node: the boss stands out, a fight or an event is a little smaller than a stop.
-pub(super) fn radius(layout: Layout, map: &Map, area: Rect, kind: NodeKind) -> f32 {
+pub(super) fn radius(map: &Map, area: Rect, kind: NodeKind) -> f32 {
     let size = match kind {
-        NodeKind::Boss => layout.pick(56.0, 30.0),
-        NodeKind::Event => layout.pick(30.0, 22.0),
-        _ => layout.pick(36.0, 22.0),
+        NodeKind::Boss => 56.0,
+        NodeKind::Elite => 42.0,
+        NodeKind::Event => 30.0,
+        _ => 36.0,
     };
     // A wide map with many floors in a short area: the nodes shrink to stay apart.
     let gap = area.height() / (map.floors.len().max(2) - 1) as f32;
-    if layout.compact() {
-        size
-    } else {
-        size * (gap / 110.0).min(1.0)
-    }
+    size * (gap / 110.0).min(1.0)
 }
 
 /// The nodes the run can still come to.
@@ -133,8 +122,8 @@ fn node(
     (at, lost): (NodeRef, bool),
 ) {
     let Some(n) = run.map.node(at) else { return };
-    let half = radius(f.layout, run.map, run.area, n.kind);
-    let p = center(f.layout, run.area, run.map, at);
+    let half = radius(run.map, run.area, n.kind);
+    let p = center(run.area, run.map, at);
     let visited = run.path.contains(&at);
     let fill = if visited {
         theme::player().darker(0.2)
@@ -170,7 +159,7 @@ fn node(
     ))
     .with_child(icons.node(Icon::for_node(n.kind), half * 1.25, ink));
     if run.live && run.path.last() == Some(&at) {
-        let small = f.layout.pick(17.0, 11.0);
+        let small = 17.0;
         c.spawn((
             disc(p - Vec2::splat(half * 0.8), small, 2.0),
             BackgroundColor(theme::PANEL),
@@ -179,23 +168,28 @@ fn node(
         ))
         .with_child(icons.node(Icon::Person, small * 1.4, theme::TEXT));
     }
+    // The rank of a fight still to come, as a number.
+    let rank = run.ranks.get(at.0).copied().unwrap_or(0);
+    let fought = n.kind.fights();
+    if fought && rank > 0 && !lost && !visited {
+        let small = 14.0 * theme::text_factor();
+        let size = theme::NOTE;
+        c.spawn((
+            disc(p + Vec2::new(-half * 0.8, half * 0.8), small, 2.0),
+            BackgroundColor(theme::PANEL),
+            BorderColor::all(theme::TEXT),
+            Pickable::IGNORE,
+        ))
+        .with_child(text(rank.to_string(), size, theme::TEXT));
+    }
     let named = match n.kind {
         NodeKind::Boss => true,
-        NodeKind::Fight => beats || !run.live,
+        NodeKind::Fight | NodeKind::Elite => beats || !run.live,
         _ => false,
     };
     if named {
         let name = f.session.voice().enemy_of(&n.enemy);
-        if f.layout.compact() && run.live && n.kind != NodeKind::Boss {
-            // Beside it: the rows of the scrolled map leave no room under.
-            beside(c, name, p + Vec2::new(half + 6.0, 0.0));
-        } else if f.layout.compact() {
-            let gap = run.area.width() / (run.map.floors.len().max(2) - 1) as f32;
-            let width = PHONE_LABEL.min(gap - 2.0);
-            under(c, name, p + Vec2::new(0.0, half + 1.0), width);
-        } else {
-            label(c, name, p + Vec2::new(half + 10.0, 0.0));
-        }
+        label(c, name, p + Vec2::new(half + 10.0, 0.0));
     }
 }
 
@@ -207,6 +201,7 @@ pub(super) fn fill(kind: NodeKind) -> Color {
         NodeKind::Rest => REST,
         NodeKind::Event | NodeKind::Reminder => EVENT,
         NodeKind::Fight => theme::CARD,
+        NodeKind::Elite => theme::ENEMY.darker(0.4),
     }
 }
 
@@ -238,41 +233,4 @@ fn label(c: &mut ChildSpawnerCommands, name: String, left: Vec2) {
         ..default()
     }))
     .with_child((text(name, theme::NOTE, theme::TEXT), TextLayout::no_wrap()));
-}
-
-/// A phone's, right of its node: a long name takes two lines.
-fn beside(c: &mut ChildSpawnerCommands, name: String, left: Vec2) {
-    let height = 2.0 * theme::SMALL * 1.25;
-    c.spawn(tag(Node {
-        position_type: PositionType::Absolute,
-        left: px(left.x),
-        top: px(left.y - height / 2.0),
-        width: px(PHONE_LABEL),
-        height: px(height),
-        align_items: AlignItems::Center,
-        padding: UiRect::horizontal(px(4.0)),
-        border_radius: BorderRadius::all(px(6.0)),
-        ..default()
-    }))
-    .with_child(text(name, theme::SMALL, theme::TEXT));
-}
-
-/// A phone's, under its node: a long name takes two lines.
-fn under(c: &mut ChildSpawnerCommands, name: String, top: Vec2, width: f32) {
-    let left = top.x - width / 2.0;
-    c.spawn(tag(Node {
-        position_type: PositionType::Absolute,
-        left: px(left),
-        top: px(top.y),
-        width: px(width),
-        // Two lines of the normal size: a larger text shrinks to them.
-        height: px(2.0 * theme::SMALL * 1.25),
-        justify_content: JustifyContent::Center,
-        border_radius: BorderRadius::all(px(6.0)),
-        ..default()
-    }))
-    .with_child((
-        text(name, theme::SMALL, theme::TEXT),
-        TextLayout::justify(Justify::Center),
-    ));
 }

@@ -12,7 +12,7 @@ use presenter::view::ErrorView;
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight) {
     let v = ErrorView::of(&f.session, f.error());
-    frame::column(c, f).with_children(|c| {
+    frame::column(c).with_children(|c| {
         c.spawn(text(v.title, theme::SCREEN, theme::error()));
         c.spawn(text(v.message, theme::BODY, theme::TEXT));
         button(

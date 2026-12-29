@@ -4,11 +4,12 @@
 use crate::text::{CardWord, Hud, Voice};
 use duel_core::Rarity;
 use duel_core::content::RelicDef;
-use duel_core::describe::{Hint, action_text, capitalize, hint, hint_text, kind_text, race_text};
+use duel_core::describe::{Hint, actions_text, capitalize, hint, hint_text, kind_text, race_text};
 pub use duel_core::describe::{Keyword, Segment, keyword_text, segments};
 use duel_core::game::{Side, Zone};
 use duel_core::{CardDef, CardId, Content, Game, Kind, Lang, Registry, Who};
 
+mod binder;
 mod card;
 mod collection;
 mod events;
@@ -155,10 +156,10 @@ impl PowerView {
         let p = g.current_power()?;
         Some(PowerView {
             name: voice.power(p),
-            text: capitalize(&action_text(voice.language(), &p.action)),
+            text: capitalize(&actions_text(voice.language(), &p.actions)),
             energy: g.player().energy,
             max: g.rules().energy.max,
-            cost: g.rules().energy.power_cost,
+            cost: g.power_cost(p),
         })
     }
 }

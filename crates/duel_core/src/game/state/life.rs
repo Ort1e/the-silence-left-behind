@@ -25,17 +25,18 @@ impl Game {
             left: lp.max(0),
         });
         self.check_outcome();
+        self.gear_on_life_lost(w);
         if w == Who::Enemy && self.outcome.is_none() {
             self.start_last_act_now();
         }
     }
 
-    /// The most life `w` can heal to: `player_life_points`; a piloted side: what it starts with.
+    /// The most life `w` can heal to: its side's `max_life`; a piloted side: what it starts with.
     fn max_life(&self, w: Who) -> i32 {
         if self.piloted(w) {
             self.ai(w).def.life_points
         } else {
-            self.rules.player_life_points
+            self.side(w).max_life
         }
     }
 

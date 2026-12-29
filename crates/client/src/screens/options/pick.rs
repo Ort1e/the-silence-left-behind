@@ -3,6 +3,7 @@
 //! too (`option_action`). The keys do the same (`state/click.rs`).
 
 use crate::input::Clickable;
+use crate::layout;
 use crate::look::button::button;
 use crate::look::panel;
 use crate::look::theme::{self, text};
@@ -30,12 +31,11 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pic
     if fight.session.screen != presenter::Screen::Options {
         return;
     }
-    let l = fight.layout;
     let s = &fight.session;
     // Behind the panel: a click beside it closes the list.
     commands.spawn((
         PickList,
-        place(Rect::from_corners(Vec2::ZERO, l.screen())),
+        place(Rect::from_corners(Vec2::ZERO, layout::TABLE.screen)),
         Clickable(Target::Screen(Go::Over(OverGo::OptionsPick(p)))),
         GlobalZIndex(z::DROPDOWN_SHADE),
     ));
@@ -46,7 +46,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pic
                 flex_direction: FlexDirection::Column,
                 row_gap: px(8.0),
                 padding: px(14.0).all(),
-                ..panel::node(crate::layout::confirm_dialog::area(l))
+                ..panel::node(crate::layout::confirm_dialog::area())
             },
             BackgroundColor(theme::PANEL),
             BorderColor::all(theme::PANEL_EDGE),

@@ -1,0 +1,20 @@
+// 7 points in Focus: nothing at 2, 1 energy at the start of a fight at 3, 2 at 6. The seventh can't go there.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "Focus gives a fight 1 energy at 3 points and 2 at 6, and takes no more points after",
+    doc: "docs/design/traveler.md#stats",
+    points: 7,
+    steps: [
+        Raise(Focus),
+        Raise(Focus),
+        Expect((fight_energy: 0)),
+        Raise(Focus),
+        Expect((fight_energy: 1)),
+        Raise(Focus),
+        Raise(Focus),
+        Raise(Focus),
+        Expect((fight_energy: 2, points: 1)),
+        Cannot(Raise(Focus)),
+    ],
+)

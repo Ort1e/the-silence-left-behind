@@ -13,14 +13,13 @@ use bevy::prelude::*;
 use presenter::view::{self, EffectRow};
 
 pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, gains: &[EffectRow]) {
-    let l = f.layout;
     let node = Node {
         flex_direction: FlexDirection::Column,
         align_items: AlignItems::Center,
         justify_content: JustifyContent::Center,
-        row_gap: px(l.pick(sizes::SPACE_L, sizes::SPACE_S)),
+        row_gap: px(sizes::SPACE_L),
         overflow: Overflow::clip(),
-        ..place(layout::result(l))
+        ..place(layout::result())
     };
     c.spawn((node, Shrink, Pickable::IGNORE))
         .with_children(|c| {
@@ -31,21 +30,21 @@ pub(super) fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, gains
                 .min_by_key(|g| g.role);
             match prize.and_then(|g| g.card.as_ref()) {
                 Some(named) => {
-                    let size = layout::prize(l);
+                    let size = layout::prize();
                     let seen = view::card_view(&f.session, named.id);
                     c.spawn(card::flowing(size)).with_children(|c| {
-                        card_face::face(c, icons, f.session.voice(), &seen, (size, l));
+                        card_face::face(c, icons, f.session.voice(), &seen, size);
                     });
                 }
                 None => {
                     if let Some(first) = gains.first() {
-                        let side = l.pick(150.0, 90.0);
+                        let side = 150.0;
                         c.spawn(icons.node(first.icon, side, choice::color(first.role)));
                     }
                 }
             }
             for row in gains {
-                let size = l.pick(theme::TITLE, theme::BODY_S);
+                let size = theme::TITLE;
                 c.spawn(centered(row.text.clone(), size, choice::color(row.role)));
             }
         });

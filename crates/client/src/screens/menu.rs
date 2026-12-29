@@ -1,8 +1,8 @@
 //! The start menu.
 
 use super::{column, frame};
+use crate::layout::action_bar;
 use crate::layout::menu::{INTRO, area};
-use crate::layout::{Layout, action_bar};
 use crate::look::button::big;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
@@ -50,15 +50,13 @@ pub fn side_by_side<const N: usize>(c: &mut ChildSpawnerCommands, items: [(Strin
     });
 }
 
-/// The column's end: side by side on a phone, which has no room for one more row.
-fn reset_and_quit(c: &mut ChildSpawnerCommands, l: Layout, (reset, quit): (String, String)) {
+/// The column's end.
+fn reset_and_quit(c: &mut ChildSpawnerCommands, (reset, quit): (String, String)) {
     let items = [
         (reset, Go::Nav(NavGo::AskReset)),
         (quit, Go::Nav(NavGo::Quit)),
     ];
-    if l.compact() && play_quits() {
-        return side_by_side(c, items);
-    }
+
     let shown = if play_quits() { 2 } else { 1 };
     for (label, go) in items.into_iter().take(shown) {
         big(c, &label, Target::Screen(go));
@@ -66,28 +64,21 @@ fn reset_and_quit(c: &mut ChildSpawnerCommands, l: Layout, (reset, quit): (Strin
 }
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    frame::base(c, f);
-    let layout = f.layout;
+    frame::base(c);
     let v = MenuView::of(&f.session, crate::VERSION);
     if v.analytics.is_none() {
-        frame::banner(c, f, crate::NAME);
-        let intro = layout.pick(INTRO, Rect::new(10.0, 80.0, 1160.0, 112.0));
+        frame::banner(c, crate::NAME);
+        let intro = INTRO;
         c.spawn(column(intro))
             .with_child(text(v.intro, theme::BODY, theme::MUTED));
     }
     if let Some(prompt) = v.analytics {
         // Analytics consent replaces the menu's title, introduction and buttons until answered.
-        frame::banner(c, f, &prompt.title);
-        let body_area = layout.pick(
-            Rect::new(160.0, 340.0, 1760.0, 500.0),
-            Rect::new(10.0, 80.0, 1160.0, 300.0),
-        );
+        frame::banner(c, &prompt.title);
+        let body_area = Rect::new(160.0, 340.0, 1760.0, 500.0);
         c.spawn(column(body_area))
             .with_child(text(prompt.body, theme::BODY, theme::TEXT));
-        let r = layout.pick(
-            Rect::new(660.0, 540.0, 1260.0, 704.0),
-            Rect::new(345.0, 310.0, 825.0, 434.0),
-        );
+        let r = Rect::new(660.0, 540.0, 1260.0, 704.0);
         buttons(c, r, |c| {
             big(
                 c,
@@ -101,7 +92,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             );
         });
     } else {
-        buttons(c, area(layout), |c| {
+        buttons(c, area(), |c| {
             let item = |c: &mut ChildSpawnerCommands, s: &str, go: Go| {
                 big(c, s, Target::Screen(go));
             };
@@ -132,18 +123,15 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
                     (v.credits, Go::Nav(NavGo::Credits)),
                 ],
             );
-            reset_and_quit(c, layout, (v.reset, v.quit));
+            reset_and_quit(c, (v.reset, v.quit));
         });
     }
     if let Some(notice) = v.notice {
-        c.spawn(column(action_bar::middle(layout))).with_child(text(
-            notice,
-            theme::BODY,
-            theme::error(),
-        ));
+        c.spawn(column(action_bar::middle()))
+            .with_child(text(notice, theme::BODY, theme::error()));
     }
     // The version opens every release's patch notes; the report is at the other end.
     let notes = (v.notes, Target::Screen(Go::Nav(NavGo::Notes)));
     let report = (v.report, Target::Screen(Go::Over(OverGo::Report)));
-    frame::ends(c, f, icons, (notes, report));
+    frame::ends(c, icons, (notes, report));
 }

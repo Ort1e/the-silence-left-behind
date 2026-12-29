@@ -2,8 +2,8 @@
 
 use super::banner::banner;
 use super::{Act, Acts, Passing, STRIKE, ghost, label, lean, pose};
+use crate::layout;
 use crate::layout::Effect;
-use crate::layout::Layout;
 use crate::look::card;
 use crate::look::icons::Icons;
 use crate::look::theme;
@@ -19,7 +19,7 @@ use presenter::text::Hud;
 pub fn start(
     commands: &mut Commands,
     acts: &mut Acts,
-    (icons, voice, layout): (&Icons, Voice, Layout),
+    (icons, voice): (&Icons, Voice),
     e: Effect,
     pace: f32,
 ) {
@@ -27,26 +27,26 @@ pub fn start(
         Effect::Attack { .. }
         | Effect::Strike { .. }
         | Effect::Shake { .. }
-        | Effect::Pulse { .. } => on_cards(acts, layout, e, pace),
+        | Effect::Pulse { .. } => on_cards(acts, e, pace),
         Effect::Negated { .. }
         | Effect::Life { .. }
         | Effect::Turn { .. }
         | Effect::Act { .. }
         | Effect::Entrance { .. }
-        | Effect::SameSpot { .. } => words(commands, acts, (icons, voice, layout), e, pace),
+        | Effect::SameSpot { .. } => words(commands, acts, (icons, voice), e, pace),
         Effect::Fly { .. } => {
-            flight(commands, (icons, voice, layout), e, pace);
+            flight(commands, (icons, voice), e, pace);
         }
     }
 }
 
 /// What a card of the board does: lean, strike, shake, pulse.
-fn on_cards(acts: &mut Acts, layout: Layout, e: Effect, pace: f32) {
+fn on_cards(acts: &mut Acts, e: Effect, pace: f32) {
     match e {
         Effect::Attack { id, way } => {
             acts.stop_lean(None);
             // It waits there while the move can be answered: the bar's message stays readable.
-            let room = layout.lean_room();
+            let room = layout::lean_room();
             let lean = lean(way);
             let way = Vec2::new(lean.x, lean.y.clamp(-room, room));
             acts.start(id, Act::Lean(way), 0.2 * pace);
@@ -65,11 +65,11 @@ fn on_cards(acts: &mut Acts, layout: Layout, e: Effect, pace: f32) {
 fn words(
     commands: &mut Commands,
     acts: &mut Acts,
-    (icons, voice, layout): (&Icons, Voice, Layout),
+    (icons, voice): (&Icons, Voice),
     e: Effect,
     pace: f32,
 ) {
-    let middle = layout.prompt_bar().center();
+    let middle = layout::prompt_bar().center();
     match e {
         Effect::Negated { id, at } => {
             if let Some(id) = id {
@@ -99,7 +99,7 @@ fn words(
                 commands,
                 &s,
                 (46.0, color),
-                layout.life(who) + away,
+                layout::life(who) + away,
                 1.1 * pace,
             );
         }
@@ -126,7 +126,7 @@ fn words(
                 (Who::Enemy, s, Some(Icon::CrownedSkull)),
                 // Under the subject of its scene.
                 (
-                    crate::layout::event::foot(layout).center(),
+                    crate::layout::event::foot().center(),
                     ENTRANCE_SECONDS * pace,
                 ),
             );
@@ -152,12 +152,7 @@ fn words(
 }
 
 /// A card that flies between two places, or is announced where it is.
-fn flight(
-    commands: &mut Commands,
-    (icons, voice, layout): (&Icons, Voice, Layout),
-    e: Effect,
-    pace: f32,
-) {
+fn flight(commands: &mut Commands, (icons, voice): (&Icons, Voice), e: Effect, pace: f32) {
     if let Effect::Fly {
         view,
         from,
@@ -167,13 +162,13 @@ fn flight(
     {
         let size = from.size();
         let start = Pose {
-            angle: card::turn(&view, layout),
+            angle: card::turn(&view),
             ..pose(from, size)
         };
         let end = pose(to, size);
         ghost(
             commands,
-            (icons, voice, layout),
+            (icons, voice),
             &view,
             Passing::new((start, end), size, 0.35 * pace, fade),
         );

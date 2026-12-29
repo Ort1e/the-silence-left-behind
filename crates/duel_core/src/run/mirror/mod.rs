@@ -16,7 +16,7 @@ use crate::game::Game;
 use crate::record::Move;
 
 /// Bumped when the bot plays differently: results against another version don't compare.
-pub const VERSION: u32 = 4;
+pub const VERSION: u32 = 9;
 
 /// Plays `run` (new, on the map) to `Won` or `Lost`, picking by its Doctrine's `c.mirror_scores`.
 pub fn play(c: &Content, run: Run, limits: Limits) -> Result<(Run, RunResult), String> {

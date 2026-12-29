@@ -128,8 +128,11 @@ pub(crate) fn wasted_recycle(g: &Game, a: &PlayerAction) -> bool {
         }
         PlayerAction::UsePower { .. } => g
             .current_power()
-            .map(|pw| &pw.action)
-            .filter(|a| recycles(a)),
+            // A branch that does more than recycle is worth it for the rest.
+            .and_then(|pw| match pw.actions.as_slice() {
+                [only] if recycles(only) => Some(only),
+                _ => None,
+            }),
         _ => None,
     };
     effect.is_some_and(|e| !worth_recycling(g, e))

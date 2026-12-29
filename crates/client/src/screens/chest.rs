@@ -13,8 +13,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let Some(view) = ChestView::of(&f.session) else {
         return;
     };
-    scene::draw(c, f, &view.scene);
-    scene::head(c, f).with_children(|c| {
+    scene::draw(c, &view.scene);
+    scene::head(c).with_children(|c| {
         c.spawn(centered(view.title.clone(), theme::SCREEN, theme::GLOW));
     });
     let lines = match &view.relic {
@@ -25,7 +25,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         ],
         None => vec![(&view.empty, theme::BODY, theme::TEXT)],
     };
-    scene::foot(c, f).with_children(|c| {
+    scene::foot(c).with_children(|c| {
         for (line, size, color) in lines {
             c.spawn(centered(line.clone(), size, color));
         }
@@ -35,7 +35,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         Some(r) => {
             let main = (r.take, Target::Screen(Go::Run(RunGo::TakeRelic)));
             let refuse = (r.leave, Target::Screen(Go::Run(RunGo::SkipRelic)));
-            frame::action_bar_as(c, f, icons, refuse, Some(main));
+            frame::action_bar_as(c, icons, refuse, Some(main));
         }
         None => frame::leave(c, f, icons),
     }

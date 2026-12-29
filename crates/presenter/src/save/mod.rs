@@ -3,6 +3,7 @@
 
 mod challenge;
 mod news;
+mod progress;
 mod settings;
 mod store;
 #[cfg(test)]
@@ -17,12 +18,14 @@ use crate::session::Journal;
 use crate::session::journal::End;
 use crate::text::Notice;
 use duel_core::Lang;
-use duel_core::run::{RunSave, Unlock};
+use duel_core::run::challenge::RunResult;
+use duel_core::run::{Binder, RunSave, Unlock};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Goes up when an older game could not read the save any more. 2: the unlocks (a version 1 save has none).
-pub const VERSION: u32 = 2;
+/// 3: the Doctrines a first run opens (an older save keeps them).
+pub const VERSION: u32 = 3;
 
 /// New fields need a default: an older save doesn't have them.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -63,8 +66,12 @@ pub struct Progress {
     pub unlocked: Vec<Unlock>,
     /// Ids of the cards and relics seen face up, for the collection (`session/seen.rs`); the starters aren't in it.
     pub seen: BTreeSet<String>,
+    /// The best run of each class, by archetype id.
+    pub best: BTreeMap<String, RunResult>,
     /// The first-fight tutorial was finished or skipped: "New run" no longer offers it (`session/tutorial.rs`).
     pub tutorial_done: bool,
+    /// Each character's gear binder and open levels, by archetype id (`duel_core::run::Binder`).
+    pub binders: BTreeMap<String, Binder>,
 }
 
 impl Default for Save {

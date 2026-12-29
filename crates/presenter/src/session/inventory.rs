@@ -27,6 +27,17 @@ impl Session {
         };
         let mut powers = PowerChoice::all(&self.content, &run.archetype, &run.equipped);
         powers.retain(|p| run.powers.contains(&p.id));
+        let class = self.content.archetype(&run.archetype);
+        for choice in &mut powers {
+            let Some(stat) = run.active_branch(&self.content, &choice.id) else {
+                continue;
+            };
+            let power = class.and_then(|a| a.powers.iter().find(|p| p.id == choice.id));
+            if let Some(b) = power.and_then(|p| p.branch(stat)) {
+                choice.actions.clone_from(&b.actions);
+                choice.cost = b.cost;
+            }
+        }
         let start = run.starting_power(&self.content);
         let inventory = Inventory {
             powers,

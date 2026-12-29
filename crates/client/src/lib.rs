@@ -40,7 +40,7 @@ pub struct Playing(pub Fight);
 pub enum Step {
     Input,
     Tick,
-    /// What is put on screen once, again when the layout changes.
+    /// What is put on screen once.
     Lay,
     Draw,
 }
@@ -48,10 +48,8 @@ pub enum Step {
 /// The parts of `Step::Input` that read the pointers, in this order.
 #[derive(SystemSet, Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Read {
-    /// The window's size: the layout and the scale.
+    /// The window's size: the scale.
     Scale,
-    /// A finger that left.
-    Touch,
     /// The controller's focus.
     Pad,
 }
@@ -77,12 +75,7 @@ impl Plugin for FightScreen {
                 Update,
                 (Step::Input, Step::Tick, Step::Lay, Step::Draw).chain(),
             )
-            .configure_sets(
-                Update,
-                (Read::Scale, Read::Touch, Read::Pad)
-                    .chain()
-                    .in_set(Step::Input),
-            )
+            .configure_sets(Update, (Read::Scale, Read::Pad).chain().in_set(Step::Input))
             .configure_sets(
                 Update,
                 (Draw::Screens, Draw::Buttons).chain().in_set(Step::Draw),
@@ -116,7 +109,6 @@ impl Plugin for FightScreen {
                 (
                     look::backdrop::plugin,
                     look::scene::plugin,
-                    look::button::plugin,
                     look::shrink::plugin,
                     look::terms::plugin,
                     input::hover::plugin,

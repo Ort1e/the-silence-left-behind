@@ -39,7 +39,7 @@ fn step(c: &Content, run: &mut Run) {
             visit_event(c, run, node);
         }
         NodeKind::Reminder => visit_reminder(c, run, node),
-        NodeKind::Fight | NodeKind::Boss => {
+        NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
             run.enter(c, node, false).unwrap();
             run.finish(c, Outcome::Won, run.start_life / 2).unwrap();
             if let RunState::Reward(offer) = &run.state {

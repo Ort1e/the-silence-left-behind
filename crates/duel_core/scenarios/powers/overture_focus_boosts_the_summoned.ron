@@ -1,0 +1,16 @@
+// Overture, Focus branch: the monster it brings back is stronger this turn.
+#![enable(implicit_some)]
+(
+    rule: "A branch replaces the root: the summoned monster gains ATK until the end of the turn",
+    doc: "docs/design/traveler.md#the-power-tree",
+    powers: ["overture"],
+    branches: [("overture", Focus)],
+    board: (player: (graveyard: ["sexton"], energy: 3)),
+    steps: [
+        Do(Power(target: Card("sexton"))),
+        Expect((player: (energy: 0, monsters: ["sexton"], atk: [("sexton", 1100)]))),
+        Do(Decline),
+        Do(EndTurn),
+        Expect((player: (atk: [("sexton", 600)]))),
+    ],
+)

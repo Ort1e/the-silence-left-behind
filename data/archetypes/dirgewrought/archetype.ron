@@ -42,18 +42,44 @@
         (
             id: "overture",
             basic: true,
-            action: SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true)),
+            actions: [SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true))],
+            branches: [
+                (stat: Focus, actions: [SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true)), TargetTurnAtk(500)]),
+                (stat: Memory, actions: [SpecialSummonFromGraveyard((archetype: Some("dirgewrought"), monster: true)), SendFromDeckToGraveyard((race: Some("machine")))]),
+            ],
         ),
         (
             id: "requiem",
-            action: ShuffleBanishedIntoDeck(max: 99, filter: (), draw: 0),
+            actions: [ShuffleBanishedIntoDeck(max: 99, filter: (), draw: 0)],
+            branches: [
+                (stat: Vigor, actions: [ShuffleBanishedIntoDeck(max: 99, filter: (), draw: 0), GainLife(800)]),
+                (stat: Memory, actions: [ShuffleBanishedIntoDeck(max: 99, filter: (), draw: 0), Draw(1)]),
+            ],
         ),
-        (id: "cadenza", action: DestroyCards(zones: FaceDown)),
+        (
+            id: "cadenza",
+            actions: [DestroyCards(zones: FaceDown)],
+            branches: [
+                (stat: Focus, actions: [DestroyCards(zones: FaceDown)], cost: Some(2)),
+                (stat: Vigor, actions: [DestroyCards(zones: FaceDown), GainLife(400)]),
+            ],
+        ),
         (
             id: "interlude",
-            action: SetFromDeckOrGraveyard((archetype: Some("dirgewrought"), trap: true)),
+            actions: [SetFromDeckOrGraveyard((archetype: Some("dirgewrought"), trap: true))],
+            branches: [
+                (stat: Focus, actions: [SetFromDeckOrGraveyard((archetype: Some("dirgewrought"), trap: true))], cost: Some(2)),
+                (stat: Memory, actions: [SetFromDeckOrGraveyard((trap: true))]),
+            ],
         ),
-        (id: "finale", action: CortegeSummonFromGraveyard),
+        (
+            id: "finale",
+            actions: [CortegeSummonFromGraveyard],
+            branches: [
+                (stat: Focus, actions: [CortegeSummonFewer]),
+                (stat: Memory, actions: [CortegeSummonBanished]),
+            ],
+        ),
     ],
 
     // Class relics (docs/design/class-dirgewrought.md): passive, one found in the run's chest.

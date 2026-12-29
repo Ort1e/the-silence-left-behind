@@ -1,6 +1,6 @@
 //! A controller: the D-pad and the left stick move a focus over what can be clicked, A clicks it
 //! (the same path as a click), the other buttons are keys. The focus is the hover: it shows the same
-//! previews. It shows once a controller is used and goes when the mouse or a finger is.
+//! previews. It shows once a controller is used and goes when the mouse is.
 
 mod cursor;
 mod spots;
@@ -12,7 +12,6 @@ use crate::target::{Does, Key, Target};
 use crate::{Playing, Read};
 use bevy::ecs::system::SystemParam;
 use bevy::input::gamepad::{Gamepad, GamepadAxis, GamepadButton};
-use bevy::input::touch::TouchInput;
 use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::PointerId;
 use bevy::prelude::*;
@@ -82,27 +81,25 @@ pub fn plugin(app: &mut App) {
         .add_plugins(cursor::plugin);
 }
 
-/// The mouse and the fingers: whether one was used, and where the mouse was.
+/// The mouse: whether one was used, and where the mouse was.
 #[derive(SystemParam)]
 struct Pointing<'w, 's> {
     mouse: Res<'w, ButtonInput<MouseButton>>,
-    touches: MessageReader<'w, 's, TouchInput>,
     window: Query<'w, 's, &'static Window, With<PrimaryWindow>>,
     was: Local<'s, Option<Vec2>>,
 }
 
 impl Pointing<'_, '_> {
-    /// True if the mouse moved or clicked, or a finger touched, since the last call.
+    /// True if the mouse moved or clicked since the last call.
     fn used(&mut self) -> bool {
         let at = self.window.single().ok().and_then(Window::cursor_position);
         let moved = matches!((*self.was, at), (Some(a), Some(b)) if a.distance(b) > 1.0);
         *self.was = at.or(*self.was);
-        let touched = self.touches.read().count() > 0;
-        moved || touched || self.mouse.get_just_pressed().next().is_some()
+        moved || self.mouse.get_just_pressed().next().is_some()
     }
 }
 
-/// The mouse or a finger: the focus goes, and what is under the pointer is hovered again.
+/// The mouse: the focus goes, and what is under the pointer is hovered again.
 fn leave(
     mut pointing: Pointing,
     mut pad: ResMut<Pad>,
@@ -110,7 +107,7 @@ fn leave(
     under: Option<Res<HoverMap>>,
     spots: Spots,
 ) {
-    // Read even with no pad in use: the mouse's place is kept, and the touches are not left over.
+    // Read even with no pad in use: the mouse's place is kept.
     let used = pointing.used();
     if !pad.active || !used {
         return;
@@ -185,7 +182,7 @@ fn buttons(
         pad.context = None;
     }
     if let Some(dir) = step.filter(|_| shown) {
-        move_focus(&mut pad, &spots, &fight, dir);
+        move_focus(&mut pad, &spots, dir);
         reveal.0 = pad.focus.map(|s| s.entity);
         (pad.settling, pad.early) = (0, false);
     }
@@ -213,8 +210,8 @@ fn click(fight: &mut Playing, t: Target) {
     fight.click(t);
 }
 
-fn move_focus(pad: &mut Pad, spots: &Spots, fight: &Playing, dir: Dir) {
-    let all = spots.all(fight.layout);
+fn move_focus(pad: &mut Pad, spots: &Spots, dir: Dir) {
+    let all = spots.all();
     let Some(from) = pad.focus else { return };
     let others: Vec<Spot> = all
         .into_iter()
@@ -237,7 +234,7 @@ fn follow(
     if !pad.active {
         return;
     }
-    let all = spots.all(fight.layout);
+    let all = spots.all();
     if all.is_empty() {
         // The new screen isn't laid out yet.
         return;

@@ -4,6 +4,7 @@ Run(
     rule: "A lost fight ends the run, relic or not",
     doc: "docs/design/class-lychgate.md#relics",
     class: "lychgate",
+    doctrines: ["lychgate"],
     steps: [
         Go(Fight),
         Lose,

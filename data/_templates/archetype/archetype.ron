@@ -21,9 +21,9 @@
     // The order in which won runs reveal the flavor texts (docs/lore/narrative.md): every card with one but the starter deck's, once.
     story: ["my_boss"],
     powers: [
-        (id: "my_basic_power", basic: true, action: Draw(1)),
-        (id: "my_power_2", action: SearchDeck((archetype: Some("my_archetype")))),
-        (id: "my_power_3", action: DestroyCards(zones: FaceDown)),
+        (id: "my_basic_power", basic: true, actions: [Draw(1)]),
+        (id: "my_power_2", actions: [SearchDeck((archetype: Some("my_archetype")))]),
+        (id: "my_power_3", actions: [DestroyCards(zones: FaceDown)]),
     ],
     // Class relics, found in the run's chest: an `effect` (see duel_core/src/content/relic.rs), or
     // `draft: true` with its text in `drafts` of data/lang/en/ (designed, not implemented: never drops).

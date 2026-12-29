@@ -24,9 +24,10 @@ mod kind;
 mod log;
 mod materials;
 mod relic;
+mod relic_log;
 mod sentence;
-pub use action::action_text;
 pub(crate) use action::option_text;
+pub use action::{action_text, actions_text};
 pub use cost::cost_text;
 pub use event::{choice_text, gain_text, goes_on_text, outcome_text};
 #[cfg(test)]

@@ -1,15 +1,9 @@
-//! A phone's screens, laid out for real: no button over another, no text past its box or the screen.
+//! What is laid out fits: no button over another, no text past its box or the screen.
 
 use super::walk::spots;
 use super::*;
-use crate::features::report::Exported;
 use crate::input::Clickable;
-use crate::layout::Layout;
-use crate::target::{Go, NavGo, OverGo};
-use crate::tests::kit::{faults, walk_run};
 use bevy::ui::UiGlobalTransform;
-use presenter::Screen;
-use std::ops::ControlFlow;
 
 /// What a box may stick out by (design pixels): rounding.
 const SLACK: f32 = 1.5;
@@ -59,7 +53,7 @@ pub(in crate::tests) fn scrolled_out(w: &World, e: Entity, at: Rect) -> bool {
 /// Texts that leave their box or the screen (the layout's design screen).
 pub(in crate::tests) fn texts(app: &mut App) -> Vec<String> {
     let mut out = Vec::new();
-    let screen = Rect::from_corners(Vec2::ZERO, fight(app).layout.screen());
+    let screen = Rect::from_corners(Vec2::ZERO, crate::layout::TABLE.screen);
     let w = app.world_mut();
     let mut q = w.query::<(
         Entity,
@@ -122,124 +116,4 @@ pub(in crate::tests) fn covers(app: &mut App) -> Vec<String> {
         }
     }
     out
-}
-
-fn fresh() -> Fight {
-    let mut f = Fight::open(test_content().clone(), true).instant();
-    f.session
-        .mirror
-        .set_limits(crate::tests::challenge::small());
-    f
-}
-
-/// A phone's window, in the compact layout.
-fn phone(f: Fight) -> App {
-    let (mut app, _) = laid_out_in(f, (844, 390));
-    fight(&mut app).set_layout(Layout::Compact);
-    frames(&mut app, 3);
-    wait_for_cards(&mut app);
-    app
-}
-
-/// A run, on its map.
-fn run(seed: u64) -> App {
-    phone(crate::tests::kit::started(fresh(), seed))
-}
-
-fn show(app: &mut App, name: &str, bad: &mut Vec<String>) {
-    fight(app).touched();
-    frames(app, 3);
-    wait_for_cards(app);
-    bad.extend(faults(app).into_iter().map(|m| format!("{name}: {m}")));
-}
-
-fn none(bad: Vec<String>) {
-    assert!(bad.is_empty(), "{} faults:\n{}", bad.len(), bad.join("\n"));
-}
-
-/// The report, in both languages, with each kind of line under its buttons (a path is long).
-#[test]
-fn the_phone_report_fits() {
-    let path = "/home/someone/.local/share/the-silence-left-behind/report-2026-12-09.txt";
-    let mut bad = Vec::new();
-    for french in [false, true] {
-        for done in [
-            None,
-            Some(Exported::Copied),
-            Some(Exported::SendFailed(
-                "io: failed to lookup address information".into(),
-            )),
-            Some(Exported::Insecure),
-            Some(Exported::Saved(path.into())),
-            Some(Exported::SaveFailed(
-                "Permission denied (os error 13)".into(),
-            )),
-        ] {
-            let mut f = fresh();
-            if french {
-                f.session.switch_language();
-            }
-            let mut app = phone(f);
-            fight(&mut app).click(Target::Screen(Go::Over(OverGo::Report)));
-            let panel = fight(&mut app)
-                .nav
-                .report_mut()
-                .map(|p| p.done = done.clone());
-            assert!(panel.is_some(), "the report is open");
-            show(&mut app, &format!("fr={french} {done:?}"), &mut bad);
-        }
-    }
-    none(bad);
-}
-
-#[test]
-fn every_section_of_the_phone_guide_fits() {
-    let mut f = fresh();
-    f.session.open_guide();
-    let mut app = phone(f);
-    let mut bad = Vec::new();
-    let sections = fight(&mut app).session.content.help.sections.len();
-    for section in 0..sections {
-        fight(&mut app).click(Target::Screen(Go::Nav(NavGo::GuideSection(section))));
-        show(&mut app, &format!("guide {section}"), &mut bad);
-    }
-    none(bad);
-}
-
-/// Whole runs: the map, each fight, reward, chest, rest and event as they come.
-#[test]
-fn the_phone_screens_of_a_run_fit() {
-    let mut bad = Vec::new();
-    for seed in 1..6 {
-        let mut app = run(seed);
-        walk_run(&mut app, 70, |app, step, screen| {
-            show(
-                app,
-                &format!("seed {seed} step {step} {screen:?}"),
-                &mut bad,
-            );
-            let mut f = fight(app);
-            let s = &mut f.session;
-            match screen {
-                Screen::Map => {
-                    let node = s.flow.run().expect("a run").choices()[0];
-                    s.pick_node(node);
-                }
-                Screen::Fight => s.win_fight(20),
-                Screen::Reward => s.take_rewards(),
-                Screen::Chest => s.leave_chest(),
-                Screen::Rest => s.leave_rest(),
-                Screen::Shop => s.leave_shop(),
-                Screen::Upgrade => {
-                    s.flow.pick_upgrade(0);
-                    s.take_upgrade();
-                }
-                _ => return ControlFlow::Break(()),
-            }
-            ControlFlow::Continue(())
-        });
-    }
-    bad.sort();
-    bad.dedup_by_key(|m| m.split_once(": ").map(|(_, rest)| rest.to_owned()));
-    none(bad);
 }

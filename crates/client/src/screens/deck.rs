@@ -1,5 +1,5 @@
-//! The run's deck over the map, a stop of the run or a run fight: only read, a card's text on hover
-//! (or a long press). The reward screen shows it in place of its offer (`reward.rs`).
+//! The run's deck over the map, a stop of the run or a run fight: only read, a card's text on hover.
+//! The reward screen shows it in place of its offer (`reward.rs`).
 
 use super::{cards, frame};
 use crate::input::scroll::Memory;
@@ -21,7 +21,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     } else {
         s.say(Stop::DeckLine { size })
     };
-    frame::heading(c, f, &s.say(Stop::DeckTitle), &line);
+    frame::heading(c, &s.say(Stop::DeckTitle), &line);
     let on = cards::Shown { f, icons };
     cards::draw_deck(
         c,

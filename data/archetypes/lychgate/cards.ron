@@ -4,6 +4,7 @@
     // ---------- Pool 1 of the enemy: the gate, still shut ----------
     (
         id: "latch",
+        look: Some((icon: "padlock-open", mark: "burning-embers", tint: "teal")),
         kind: Monster,
         role: Some(Beater),
         rarity: Common,
@@ -17,6 +18,7 @@
     // Player only: the enemy has no deck to search. Banished (Lintel, Vigil, Knock), it finds the Threshold or any Lychgate spell.
     (
         id: "hasp",
+        look: Some((icon: "padlock", mark: "magnifying-glass", tint: "teal")),
         kind: Monster,
         role: Some(Beater),
         rarity: Common,
@@ -29,6 +31,7 @@
     ),
     (
         id: "wick",
+        look: Some((icon: "candle-flame", mark: "cycle", tint: "teal")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -41,6 +44,7 @@
     ),
     (
         id: "sill",
+        look: Some((icon: "entry-door", mark: "heart-plus", tint: "teal")),
         kind: Monster,
         role: Some(Wall),
         rarity: Common,
@@ -54,6 +58,7 @@
     ),
     (
         id: "hinge",
+        look: Some((icon: "door-handle", mark: "punch", tint: "teal")),
         kind: Monster,
         role: Some(Beater),
         rarity: Common,
@@ -65,6 +70,7 @@
     ),
     (
         id: "vigil",
+        look: Some((icon: "prayer-beads", mark: "heart-plus", tint: "teal")),
         kind: Spell,
         role: Some(Resource),
         rarity: Common,
@@ -73,6 +79,7 @@
     ),
     (
         id: "key",
+        look: Some((icon: "key", mark: "broadsword", tint: "teal")),
         kind: EquipSpell,
         role: Some(Enabler),
         rarity: Common,
@@ -81,6 +88,7 @@
     ),
     (
         id: "tithe",
+        look: Some((icon: "two-coins", mark: "broken-skull", tint: "teal")),
         kind: Spell,
         role: Some(Answer),
         rarity: Common,
@@ -92,6 +100,7 @@
     ),
     (
         id: "barred_way",
+        look: Some((icon: "barrier", mark: "shield", tint: "teal")),
         kind: Trap,
         role: Some(Protection),
         rarity: Common,
@@ -103,6 +112,7 @@
     ),
     (
         id: "passing_bell",
+        look: Some((icon: "ringing-bell", mark: "broken-skull", tint: "teal")),
         kind: Trap,
         role: Some(Answer),
         rarity: Common,
@@ -111,6 +121,7 @@
     ),
     (
         id: "latchfall",
+        look: Some((icon: "lever", mark: "shield", tint: "teal")),
         kind: Trap,
         role: Some(Protection),
         rarity: Common,
@@ -124,6 +135,7 @@
     // ---------- Pool 2 of the enemy: the returns ----------
     (
         id: "bearer",
+        look: Some((icon: "coffin", mark: "cycle", tint: "teal")),
         kind: Monster,
         role: Some(Resource),
         rarity: Uncommon,
@@ -136,6 +148,7 @@
     ),
     (
         id: "lintel",
+        look: Some((icon: "stone-bridge", mark: "vortex", tint: "teal")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -148,6 +161,7 @@
     ),
     (
         id: "watcher",
+        look: Some((icon: "spy", mark: "broken-skull", tint: "teal")),
         kind: Monster,
         role: Some(Resource),
         rarity: Uncommon,
@@ -160,6 +174,7 @@
     ),
     (
         id: "threshold",
+        look: Some((icon: "magic-gate", mark: "vortex", tint: "teal")),
         kind: FieldSpell,
         role: Some(Enabler),
         rarity: Unique,
@@ -171,6 +186,7 @@
     ),
     (
         id: "procession",
+        look: Some((icon: "walking-boot", mark: "broken-skull", tint: "teal")),
         kind: Spell,
         role: Some(Answer),
         rarity: Uncommon,
@@ -181,6 +197,7 @@
     // ---------- Pool 3 of the enemy: it opens ----------
     (
         id: "lock",
+        look: Some((icon: "locked-door", mark: "punch", tint: "teal")),
         kind: Monster,
         role: Some(Beater),
         rarity: Uncommon,
@@ -192,6 +209,7 @@
     ),
     (
         id: "opening",
+        look: Some((icon: "exit-door", mark: "vortex", tint: "teal")),
         kind: Spell,
         role: Some(Resource),
         rarity: Uncommon,
@@ -200,6 +218,7 @@
     ),
     (
         id: "last_key",
+        look: Some((icon: "skeleton-key", mark: "card-pick", tint: "teal")),
         kind: Trap,
         role: Some(Answer),
         rarity: Uncommon,
@@ -213,6 +232,7 @@
     // The enemy never draws it (`beyond` its pool 3); you summon it with 2 tributes, or banish it from your deck.
     (
         id: "keeper",
+        look: Some((icon: "guards", mark: "broken-skull", tint: "teal")),
         kind: Monster,
         role: Some(Beater),
         rarity: Rare,
@@ -231,6 +251,7 @@
     // ---------- Threshold's two upgrades (boss reward) ----------
     (
         id: "worn_threshold",
+        look: Some((icon: "magic-gate", mark: "vortex", tint: "teal")),
         kind: FieldSpell,
         role: Some(Enabler),
         rarity: Unique,
@@ -245,6 +266,7 @@
     ),
     (
         id: "lit_threshold",
+        look: Some((icon: "magic-gate", mark: "vortex", tint: "teal")),
         kind: FieldSpell,
         role: Some(Enabler),
         rarity: Unique,
@@ -261,6 +283,7 @@
     // ---------- Vestiges (Cortege): found in rewards, never in the starter. The enemy holds Usher and Gatewarden as vestiges. ----------
     (
         id: "usher",
+        look: Some((icon: "lantern-flame", mark: "vortex", tint: "teal")),
         kind: Cortege,
         role: Some(Resource),
         rarity: Common,
@@ -274,6 +297,7 @@
     ),
     (
         id: "ossuary",
+        look: Some((icon: "bone-gnawer", mark: "broken-skull", tint: "teal")),
         kind: Cortege,
         role: Some(Answer),
         rarity: Rare,
@@ -293,6 +317,7 @@
     ),
     (
         id: "gatewarden",
+        look: Some((icon: "gate", mark: "cycle", tint: "teal")),
         kind: Cortege,
         role: Some(Boss),
         rarity: Rare,
@@ -315,6 +340,7 @@
     // ---------- The Watch (subset, rewards only, player only): life paid and regained ----------
     (
         id: "watch_candle",
+        look: Some((icon: "candle-light", mark: "broadsword", tint: "ember")),
         kind: Monster,
         role: Some(Beater),
         rarity: Common,
@@ -327,6 +353,7 @@
     ),
     (
         id: "watch_vesper",
+        look: Some((icon: "candles", mark: "burning-embers", tint: "ember")),
         kind: Monster,
         role: Some(Wall),
         rarity: Common,
@@ -343,6 +370,7 @@
     ),
     (
         id: "watch_sleepless",
+        look: Some((icon: "sleepy", mark: "magnifying-glass", tint: "ember")),
         kind: Monster,
         role: Some(Resource),
         rarity: Common,
@@ -355,6 +383,7 @@
     ),
     (
         id: "watch_elder",
+        look: Some((icon: "wizard-face", mark: "broadsword", tint: "ember")),
         kind: Monster,
         role: Some(Beater),
         rarity: Rare,
@@ -367,6 +396,7 @@
     ),
     (
         id: "watch_hourglass",
+        look: Some((icon: "sands-of-time", mark: "card-pick", tint: "ember")),
         kind: Spell,
         role: Some(Resource),
         rarity: Uncommon,
@@ -377,6 +407,7 @@
     ),
     (
         id: "watch_dawn",
+        look: Some((icon: "sunrise", mark: "heart-plus", tint: "ember")),
         kind: Spell,
         role: Some(Resource),
         rarity: Uncommon,
@@ -388,6 +419,7 @@
     ),
     (
         id: "watch_lamp",
+        look: Some((icon: "old-lantern", mark: "gems", tint: "ember")),
         kind: ContinuousSpell,
         role: Some(Enabler),
         rarity: Uncommon,
@@ -399,6 +431,7 @@
     ),
     (
         id: "watch_last_hour",
+        look: Some((icon: "alarm-clock", mark: "shield", tint: "ember")),
         kind: Trap,
         role: Some(Protection),
         rarity: Uncommon,

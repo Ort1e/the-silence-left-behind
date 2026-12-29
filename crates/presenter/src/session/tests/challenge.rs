@@ -39,6 +39,7 @@ pub(super) fn win(s: &mut Session) {
             }
             Screen::Fight => s.win_fight(i32::MAX),
             Screen::Reward => s.take_rewards(),
+            Screen::Gear => s.take_gear(),
             Screen::Upgrade => {
                 s.flow.pick_upgrade(0);
                 s.take_upgrade();

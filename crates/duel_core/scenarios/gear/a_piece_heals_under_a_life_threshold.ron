@@ -1,0 +1,13 @@
+// The Tear Vial: from 5000 you fall to 3600, under 4000, and recover 1000.
+#![enable(implicit_some)]
+(
+    rule: "A piece can heal the first time each fight your life falls under a threshold",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    gear: ["tear_vial"],
+    board: (player: (life: 5000, monsters: ["sexton"]), enemy: (monsters: ["hollow_plate"])),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "hollow_plate")),
+        Expect((player: (life: 4600))),
+    ],
+)

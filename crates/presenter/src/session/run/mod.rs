@@ -12,7 +12,23 @@ use duel_core::run::daily::Day;
 use duel_core::run::{NodeKind, NodeRef, Run, RunState};
 
 impl Session {
-    /// Starts a new run (class and seed of `setup`).
+    /// The highest difficulty level open to the class chosen.
+    pub fn open_level(&self) -> u32 {
+        let binder = self.keeper.save.progress.binders.get(&self.setup.archetype);
+        binder.map_or(0, |b| b.level)
+    }
+
+    /// The level the next run is played at.
+    pub fn level(&self) -> u32 {
+        let open = self.open_level();
+        self.setup.level.map_or(open, |l| l.min(open))
+    }
+
+    pub fn pick_level(&mut self, level: u32) {
+        self.setup.level = Some(level.min(self.open_level()));
+    }
+
+    /// Starts a new run (class, seed and level of `setup`).
     pub fn start_run(&mut self) {
         let Some(seed) = self.setup.seed() else {
             self.setup.error = Some(self.say(Notice::SeedNumber));
@@ -20,7 +36,9 @@ impl Session {
         };
         let (c, class) = (&self.content, &self.setup.archetype);
         let unlocked = &self.keeper.save.progress.unlocked;
-        match Challenge::new(c, class, seed, unlocked) {
+        let binder = self.keeper.save.progress.binders.get(class);
+        let start = binder.map_or_else(Default::default, |b| b.start(self.level()));
+        match Challenge::new(c, class, seed, unlocked, start) {
             Ok((race, run)) => self.begin_run(run, race),
             Err(e) => self.setup.error = Some(e),
         }
@@ -44,7 +62,7 @@ impl Session {
         self.bout.forget_record();
         self.setup.error = None;
         self.error = None;
-        self.screen = Screen::Map;
+        self.screen = self.map_screen();
         self.reset_analytics_trace();
         self.begin_journal();
         self.see_run();
@@ -161,6 +179,14 @@ impl Session {
         self.show_run();
     }
 
+    /// The run on the map: its first pieces, while they are on offer.
+    pub(super) fn map_screen(&self) -> Screen {
+        match self.flow.run().and_then(Run::gear_offered) {
+            Some(_) => Screen::Gear,
+            None => Screen::Map,
+        }
+    }
+
     /// The screen of the run's state.
     pub(super) fn show_run(&mut self) {
         self.see_run();
@@ -171,12 +197,15 @@ impl Session {
             RunState::Rest(_) => Screen::Rest,
             RunState::Event(_) => Screen::Event,
             RunState::Upgrade(_) => Screen::Upgrade,
+            RunState::Gear(_) => Screen::Gear,
             RunState::Won | RunState::Lost => Screen::RunOver,
             RunState::Shop(_) => Screen::Shop,
-            RunState::Map | RunState::Fight => Screen::Map,
+            RunState::Map | RunState::Fight => self.map_screen(),
         };
         // Back on a map, the next biome's included: closed here, the game comes back here.
-        if self.screen == Screen::Map {
+        if matches!(self.screen, Screen::Map | Screen::Gear)
+            && self.flow.run().is_some_and(|r| r.state == RunState::Map)
+        {
             self.keep_run();
         }
         // The bot's run, watched, ends nothing.
@@ -188,4 +217,6 @@ impl Session {
 
 mod reward;
 mod shop;
+
+pub use shop::Shelved;
 mod site;

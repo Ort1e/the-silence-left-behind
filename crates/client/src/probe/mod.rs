@@ -1,5 +1,5 @@
-//! What the game shows now, for the device pass (`packaging/device-pass/`): in a browser whose address has
-//! `?probe`, each frame writes it to `window.__probe`. Read only; the script plays with real touches.
+//! What the game shows now, for the web pass (`packaging/web-pass/`): in a browser whose address has
+//! `?probe`, each frame writes it to `window.__probe`. Read only; the script plays with real clicks and keys.
 
 pub mod snapshot;
 #[cfg(target_arch = "wasm32")]

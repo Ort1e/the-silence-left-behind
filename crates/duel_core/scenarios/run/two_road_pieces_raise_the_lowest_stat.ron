@@ -1,0 +1,17 @@
+// All three: steps at 2 and 5. Without the map, Memory is the lowest and gets 1, and the steps are back at 3.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "Two pieces of The Long Road give +1 in the lowest stat; three bring the steps to 2 and 5 points",
+    doc: "docs/design/traveler.md#gear",
+    gear: ["road_knife", "road_boots", "road_map"],
+    points: 1,
+    steps: [
+        // All three at 1, then Vigor takes the tie: the steps at 2 are reached.
+        Expect((stats: (2, 1, 1))),
+        Raise(Focus),
+        Expect((stats: (2, 2, 1), fight_energy: 1)),
+        TakeOff("road_map"),
+        Expect((stats: (1, 2, 1), fight_energy: 0)),
+    ],
+)

@@ -1,0 +1,14 @@
+// The Funeral Drum: Finale banishes Sexton from your graveyard, and your monsters have 300 more ATK this turn.
+#![enable(implicit_some)]
+(
+    rule: "A piece can boost your monsters the first time each fight a monster leaves your graveyard",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    powers: ["finale"],
+    branches: [("finale", Focus)],
+    gear: ["funeral_drum"],
+    board: (player: (monsters: ["knight"], graveyard: ["sexton"], extra: ["lullaby_engine"], energy: 3)),
+    steps: [
+        Do(Power(target: Card("lullaby_engine"))),
+        Expect((player: (atk: [("knight", 1300)]))),
+    ],
+)

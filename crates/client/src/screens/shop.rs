@@ -1,10 +1,12 @@
 //! The Reminder: a shelf of cards and a relic with their prices; a card removal shows the deck.
 
-use super::{cards, detail_box, fit_detail, frame, scene};
+use super::gear::{Tile, tile};
+use super::{cards, frame, scene};
 use crate::input::scroll::Memory;
-use crate::layout::cards::{PHONE_GRID, detail};
-use crate::layout::{Layout, action_bar, sizes};
+use crate::layout;
+use crate::layout::{action_bar, sizes};
 use crate::look::button::button;
+use crate::look::card;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::shrink::Shrink;
@@ -15,9 +17,9 @@ use crate::state::Fight;
 use crate::target::{Go, RunGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
-use presenter::Icon;
 use presenter::text::CardVerb;
-use presenter::view::{ShopItem, ShopView, StopView};
+use presenter::view::{OfferCard, PieceView, ShopItem, ShopView, StopView};
+use presenter::{CardId, Icon, Rarity};
 
 /// The most room a slot takes across.
 const SLOT: f32 = 310.0;
@@ -25,91 +27,141 @@ const CARD: Vec2 = Vec2::new(200.0, 270.0);
 const TAG: f32 = 34.0;
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
-    let Some(view) = ShopView::of(&f.session) else {
-        return;
-    };
-    let (picture, title, line, cards_on, relic, items, remove, leave, buy) = match view {
-        ShopView::Removal { title, pick } => {
+    match ShopView::of(&f.session) {
+        Some(ShopView::Removal { title, pick }) => {
             let on = cards::Shown { f, icons };
             let card = StopView::Pick(pick);
             cards::draw_stop(c, on, &title, (&card, CardVerb::Remove), at);
-            return;
         }
-        ShopView::Shelves {
-            scene,
-            title,
-            line,
-            cards,
-            relic,
-            items,
-            remove,
-            leave,
-            buy,
-        } => (scene, title, line, cards, relic, items, remove, leave, buy),
+        Some(view) => shelves(c, f, icons, view),
+        None => {}
+    }
+}
+
+/// Where a shelf stands, what a click on it does, and where its words go.
+type Shelf = (Rect, Go, Option<Rect>);
+
+/// What stands on the shelves, each with its price tag.
+struct Stock {
+    cards: Vec<OfferCard>,
+    relic: Option<(String, String)>,
+    gear: Option<PieceView>,
+    items: Vec<ShopItem>,
+}
+
+/// The shelves, or the bag's pieces to sell.
+fn shelves(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, view: ShopView) {
+    let ShopView::Shelves {
+        scene: picture,
+        title,
+        line,
+        cards,
+        relic,
+        gear,
+        items,
+        spares,
+        selling,
+        bag,
+        remove,
+        leave,
+        buy,
+    } = view
+    else {
+        return;
     };
-    scene::behind(c, f, &picture);
-    frame::bar_strip(c, f);
-    frame::heading(c, f, &title, &line);
-    let layout = f.layout;
-    let slots = slots(layout, items.len());
-    for (i, (&r, item)) in slots.iter().zip(&items).enumerate() {
-        let go = Go::Run(RunGo::Shelf(i));
-        match cards_on.get(i) {
-            Some(offered) => {
-                cards::face(c, f, icons, &offered.view, (r, go));
-                if !layout.compact() {
-                    let mut words = c.spawn(super::column(words_area(r)));
-                    words.with_children(|c| {
-                        let about = &offered.about;
-                        let color = theme::rarity_color(about.rarity);
-                        c.spawn(centered(about.name.clone(), theme::BODY, color));
-                        c.spawn(centered(about.line.clone(), theme::NOTE, theme::MUTED));
-                        let size = (theme::BODY_S, theme::TEXT);
-                        terms::rules(c, f.session.voice(), &about.text, false, size);
-                    });
-                }
-            }
-            None => {
-                if let Some((name, words)) = &relic {
-                    relic_tile(c, f, icons, name, (r, go));
-                    if !layout.compact() {
-                        c.spawn(super::column(words_area(r))).with_children(|c| {
-                            c.spawn(centered(name.clone(), theme::BODY, theme::TEXT));
-                            c.spawn(text(words.clone(), theme::BODY_S, theme::TEXT));
-                        });
-                    }
-                }
-            }
-        }
-        tag(c, r, item);
+    let stock = Stock {
+        cards,
+        relic,
+        gear,
+        items,
+    };
+    scene::behind(c, &picture);
+    frame::bar_strip(c);
+    frame::heading(c, &title, &line);
+    if selling {
+        spare_row(c, f, icons, stock.items.len(), &spares);
+    } else {
+        sale_row(c, f, icons, &stock);
     }
-    if layout.compact() {
-        fit_detail(detail_box(c, layout), detail(layout, false));
-    }
-    removal_button(c, f, &remove);
+    stop_buttons(c, (!selling).then_some(remove.as_str()), bag.as_deref());
     frame::run_bar(c, f, icons);
     let main = f
         .can(Go::Run(RunGo::Buy))
         .then_some((buy, Target::Screen(Go::Run(RunGo::Buy))));
     let back = (leave, Target::Screen(Go::Run(RunGo::LeaveShop)));
-    frame::action_bar_as(c, f, icons, back, main);
+    frame::action_bar_as(c, icons, back, main);
+}
+
+/// The cards, the relic and the piece of gear in a row, with their words where there is room.
+fn sale_row(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, stock: &Stock) {
+    let slots = slots(stock.items.len());
+    // The piece of gear has the last shelf.
+    let gear_slot = stock
+        .gear
+        .as_ref()
+        .map(|_| stock.items.len().saturating_sub(1));
+    for (i, (&r, item)) in slots.iter().zip(&stock.items).enumerate() {
+        let go = Go::Run(RunGo::Shelf(i));
+        let words = Some(words_area(r, &slots));
+        match stock.cards.get(i) {
+            Some(offered) => card_shelf(c, f, icons, offered, (r, go, words)),
+            None if Some(i) == gear_slot => {
+                if let Some(piece) = &stock.gear {
+                    gear_shelf(c, f, icons, piece, (r, go, words));
+                }
+            }
+            None => {
+                if let Some(relic) = &stock.relic {
+                    relic_shelf(c, f, icons, relic, (r, go, words));
+                }
+            }
+        }
+        tag(c, r, item);
+    }
+}
+
+/// The card on a slot of the Reminder; `None` for the relic.
+pub(super) fn card_on(s: &presenter::Session, slot: usize) -> Option<CardId> {
+    match ShopView::of(s)? {
+        ShopView::Shelves { cards, .. } => cards.get(slot).map(|c| c.id),
+        ShopView::Removal { .. } => None,
+    }
+}
+
+/// A slot of the Reminder, for the detail box: its card, relic or piece, and the price.
+pub(super) fn about(f: &Fight, slot: usize) -> Option<[String; 3]> {
+    if let Some(card) = card_on(&f.session, slot) {
+        return Some(cards::about(f, card));
+    }
+    let ShopView::Shelves {
+        cards,
+        relic,
+        gear,
+        items,
+        spares,
+        ..
+    } = ShopView::of(&f.session)?
+    else {
+        return None;
+    };
+    if let Some((piece, price)) = slot.checked_sub(items.len()).and_then(|k| spares.get(k)) {
+        return Some([piece.name.clone(), price.clone(), piece.stats.clone()]);
+    }
+    let price = items.get(slot)?.price.clone();
+    match relic.filter(|_| slot == cards.len()) {
+        Some((name, words)) => Some([name, price, words]),
+        None => gear.map(|p| {
+            let words: Vec<String> = [Some(p.stats), p.set].into_iter().flatten().collect();
+            [p.name, price, words.join(". ")]
+        }),
+    }
 }
 
 /// Where the `n` things on sale stand, in a row.
-fn slots(layout: Layout, n: usize) -> Vec<Rect> {
+fn slots(n: usize) -> Vec<Rect> {
     let count = n.max(1) as f32;
-    let (size, step, left, top) = if layout.compact() {
-        let area = PHONE_GRID;
-        let step = area.width() / count;
-        let width = (step - sizes::SPACE_M)
-            .min((area.height() - TAG) * 3.0 / 4.0)
-            .min(230.0)
-            .floor();
-        let size = Vec2::new(width, (width * 4.0 / 3.0).round());
-        let top = area.min.y + (area.height() - size.y - TAG) / 2.0;
-        (size, step, area.min.x, top)
-    } else {
-        let screen = layout.screen().x;
+    let (size, step, left, top) = {
+        let screen = layout::TABLE.screen.x;
         let step = SLOT.min((screen - 40.0) / count);
         (CARD, step, (screen - step * count) / 2.0, 220.0)
     };
@@ -122,11 +174,16 @@ fn slots(layout: Layout, n: usize) -> Vec<Rect> {
         .collect()
 }
 
-/// A wide screen's words under a slot.
-fn words_area(r: Rect) -> Rect {
+/// The words under a slot, as wide as the room between two of them.
+fn words_area(r: Rect, all: &[Rect]) -> Rect {
     let x = r.center().x;
+    let step = match all {
+        [a, b, ..] => b.center().x - a.center().x,
+        _ => SLOT,
+    };
+    let half = step / 2.0 - 8.0;
     let top = r.max.y + TAG + sizes::SPACE_M;
-    Rect::new(x - SLOT / 2.0 + 8.0, top, x + SLOT / 2.0 - 8.0, 900.0)
+    Rect::new(x - half, top, x + half, 900.0)
 }
 
 /// The price under a slot, red when it can't be bought.
@@ -153,7 +210,7 @@ fn relic_tile(
     c: &mut ChildSpawnerCommands,
     f: &Fight,
     icons: &Icons,
-    name: &str,
+    (name, icon, rarity): (&str, Icon, Option<Rarity>),
     (r, go): (Rect, Go),
 ) {
     let chosen = f.chosen(go);
@@ -181,27 +238,132 @@ fn relic_tile(
         crate::input::Clickable(Target::Screen(go)),
     ))
     .with_children(|c| {
-        c.spawn(icons.node(Icon::Gems, r.width() * 0.4, theme::GLOW));
+        // A piece of gear wears its rarity's color and pips; a relic has no rarity.
+        let tint = rarity.map_or(theme::GLOW, |r| theme::rarity_color(Some(r)));
+        c.spawn(icons.node(icon, r.width() * 0.4, tint));
         c.spawn(centered(name.to_owned(), theme::BODY, theme::TEXT));
+        if let Some(rarity) = rarity {
+            card::pip_row(c, rarity);
+        }
         if chosen {
             cards::picked_badge(c, icons, r.size());
         }
     });
 }
 
-/// "Remove a card", in the middle of the ActionBar.
-fn removal_button(c: &mut ChildSpawnerCommands, f: &Fight, words: &str) {
-    let area = action_bar::middle(f.layout);
-    let width = area.width().min(460.0);
+/// A card on sale, and its words.
+fn card_shelf(
+    c: &mut ChildSpawnerCommands,
+    f: &Fight,
+    icons: &Icons,
+    offered: &OfferCard,
+    (r, go, words): Shelf,
+) {
+    cards::face(c, f, icons, &offered.view, (r, go));
+    let Some(words) = words else { return };
+    c.spawn(super::column(words)).with_children(|c| {
+        let about = &offered.about;
+        let color = theme::rarity_color(about.rarity);
+        c.spawn(centered(about.name.clone(), theme::BODY, color));
+        c.spawn(centered(about.line.clone(), theme::NOTE, theme::MUTED));
+        let size = (theme::BODY_S, theme::TEXT);
+        terms::rules(c, f.session.voice(), &about.text, false, size);
+    });
+}
+
+/// The relic on sale, and what it does.
+fn relic_shelf(
+    c: &mut ChildSpawnerCommands,
+    f: &Fight,
+    icons: &Icons,
+    (name, effect): &(String, String),
+    (r, go, words): Shelf,
+) {
+    relic_tile(c, f, icons, (name, Icon::Gems, None), (r, go));
+    let Some(words) = words else { return };
+    c.spawn(super::column(words)).with_children(|c| {
+        c.spawn(centered(name.clone(), theme::BODY, theme::TEXT));
+        c.spawn(text(effect.clone(), theme::BODY_S, theme::TEXT));
+    });
+}
+
+/// The piece of gear on sale, and where there is room its words under it.
+fn gear_shelf(
+    c: &mut ChildSpawnerCommands,
+    f: &Fight,
+    icons: &Icons,
+    piece: &PieceView,
+    (r, go, words): Shelf,
+) {
+    let what = (piece.name.as_str(), piece.icon, Some(piece.rarity));
+    relic_tile(c, f, icons, what, (r, go));
+    let Some(words) = words else { return };
+    c.spawn(super::column(words)).with_children(|c| {
+        c.spawn(centered(piece.name.clone(), theme::BODY, theme::TEXT));
+        card::rarity_word(c, &piece.rarity_name, piece.rarity);
+        c.spawn(centered(piece.slot.clone(), theme::NOTE, theme::MUTED));
+        c.spawn(centered(piece.stats.clone(), theme::BODY_S, theme::GLOW));
+        if let Some(set) = &piece.set {
+            c.spawn(centered(set.clone(), theme::BODY_S, theme::MUTED));
+        }
+    });
+}
+
+/// The pieces of the bag, each with what it fetches; `first` is the first of their slots.
+fn spare_row(
+    c: &mut ChildSpawnerCommands,
+    f: &Fight,
+    icons: &Icons,
+    first: usize,
+    spares: &[(PieceView, String)],
+) {
+    frame::column(c).with_children(|c| {
+        let row = Node {
+            flex_wrap: FlexWrap::Wrap,
+            justify_content: JustifyContent::Center,
+            align_items: AlignItems::Stretch,
+            align_self: AlignSelf::Stretch,
+            column_gap: px(20.0),
+            row_gap: px(8.0),
+            ..default()
+        };
+        c.spawn((row, Pickable::IGNORE)).with_children(|c| {
+            for (k, (piece, price)) in spares.iter().enumerate() {
+                let go = Go::Run(RunGo::Shelf(first + k));
+                let t = Tile {
+                    label: Some(price),
+                    icon: piece.icon,
+                    piece: Some(piece),
+                    empty: "",
+                    chosen: f.chosen(go),
+                    go: Some(go),
+                    width: 300.0,
+                    set: false,
+                    picture: true,
+                };
+                tile(c, icons, t);
+            }
+        });
+    });
+}
+
+/// "Remove a card" and "Sell gear", in the middle of the ActionBar.
+fn stop_buttons(c: &mut ChildSpawnerCommands, remove: Option<&str>, bag: Option<&str>) {
+    let area = action_bar::middle();
+    let width = area.width().min(if bag.is_some() { 700.0 } else { 460.0 });
     let x = area.center().x;
     let r = Rect::new(x - width / 2.0, area.min.y, x + width / 2.0, area.max.y);
-    let go = Go::Run(RunGo::RemoveForShards);
     let node = Node {
         justify_content: JustifyContent::Center,
         align_items: AlignItems::Center,
+        column_gap: px(sizes::SPACE_M),
         ..place(r)
     };
     c.spawn((node, Pickable::IGNORE)).with_children(|c| {
-        button(c, words, Target::Screen(go), theme::BODY);
+        for (words, go) in [(remove, RunGo::RemoveForShards), (bag, RunGo::SellGear)] {
+            if let Some(words) = words {
+                button(c, words, Target::Screen(Go::Run(go)), theme::BODY);
+            }
+        }
     });
 }

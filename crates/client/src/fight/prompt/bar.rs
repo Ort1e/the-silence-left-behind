@@ -2,7 +2,7 @@
 
 use super::{Panel, clear, panel};
 use crate::Playing;
-use crate::layout::Layout;
+use crate::layout;
 use crate::look::button::button;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, text};
@@ -15,34 +15,33 @@ pub(super) fn bar(
     fight: Res<Playing>,
     mut commands: Commands,
     panels: Query<(Entity, &Panel)>,
-    mut shown: Local<Option<(Layout, Prompt)>>,
+    mut shown: Local<Option<Prompt>>,
 ) {
     let p = fight.prompt();
-    let layout = fight.layout;
-    if shown.as_ref().is_some_and(|(l, s)| *l == layout && *s == p) {
+    if shown.as_ref() == Some(&p) {
         return;
     }
     clear(&mut commands, &panels, Panel::Bar);
     clear(&mut commands, &panels, Panel::Note);
-    spawn_bar(&mut commands, layout, &p);
-    *shown = Some((layout, p));
+    spawn_bar(&mut commands, &p);
+    *shown = Some(p);
 }
 
 /// The bar as it shows `p`.
-pub(crate) fn spawn_bar(commands: &mut Commands, layout: Layout, p: &Prompt) {
+pub(crate) fn spawn_bar(commands: &mut Commands, p: &Prompt) {
     let edge = match p.tone {
         Tone::Choose => theme::target(),
         Tone::Quiet if p.buttons.is_empty() => theme::PANEL_EDGE,
         _ => theme::GLOW,
     };
     let room = match p.tone {
-        Tone::Answer => layout.answer_bar(),
-        _ => layout.prompt_bar(),
+        Tone::Answer => layout::answer_bar(),
+        _ => layout::prompt_bar(),
     };
-    // The words go to the left panel when there is room, the buttons stay in the bar.
-    let note = layout.note_bar().filter(|_| !p.text.is_empty());
-    let words_aside = note.is_some();
-    if let Some(room) = note {
+    // The words go to their own panel, the buttons stay in the bar.
+    let words_aside = !p.text.is_empty();
+    if words_aside {
+        let room = layout::note_bar();
         commands
             .spawn((
                 Panel::Note,
@@ -94,7 +93,7 @@ pub(crate) fn spawn_bar(commands: &mut Commands, layout: Layout, p: &Prompt) {
         });
 }
 
-/// The question and its detail. `aside`: in the large panel on the left, else in the thin bar.
+/// The question and its detail. `aside`: in the large panel on the right, else in the thin bar.
 fn spawn_words(c: &mut ChildSpawnerCommands, p: &Prompt, aside: bool) {
     let color = if p.error { theme::error() } else { theme::TEXT };
     let (main, detail) = if aside {

@@ -1,0 +1,12 @@
+// Requiem, Memory branch: the banished cards come back, then a card is drawn.
+#![enable(implicit_some)]
+(
+    rule: "A branch keeps the need of the root's action",
+    doc: "docs/design/traveler.md#the-power-tree",
+    powers: ["requiem"],
+    branches: [("requiem", Memory)],
+    board: (player: (banished: [], energy: 3)),
+    steps: [
+        Cannot(Power()),
+    ],
+)

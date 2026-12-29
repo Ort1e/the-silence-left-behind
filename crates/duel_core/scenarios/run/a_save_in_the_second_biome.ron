@@ -9,6 +9,7 @@ Run(
         Go(Boss),
         Win,
         Upgrade("soaring_spire"),
+        Leave,
         Reload,
         Expect((at: Map, biome: "old_theater", floor: 0, deck_has: ["soaring_spire"])),
         ClimbTo(Event),

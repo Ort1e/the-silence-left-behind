@@ -1,0 +1,13 @@
+// An elite won: its piece is worn (the slot is empty), then the usual card reward.
+#![enable(implicit_some)]
+Run(
+    seed: 6,
+    rule: "Beating an elite gives the piece it wears, then the usual card reward",
+    doc: "docs/design/traveler.md#where-gear-comes-from",
+    steps: [
+        ClimbTo(Elite),
+        Go(Elite),
+        Win,
+        Expect((at: Reward, worn: ["raven_cloak"])),
+    ],
+)

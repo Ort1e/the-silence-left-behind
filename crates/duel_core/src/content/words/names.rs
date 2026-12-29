@@ -50,6 +50,21 @@ impl Content {
         self.languages().optional(lang, intro)
     }
 
+    /// The traveler of this Doctrine, as the selection screen calls them.
+    pub fn archetype_title<'a>(&'a self, lang: Lang, a: &'a ArchetypeDef) -> Option<&'a str> {
+        let title = |w| Some(&Words::archetype(w, &a.id)?.title);
+        self.languages().optional(lang, title)
+    }
+
+    pub fn archetype_presentation<'a>(
+        &'a self,
+        lang: Lang,
+        a: &'a ArchetypeDef,
+    ) -> Option<&'a str> {
+        let presentation = |w| Some(&Words::archetype(w, &a.id)?.presentation);
+        self.languages().optional(lang, presentation)
+    }
+
     pub fn power_name<'a>(&'a self, lang: Lang, p: &'a PowerDef) -> &'a str {
         self.languages().power_name(lang, &p.id)
     }

@@ -26,7 +26,7 @@ impl Session {
         if !self.can_watch() || !self.detach(Kind::Run, &[]) {
             return;
         }
-        self.screen = Screen::Map;
+        self.screen = self.map_screen();
         self.begin_journal();
     }
 
@@ -36,8 +36,7 @@ impl Session {
             .mirror
             .picked_stop()
             .and_then(|(leg, s)| leg.map.node(s.node));
-        let fights = |k| matches!(k, NodeKind::Fight | NodeKind::Boss);
-        self.screen == Screen::Route && fight.is_some_and(|n| fights(n.kind))
+        self.screen == Screen::Route && fight.is_some_and(|n| n.kind.fights())
     }
 
     /// Starts that fight again, as it was: the same enemy, deck, powers and draw.
@@ -78,7 +77,8 @@ impl Session {
         };
         let (seed, class) = (record.seed, record.archetype.clone());
         let run =
-            Run::new_with(&self.content, &class, seed, &record.unlocks).and_then(|mut run| {
+            Run::of_any_class(&self.content, &class, seed, &record.unlocks).and_then(|mut run| {
+                run.begin_with(&self.content, &record.start);
                 for step in trail {
                     step.apply(&self.content, &mut run)?;
                 }
@@ -209,6 +209,11 @@ impl Session {
                     run.start_on(&id)?;
                 }
             }
+            Choice::Raise(stat) => {
+                if let Some(run) = self.flow.run_in_progress() {
+                    run.raise(&self.content, stat)?;
+                }
+            }
             Choice::Node(node) => self.watch_node(bot, node),
             Choice::Take(_) => self.take_rewards(),
             Choice::TakeRelic => self.take_chest_relic(),
@@ -218,6 +223,16 @@ impl Session {
             Choice::BuyRemoval(_) => self.take_card(),
             Choice::LeaveReminder => self.leave_shop(),
             Choice::Upgrade(_) => self.take_upgrade(),
+            Choice::TakeGear(_) => self.take_gear(),
+            Choice::BuyGear => self.buy_gear(),
+            choice @ (Choice::Branch(..)
+            | Choice::Wear(_)
+            | Choice::TakeOff(_)
+            | Choice::SellGear(_)) => {
+                if let Some(run) = self.flow.run_in_progress() {
+                    choice.apply(&self.content, run)?;
+                }
+            }
             Choice::Rest => self.rest(),
             Choice::Prepare => self.prepare(),
             Choice::RestCard(_) | Choice::RestSwap(_) | Choice::EventCard(_) => self.take_card(),
@@ -233,7 +248,7 @@ impl Session {
     fn watch_node(&mut self, bot: &mut Bot, node: NodeRef) {
         let Some(run) = self.flow.run() else { return };
         let kind = run.map.node(node).map(|n| n.kind);
-        if matches!(kind, Some(NodeKind::Fight | NodeKind::Boss)) {
+        if kind.is_some_and(NodeKind::fights) {
             bot.fight = Some(bot.brain.fight(run, node));
             self.enter_fight(node);
         } else {

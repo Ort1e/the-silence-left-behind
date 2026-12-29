@@ -1,0 +1,15 @@
+// The Raven Cloak on the enemy: Unbar (Focus) banishes its set trap, and you take 400.
+#![enable(implicit_some)]
+(
+    rule: "A piece on the enemy answers its own cards being banished",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    class: "lychgate",
+    powers: ["unbar"],
+    branches: [("unbar", Focus)],
+    enemy_gear: ["raven_cloak"],
+    board: (player: (life: 5000, energy: 3), enemy: (set: ["tl_reckoning"])),
+    steps: [
+        Do(Power(target: Enemy("tl_reckoning"))),
+        Expect((player: (life: 4600), enemy: (spell_traps: [], banished: ["tl_reckoning"]))),
+    ],
+)

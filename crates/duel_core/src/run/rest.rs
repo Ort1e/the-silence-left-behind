@@ -31,11 +31,11 @@ impl Run {
         Ok(())
     }
 
-    /// The starting life that resting gives: `rules.life.rest_percent` of the maximum, never above it.
+    /// The starting life that resting gives: `rest_percent` of the maximum, never above it.
     pub fn rest_heal(&self, c: &Content) -> i32 {
-        let max = c.rules.player_life_points;
+        let max = self.max_life(c);
         let lost = (max - self.start_life).max(0);
-        (max * c.rules.life.rest_percent as i32 / 100).min(lost)
+        (max * self.rest_percent(c) as i32 / 100).min(lost)
     }
 
     /// Takes the life. Then `leave_rest`.

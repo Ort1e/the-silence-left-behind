@@ -2,11 +2,13 @@
 //! chain shape and a digit; the one resolving is bigger and ringed, a cancelled one is crossed out. Never a color alone.
 
 use crate::fight::hud::PowerBox;
-use crate::layout::{Layout, Stage};
+use crate::fight::hud::{at_work, pointing};
+use crate::input::Hover;
+use crate::layout;
+use crate::layout::Stage;
 use crate::look::icons::Icons;
 use crate::look::theme;
 use crate::look::z;
-use crate::stage::Spots;
 use crate::{Playing, Step};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
@@ -33,7 +35,7 @@ pub struct Number {
 }
 
 /// The numbers to show, by place, in the order of their first link.
-pub fn marks(stage: &Stage, layout: Layout) -> Vec<(At, Vec<Number>)> {
+pub fn marks(stage: &Stage) -> Vec<(At, Vec<Number>)> {
     let mut out: Vec<(At, Vec<Number>)> = Vec::new();
     // The fight is over: nothing left to resolve.
     if stage.outcome.is_some() {
@@ -42,14 +44,7 @@ pub fn marks(stage: &Stage, layout: Layout) -> Vec<(At, Vec<Number>)> {
     for (i, link) in stage.chain.iter().enumerate() {
         let at = match link.spot {
             None => At::Power,
-            Some(Spot::Played) => {
-                let played = &stage.side(link.who).played;
-                let found = played.iter().position(|c| c.view.card == link.card);
-                At::Rect(found.map_or_else(
-                    || layout.played_rect(link.who),
-                    |n| layout.played(link.who, n),
-                ))
-            }
+            Some(Spot::Played) => At::Rect(layout::preview_card()),
             Some(spot) => At::Rect(stage.rect(Place {
                 who: link.who,
                 spot,
@@ -74,7 +69,7 @@ pub fn plugin(app: &mut App) {
 
 fn show(
     mut commands: Commands,
-    fight: Res<Playing>,
+    (fight, hover): (Res<Playing>, Res<Hover>),
     icons: Res<Icons>,
     (old, power): (
         Query<Entity, With<ChainChips>>,
@@ -82,13 +77,21 @@ fn show(
     ),
     mut shown: Local<Vec<(At, Vec<Number>)>>,
 ) {
-    let now = marks(fight.playback.stage(), fight.layout);
+    let mut now = marks(fight.playback.stage());
+    // Another card read where the card at work is: its numbers are not that one's.
+    let other = pointing(&fight, hover.0).is_some_and(|t| at_work(&fight) != Some(t));
+    if other {
+        let slot = At::Rect(layout::preview_card());
+        now.retain(|(at, _)| *at != slot);
+    }
     let gone = old.is_empty() && !now.is_empty();
     if *shown == now && !gone {
         return;
     }
-    crate::fight::clear(&mut commands, &old);
-    let side = fight.layout.pick(30.0, 22.0);
+    for e in &old {
+        commands.entity(e).despawn();
+    }
+    let side = 30.0;
     for (at, numbers) in &now {
         let corner = |left: f32, top: f32| Node {
             position_type: PositionType::Absolute,

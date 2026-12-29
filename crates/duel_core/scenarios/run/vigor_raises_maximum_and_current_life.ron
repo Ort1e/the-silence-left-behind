@@ -1,0 +1,24 @@
+// 6 points: the first Vigor takes life and maximum from 8000 to 8200, kept by the save. Six make 9200, and climbing
+// to the rest site keeps it full.
+#![enable(implicit_some)]
+Run(
+    seed: 5,
+    rule: "Each point of Vigor adds 200 maximum life and 200 life; six make a rest site give 45%",
+    doc: "docs/design/traveler.md#stats",
+    points: 6,
+    steps: [
+        Expect((max_life: 8000, start_life: 8000)),
+        Raise(Vigor),
+        Expect((max_life: 8200, start_life: 8200)),
+        Reload,
+        Expect((max_life: 8200, start_life: 8200, points: 5)),
+        Raise(Vigor),
+        Raise(Vigor),
+        Raise(Vigor),
+        Raise(Vigor),
+        Raise(Vigor),
+        Expect((max_life: 9200, start_life: 9200)),
+        ClimbTo(Rest),
+        Expect((start_life: 9200)),
+    ],
+)

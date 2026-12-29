@@ -106,18 +106,28 @@ impl Session {
         }
         let progress = &mut self.keeper.save.progress;
         progress.seen.extend(cards.iter().chain(&relics).cloned());
+        for a in &c.archetypes {
+            let binder = progress.binders.entry(a.id.clone()).or_default();
+            binder.level = c.rules.ranks.levels;
+            for piece in c.gear.iter().filter(|g| c.finds(&a.id, g)) {
+                binder.pieces.entry(piece.id.clone()).or_default();
+            }
+        }
         progress.revealed.extend(cards);
         progress.unlocked = unlocks;
         self.keeper.write();
     }
 
-    /// After each step of the run: what it shows is seen, and what it changed goes in the journal.
+    /// After each step of the run: what it shows is seen, its binder keeps what it recorded, and what it changed goes in the journal.
     pub(super) fn see_run(&mut self) {
         let Some(run) = self.flow.run() else { return };
         // The bot's run, watched, shows nothing to the collection.
         if !self.mirror.detached() && !run.cheated {
             let ids = shown_by(&self.content, run);
             self.keeper.save.progress.seen.extend(ids);
+            let binders = &mut self.keeper.save.progress.binders;
+            let binder = binders.entry(run.archetype.clone()).or_default();
+            binder.keep(&self.content, run);
         }
         self.note_run();
     }

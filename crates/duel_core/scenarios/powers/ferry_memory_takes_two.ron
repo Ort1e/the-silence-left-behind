@@ -1,0 +1,15 @@
+// Ferry, Memory branch: a second banished monster comes back to the hand.
+#![enable(implicit_some)]
+(
+    rule: "A branch can add a second pick, made as it resolves",
+    doc: "docs/design/traveler.md#the-power-tree",
+    class: "lychgate",
+    powers: ["ferry"],
+    branches: [("ferry", Memory)],
+    board: (player: (hand: [], banished: ["wick", "sill", "hasp"], energy: 3)),
+    steps: [
+        Do(Power(target: Card("wick"))),
+        Do(Pick("hasp")),
+        Expect((player: (hand: ["wick", "hasp"], banished: ["sill"]))),
+    ],
+)

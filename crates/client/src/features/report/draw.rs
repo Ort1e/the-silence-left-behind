@@ -1,8 +1,8 @@
-//! The report over any screen: what it holds, the player's own words (wide only: a phone has no keyboard), Send,
+//! The report over any screen: what it holds, the player's own words, Send,
 //! Copy and Save file, how it went (`features/report/state.rs`). Esc or the button closes it.
 
 use crate::layout::part::corners;
-use crate::layout::report::{ABOUT, EXPORTS, MESSAGE, PHONE, RESULT};
+use crate::layout::report::{ABOUT, EXPORTS, MESSAGE, RESULT};
 use crate::look::button::big;
 use crate::look::icons::Icons;
 use crate::look::panel;
@@ -20,7 +20,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     frame::overlay(c, f, icons, Go::Over(OverGo::Report));
     let s = &f.session;
     let wide = [corners(160.0, 80.0, 1760.0, 170.0), ABOUT, EXPORTS, RESULT];
-    let [title, about, exports, result] = f.layout.pick(wide, PHONE);
+    let [title, about, exports, result] = wide;
     let centered = |r: Rect| {
         (
             Node {
@@ -42,9 +42,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         c.spawn(text(s.say(Report::Intro), theme::BODY_L, theme::TEXT));
         c.spawn(text(s.say(Report::Holds), theme::BODY, theme::MUTED));
     });
-    if !f.layout.compact() {
-        message(c, f);
-    }
+    message(c, f);
     c.spawn(centered(exports)).with_children(|c| {
         for (label, go) in [
             (Report::Send, Go::Over(OverGo::SendReport)),

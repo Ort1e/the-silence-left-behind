@@ -6,7 +6,6 @@ mod show_me;
 use super::kit::{key, screen, targets, texts};
 use super::{app, fight, start, test_content};
 use crate::input::Hover;
-use crate::layout::Layout;
 use crate::screens::about;
 use crate::state::Fight;
 use crate::target::{Go, Key, NavGo, OverGo, Target};
@@ -24,14 +23,6 @@ fn it_opens_from_the_menu_the_tools_and_the_options_and_goes_back() {
     assert_eq!(screen(&mut app), Screen::Menu);
 
     let mut app = run(2);
-    fight(&mut app).set_layout(crate::layout::Layout::Compact);
-    go(&mut app, Go::Over(OverGo::RunMenu));
-    let tools = fight(&mut app).run_menu_items();
-    assert!(
-        tools
-            .iter()
-            .any(|t| t.1 == Target::Screen(Go::Nav(NavGo::Guide)))
-    );
     go(&mut app, Go::Nav(NavGo::Guide));
     key(&mut app, Key::Cancel);
     assert_eq!(screen(&mut app), Screen::Map);
@@ -61,26 +52,23 @@ fn the_fight_waits_under_it() {
 #[test]
 fn the_section_shows_every_line() {
     for lang in Lang::ALL {
-        for layout in [Layout::Wide, Layout::Compact] {
-            let mut app = app(Fight::open(test_content().clone(), true).instant());
-            while fight(&mut app).session.lang() != lang {
-                fight(&mut app).session.switch_language();
-            }
-            fight(&mut app).set_layout(layout);
-            go(&mut app, Go::Nav(NavGo::Guide));
-            let sections = fight(&mut app).session.content.help_sections(lang);
-            for (i, section) in sections.iter().enumerate() {
-                go(&mut app, Go::Nav(NavGo::GuideSection(i)));
-                let read = texts(&mut app);
-                assert!(read.contains(&section.intro), "{}", section.title);
-                for line in &section.lines {
-                    let times = read.iter().filter(|t| **t == line.text).count();
-                    assert_eq!(times, 1, "{lang:?} {layout:?}: {}", line.text);
-                }
-                assert!(fight(&mut app).chosen(Go::Nav(NavGo::GuideSection(i))));
-            }
-            assert!(!fight(&mut app).can(Go::Nav(NavGo::GuideSection(sections.len()))));
+        let mut app = app(Fight::open(test_content().clone(), true).instant());
+        while fight(&mut app).session.lang() != lang {
+            fight(&mut app).session.switch_language();
         }
+        go(&mut app, Go::Nav(NavGo::Guide));
+        let sections = fight(&mut app).session.content.help_sections(lang);
+        for (i, section) in sections.iter().enumerate() {
+            go(&mut app, Go::Nav(NavGo::GuideSection(i)));
+            let read = texts(&mut app);
+            assert!(read.contains(&section.intro), "{}", section.title);
+            for line in &section.lines {
+                let times = read.iter().filter(|t| **t == line.text).count();
+                assert_eq!(times, 1, "{lang:?} {}", line.text);
+            }
+            assert!(fight(&mut app).chosen(Go::Nav(NavGo::GuideSection(i))));
+        }
+        assert!(!fight(&mut app).can(Go::Nav(NavGo::GuideSection(sections.len()))));
     }
 }
 

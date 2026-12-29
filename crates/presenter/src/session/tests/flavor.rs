@@ -88,6 +88,7 @@ fn a_won_run_reveals_once() {
                 Screen::Shop => s.leave_shop(),
                 Screen::Rest => play_rest(&mut s),
                 Screen::Event => play_event(&mut s),
+                Screen::Gear => s.take_gear(),
                 Screen::Upgrade => {
                     s.flow.pick_upgrade(0);
                     s.take_upgrade();

@@ -2,9 +2,7 @@
 
 use crate::Lang;
 use crate::card::{Action, CardId};
-use crate::game::{
-    Back, Deed, Fate, Game, LogEntry, Note, Outcome, Public, RelicDid, Shortage, Who,
-};
+use crate::game::{Back, Deed, Fate, Game, LogEntry, Note, Outcome, Public, Shortage, Who};
 
 impl Game {
     /// What happened, in English, one line each.
@@ -18,7 +16,7 @@ impl Game {
         noted.map(|n| n.said.get_or_init(|| self.wording(&n.entry)).as_str())
     }
 
-    fn card_name(&self, c: CardId) -> &str {
+    pub(super) fn card_name(&self, c: CardId) -> &str {
         self.reg.name(c)
     }
 
@@ -224,7 +222,7 @@ impl Game {
             ),
             LogEntry::AttackNegated => "The attack is negated.".into(),
             LogEntry::NoLongerHappens => "It no longer happens.".into(),
-            LogEntry::Relic { relic, did } => self.relic_did(relic, did),
+            LogEntry::Relic { who, relic, did } => self.relic_did(*who, relic, did),
         }
     }
 
@@ -331,45 +329,10 @@ impl Game {
             Note::Eroded => format!("Eroded {n}."),
         }
     }
-
-    fn relic_did(&self, id: &str, did: &RelicDid) -> String {
-        let relic = self.reg.languages.relic_name(Lang::En, id);
-        match did {
-            RelicDid::Weakens(amount) => format!(
-                "{relic}: enemy monsters have {amount} less ATK until the end of the enemy's first turn."
-            ),
-            RelicDid::Sends { cards, banished } => {
-                let names: Vec<&str> = cards.iter().map(|&c| self.card_name(c)).collect();
-                let place = if *banished {
-                    "are banished"
-                } else {
-                    "go to the graveyard"
-                };
-                format!("{relic}: {} {place}.", names.join(" and "))
-            }
-            RelicDid::Heals { gain, left } => {
-                format!("{relic}: you recover {gain} LP ({left} LP).")
-            }
-            RelicDid::LessDamage(less) => format!("{relic}: {less} less battle damage."),
-            RelicDid::Draws(count) => format!("{relic}: draw {count}."),
-            RelicDid::Burns(amount) => format!("{relic}: {amount} damage."),
-            RelicDid::Sets(card) => format!("{relic}: {} is set.", self.card_name(*card)),
-            RelicDid::LessLife(less) => format!("{relic}: the enemy starts with {less} less LP."),
-            RelicDid::Boosts { card, amount } => {
-                let n = self.card_name(*card);
-                format!("{relic}: {n} gains {amount} ATK this turn.")
-            }
-            RelicDid::Energizes {
-                amount,
-                energy,
-                max,
-            } => format!("{relic}: +{amount} power energy ({energy}/{max})."),
-        }
-    }
 }
 
 /// "You take" / "Enemy takes".
-fn verb(w: Who, v: &str) -> String {
+pub(super) fn verb(w: Who, v: &str) -> String {
     match w {
         Who::Player => format!("You {v}"),
         Who::Enemy if v.ends_with("sh") => format!("Enemy {v}es"),

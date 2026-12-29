@@ -4,7 +4,7 @@
 use super::{column, detail_box, frame};
 use crate::input::Clickable;
 use crate::input::scroll::{self, Memory, Scrollable};
-use crate::layout::guide::{PAGE, PHONE_PAGE, PHONE_SECTIONS, SECTIONS};
+use crate::layout::guide::{PAGE, SECTIONS};
 use crate::look::button::{button, button_node};
 use crate::look::hit_box;
 use crate::look::icons::Icons;
@@ -20,50 +20,38 @@ use presenter::view::{GuideLine, GuideView};
 use presenter::{CardId, Voice};
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
-    frame::base(c, f);
+    frame::base(c);
     let v = GuideView::of(&f.session);
-    let layout = f.layout;
-    let title = crate::layout::frame::title_at(layout);
-    let size = layout.pick(theme::SCREEN, theme::HEADING);
+    let title = crate::layout::frame::title_at();
+    let size = theme::SCREEN;
     c.spawn((place(title), crate::look::shrink::Shrink, Pickable::IGNORE))
         .with_child(text(v.title.clone(), size, theme::selected()));
-    sections(c, f, &v);
+    sections(c, &v);
     page(c, f, &v, at);
-    detail_box(c, layout);
+    detail_box(c);
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), None);
 }
 
 /// One button per section, the one shown marked.
-fn sections(c: &mut ChildSpawnerCommands, f: &Fight, v: &GuideView) {
-    let area = f.layout.pick(SECTIONS, PHONE_SECTIONS);
-    let wide = f.layout.compact();
+fn sections(c: &mut ChildSpawnerCommands, v: &GuideView) {
+    let area = SECTIONS;
     let mut list = c.spawn(column(area));
     list.entry::<Node>().and_modify(move |mut n| {
         n.align_items = AlignItems::Stretch;
         n.row_gap = px(8.0);
-        if wide {
-            n.flex_direction = FlexDirection::Row;
-            n.flex_wrap = FlexWrap::Wrap;
-            n.align_content = AlignContent::FlexStart;
-            n.column_gap = px(8.0);
-        }
     });
-    let size = f.layout.pick(theme::TITLE, theme::BODY);
+    let size = theme::TITLE;
     list.with_children(|c| {
         for (i, title) in v.sections.iter().enumerate() {
             let go = Target::Screen(Go::Nav(NavGo::GuideSection(i)));
             let mut b = c.spawn(button_node(go));
-            if wide {
-                b.entry::<Node>().and_modify(|mut n| n.width = px(236.0));
-            }
+
             b.with_child(text(title, size, theme::TEXT));
         }
         // The tutorial, replayed: one more entry after the sections.
         let go = Target::Screen(Go::Nav(NavGo::Tutorial));
         let mut b = c.spawn(button_node(go));
-        if wide {
-            b.entry::<Node>().and_modify(|mut n| n.width = px(236.0));
-        }
+
         b.with_child(text(&v.tutorial, size, theme::TEXT));
     });
 }
@@ -72,7 +60,7 @@ fn page(c: &mut ChildSpawnerCommands, f: &Fight, v: &GuideView, at: &Memory) {
     let Some(shown) = &v.page else {
         return;
     };
-    let whole = f.layout.pick(PAGE, PHONE_PAGE);
+    let whole = PAGE;
     let area = Rect::new(
         whole.min.x,
         whole.min.y,
@@ -88,7 +76,7 @@ fn page(c: &mut ChildSpawnerCommands, f: &Fight, v: &GuideView, at: &Memory) {
     ));
     let list_id = list.id();
     list.with_children(|c| {
-        let size = f.layout.pick(theme::HEADING, theme::TITLE);
+        let size = theme::HEADING;
         c.spawn(text(shown.title.clone(), size, theme::GLOW));
         let voice = f.session.voice();
         terms::rules(c, voice, &shown.intro, false, (theme::BODY, theme::MUTED));
@@ -143,7 +131,7 @@ fn rule(c: &mut ChildSpawnerCommands, voice: Voice, line: &GuideLine, show_me: &
     });
 }
 
-/// A card's name: pointing at it (or a long press) shows the card.
+/// A card's name: pointing at it shows the card.
 fn link(c: &mut ChildSpawnerCommands, card: CardId, name: &str) {
     c.spawn((
         Node {

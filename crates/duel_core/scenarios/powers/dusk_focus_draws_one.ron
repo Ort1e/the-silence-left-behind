@@ -1,0 +1,14 @@
+// Dusk, Focus branch: one card (Wick, the top one; Sill stays) for 1 energy.
+#![enable(implicit_some)]
+(
+    rule: "A branch can do less for less energy",
+    doc: "docs/design/traveler.md#the-power-tree",
+    class: "lychgate",
+    powers: ["dusk"],
+    branches: [("dusk", Focus)],
+    board: (player: (hand: [], deck: ["sill", "wick"], energy: 1)),
+    steps: [
+        Do(Power()),
+        Expect((player: (energy: 0, hand: ["wick"]))),
+    ],
+)

@@ -1,6 +1,7 @@
 //! The scene behind a boss's title card: over the whole board, fading with it.
 
 use super::Passing;
+use crate::layout;
 use crate::look::theme;
 use crate::look::z;
 use crate::motion::tween::Pose;
@@ -16,7 +17,7 @@ pub struct EntranceScene;
 
 /// Lays the scene of the boss `id` under its title card.
 pub fn entrance(commands: &mut Commands, f: &Fight, id: &str, pace: f32) {
-    let size = f.layout.screen();
+    let size = layout::TABLE.screen;
     let at = Pose {
         center: size / 2.0,
         angle: 0.0,
@@ -41,5 +42,5 @@ pub fn entrance(commands: &mut Commands, f: &Fight, id: &str, pace: f32) {
         UiTransform::IDENTITY,
         Pickable::IGNORE,
     ));
-    over.with_children(|c| scene::parts(c, f.layout, &picture));
+    over.with_children(|c| scene::parts(c, &picture));
 }

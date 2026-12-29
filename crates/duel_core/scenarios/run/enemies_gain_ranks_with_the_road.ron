@@ -1,0 +1,19 @@
+// The rank of a place: 2 for each biome behind, 1 more from the chest's floor on. The boss is past it.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "Enemies gain a rank past the chest's floor and two with each biome",
+    doc: "docs/design/traveler.md#enemies-scale",
+    steps: [
+        Expect((rank: 0)),
+        ClimbTo(Boss),
+        Expect((rank: 1)),
+        Go(Boss),
+        Win,
+        Upgrade("soaring_spire"),
+        TakeGear(0),
+        Expect((biome: "old_theater", rank: 2)),
+        ClimbTo(Boss),
+        Expect((rank: 3)),
+    ],
+)

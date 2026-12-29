@@ -117,8 +117,12 @@ pub fn start_with(c: &Content, s: &Scenario, stepping: bool) -> Result<Game, Str
     let setup = Setup {
         player_first: Some(s.first == Named::Player),
         powers: s.powers.clone(),
+        branches: s.branches.clone(),
         relics: s.relics.clone(),
+        gear: s.gear.clone(),
+        enemy_gear: s.enemy_gear.clone(),
         before_chest: s.before_chest,
+        enemy_rank: s.enemy_rank,
         stepping,
         ..Setup::default()
     };
@@ -155,7 +159,7 @@ pub fn start_with(c: &Content, s: &Scenario, stepping: bool) -> Result<Game, Str
         return Ok(g);
     }
     // A clean start: whatever the enemy's real first turn did (`first: Enemy`) is undone, life and fatigue included.
-    g.board.player.life_points = g.rules.player_life_points;
+    g.board.player.life_points = g.board.player.max_life;
     g.board.enemy.life_points = g.enemy_ai.def.life_points;
     g.board.player.fatigue = 0;
     g.board.enemy.fatigue = 0;

@@ -13,7 +13,7 @@ impl Fight {
     pub fn board_at_hand(&self) -> bool {
         let result = matches!(
             self.session.screen,
-            Screen::Reward | Screen::Upgrade | Screen::RunOver
+            Screen::Reward | Screen::Upgrade | Screen::Gear | Screen::RunOver
         );
         let table = self.session.bout.table();
         result && table.is_some_and(|g| g.outcome().is_some())

@@ -2,7 +2,7 @@
 //! The icon authors are read from the licence file (`presenter::credits`), the rest is in `data/lang`.
 
 use super::frame;
-use crate::layout::credits::{PAGE, PHONE_PAGE};
+use crate::layout::credits::PAGE;
 use crate::layout::sizes;
 use crate::look::icons::Icons;
 use crate::look::panel;
@@ -16,11 +16,11 @@ use presenter::credits::icon_authors;
 use presenter::text::Credits;
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    frame::base(c, f);
+    frame::base(c);
     let s = &f.session;
-    let size = f.layout.pick(theme::SCREEN, theme::HEADING);
+    let size = theme::SCREEN;
     c.spawn((
-        place(crate::layout::frame::title_at(f.layout)),
+        place(crate::layout::frame::title_at()),
         Pickable::IGNORE,
         crate::look::shrink::Shrink,
     ))
@@ -40,8 +40,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             ],
         ),
     ];
-    let area = f.layout.pick(PAGE, PHONE_PAGE);
-    let gap = f.layout.pick(sizes::SPACE_S, 4.0);
+    let area = PAGE;
+    let gap = sizes::SPACE_S;
     let mut page = c.spawn(panel::padded(area));
     page.entry::<Node>()
         .and_modify(move |mut n| n.row_gap = px(gap));

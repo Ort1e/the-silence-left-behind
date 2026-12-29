@@ -1,6 +1,6 @@
 //! ATK and DEF, with every bonus, and what a card's or an equip's effects hold.
 
-use crate::card::{Action, CardId, Filter, Trigger};
+use crate::card::{Action, CardDef, CardId, Filter, Trigger};
 use crate::game::{Cause, FieldMonster, Game, Source, Who};
 
 impl Game {
@@ -24,6 +24,9 @@ impl Game {
         let def = self.card(m.card);
         if let Some(set) = m.atk_override {
             f(Cause::Changed, set - def.atk);
+        }
+        if m.atk_lost != 0 {
+            f(Cause::Relics, -m.atk_lost);
         }
         if m.turn_boost != 0 {
             f(Cause::ThisTurn, m.turn_boost);
@@ -88,15 +91,21 @@ impl Game {
                 f(Cause::Card(card), v);
             }
         }
+        self.side_changes(w, def, f);
+    }
+
+    /// The changes that come from no card: the enemy's looped pools and rank, the side's relics.
+    fn side_changes(&self, w: Who, def: &CardDef, f: &mut dyn FnMut(Cause, i32)) {
         let cycles = self.cycle_boost(w);
         if cycles != 0 {
             f(Cause::Cycle, cycles);
         }
-        if !self.piloted(w) {
-            let relics = self.relic_atk(def);
-            if relics != 0 {
-                f(Cause::Relics, relics);
-            }
+        if w == Who::Enemy && self.enemy_ai.rank_attack != 0 {
+            f(Cause::Rank, self.enemy_ai.rank_attack);
+        }
+        let relics = self.relic_atk(w, def);
+        if relics != 0 {
+            f(Cause::Relics, relics);
         }
     }
 

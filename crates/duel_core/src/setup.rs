@@ -1,7 +1,7 @@
 //! Setting up a fight: the player's deck, powers and relics against an enemy, or two enemies.
 
 use crate::card::CardId;
-use crate::content::{ArchetypeDef, Content, PowerDef, RelicDef};
+use crate::content::{ArchetypeDef, Content, PowerDef, RelicDef, Stat};
 use crate::game::{Game, PlayerSetup};
 use serde::{Deserialize, Serialize};
 
@@ -16,8 +16,15 @@ pub struct Setup {
     pub remove: Vec<String>,
     /// Power ids, 1 to `rules.energy.loadout` of them; empty = the run's starting powers (the basic one).
     pub powers: Vec<String>,
+    /// The powers played as one of their branches, by id; one of a power not brought does nothing.
+    pub branches: Vec<(String, Stat)>,
     /// Relic ids (the run's relics).
     pub relics: Vec<String>,
+    /// Pieces of gear the player wears, by id: their effects and their sets' work in the fight (their stats are
+    /// already in the fields below).
+    pub gear: Vec<String>,
+    /// Pieces the enemy wears (an elite's or a boss's signature).
+    pub enemy_gear: Vec<String>,
     /// The power that starts active (`starting_power`); `None` (sims, tests), or one not in `powers`, decides at
     /// random.
     pub first_power: Option<String>,
@@ -25,6 +32,10 @@ pub struct Setup {
     pub player_first: Option<bool>,
     /// Starting life points; `None` = `rules.player_life_points` (a run lowers it).
     pub player_life: Option<i32>,
+    /// The most life the player heals to; `None` = `rules.player_life_points`.
+    pub max_life: Option<i32>,
+    /// The power energy the fight starts with (a run's Focus).
+    pub start_energy: u32,
     /// Run the enemy turn one `Game::step()` at a time (the front end).
     pub stepping: bool,
     /// A fight on a floor below the run's chest: the enemy plays only its first `rules.map.pools_before_chest` pools.
@@ -34,6 +45,8 @@ pub struct Setup {
     /// The percent of its life points the enemy starts with (the biome's `enemy_life_curve`, `Run::enemy_life_percent`);
     /// `None` = 100%.
     pub enemy_life_percent: Option<u32>,
+    /// The enemy's rank (`rules.ranks`, `Run::rank`); 0: as its file says.
+    pub enemy_rank: u32,
 }
 
 /// The power a fight starts on: the `marked` one if it is brought, else the basic one, else the first. `loadout`:
@@ -74,11 +87,18 @@ pub fn fight_with(
     let e = c.enemy(enemy).ok_or(format!("unknown enemy '{enemy}'"))?;
     let (deck, extra) = decks(c, a, setup)?;
     let powers = loadout(c, a, setup)?;
-    let relics = relics_of(c, archetype, setup)?;
+    let mut relics = relics_of(c, archetype, setup)?;
+    for id in setup.gear.iter().chain(&setup.enemy_gear) {
+        c.piece(id).ok_or(format!("unknown piece '{id}'"))?;
+    }
+    relics.extend(c.gear_perks(&setup.gear));
+    let enemy_perks = c.gear_perks(&setup.enemy_gear);
     let mut enemy_def = e.clone();
     if let Some(pct) = setup.enemy_life_percent {
         enemy_def.life_points = enemy_def.life_points * pct as i32 / 100;
     }
+    let ranked = c.rules.ranks.bonus(setup.enemy_rank);
+    enemy_def.life_points = enemy_def.life_points * (100 + ranked.life_percent) as i32 / 100;
     Ok(Game::new(
         c.rules.clone(),
         c.cards.clone(),
@@ -93,14 +113,19 @@ pub fn fight_with(
                 .and_then(|id| powers.iter().position(|p| &p.id == id)),
             powers,
             relics,
+            enemy_perks,
             player_first: setup.player_first,
             life_points: setup.player_life,
+            max_life: setup.max_life,
+            energy: setup.start_energy,
             stepping: setup.stepping,
             last_pool: match c.rules.map.pools_before_chest {
                 Some(n) if setup.before_chest => Some(n.saturating_sub(1)),
                 _ => None,
             },
             pool_turns: Some(setup.pool_turns.unwrap_or_else(|| c.home_pool_turns(&e.id))),
+            enemy_attack: ranked.attack,
+            pools_early: ranked.pools_early,
         },
     ))
 }
@@ -166,7 +191,12 @@ fn loadout(c: &Content, a: &ArchetypeDef, setup: &Setup) -> Result<Vec<PowerDef>
         if powers.iter().any(|x: &PowerDef| x.id == p.id) {
             return Err(format!("power '{id}' picked twice"));
         }
-        powers.push(p.clone());
+        powers.push(match setup.branches.iter().find(|(b, _)| b == id) {
+            Some((_, stat)) => p
+                .branched(*stat)
+                .ok_or(format!("power '{id}' has no {stat:?} branch"))?,
+            None => p.clone(),
+        });
     }
     Ok(powers)
 }

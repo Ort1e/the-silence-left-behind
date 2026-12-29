@@ -3,7 +3,6 @@
 
 use super::{CardView, PowerView, SideView, card_text_as, deck_key, enemy_turn, fatigue_next};
 use super::{focused, rarity_as};
-use crate::icon::Icon;
 use crate::intent::{Intent, Pile};
 use crate::text::{Hud, Told, Voice};
 use crate::view::EventView;
@@ -62,10 +61,6 @@ impl<'a> Table<'a> {
     /// What an event says.
     pub fn told(self, e: &EventView) -> Option<Told> {
         crate::session::told(self.0, e)
-    }
-
-    pub fn icon(self, c: CardId) -> Icon {
-        Icon::for_card(self.0.card(c))
     }
 
     /// A card as `theirs` (on the enemy's side) or the player reads it: an enemy's shows no rarity.

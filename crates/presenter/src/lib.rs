@@ -13,6 +13,7 @@ pub mod save;
 pub mod scene;
 pub mod session;
 pub mod text;
+pub mod tint;
 pub mod view;
 
 /// The engine types a front end names: plain ids and values. What is read from a fight or a run
@@ -25,6 +26,7 @@ pub use duel_core::run::{Map, NodeKind, NodeRef, Unlock};
 pub use duel_core::{CardId, Content, Lang, Outcome, Rarity, Setup, Who, Zone};
 
 pub use cue::Cue;
+pub use duel_core::run::Stat;
 pub use icon::Icon;
 pub use intent::{Intent, Item, Selection, Verb};
 pub use save::{AnalyticsConsent, Settings, Store, TextSize};

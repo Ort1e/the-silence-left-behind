@@ -1,4 +1,4 @@
-//! What the player can touch and press, and the piles and rows it names. Shared by the state, the stage
+//! What the player can click and press, and the piles and rows it names. Shared by the state, the stage
 //! and the layout.
 
 use presenter::Zone;
@@ -18,7 +18,7 @@ pub enum Row {
     Field,
 }
 
-/// Everything the pointer can touch.
+/// Everything the pointer can be on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Target {
     Hand(usize),
@@ -33,9 +33,8 @@ pub enum Target {
     Life(Who),
     Pile(Pile),
     Power,
-    /// One of the run's relics, only read; `Relics` all of them (a phone's one chip).
+    /// One of the run's relics, only read.
     Relic(usize),
-    Relics,
     EndTurn,
     Next,
     Skip,

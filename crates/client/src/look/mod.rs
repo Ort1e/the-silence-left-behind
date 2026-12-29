@@ -10,6 +10,7 @@ pub mod card_face;
 pub mod card_name;
 pub mod confirm_dialog;
 pub mod detail_box;
+pub mod emblem;
 pub mod flags;
 pub mod frames;
 pub mod hit_box;

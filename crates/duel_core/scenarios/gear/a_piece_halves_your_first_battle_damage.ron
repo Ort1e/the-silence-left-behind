@@ -1,0 +1,15 @@
+// The Iron Latch: the first 1400 battle damage is 700, the second is whole.
+#![enable(implicit_some)]
+(
+    rule: "A piece can halve the first battle damage you take each fight",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    gear: ["iron_latch"],
+    board: (player: (life: 6000, monsters: ["sexton", "sexton"]), enemy: (monsters: ["hollow_plate"])),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "hollow_plate")),
+        Expect((player: (life: 5300))),
+        Do(Attack(attacker: "sexton", target: "hollow_plate")),
+        Expect((player: (life: 3900))),
+    ],
+)

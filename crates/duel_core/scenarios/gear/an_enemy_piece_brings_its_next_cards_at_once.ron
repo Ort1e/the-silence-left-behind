@@ -1,0 +1,20 @@
+// The Mask on the enemy, under 3000 LP after your Knight hits it: its next turn already plays its second pool.
+#![enable(implicit_some)]
+(
+    rule: "An enemy has no energy: under the threshold, its next pool comes at once",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    enemy_gear: ["mask_of_the_last_act"],
+    board: (player: (monsters: ["knight"]), enemy: (life: 3500)),
+    enemy_pools: (
+        (monsters: [], spells: [], traps: []),
+        (monsters: ["rb_toothbearer"], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        Do(Attack(attacker: "knight")),
+        Expect((enemy: (life: 2500))),
+        Do(EndTurn),
+        Expect((player: (life: 7900, monsters: []))),
+    ],
+)

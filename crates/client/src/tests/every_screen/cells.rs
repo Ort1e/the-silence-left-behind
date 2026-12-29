@@ -1,10 +1,10 @@
-//! One test per window, language and text size, so that a fault says where and they run side by side.
+//! One test per language and text size, so that a fault says where and they run side by side.
 //! The text size scales every font of the process: each test runs its cell in a process of its own (the
 //! test binary again, told the cell by its environment). A cell that passed is not run again until
 //! the game's code, data or assets change (`target/every_screen/`; `EVERY_SCREEN_FRESH=1` forgets it).
 
 use super::openers::CASES;
-use super::{KNOWN, checks, opened, restarted, states, test_content};
+use super::{checks, opened, restarted, states, test_content};
 use duel_core::Lang;
 use presenter::save::TextSize;
 use std::collections::hash_map::DefaultHasher;
@@ -12,11 +12,10 @@ use std::hash::{Hash, Hasher};
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-/// The two windows: wide, and a phone turned sideways.
-#[cfg(test)]
-pub(super) const SIZES: [(&str, (u32, u32)); 2] = [("wide", (1920, 1080)), ("phone", (844, 390))];
+/// The window every case is laid out in.
+pub(crate) const WINDOW: (u32, u32) = (1920, 1080);
 
-/// The cell a child process runs: `window,language,percent`.
+/// The cell a child process runs: `language,percent`.
 const CELL: &str = "EVERY_SCREEN_CELL";
 
 /// The text size of this process's cell.
@@ -30,24 +29,21 @@ pub(super) fn text_size() -> TextSize {
 }
 
 /// Every case and state of the cell, in this process: all faults at once.
-fn run_cell(size: &str, lang: Lang) -> Vec<String> {
+fn run_cell(lang: Lang) -> Vec<String> {
     let c = test_content();
-    let px = SIZES.iter().find(|(n, _)| *n == size).expect("a window").1;
-    let mut app = opened(c, px, lang);
+    let mut app = opened(c, WINDOW, lang);
     let mut bad = Vec::new();
     let mut first = true;
-    for case in CASES.iter().filter(|k| size == "wide" || k.phone) {
+    for case in CASES {
         // The window's first case finds it as `opened` left it.
         if !std::mem::take(&mut first) {
             restarted(&mut app, c, lang);
         }
         for (check, fault) in checks::all(&mut app, case) {
-            if !KNOWN.contains(&(case.name, size, check)) {
-                bad.push(format!("{}: {check}: {fault}", case.name));
-            }
+            bad.push(format!("{}: {check}: {fault}", case.name));
         }
     }
-    bad.extend(states::all(c, px, lang));
+    bad.extend(states::all(c, WINDOW, lang));
     bad
 }
 
@@ -88,8 +84,8 @@ fn stamp(cell: &str) -> PathBuf {
 }
 
 /// The test of one cell: asks the child process for the result, unless it passed with these inputs.
-fn cell(size: &str, lang: Lang, text: TextSize) {
-    let name = format!("{size},{},{}", lang.code(), text.percent());
+fn cell(lang: Lang, text: TextSize) {
+    let name = format!("{},{}", lang.code(), text.percent());
     if std::env::var_os(CELL).is_some() {
         return;
     }
@@ -131,34 +127,27 @@ fn child() {
         return;
     };
     let mut parts = cell.split(',');
-    let size = parts.next().unwrap_or_default();
     let code = parts.next();
     let lang = Lang::ALL.into_iter().find(|l| Some(l.code()) == code);
-    for fault in run_cell(size, lang.expect("a language")) {
+    for fault in run_cell(lang.expect("a language")) {
         println!("FAULT {fault}");
     }
 }
 
 macro_rules! cells {
-    ($($test:ident: $size:literal, $lang:ident, $text:ident;)*) => {$(
+    ($($test:ident: $lang:ident, $text:ident;)*) => {$(
         #[test]
         fn $test() {
-            cell($size, Lang::$lang, TextSize::$text);
+            cell(Lang::$lang, TextSize::$text);
         }
     )*};
 }
 
 cells! {
-    wide_en_normal: "wide", En, Normal;
-    wide_en_large: "wide", En, Large;
-    wide_en_larger: "wide", En, Larger;
-    wide_fr_normal: "wide", Fr, Normal;
-    wide_fr_large: "wide", Fr, Large;
-    wide_fr_larger: "wide", Fr, Larger;
-    phone_en_normal: "phone", En, Normal;
-    phone_en_large: "phone", En, Large;
-    phone_en_larger: "phone", En, Larger;
-    phone_fr_normal: "phone", Fr, Normal;
-    phone_fr_large: "phone", Fr, Large;
-    phone_fr_larger: "phone", Fr, Larger;
+    en_normal: En, Normal;
+    en_large: En, Large;
+    en_larger: En, Larger;
+    fr_normal: Fr, Normal;
+    fr_large: Fr, Large;
+    fr_larger: Fr, Larger;
 }

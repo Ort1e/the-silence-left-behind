@@ -48,7 +48,10 @@ fn rested(run: &Run) -> i32 {
 
 #[test]
 fn a_rest_site_gives_part_of_the_maximum_life() {
-    let c = test_content();
+    // No gear, so no elites: a piece taken on the way would move the maximum life.
+    let mut c = test_content().clone();
+    c.gear.clear();
+    let c = &c;
     let (max, l) = (c.rules.player_life_points, &c.rules.life);
     for seed in 0..10 {
         let mut run = Run::new(c, "dirgewrought", seed).unwrap();
@@ -66,7 +69,7 @@ fn a_rest_site_gives_part_of_the_maximum_life() {
                     visit_event(c, &mut run, node);
                 }
                 NodeKind::Reminder => visit_reminder(c, &mut run, node),
-                NodeKind::Fight | NodeKind::Boss => win(c, &mut run, max),
+                NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => win(c, &mut run, max),
             }
         };
         assert!(

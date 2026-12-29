@@ -59,7 +59,9 @@ fn versions_compare_number_by_number() {
     assert_eq!(compare("1.10.0", "1.9.0"), Ordering::Greater);
     assert_eq!(compare("1.0", "1.0.0"), Ordering::Equal);
     assert_eq!(compare("v2.0.0", "1.99.99"), Ordering::Greater);
-    assert_eq!(compare("1.1.0-beta", "1.1.0"), Ordering::Equal);
+    assert_eq!(compare("1.1.0-beta", "1.1.0"), Ordering::Less);
+    assert_eq!(compare("1.1.0-beta", "1.0.0"), Ordering::Greater);
+    assert_eq!(compare("1.1.0-beta", "1.1.0-beta"), Ordering::Equal);
     assert_eq!(compare("0.9", "1.0.0"), Ordering::Less);
 }
 

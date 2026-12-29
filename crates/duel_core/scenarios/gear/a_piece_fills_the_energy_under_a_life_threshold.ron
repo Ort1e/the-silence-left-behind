@@ -1,0 +1,17 @@
+// The Mask: Sexton attacks into Hollow Plate, you fall from 4000 to 2600 LP and your energy fills.
+#![enable(implicit_some)]
+(
+    rule: "A piece can act the first time each fight your life falls under a threshold",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    powers: ["overture"],
+    gear: ["mask_of_the_last_act"],
+    board: (
+        player: (life: 4000, monsters: ["sexton"], energy: 0),
+        enemy: (monsters: ["hollow_plate"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "hollow_plate")),
+        Expect((player: (life: 2600, energy: 3))),
+    ],
+)

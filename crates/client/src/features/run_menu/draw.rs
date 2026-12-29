@@ -3,7 +3,8 @@
 //! own entity over everything; a click beside it closes it (`state/click.rs`).
 
 use crate::input::Clickable;
-use crate::layout::run_menu::{PANEL, PHONE_PANEL};
+use crate::layout;
+use crate::layout::run_menu::PANEL;
 use crate::look::button::button;
 use crate::look::panel;
 use crate::look::theme;
@@ -11,8 +12,6 @@ use crate::look::z;
 use crate::target::{Go, OverGo, Target};
 use crate::{Playing, Step, changed, place};
 use bevy::prelude::*;
-
-// The same on a phone.
 
 #[derive(Component)]
 struct Panel;
@@ -31,7 +30,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pan
     // Behind the panel: any other click closes it.
     commands.spawn((
         Panel,
-        place(Rect::from_corners(Vec2::ZERO, fight.layout.screen())),
+        place(Rect::from_corners(Vec2::ZERO, layout::TABLE.screen)),
         Clickable(Target::Screen(Go::Over(OverGo::RunMenu))),
         GlobalZIndex(z::TOOLS_SHADE),
     ));
@@ -40,12 +39,12 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pan
             Panel,
             Node {
                 flex_direction: FlexDirection::Column,
-                row_gap: px(fight.layout.pick(10.0, 6.0)),
-                padding: px(fight.layout.pick(14.0, 10.0)).all(),
-                // As tall as its buttons; a phone's wraps into columns.
-                flex_wrap: fight.layout.pick(FlexWrap::NoWrap, FlexWrap::Wrap),
-                height: fight.layout.pick(Val::Auto, px(PHONE_PANEL.height())),
-                ..panel::node(fight.layout.pick(PANEL, PHONE_PANEL))
+                row_gap: px(10.0),
+                padding: px(14.0).all(),
+                // As tall as its buttons.
+                flex_wrap: FlexWrap::NoWrap,
+                height: Val::Auto,
+                ..panel::node(PANEL)
             },
             BackgroundColor(theme::PANEL),
             BorderColor::all(theme::PANEL_EDGE),

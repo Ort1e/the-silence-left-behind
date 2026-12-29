@@ -1,8 +1,7 @@
-//! A run raced against Mirror Bot: the switch, the records, the comparison, on a wide screen and a phone.
+//! A run raced against Mirror Bot: the switch, the records, the comparison.
 
 use super::kit::{drawn, screen};
 use super::{app, fight, test_content};
-use crate::layout::Layout;
 use crate::screens::PickTag;
 use crate::state::Fight;
 use crate::target::{
@@ -84,9 +83,8 @@ fn lose_and_compare(app: &mut App) {
     assert_eq!(screen(app), Screen::ChallengeOver);
 }
 
-fn whole_race(layout: Layout) {
-    let mut f = Fight::open(test_content().clone(), true).instant();
-    f.set_layout(layout);
+fn whole_race() {
+    let f = Fight::open(test_content().clone(), true).instant();
     let mut app = app(f);
     go(&mut app, Go::Nav(NavGo::Options));
     assert!(
@@ -143,20 +141,10 @@ fn route(app: &mut App) {
     go(app, stop);
     assert!(fight(app).chosen(stop) && fight(app).chosen(mine));
     let replay = Go::Route(Route::Replay);
-    let layout = fight(app).layout;
     super::frame::check_overlay(app, Screen::Route);
-    for l in [Layout::Wide, Layout::Compact] {
-        fight(app).set_layout(l);
-        app.update();
-        let shown = crate::tests::kit::buttons(app);
-        let main = crate::layout::action_bar::main(l);
-        assert!(
-            shown.contains(&(Target::Screen(replay), main)),
-            "{l:?}: replay"
-        );
-    }
-    fight(app).set_layout(layout);
-    app.update();
+    let shown = crate::tests::kit::buttons(app);
+    let main = crate::layout::action_bar::main();
+    assert!(shown.contains(&(Target::Screen(replay), main)), "replay");
     go(app, replay);
     assert!(fight(app).session.mirror.practicing());
     assert_eq!(screen(app), Screen::Fight);
@@ -191,12 +179,7 @@ fn route(app: &mut App) {
 
 #[test]
 fn a_run_is_ticked_played_and_found_in_the_records() {
-    whole_race(Layout::default());
-}
-
-#[test]
-fn a_phone_records_a_run_too() {
-    whole_race(Layout::Compact);
+    whole_race();
 }
 
 /// The replay's clock moved on by hand, until `done`.
@@ -219,9 +202,8 @@ fn run_until(app: &mut App, done: impl Fn(&Fight) -> bool) {
     );
 }
 
-fn watch(layout: Layout) {
-    let mut f = Fight::open(test_content().clone(), true).instant();
-    f.set_layout(layout);
+fn watch() {
+    let f = Fight::open(test_content().clone(), true).instant();
     let mut app = app(f);
     start_recorded(&mut app);
     lose_and_compare(&mut app);
@@ -299,12 +281,7 @@ fn the_bots_reward_is_tagged_and_stays_a_while() {
 
 #[test]
 fn mirror_bot_is_watched_from_the_comparison() {
-    watch(Layout::default());
-}
-
-#[test]
-fn a_phone_watches_mirror_bot_too() {
-    watch(Layout::Compact);
+    watch();
 }
 
 /// The menu's daily run starts a run, and its result screen asks to copy the line.
@@ -313,6 +290,9 @@ fn the_daily_run_starts_from_the_menu_and_its_line_is_copied() {
     let mut app = app(Fight::open(test_content().clone(), true).instant());
     fight(&mut app).session.set_show_mirror(true);
     go(&mut app, Go::Challenge(ChallengeGo::Daily));
+    // The day's three pieces are offered before the map.
+    assert_eq!(screen(&mut app), Screen::Gear);
+    fight(&mut app).session.take_gear();
     assert_eq!(screen(&mut app), Screen::Map);
     // Given up, not lost in a fight: the day's map may open on none.
     go(&mut app, Go::Over(OverGo::Abandon));

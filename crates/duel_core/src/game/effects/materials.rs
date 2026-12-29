@@ -1,6 +1,6 @@
 //! Cortege, Effigy and Accord materials (the enemy's Amalgams: `game/enemy/vestiges.rs`).
 
-use crate::card::{CardId, Kind, Materials, Trigger};
+use crate::card::{Action, CardId, Kind, Materials, Trigger};
 use crate::game::{Game, Who};
 
 impl Game {
@@ -51,28 +51,43 @@ impl Game {
             .is_some_and(|o| self.effigy_materials_ok(cards, o))
     }
 
-    /// Graveyard indices a Finale-style Cortege summon of `cortege` would banish (cards without a
-    /// graveyard effect first), if the graveyard holds a legal set.
+    /// The materials a Finale-style Cortege summon of `cortege` would use, if there is a legal set: each with
+    /// whether it is already banished, and its index in that pile. Banished ones first (`CortegeSummonBanished`),
+    /// then the graveyard's cards without a graveyard effect.
     pub(in crate::game) fn graveyard_cortege_materials(
         &self,
         cortege: CardId,
-    ) -> Option<Vec<usize>> {
-        let m = self.card(cortege).materials.as_ref()?;
-        let gy = &self.board.player.graveyard;
-        let mut idx: Vec<usize> = (0..gy.len())
-            .filter(|&i| self.card(gy[i]).kind.is_monster())
-            .collect();
-        idx.sort_by_key(|&i| {
-            self.card(gy[i])
-                .effects
+        summon: &Action,
+    ) -> Option<Vec<(bool, usize)>> {
+        let mut m = self.card(cortege).materials.clone()?;
+        if matches!(summon, Action::CortegeSummonFewer) {
+            m.count = m.count.saturating_sub(1).max(1);
+        }
+        let player = &self.board.player;
+        let card = |&(banished, i): &(bool, usize)| match banished {
+            true => player.banished[i],
+            false => player.graveyard[i],
+        };
+        let mut pool: Vec<(bool, usize)> =
+            (0..player.graveyard.len()).map(|i| (false, i)).collect();
+        pool.sort_by_key(|x| {
+            let effects = &self.card(card(x)).effects;
+            effects
                 .iter()
                 .any(|e| e.trigger == Trigger::BanishFromGraveyard)
         });
+        if matches!(summon, Action::CortegeSummonBanished) {
+            let banished = (0..player.banished.len()).map(|i| (true, i));
+            pool.splice(0..0, banished);
+        }
+        pool.retain(|x| self.card(card(x)).kind.is_monster());
+        let places: Vec<usize> = (0..pool.len()).collect();
         for k in 1..=usize::from(m.count) {
-            for combo in combinations(&idx, k) {
-                let cards: Vec<CardId> = combo.iter().map(|&i| gy[i]).collect();
-                if self.cortege_materials_ok(&cards, m) {
-                    return Some(combo);
+            for combo in combinations(&places, k) {
+                let set: Vec<(bool, usize)> = combo.iter().map(|&i| pool[i]).collect();
+                let cards: Vec<CardId> = set.iter().map(card).collect();
+                if self.cortege_materials_ok(&cards, &m) {
+                    return Some(set);
                 }
             }
         }

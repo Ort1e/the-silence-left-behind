@@ -34,7 +34,8 @@ impl<'a> CardSpec<'a> {
             picture,
             stats: v.atk.is_some(),
             rarity: v.rarity,
-            icon: Some((v.icon.svg(), kind_tint(v.kind))),
+            icon: Some((v.icon.svg(), v.tint.unwrap_or_else(|| kind_tint(v.kind)))),
+            mark: v.mark.map(|m| (m.svg(), kind_tint(v.kind))),
             level: level_of(v).map(|(i, n)| (i.svg(), n)),
         }
     }

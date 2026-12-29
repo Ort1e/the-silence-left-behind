@@ -36,6 +36,7 @@ fn the_key_card_alone_gets_its_two_upgrades_and_the_taken_one_replaces_it() {
     assert_eq!(run.floors_cleared(), run.map.floors.len());
     assert!(run.upgrade(c, 2).is_err(), "two slots");
     run.upgrade(c, 0).unwrap();
+    run.take_gear(c, None).unwrap();
     assert_eq!(
         (&run.state, run.biome),
         (&RunState::Map, 1),
@@ -79,7 +80,10 @@ fn an_upgraded_card_gets_no_second_upgrade() {
     let mut run = at_boss(c, 8, &["keen_blade", "soaring_spire"]);
     run.removed.push("unfinished_spire".into());
     run.finish(c, Outcome::Won, 5000).unwrap();
-    assert_eq!(run.state, RunState::Map, "nothing left to upgrade");
+    assert!(
+        matches!(run.state, RunState::Gear(_)),
+        "nothing left to upgrade: the gear comes at once"
+    );
 }
 
 #[test]

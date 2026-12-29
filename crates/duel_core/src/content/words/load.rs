@@ -68,6 +68,12 @@ impl Words {
         add_names(&mut w.drafts, generic.drafts, &at, "draft relic", |id| {
             c.relics.iter().any(|r| r.id == id && r.draft)
         })?;
+        add_names(&mut w.gear, generic.gear, &at, "gear", |id| {
+            c.piece(id).is_some()
+        })?;
+        add_names(&mut w.gear_sets, generic.gear_sets, &at, "gear set", |id| {
+            c.gear_sets.iter().any(|s| s.id == id)
+        })?;
         w.add_events(files, &lang.file("events.ron"), c)?;
         let path = lang.file("biomes.ron");
         let biomes: BTreeMap<String, BiomeWords> = read(files, &path)?;

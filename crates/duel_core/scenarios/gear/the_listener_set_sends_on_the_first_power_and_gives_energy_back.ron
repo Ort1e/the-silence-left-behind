@@ -1,0 +1,15 @@
+// The Listener, 3 pieces: Lantern sends a Dirgewrought monster of your deck to the graveyard, once, and gives 1 energy back.
+// The deck holds a Sexton and a Knight: one of them goes.
+#![enable(implicit_some)]
+(
+    rule: "A set can act on your Powers: on the first of the fight with 2 pieces, on each with 3",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    class: "lychgate",
+    powers: ["lantern"],
+    gear: ["worn_quill", "ink_stained_cuffs", "unfinished_bar"],
+    board: (player: (life: 5000, deck: ["sexton", "knight"], energy: 3)),
+    steps: [
+        Do(Power()),
+        Expect((player: (energy: 1, deck_size: 1))),
+    ],
+)

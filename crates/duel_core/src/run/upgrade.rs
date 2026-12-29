@@ -26,7 +26,7 @@ impl Run {
             offer.push(left.swap_remove(self.rng.below(left.len())));
         }
         if offer.is_empty() {
-            return self.after_boss(c);
+            return self.gear_offer(c);
         }
         Ok(RunState::Upgrade(offer))
     }
@@ -50,7 +50,7 @@ impl Run {
                 self.cards.push(new.id.clone());
             }
         }
-        self.state = self.after_boss(c)?;
+        self.state = self.gear_offer(c)?;
         Ok(())
     }
 }

@@ -35,11 +35,47 @@
         "watch_dawn", // Morning.
     ],
     powers: [
-        (id: "knock", basic: true, action: BanishFromDeck((archetype: Some("lychgate"), monster: true))),
-        (id: "lantern", action: GainLife(1000)),
-        (id: "ferry", action: AddBanishedToHand((archetype: Some("lychgate"), monster: true))),
-        (id: "unbar", action: DestroyCards(zones: SpellTrap)),
-        (id: "dusk", action: Draw(2)),
+        (
+            id: "knock",
+            basic: true,
+            actions: [BanishFromDeck((archetype: Some("lychgate"), monster: true))],
+            branches: [
+                (stat: Vigor, actions: [BanishFromDeck((archetype: Some("lychgate"), monster: true)), GainLife(500)]),
+                (stat: Memory, actions: [BanishFromDeck((archetype: Some("lychgate"), monster: true)), BanishFromDeck((archetype: Some("lychgate"), monster: true))]),
+            ],
+        ),
+        (
+            id: "lantern",
+            actions: [GainLife(1000)],
+            branches: [
+                (stat: Vigor, actions: [GainLife(1600)]),
+                (stat: Memory, actions: [GainLife(600), Draw(1)]),
+            ],
+        ),
+        (
+            id: "ferry",
+            actions: [AddBanishedToHand((archetype: Some("lychgate"), monster: true))],
+            branches: [
+                (stat: Vigor, actions: [AddBanishedToHand((archetype: Some("lychgate"), monster: true)), GainLife(500)]),
+                (stat: Memory, actions: [AddBanishedToHand((archetype: Some("lychgate"), monster: true)), PickBanishedToHand((archetype: Some("lychgate"), monster: true))]),
+            ],
+        ),
+        (
+            id: "unbar",
+            actions: [DestroyCards(zones: SpellTrap)],
+            branches: [
+                (stat: Focus, actions: [BanishCards(zones: SpellTrap)]),
+                (stat: Vigor, actions: [DestroyCards(zones: SpellTrap), Burn(500)]),
+            ],
+        ),
+        (
+            id: "dusk",
+            actions: [Draw(2)],
+            branches: [
+                (stat: Focus, actions: [Draw(1)], cost: Some(1)),
+                (stat: Memory, actions: [Draw(2), BanishFromDeck((archetype: Some("lychgate"), monster: true))]),
+            ],
+        ),
     ],
     // Class relics: passive, one found in the run's chest.
     relics: [

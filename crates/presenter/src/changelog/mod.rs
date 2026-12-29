@@ -147,20 +147,23 @@ pub fn since<'a>(all: &'a [Release], seen: &str, current: &str) -> Vec<&'a Relea
     all.iter().filter(wanted).collect()
 }
 
-/// Versions compared number by number: 1.10 comes after 1.9. What isn't a number counts as 0.
+/// Versions compared number by number: 1.10 comes after 1.9. What isn't a number counts as 0. With the same numbers,
+/// a pre-release ("1.11.0-beta") comes before its release.
 pub fn compare(a: &str, b: &str) -> Ordering {
-    let numbers = |s: &str| -> Vec<u64> {
+    let parts = |s: &str| -> (Vec<u64>, bool) {
         let s = s.trim().trim_start_matches('v');
-        let s = s.split(['-', '+']).next().unwrap_or_default();
-        s.split('.').map(|n| n.parse().unwrap_or(0)).collect()
+        let s = s.split('+').next().unwrap_or_default();
+        let (numbers, pre) = s.split_once('-').map_or((s, false), |(n, _)| (n, true));
+        let numbers = numbers.split('.').map(|n| n.parse().unwrap_or(0));
+        (numbers.collect(), pre)
     };
-    let (a, b) = (numbers(a), numbers(b));
+    let ((a, a_pre), (b, b_pre)) = (parts(a), parts(b));
     let n = a.len().max(b.len());
     let at = |v: &[u64], i: usize| v.get(i).copied().unwrap_or(0);
     (0..n)
         .map(|i| at(&a, i).cmp(&at(&b, i)))
         .find(|o| o.is_ne())
-        .unwrap_or(Ordering::Equal)
+        .unwrap_or_else(|| b_pre.cmp(&a_pre))
 }
 
 #[cfg(test)]

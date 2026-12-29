@@ -83,33 +83,25 @@ fn collection_cards_keep_their_frame_and_the_page_scrolls() {
     );
 }
 
-/// A card pointed at is read whole: its big card and its text, fitting their box, wide and on a phone.
+/// A card pointed at is read whole: its big card and its text, fitting their box.
 #[test]
 fn a_card_pointed_at_in_the_collection_shows_big_and_fits() {
     use crate::input::Hover;
-    use crate::layout::Layout;
     use crate::screens::about;
-    for layout in [Layout::Wide, Layout::Compact] {
-        let mut app = app(Fight::open(test_content().clone(), false).instant());
-        go(&mut app, Go::Nav(NavGo::Collection));
-        fight(&mut app).set_layout(layout);
-        let look = kit::targets(&mut app)
-            .into_iter()
-            .find(|t| matches!(t, Target::Screen(Go::Over(OverGo::Look(_)))))
-            .expect("a card seen");
-        let Target::Screen(go) = look else {
-            unreachable!()
-        };
-        let [_, _, body] = about(&fight(&mut app), go).expect("tells it");
-        app.world_mut().resource_mut::<Hover>().0 = Some(look);
-        for _ in 0..3 {
-            app.update();
-        }
-        assert!(kit::texts(&mut app).contains(&body), "{layout:?}: the text");
-        assert_eq!(
-            crate::tests::kit::faults(&mut app),
-            Vec::<String>::new(),
-            "{layout:?}"
-        );
+    let mut app = app(Fight::open(test_content().clone(), false).instant());
+    go(&mut app, Go::Nav(NavGo::Collection));
+    let look = kit::targets(&mut app)
+        .into_iter()
+        .find(|t| matches!(t, Target::Screen(Go::Over(OverGo::Look(_)))))
+        .expect("a card seen");
+    let Target::Screen(go) = look else {
+        unreachable!()
+    };
+    let [_, _, body] = about(&fight(&mut app), go).expect("tells it");
+    app.world_mut().resource_mut::<Hover>().0 = Some(look);
+    for _ in 0..3 {
+        app.update();
     }
+    assert!(kit::texts(&mut app).contains(&body), "the text");
+    assert_eq!(crate::tests::kit::faults(&mut app), Vec::<String>::new());
 }

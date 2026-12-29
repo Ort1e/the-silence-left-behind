@@ -12,7 +12,9 @@ pub fn show(c: &Content, run: &Run) -> Vec<String> {
         .iter()
         .filter_map(|&a| {
             run.map.node(a).map(|n| match n.kind {
-                NodeKind::Fight | NodeKind::Boss => format!("{:?} ({})", n.kind, n.enemy),
+                NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
+                    format!("{:?} ({})", n.kind, n.enemy)
+                }
                 NodeKind::Event => format!("Event ({})", n.event),
                 k => format!("{k:?}"),
             })
@@ -20,6 +22,7 @@ pub fn show(c: &Content, run: &Run) -> Vec<String> {
         .collect();
     let state = match &run.state {
         RunState::Reward(o) => format!("Reward: {}", ids(c, o).join(", ")),
+        RunState::Gear(o) => format!("Gear: {}", o.join(", ")),
         RunState::Upgrade(o) => format!("Upgrade: {}", ids(c, o).join(", ")),
         other => format!("{other:?}"),
     };

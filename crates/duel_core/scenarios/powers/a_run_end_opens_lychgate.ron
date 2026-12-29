@@ -1,0 +1,9 @@
+// Lychgate is a Doctrine of `doctrines_after_first_run` (data/rules.ron): a new save can't play it yet.
+#![enable(implicit_some)]
+Run(
+    rule: "A new save can't play a Doctrine that a first run opens",
+    doc: "docs/design/game-design.md#saved-progress",
+    class: "lychgate",
+    refused: true,
+    steps: [],
+)

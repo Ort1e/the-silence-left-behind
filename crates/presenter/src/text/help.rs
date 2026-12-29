@@ -1,4 +1,4 @@
-//! The help: the keys and what the pointer does, the map's legend, the seed of a fight, the touch hint.
+//! The help: the keys and what the pointer does, the map's legend, the seed of a fight.
 
 super::keys::keys! { "Help";
 pub enum Help {
@@ -62,11 +62,10 @@ pub enum Help {
     /// The seed, in a fight's HUD: the single fight's, or the run's.
     FightSeed { n: u64 },
     RunSeed { n: u64 },
-    /// Once, at the first touch.
-    TouchHint,
     /// The map's legend.
     Legend,
     LegendFight,
+    LegendElite,
     LegendBoss,
     LegendChest,
     LegendEvent,

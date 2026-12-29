@@ -243,7 +243,7 @@ fn what_an_event_gave_is_in_the_next_fight() {
     let fight = next_fight(c, &mut run);
     let g = run.enter(c, fight, false).unwrap();
     assert_eq!(g.powers.len(), 2);
-    assert!(g.relics.iter().any(|r| r.id == "travelers_flask"));
+    assert!(g.relics().iter().any(|r| r.id == "travelers_flask"));
 }
 
 #[test]

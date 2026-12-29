@@ -1,0 +1,22 @@
+// The first boss: after the upgrade, three pieces. One is taken and worn, then the next biome.
+#![enable(implicit_some)]
+Run(
+    seed: 8,
+    rule: "After its upgrade, a boss offers 3 pieces of gear: one is taken, and worn if its slot is empty",
+    doc: "docs/design/traveler.md#gear",
+    steps: [
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Upgrade("soaring_spire"),
+        Expect((at: Gear, gear_offered: 3, worn: [], bag: [])),
+        Can(Leave),
+        TakeGear(0),
+        Expect((at: Map, biome: "old_theater")),
+        // The last boss offers none: the run is won.
+        ClimbTo(Boss),
+        Go(Boss),
+        Win,
+        Expect((at: Won)),
+    ],
+)

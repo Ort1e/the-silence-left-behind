@@ -3,7 +3,6 @@
 use super::kit::texts;
 use super::{app, fight, test_content};
 use crate::input::Clickable;
-use crate::layout::Layout;
 use crate::state::Fight;
 use crate::target::{Go, SetupGo, Target};
 use bevy::prelude::*;
@@ -18,7 +17,7 @@ fn classes_shown(app: &mut App) -> usize {
     q.iter(w).filter(class).count()
 }
 
-fn new_run(c: Content, compact: bool, french: bool) -> App {
+fn new_run(c: Content, french: bool) -> App {
     let mut f = Fight::open(c, true).instant();
     f.session.keeper.save.progress.tutorial_done = true;
     f.session
@@ -26,32 +25,28 @@ fn new_run(c: Content, compact: bool, french: bool) -> App {
     if french {
         f.session.switch_language();
     }
-    if compact {
-        f.set_layout(Layout::Compact);
-    }
     f.session.open_new_run();
     let mut app = app(f);
     app.update();
     app
 }
 
-fn locked() -> Content {
+fn open() -> Content {
     let mut c = test_content().clone();
-    c.rules.doctrines_at_start = vec!["dirgewrought".to_owned()];
+    c.rules.doctrines_at_start = c.rules.doctrines.clone();
+    c.rules.doctrines_after_first_run = Vec::new();
     c
 }
 
 #[test]
 fn the_new_run_lists_the_classes_the_save_can_play() {
-    for compact in [false, true] {
-        let mut all = new_run(test_content().clone(), compact, false);
-        assert_eq!(classes_shown(&mut all), 2, "Lychgate is playable at once");
-        let mut one = new_run(locked(), compact, false);
-        assert_eq!(classes_shown(&mut one), 1, "the locked class is not listed");
-        let f = fight(&mut one);
-        assert!(f.can(Go::Setup(SetupGo::Class(0))));
-        assert!(!f.can(Go::Setup(SetupGo::Class(1))), "and cannot be chosen");
-    }
+    let mut all = new_run(open(), false);
+    assert_eq!(classes_shown(&mut all), 2);
+    let mut one = new_run(test_content().clone(), false);
+    assert_eq!(classes_shown(&mut one), 1, "the locked class is not listed");
+    let f = fight(&mut one);
+    assert!(f.can(Go::Setup(SetupGo::Class(0))));
+    assert!(!f.can(Go::Setup(SetupGo::Class(1))), "and cannot be chosen");
 }
 
 #[test]
@@ -60,13 +55,10 @@ fn a_won_run_tells_the_doctrine_it_unlocked() {
         (false, "New Doctrine unlocked: Lychgate"),
         (true, "Nouvelle Doctrine débloquée : "),
     ] {
-        for compact in [false, true] {
+        {
             let mut f = Fight::open(test_content().clone(), true).instant();
             if french {
                 f.session.switch_language();
-            }
-            if compact {
-                f.set_layout(Layout::Compact);
             }
             f.session.setup.seed = "5".into();
             f.session.start_run();
@@ -74,19 +66,38 @@ fn a_won_run_tells_the_doctrine_it_unlocked() {
             f.session.screen = Screen::RunOver;
             f.session
                 .flow
-                .set_unlocked(Some(Unlock::Doctrine("lychgate".into())));
+                .set_unlocked(vec![Unlock::Doctrine("lychgate".into())]);
             let mut app = app(f);
             app.update();
             let shown = texts(&mut app);
             assert!(shown.iter().any(|t| t.contains(wanted)), "{shown:?}");
+            let title = if french {
+                "La Veilleuse"
+            } else {
+                "The Watcher"
+            };
+            assert!(shown.iter().any(|t| t == title), "they arrive: {shown:?}");
         }
     }
+}
+
+#[test]
+fn an_end_that_unlocks_no_doctrine_brings_nobody() {
+    let mut f = Fight::open(test_content().clone(), true).instant();
+    f.session.setup.seed = "5".into();
+    f.session.start_run();
+    f.session.flow.run_mut().expect("a run").state = RunState::Lost;
+    f.session.screen = Screen::RunOver;
+    let mut app = app(f);
+    app.update();
+    let shown = texts(&mut app);
+    assert!(!shown.iter().any(|t| t == "The Watcher"), "{shown:?}");
 }
 
 /// A click that names a list place that is gone (a stale index) changes nothing and does not panic.
 #[test]
 fn a_stale_index_does_nothing() {
-    let mut app = new_run(test_content().clone(), false, false);
+    let mut app = new_run(test_content().clone(), false);
     let setup = |app: &mut App| {
         let s = &fight(app).session.setup;
         (s.archetype.clone(), s.enemy.clone(), s.rewards.len())

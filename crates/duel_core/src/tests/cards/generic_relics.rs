@@ -20,7 +20,7 @@ fn opening(relics: &[&str], life: i32, player_first: bool) -> Game {
 /// An empty board with one relic.
 fn quiet_with(id: &str, player_first: bool) -> Game {
     let mut g = quiet(21, player_first);
-    g.relics = vec![relic(id)];
+    g.board.player.perks.owned = vec![relic(id)];
     g.enemy_ai.def_mut().tag_out = false;
     g
 }

@@ -20,7 +20,7 @@ pub fn play_quits() -> bool {
     !cfg!(target_arch = "wasm32")
 }
 
-/// A browser may refuse it (an iPhone): the option is hidden then.
+/// A browser may refuse it: the option is hidden then.
 pub fn has_fullscreen() -> bool {
     #[cfg(target_arch = "wasm32")]
     return crate::screens::options::web::available();
@@ -45,12 +45,13 @@ impl Fight {
         match go {
             Go::Run(RunGo::Reward(i)) | Go::Run(RunGo::Upgrade(i)) => s.flow.picked().contains(&i),
             Go::Run(RunGo::PickCard(id)) => s.flow.card_pick() == Some(id),
-            Go::Run(RunGo::Shelf(i)) => s.flow.picked().contains(&i),
+            Go::Run(RunGo::Shelf(i)) | Go::Run(RunGo::Found(i)) => s.flow.picked().contains(&i),
             Go::Setup(SetupGo::Class(i)) => s
                 .content
                 .archetypes
                 .get(i)
                 .is_some_and(|a| a.id == s.setup.archetype),
+            Go::Setup(SetupGo::Level(n)) => s.level() == n,
             Go::Setup(SetupGo::Enemy(i)) => s
                 .content
                 .enemies
@@ -111,6 +112,12 @@ impl Fight {
             {
                 self.go(Go::Run(RunGo::Take));
             }
+            (Key::Enter, Screen::Gear) if !self.session.flow.picked().is_empty() => {
+                self.go(Go::Run(RunGo::Take));
+            }
+            (Key::Enter, Screen::Traveler) if self.can(Go::Run(RunGo::ChangeGear)) => {
+                self.go(Go::Run(RunGo::ChangeGear))
+            }
             (Key::Cancel, Screen::Reward) if self.nav.has(Sheet::Deck) => {
                 self.go(Go::Over(OverGo::Deck))
             }
@@ -119,6 +126,12 @@ impl Fight {
             }
             (Key::Enter, Screen::Shop) if self.can(Go::Run(RunGo::Buy)) => {
                 self.go(Go::Run(RunGo::Buy))
+            }
+            (Key::Enter, Screen::Traveler) if self.can(Go::Run(RunGo::ChooseBranch)) => {
+                self.go(Go::Run(RunGo::ChooseBranch))
+            }
+            (Key::Enter, Screen::Traveler) if self.can(Go::Run(RunGo::PlacePoint)) => {
+                self.go(Go::Run(RunGo::PlacePoint))
             }
             (Key::Enter, Screen::Inventory) => self.go(Go::Setup(SetupGo::StartFight)),
             (Key::Cancel, _) if self.can(Go::Nav(NavGo::Back)) => self.go(Go::Nav(NavGo::Back)),

@@ -61,7 +61,8 @@ fn leave(c: &Content, run: &Run, legs: &mut [Leg], was: Option<Was>) {
 }
 
 fn walk(c: &Content, record: &Record, trail: &[TrailStep]) -> Result<Vec<Leg>, String> {
-    let mut run = Run::new_with(c, &record.archetype, record.seed, &record.unlocks)?;
+    let mut run = Run::of_any_class(c, &record.archetype, record.seed, &record.unlocks)?;
+    run.begin_with(c, &record.start);
     let mut legs: Vec<Leg> = Vec::new();
     let mut was = None;
     for (at, step) in trail.iter().enumerate() {
@@ -167,7 +168,7 @@ impl Session {
             return Vec::new();
         };
         let name = match n.kind {
-            NodeKind::Fight | NodeKind::Boss => voice.enemy_of(&n.enemy),
+            NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => voice.enemy_of(&n.enemy),
             NodeKind::Chest => self.say(Words::ChestTitle),
             NodeKind::Event => c.event(&n.event).map_or_else(
                 || self.say(Words::EventTitle),
@@ -177,7 +178,7 @@ impl Session {
             NodeKind::Reminder => self.say(Words::ReminderTitle),
         };
         let mut lines = vec![self.say(Text::StopFloor { n: stop.node.0 + 1 }), name];
-        if matches!(n.kind, NodeKind::Fight | NodeKind::Boss) {
+        if n.kind.fights() {
             lines.push(self.say(match stop.won {
                 Some(true) => Text::FightWon,
                 Some(false) => Text::FightLost,

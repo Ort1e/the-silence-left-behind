@@ -8,8 +8,10 @@ fn the_unlocks_come_in_order_then_stop() {
     let c = test_content();
     let all = every_unlock(c);
     let ids = ["finale", "interlude", "requiem"].map(|id| Unlock::Power(id.to_owned()));
-    // Lychgate is playable from the start: nothing after Requiem.
-    assert_eq!(all, ids.to_vec());
+    // A new save can't play Lychgate: it comes after the powers.
+    let mut wanted = ids.to_vec();
+    wanted.push(Unlock::Doctrine("lychgate".to_owned()));
+    assert_eq!(all, wanted);
     assert_eq!(
         next_unlock(c, "dirgewrought", &ids[1..]),
         Some(ids[0].clone())
@@ -123,7 +125,9 @@ fn equip_takes_owned_powers_up_to_the_loadout() {
 #[test]
 fn the_next_doctrine_is_unlocked_when_a_new_save_cannot_play_it() {
     let mut c = test_content().clone();
-    let powers = every_unlock(&c);
+    let mut open = c.clone();
+    open.rules.doctrines_at_start = c.rules.doctrines.clone();
+    let powers = every_unlock(&open);
     c.rules.doctrines_at_start = vec!["dirgewrought".to_owned()];
     let all = crate::run::unlock::every_unlock(&c, "dirgewrought");
     assert_eq!(

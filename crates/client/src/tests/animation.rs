@@ -15,7 +15,7 @@ use duel_core::{Content, Kind, PlayerAction, Who};
 use presenter::Speed;
 use std::time::Duration;
 
-fn timed(c: &Content, enemy: &str, seed: u64, speed: Speed) -> App {
+pub(super) fn timed(c: &Content, enemy: &str, seed: u64, speed: Speed) -> App {
     let mut f = Fight::new(c.clone(), start(c, enemy, seed, true), true);
     f.session.speed = speed;
     let mut app = app(f);
@@ -25,7 +25,7 @@ fn timed(c: &Content, enemy: &str, seed: u64, speed: Speed) -> App {
 }
 
 /// Until nothing is shown anymore and the player must act.
-fn wait(app: &mut App) {
+pub(super) fn wait(app: &mut App) {
     for _ in 0..6000 {
         let f = fight(app);
         if f.over() && !f.playback.playing() || !f.playback.playing() && !f.session.bout.busy() {
@@ -47,7 +47,7 @@ fn rest(app: &mut App) {
     }
 }
 
-fn choice(app: &mut App) -> (PlayerAction, usize) {
+pub(super) fn choice(app: &mut App) -> (PlayerAction, usize) {
     let f = fight(app);
     let g = f.game().expect("a fight");
     let i = duel_core::bot::pick(g);
@@ -293,7 +293,7 @@ fn visits_the_played_spot(act: fn(&PlayerAction, &[Kind]) -> bool) -> bool {
         let Some(i) = acts.iter().position(|a| act(a, &hand)) else {
             continue;
         };
-        let spot = f.layout.played(Who::Player, 0);
+        let spot = crate::layout::preview_card();
         fight(&mut app).play(Step::Act(i));
         let mut visits = false;
         for _ in 0..200 {
@@ -324,7 +324,7 @@ fn a_continuous_spell_skips_the_played_spot() {
     )));
 }
 
-/// The one card read on the right: it has no zone.
+/// It has no zone: it is read on the played spot.
 #[test]
 fn a_normal_spell_is_shown_on_the_played_spot() {
     assert!(visits_the_played_spot(|a, hand| matches!(

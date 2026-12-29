@@ -5,7 +5,7 @@ use crate::target::Pile;
 use std::fmt::Debug;
 use std::ops::Sub;
 
-/// Where the screen puts the cards. The client's `Layout` is the one.
+/// Where the screen puts the cards. The client's `layout::Places` is the one.
 pub trait Spots: Copy + Default + Debug + PartialEq {
     type Rect: Copy + Default + Debug + PartialEq;
     type Point: Copy + Debug + PartialEq + Sub<Output = Self::Point>;

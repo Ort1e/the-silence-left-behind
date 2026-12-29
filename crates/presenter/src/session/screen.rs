@@ -20,6 +20,8 @@ pub enum Screen {
     Setup,
     /// Run map: pick the next node.
     Map,
+    /// The traveler's stats, from the map: where the points are placed.
+    Traveler,
     /// The powers owned and equipped, and the deck: from the map, or before the first move of a fight.
     Inventory,
     Fight,
@@ -35,6 +37,8 @@ pub enum Screen {
     Shop,
     /// The boss is beaten: the upgrade to take.
     Upgrade,
+    /// The boss is beaten: the piece of gear to take.
+    Gear,
     /// The run is won or lost.
     RunOver,
     /// Sound, enemy speed, window, language. Over a fight or the map it is the pause.
@@ -64,6 +68,7 @@ impl Screen {
                 | Screen::Event
                 | Screen::Shop
                 | Screen::Upgrade
+                | Screen::Gear
         )
     }
 }

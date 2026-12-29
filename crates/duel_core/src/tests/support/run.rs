@@ -74,7 +74,7 @@ pub(in crate::tests) fn next_fight(c: &Content, run: &mut Run) -> NodeRef {
                 visit_event(c, run, node);
             }
             NodeKind::Reminder => visit_reminder(c, run, node),
-            NodeKind::Fight | NodeKind::Boss => return node,
+            NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => return node,
         }
     }
 }
@@ -109,7 +109,7 @@ pub(in crate::tests) fn bot_run(c: &Content, seed: u64) -> Run {
                     }
                     NodeKind::Event => visit_event(c, &mut run, node),
                     NodeKind::Reminder => visit_reminder(c, &mut run, node),
-                    NodeKind::Fight | NodeKind::Boss => {
+                    NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
                         let g = run.enter(c, node, false).unwrap();
                         let (outcome, life) = bot_fight(g);
                         run.finish(c, outcome, life).unwrap();
@@ -127,6 +127,7 @@ pub(in crate::tests) fn bot_run(c: &Content, seed: u64) -> Run {
             RunState::Shop(_) => run.leave_reminder().unwrap(),
             RunState::Event(_) => unreachable!("visit_event leaves it"),
             RunState::Upgrade(_) => run.upgrade(c, 0).unwrap(),
+            RunState::Gear(_) => run.take_gear(c, Some(0)).unwrap(),
             RunState::Won | RunState::Lost => return run,
             RunState::Fight => unreachable!("finish is called right after the fight"),
         }

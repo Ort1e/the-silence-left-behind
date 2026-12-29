@@ -47,6 +47,7 @@ impl Fight {
                     Screen::ResetChallenge,
                 ];
                 let back = on(Screen::Inventory)
+                    || on(Screen::Traveler)
                     || s.demoing()
                     || from_menu.contains(&s.screen)
                     || s.flow.card_can_go_back();
@@ -135,6 +136,7 @@ impl Fight {
             Screen::Fight if s.demoing() => s.leave_demo(),
             Screen::TutorialOffer => s.decline_tutorial(),
             Screen::Inventory => s.leave_inventory(),
+            Screen::Traveler => s.leave_traveler(),
             Screen::Event | Screen::Rest | Screen::Shop => s.card_back(),
             Screen::Help => s.screen = Screen::Options,
             Screen::Guide => s.close_guide(),

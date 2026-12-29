@@ -3,7 +3,7 @@
 
 use super::{column, frame};
 use crate::input::scroll::{self, Memory, Scrollable};
-use crate::layout::notes::{PAGE, PHONE_PAGE};
+use crate::layout::notes::PAGE;
 use crate::look::icons::Icons;
 use crate::look::panel;
 use crate::look::theme::{self, text};
@@ -16,7 +16,7 @@ use presenter::text::Notes;
 use presenter::{Lang, Screen};
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
-    frame::base(c, f);
+    frame::base(c);
     let s = &f.session;
     let notes = &s.pages.notes();
     let title = match notes.news {
@@ -25,14 +25,11 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
         },
         false => Notes::Title,
     };
-    let layout = f.layout;
     let top = Rect::new(160.0, 78.0, 1760.0, 166.0);
-    let mut head = c.spawn(column(layout.pick(top, Rect::new(10.0, 4.0, 1160.0, 76.0))));
-    if layout.compact() {
-        head.entry::<Node>().and_modify(|mut n| n.row_gap = px(2.0));
-    }
+    let mut head = c.spawn(column(top));
+
     head.with_children(|c| {
-        let size = layout.pick(theme::SCREEN, theme::HEADING);
+        let size = theme::SCREEN;
         c.spawn(text(s.say(title), size, theme::selected()));
         if s.lang() != Lang::En {
             c.spawn(text(s.say(Notes::InEnglish), theme::BODY, theme::MUTED));
@@ -44,8 +41,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
 
 /// Every release listed, one under the other: a panel that scrolls, with its bar beside it.
 fn scroll_notes(c: &mut ChildSpawnerCommands, f: &Fight, releases: &[&Release], at: &Memory) {
-    let (s, layout) = (&f.session, f.layout);
-    let full = layout.pick(PAGE, PHONE_PAGE);
+    let s = &f.session;
+    let full = PAGE;
     let area = Rect::new(
         full.min.x,
         full.min.y,

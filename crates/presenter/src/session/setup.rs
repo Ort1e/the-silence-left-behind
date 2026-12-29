@@ -4,7 +4,7 @@
 use super::{Screen, Session};
 use crate::view::{AddCardView, reward_cards};
 use duel_core::card::Action;
-use duel_core::describe::{action_text, capitalize};
+use duel_core::describe::{actions_text, capitalize};
 use duel_core::lang::Language;
 use duel_core::rng::mix;
 use duel_core::{Content, Lang, Setup};
@@ -12,14 +12,16 @@ use duel_core::{Content, Lang, Setup};
 pub struct PowerChoice {
     pub id: String,
     pub name: String,
-    pub action: Action,
+    pub actions: Vec<Action>,
+    /// Its own energy cost, if it has one.
+    pub cost: Option<u32>,
     pub basic: bool,
     pub on: bool,
 }
 
 impl PowerChoice {
     pub fn text(&self, l: &Language) -> String {
-        capitalize(&action_text(l, &self.action))
+        capitalize(&actions_text(l, &self.actions))
     }
 
     /// Every power of the class, those of `on` ticked.
@@ -31,7 +33,8 @@ impl PowerChoice {
             .map(|p| PowerChoice {
                 id: p.id.clone(),
                 name: c.power_name(Lang::En, p).to_owned(),
-                action: p.action.clone(),
+                actions: p.actions.clone(),
+                cost: p.cost,
                 basic: p.basic,
                 on: on.contains(&p.id),
             })
@@ -55,6 +58,8 @@ pub struct SetupState {
     /// The id of the power marked to start the fight.
     pub start: Option<String>,
     pub error: Option<String>,
+    /// The difficulty level chosen; `None`: the highest open.
+    pub level: Option<u32>,
 }
 
 impl SetupState {
@@ -74,6 +79,7 @@ impl SetupState {
             powers: Vec::new(),
             error: None,
             start: None,
+            level: None,
         };
         s.load_archetype(c);
         s
@@ -91,6 +97,7 @@ impl SetupState {
         };
         self.powers = PowerChoice::all(c, &self.archetype, &a.starting_powers());
         self.start = None;
+        self.level = None;
     }
 
     pub fn seed(&self) -> Option<u64> {
@@ -102,6 +109,8 @@ impl SetupState {
         let first_power = PowerChoice::starting(&self.powers, self.start.as_deref());
         Setup {
             remove: Vec::new(),
+            gear: Vec::new(),
+            enemy_gear: Vec::new(),
             add: self
                 .rewards
                 .iter()
@@ -115,13 +124,17 @@ impl SetupState {
                 .map(|p| p.id.clone())
                 .collect(),
             relics: Vec::new(),
+            branches: Vec::new(),
             first_power: first_power.map(str::to_owned),
             player_first: None,
             player_life: None,
+            max_life: None,
+            start_energy: 0,
             stepping: true,
             // A single fight is not part of a run: all three pools.
             before_chest: false,
             enemy_life_percent: None,
+            enemy_rank: 0,
             pool_turns: None,
         }
     }

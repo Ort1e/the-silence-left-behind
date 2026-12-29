@@ -1,0 +1,13 @@
+// Cadenza, Focus branch: 2 energy instead of 3.
+#![enable(implicit_some)]
+(
+    rule: "A branch can have its own energy cost",
+    doc: "docs/design/traveler.md#the-power-tree",
+    powers: ["cadenza"],
+    branches: [("cadenza", Focus)],
+    board: (player: (energy: 2), enemy: (face_down: ["sexton"])),
+    steps: [
+        Do(Power(target: Enemy("sexton"))),
+        Expect((player: (energy: 0), enemy: (monsters: []))),
+    ],
+)

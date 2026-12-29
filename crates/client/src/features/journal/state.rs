@@ -1,5 +1,5 @@
 //! The run's journal (key L or the Log button), over every screen: read by pages, and a fight waits
-//! under it. A single fight shows its own log the same way. On a wide window the keyboard types into the
+//! under it. A single fight shows its own log the same way. The keyboard types into the
 //! console under it (`presenter::session::console`), on any screen: Esc or the button closes it.
 
 use crate::state::Fight;
@@ -9,9 +9,8 @@ use presenter::nav::{Overlay, Sheet};
 use presenter::session::ConsoleEffect;
 use presenter::session::journal::{self, Row};
 
-/// The rows of a page, and of a phone's (the wide page leaves room for the console).
+/// The rows of a page, which leaves room for the console.
 pub const LOG_ROWS: usize = 20;
-const PHONE_ROWS: usize = 17;
 
 impl Fight {
     /// Can the journal be opened (or closed) here? Everywhere: the console runs from any screen.
@@ -35,7 +34,7 @@ impl Fight {
 
     /// The rows a page has room for.
     pub fn page_rows(&self) -> usize {
-        self.layout.pick(LOG_ROWS, PHONE_ROWS)
+        LOG_ROWS
     }
 
     /// The page shown (0 = the oldest), and how many there are: the newest one first.
@@ -51,9 +50,9 @@ impl Fight {
         self.picking.take_drag();
     }
 
-    /// Is the keyboard the console's? Only where there is a keyboard to type with: a wide window.
+    /// Is the keyboard the console's? While the journal is over the screen.
     pub fn typing(&self) -> bool {
-        self.log_over() && !self.layout.compact()
+        self.log_over()
     }
 
     /// Text typed while `typing`.

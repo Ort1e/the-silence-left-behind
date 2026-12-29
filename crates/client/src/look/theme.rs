@@ -91,12 +91,12 @@ pub const BODY_S: f32 = 18.0;
 pub const BODY: f32 = 20.0;
 pub const BODY_L: f32 = 22.0;
 pub const TITLE: f32 = 24.0;
-/// The buttons of the wide ActionBar and Pager.
+/// The buttons of the ActionBar and Pager.
 pub const BAR: f32 = 26.0;
-/// A phone's screen title, a subtitle.
+/// A subtitle.
 pub const HEADING: f32 = 28.0;
 pub const HEADING_L: f32 = 34.0;
-/// A wide screen's title.
+/// A screen's title.
 pub const SCREEN: f32 = 38.0;
 pub const HERO: f32 = 48.0;
 /// The game's name on the menu.
@@ -215,22 +215,8 @@ pub(crate) fn font(size: f32) -> TextFont {
         font_features: FontFeatures::builder()
             .enable(FontFeatureTag::LINING_FIGURES)
             .build(),
-        ..TextFont::from_font_size((size * text_scale()).max(text_floor()))
+        ..TextFont::from_font_size(size * text_scale())
     }
-}
-
-/// The smallest text on the phone layout, in design pixels: 11 CSS px at the scale of an 844x390 screen
-/// (11 / 0.721), `docs/design/ui/accessibility.md` X-02.
-pub(super) const PHONE_FLOOR: f32 = 15.3;
-
-/// The layout now shown (the screens are drawn again by `Fight::set_layout`).
-pub fn set_phone(on: bool) {
-    let _ = flags::swap_compact(on);
-}
-
-/// The smallest size any text may have in the layout now shown, in design pixels.
-pub fn text_floor() -> f32 {
-    if flags::compact() { PHONE_FLOOR } else { 0.0 }
 }
 
 /// The text size option, followed: the screens are drawn again when it changes.
@@ -293,15 +279,5 @@ mod scale_tests {
             HERO, LOGO,
         ];
         assert!(steps.windows(2).all(|w| w[0] < w[1]), "{steps:?}");
-    }
-
-    /// X-02: on an 844x390 phone (scale 0.721) no text is under 11 CSS px.
-    #[test]
-    fn the_phone_has_no_text_under_11_css_px() {
-        set_phone(true);
-        assert!(text_floor() * 0.721 >= 11.0);
-        assert!(font(TINY).font_size.eq(&FontSize::Px(text_floor())));
-        set_phone(false);
-        assert_eq!(font(TINY).font_size, FontSize::Px(TINY));
     }
 }

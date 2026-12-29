@@ -17,6 +17,7 @@ use presenter::{Intent, Item, Verb};
 
 mod animation;
 mod boss;
+mod card_at_work;
 mod challenge;
 mod classes;
 mod collection;
@@ -24,7 +25,7 @@ mod console;
 mod controls;
 mod deck;
 mod event;
-mod every_screen;
+pub(crate) mod every_screen;
 mod fight_ui;
 mod flavor;
 mod font;
@@ -40,7 +41,6 @@ mod menu;
 mod notes;
 mod options;
 mod pad;
-mod phone;
 mod pointer;
 mod probe;
 mod rarity;
@@ -50,7 +50,6 @@ mod run_menu;
 mod screen_fight;
 mod screens;
 mod terms;
-mod touch;
 mod tutorial;
 mod window;
 
@@ -105,13 +104,11 @@ pub fn app(mut fight: Fight) -> App {
 }
 
 /// Every test app with `FightScreen` goes through this, before its first frame: its systems run on the
-/// test's thread, where the display options (`look::flags`) are, and it starts from the wide layout.
+/// test's thread, where the display options (`look::flags`) are,
 fn on_this_thread(app: &mut App) {
     for (_, schedule) in app.world_mut().resource_mut::<Schedules>().iter_mut() {
         schedule.set_executor(bevy::ecs::schedule::SingleThreadedExecutor::new());
     }
-    // A new fight is wide and only tells of a change: an earlier app of this test may have been a phone.
-    crate::look::theme::set_phone(false);
 }
 
 pub fn fight(app: &mut App) -> Mut<'_, Playing> {
@@ -173,19 +170,19 @@ fn check(app: &mut App, label: &str) {
     }
     let w = app.world_mut();
     let mut q = w.query::<&Clickable>();
-    let touch: Vec<Target> = q.iter(w).map(|c| c.0).collect();
+    let clickable: Vec<Target> = q.iter(w).map(|c| c.0).collect();
     let f = &w.resource::<Playing>().0;
     for item in f.next_picks() {
         let t = targets(f, item);
         assert!(!t.is_empty(), "{label}: no target for {item:?}");
         assert!(
-            t.iter().all(|t| touch.contains(t)),
-            "{label}: {item:?} can't be touched"
+            t.iter().all(|t| clickable.contains(t)),
+            "{label}: {item:?} can't be clicked"
         );
     }
 }
 
-/// Every place on screen where `item` can be touched.
+/// Every place on screen where `item` can be clicked.
 fn targets(f: &Fight, item: Item) -> Vec<Target> {
     let g = f.game().expect("a fight");
     match item {

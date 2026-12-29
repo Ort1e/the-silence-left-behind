@@ -117,6 +117,101 @@ icons! {
     Gloves => "gloves",
     DominoMask => "domino-mask",
     Person => "person",
+    // The player cards' own pictures and marks (`icon`, `icon_mark` in their data).
+    AlarmClock => "alarm-clock",
+    AxeInStump => "axe-in-stump",
+    Bagpipes => "bagpipes",
+    Barrier => "barrier",
+    BoneGnawer => "bone-gnawer",
+    Breastplate => "breastplate",
+    BurningBook => "burning-book",
+    CandleFlame => "candle-flame",
+    CandleLight => "candle-light",
+    Candles => "candles",
+    Clockwork => "clockwork",
+    Cobweb => "cobweb",
+    Coffin => "coffin",
+    DoorHandle => "door-handle",
+    DramaMasks => "drama-masks",
+    Drum => "drum",
+    EntryDoor => "entry-door",
+    ExitDoor => "exit-door",
+    FamilyTree => "family-tree",
+    Gate => "gate",
+    Ghost => "ghost",
+    GolemHead => "golem-head",
+    Gong => "gong",
+    Guards => "guards",
+    HolyGrail => "holy-grail",
+    Hood => "hood",
+    JewelCrown => "jewel-crown",
+    LanternFlame => "lantern-flame",
+    Lever => "lever",
+    LockedDoor => "locked-door",
+    Log => "log",
+    Lungs => "lungs",
+    Lyre => "lyre",
+    MagicGate => "magic-gate",
+    Metronome => "metronome",
+    Moon => "moon",
+    MusicSpell => "music-spell",
+    Mute => "mute",
+    NightSleep => "night-sleep",
+    Padlock => "padlock",
+    PadlockOpen => "padlock-open",
+    PauseButton => "pause-button",
+    PlantRoots => "plant-roots",
+    PrayerBeads => "prayer-beads",
+    Quicksand => "quicksand",
+    RingingBell => "ringing-bell",
+    Rose => "rose",
+    RustySword => "rusty-sword",
+    SandsOfTime => "sands-of-time",
+    ScrollQuill => "scroll-quill",
+    ShieldEchoes => "shield-echoes",
+    SkeletonKey => "skeleton-key",
+    Sleepy => "sleepy",
+    Snowflake1 => "snowflake-1",
+    SoundWaves => "sound-waves",
+    Spade => "spade",
+    Spy => "spy",
+    StoneBridge => "stone-bridge",
+    StoneTower => "stone-tower",
+    Sunrise => "sunrise",
+    SwapBag => "swap-bag",
+    SwordClash => "sword-clash",
+    Theater => "theater",
+    ThornyVine => "thorny-vine",
+    TiedScroll => "tied-scroll",
+    TopHat => "top-hat",
+    TreeRoots => "tree-roots",
+    Trumpet => "trumpet",
+    TwoCoins => "two-coins",
+    VisoredHelm => "visored-helm",
+    WalkingBoot => "walking-boot",
+    WaterSplash => "water-splash",
+    WaveCrest => "wave-crest",
+    WizardFace => "wizard-face",
+    WizardStaff => "wizard-staff",
+    WoodenChair => "wooden-chair",
+    // The pieces of gear (`data/generic.ron`).
+    WoodStick => "wood-stick",
+    Poncho => "poncho",
+    SleevelessJacket => "sleeveless-jacket",
+    Daisy => "daisy",
+    PlainDagger => "plain-dagger",
+    Boots => "boots",
+    TreasureMap => "treasure-map",
+    QuillInk => "quill-ink",
+    Shirt => "shirt",
+    GClef => "g-clef",
+    Cape => "cape",
+    Shouting => "shouting",
+    Gavel => "gavel",
+    CarnivalMask => "carnival-mask",
+    Ring => "ring",
+    Raven => "raven",
+    Drop => "drop",
 }
 
 impl Icon {
@@ -124,9 +219,14 @@ impl Icon {
         Icon::ALL.iter().copied().find(|i| i.name() == name)
     }
 
-    /// The card's own `icon`, else one for its role, else for its race or family.
+    /// The picture of the card's `look`, else its own `icon`, else one for its role, else for its race or family.
     pub fn for_card(d: &CardDef) -> Icon {
-        if let Some(i) = d.icon.as_deref().and_then(Icon::from_name) {
+        let own = d
+            .look
+            .as_ref()
+            .map(|l| l.icon.as_str())
+            .or(d.icon.as_deref());
+        if let Some(i) = own.and_then(Icon::from_name) {
             return i;
         }
         if let Some(role) = d.role {
@@ -169,6 +269,7 @@ impl Icon {
     pub fn for_node(k: NodeKind) -> Icon {
         match k {
             NodeKind::Fight => Icon::CrossedSwords,
+            NodeKind::Elite => Icon::BrokenSkull,
             NodeKind::Chest => Icon::LockedChest,
             NodeKind::Event => Icon::Uncertainty,
             NodeKind::Rest => Icon::Hearts,

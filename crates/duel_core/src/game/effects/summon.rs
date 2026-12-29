@@ -42,9 +42,8 @@ impl Game {
             },
             card: c,
         });
-        if !self.piloted(w) {
-            self.on_own_summon(z);
-        }
+        self.on_own_summon(w, z);
+        self.gear_on_summon(w, z);
         self.add_counters(w, CounterSource::OwnSummon);
         // A normal summon is never answered (`responses/an_enemy_trap_on_special_summons_lets_a_normal_one_be`).
         if how == How::Special {

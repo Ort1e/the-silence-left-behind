@@ -71,8 +71,7 @@ fn opens(app: &mut App, case: &Case, spots: &[Spot]) -> Vec<String> {
     if now != case.shows {
         out.push(format!("{now} is open, not {}", case.shows));
     }
-    let l = fight(app).layout;
-    let ends = [action_bar::back(l), action_bar::main(l)];
+    let ends = [action_bar::back(), action_bar::main()];
     let at_end = spots.iter().any(|s| {
         ends.iter().any(|&e| same(s.rect, e)) || OUT.map(Target::Screen).contains(&s.target)
     });
@@ -86,8 +85,8 @@ fn opens(app: &mut App, case: &Case, spots: &[Spot]) -> Vec<String> {
 /// Check 2: No two buttons for one target, nor two at one place. The ActionBar's Back may repeat a
 /// button of the RunBar (spec): the run menu when there is nothing to go back to, an overlay's
 /// own chip that closes it.
-fn duplicates(app: &mut App, spots: &[Spot]) -> Vec<String> {
-    let back = action_bar::back(fight(app).layout);
+fn duplicates(_app: &mut App, spots: &[Spot]) -> Vec<String> {
+    let back = action_bar::back();
     let mut out = Vec::new();
     for (i, a) in spots.iter().enumerate() {
         for b in &spots[i + 1..] {
@@ -105,7 +104,7 @@ fn duplicates(app: &mut App, spots: &[Spot]) -> Vec<String> {
 /// Check 3: Every button shown has a size and lies inside the window. A hand card stands below the
 /// edge, its top showing.
 fn inside(app: &mut App) -> Vec<String> {
-    let screen = Rect::from_corners(Vec2::ZERO, fight(app).layout.screen());
+    let screen = Rect::from_corners(Vec2::ZERO, crate::layout::TABLE.screen);
     let w = app.world_mut();
     let mut q = w.query::<(
         Entity,

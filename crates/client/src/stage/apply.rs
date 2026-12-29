@@ -187,7 +187,7 @@ impl<L: Spots> Stage<L> {
                 let mut from = from.into_iter().flatten();
                 let found = from.find_map(|p| self.shown_at(p, card));
                 let found = found.or_else(|| self.find(card));
-                let at = found.map_or(self.layout.middle(), |(_, at)| at);
+                let at = found.map_or(self.spots.middle(), |(_, at)| at);
                 vec![Effect::Negated {
                     id: found.map(|(id, _)| id),
                     at,
@@ -317,7 +317,7 @@ impl<L: Spots> Stage<L> {
         };
         let to = match target {
             Some(t) => at(who.other(), t),
-            None => self.layout.life_at(who.other()),
+            None => self.spots.life_at(who.other()),
         };
         Some((id, to - at(who, zone)))
     }

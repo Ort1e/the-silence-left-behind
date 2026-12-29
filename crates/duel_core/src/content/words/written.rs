@@ -43,6 +43,8 @@ impl Words {
             powers,
             relics,
             drafts: _,
+            gear,
+            gear_sets,
             events,
             biomes,
         } = self;
@@ -65,12 +67,16 @@ impl Words {
             let ArchetypeWords {
                 name,
                 intro,
+                title,
+                presentation,
                 powers: _,
                 relics: _,
                 drafts: _,
             } = words;
             out.add("archetype", id, name);
             out.add("intro", id, intro);
+            out.add("title", id, title);
+            out.add("presentation", id, presentation);
         }
         for (id, EnemyWords { name }) in enemies {
             out.add("enemy", id, name);
@@ -84,6 +90,9 @@ impl Words {
             if !drafts.iter().any(|r| r.id == *id) {
                 out.add("relic", id, name);
             }
+        }
+        for (kind, names) in [("gear", gear), ("gear_set", gear_sets)] {
+            names.iter().for_each(|(id, name)| out.add(kind, id, name));
         }
         for (id, words) in events {
             let EventWords {

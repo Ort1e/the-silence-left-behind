@@ -71,14 +71,23 @@ impl Game {
         &self.powers
     }
 
+    /// The energy using `p` takes.
+    pub fn power_cost(&self, p: &PowerDef) -> u32 {
+        p.cost.unwrap_or(self.rules.energy.power_cost)
+    }
     /// The active power's slot in `powers()`.
     pub fn power(&self) -> usize {
         self.power
     }
 
-    /// The run's relics.
+    /// The run's relics, then the pieces of gear and sets that act in this fight.
     pub fn relics(&self) -> &[RelicDef] {
-        &self.relics
+        &self.board.player.perks.owned
+    }
+
+    /// The pieces the enemy wears that act in this fight.
+    pub fn enemy_relics(&self) -> &[RelicDef] {
+        &self.board.enemy.perks.owned
     }
 
     /// A power was just used: the player picks the next one before anything else.

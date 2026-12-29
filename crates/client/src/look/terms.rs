@@ -2,6 +2,7 @@
 //! the pointer. Where the words are found: `duel_core::describe::segments`.
 
 use crate::input::PointerAt;
+use crate::layout;
 use crate::look::{theme, z};
 use crate::{Playing, Step};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -119,7 +120,7 @@ fn tell(
         commands.entity(e).despawn();
     }
     let Some((_, k)) = told.0 else { return };
-    let screen = fight.layout.screen();
+    let screen = layout::TABLE.screen;
     let at = pointer.0.unwrap_or(screen / 2.0);
     // Toward the middle of the screen, so it stays on it.
     let mut node = Node {

@@ -47,6 +47,16 @@ pub fn playable_doctrines(c: &Content, unlocked: &[Unlock]) -> Vec<String> {
         .collect()
 }
 
+/// What the end of a run, won or lost, unlocks: the Doctrines of `doctrines_after_first_run` still locked.
+pub fn run_end_unlocks(c: &Content, unlocked: &[Unlock]) -> Vec<Unlock> {
+    let playable = playable_doctrines(c, unlocked);
+    let locked = c.rules.doctrines_after_first_run.iter();
+    locked
+        .filter(|d| !playable.contains(d))
+        .map(|d| Unlock::Doctrine(d.clone()))
+        .collect()
+}
+
 /// Everything wins can unlock with `archetype`, in order: a save that has unlocked it all.
 pub fn every_unlock(c: &Content, archetype: &str) -> Vec<Unlock> {
     let mut all = Vec::new();

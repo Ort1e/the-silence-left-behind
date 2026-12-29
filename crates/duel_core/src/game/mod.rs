@@ -5,7 +5,7 @@
 //! happens is noted in the log (`report/log.rs`), and worded by `describe`.
 
 use crate::card::Registry;
-use crate::content::{EnemyDef, PowerDef, RelicDef, Rules};
+use crate::content::{EnemyDef, PowerDef, Rules};
 use crate::rng::Rng;
 
 mod access;
@@ -54,10 +54,6 @@ pub struct Game {
     /// The power loadout and the active slot.
     pub(crate) powers: Vec<PowerDef>,
     pub(crate) power: usize,
-    /// The run's relics (`effects/relics/` holds their hooks).
-    pub(crate) relics: Vec<RelicDef>,
-    /// Ids of the relics whose once-per-fight effect was used.
-    used_relics: Vec<String>,
     /// A power was just used: the player picks the next one before anything else.
     pub(crate) choosing_power: bool,
     /// You ended your turn over the hand limit: only discards are legal until the hand is down to it, then the
@@ -95,9 +91,12 @@ impl Game {
         let player_first = setup.player_first;
         let last_pool = setup.last_pool;
         let pool_turns = setup.pool_turns;
+        let (rank_attack, pools_early) = (setup.enemy_attack, setup.pools_early);
         let first_power = setup.first_power;
         let mut g = Self::blank(rules, reg, enemy_def, seed, setup);
         g.enemy_ai.last_pool = last_pool;
+        g.enemy_ai.rank_attack = rank_attack;
+        g.enemy_ai.pools_early = pools_early;
         if let Some(n) = pool_turns {
             g.enemy_ai.pool_turns = n;
         }
@@ -106,13 +105,16 @@ impl Game {
             enemy: g.enemy_ai.def.id.clone(),
             life: g.board.enemy.life_points,
         });
-        if g.board.player.life_points < g.rules.player_life_points {
+        if g.board.player.life_points < g.board.player.max_life {
             g.note(LogEntry::StartsHurt {
                 life: g.board.player.life_points,
             });
         }
         g.place_start_field(Who::Enemy);
-        g.start_relics();
+        g.start_relics(Who::Player);
+        // From here on, what a side has answers what happens to it.
+        g.board.player.perks.live = true;
+        g.board.enemy.perks.live = true;
         for _ in 0..g.rules.opening_hand {
             g.draw(Who::Player);
         }
@@ -163,12 +165,28 @@ impl Game {
                 player: Side {
                     deck: setup.deck,
                     vestiges: setup.extra,
+                    max_life: setup.max_life.unwrap_or(rules.player_life_points),
+                    energy: if setup.powers.is_empty() {
+                        0
+                    } else {
+                        setup.energy.min(rules.energy.max)
+                    },
+                    perks: Perks {
+                        owned: setup.relics,
+                        ..Perks::default()
+                    },
                     ..Side::new(
                         setup.life_points.unwrap_or(rules.player_life_points),
                         rules.zones,
                     )
                 },
-                enemy: Side::new(enemy_def.life_points, rules.zones),
+                enemy: Side {
+                    perks: Perks {
+                        owned: setup.enemy_perks,
+                        ..Perks::default()
+                    },
+                    ..Side::new(enemy_def.life_points, rules.zones)
+                },
             },
             player_ai: None,
             enemy_ai: PoolAi::new(enemy_def),
@@ -183,8 +201,6 @@ impl Game {
             rng: Rng::new(seed),
             queue: Queue::default(),
             powers: setup.powers,
-            relics: setup.relics,
-            used_relics: Vec::new(),
             power: 0,
             choosing_power: false,
             discarding: false,

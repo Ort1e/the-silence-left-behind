@@ -98,7 +98,7 @@ impl Fight {
     pub(super) fn open_stage(&mut self) {
         let events = self.session.bout.take_events();
         let table = self.session.bout.table();
-        self.playback.open(table, events, self.layout);
+        self.playback.open(table, events);
         let Some(g) = self.session.bout.table() else {
             return;
         };
@@ -115,7 +115,7 @@ impl Fight {
     /// A fight whose board was placed with no event (a demonstration): shown as it is.
     pub(super) fn open_placed(&mut self) {
         let table = self.session.bout.table();
-        self.playback.open(table, Vec::new(), self.layout);
+        self.playback.open(table, Vec::new());
         if let Some(g) = self.session.bout.table() {
             self.playback.place(g);
         }

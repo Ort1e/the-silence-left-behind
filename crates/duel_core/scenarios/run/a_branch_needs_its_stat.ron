@@ -1,0 +1,24 @@
+// Storm Lamp gives 3 Focus: the Focus branch opens, and closes again with the lamp in the bag, the choice kept.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "A branch is chosen on the map once its stat is at the first step; without the points the root is played",
+    doc: "docs/design/traveler.md#the-power-tree",
+    gear: ["storm_lamp", "walking_staff"],
+    steps: [
+        Cannot(Branch("overture", Vigor)),
+        Cannot(Branch("overture", Memory)),
+        Cannot(Branch("finale", Focus)),
+        Branch("overture", Focus),
+        Expect((branches: [("overture", Focus)])),
+        Wear("walking_staff"),
+        Expect((branches: [])),
+        Reload,
+        Wear("storm_lamp"),
+        Expect((branches: [("overture", Focus)])),
+        Branch("overture", None),
+        Expect((branches: [])),
+        Go(Fight),
+        Cannot(Branch("overture", Focus)),
+    ],
+)

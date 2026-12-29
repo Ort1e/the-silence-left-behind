@@ -51,7 +51,7 @@ impl Fight {
 
     /// How many records a page holds.
     pub fn records_per_page(&self) -> usize {
-        self.layout.pick(5, 3)
+        5
     }
 
     pub fn records_pages(&self) -> usize {

@@ -3,16 +3,20 @@
 //! and a starting life that shrinks with the damage taken.
 //! No UI: the front end and tests drive it.
 
+mod binder;
 mod biome;
 pub mod challenge;
 mod chest;
 pub mod daily;
+mod deck;
 mod event;
+mod gear;
 pub mod map;
 pub mod matchup;
 mod met;
 pub mod mirror;
 mod power;
+pub use power::Branches;
 mod relics;
 mod remove;
 mod rest;
@@ -21,15 +25,19 @@ mod save;
 pub mod sensible;
 mod shards;
 mod shop;
+mod stats;
 mod swap;
 pub mod unlock;
 mod upgrade;
 
+pub use binder::{Binder, MAX_TEMPER, Pieces, Start, record};
 pub use event::{EventState, EventStep, Gain, Risk};
+pub use gear::{Gear, Spoils};
 pub use map::{Map, Node, NodeKind, NodeRef};
 pub use rest::RestStep;
 pub use save::RunSave;
 pub use shop::{Refusal, Shelf, ShopStock};
+pub use stats::{Stat, Stats};
 pub use unlock::{Unlock, next_unlock, playable_doctrines};
 
 use crate::Setup;
@@ -37,7 +45,7 @@ use crate::card::CardId;
 use crate::content::Content;
 use crate::game::{Game, Outcome};
 use crate::rng::{Rng, mix};
-use reward::{reward_offer_of, take_rewards};
+use reward::take_rewards;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
 
@@ -55,6 +63,8 @@ pub enum RunState {
     Fight,
     /// The card reward offer: take cards with `Run::take`.
     Reward(Vec<CardId>),
+    /// The boss's pieces of gear: take one or none with `Run::take_gear`.
+    Gear(Vec<String>),
     /// A chest was opened: the relic offered (`None` if none was left). `Run::take_chest_relic` keeps it, `Run::leave_chest` goes on.
     Chest(Option<String>),
     /// A Reminder (shop): `Run::buy_card`, `buy_relic`, `buy_removal`, then `Run::leave_reminder` goes on.
@@ -96,6 +106,18 @@ pub struct Run {
     /// it (if still equipped).
     #[serde(default)]
     pub last_power: Option<String>,
+    /// The branch chosen for each power that has one (`Run::choose_branch`).
+    #[serde(default)]
+    pub branches: Branches,
+    /// Vigor, Focus, Memory and the points to place.
+    #[serde(default)]
+    pub stats: Stats,
+    /// The pieces worn and the bag.
+    #[serde(default)]
+    pub gear: Gear,
+    /// The difficulty level (`rules.ranks.levels` at most).
+    #[serde(default)]
+    pub level: u32,
     /// Memory shards held: won by fights and events, spent at the Reminder.
     #[serde(default)]
     pub shards: u32,
@@ -124,15 +146,29 @@ pub struct Run {
 }
 
 impl Run {
-    /// A run of a new save: nothing unlocked by a win (the Doctrines of `doctrines_at_start`, the class's
-    /// `unlocked_at_start` powers only).
+    /// A run with nothing unlocked (the class's `unlocked_at_start` powers only), of any class: what tests and
+    /// measures start from.
     pub fn new(c: &Content, archetype: &str, seed: u64) -> Result<Run, String> {
-        Run::new_with(c, archetype, seed, &[])
+        Run::of_any_class(c, archetype, seed, &[])
     }
 
     /// A run of a save that has `unlocked` these: it starts with the starting powers, and events can give the
-    /// unlocked ones (with the class's `unlocked_at_start`).
+    /// unlocked ones (with the class's `unlocked_at_start`). Refused for a class that save can't play.
     pub fn new_with(
+        c: &Content,
+        archetype: &str,
+        seed: u64,
+        unlocked: &[Unlock],
+    ) -> Result<Run, String> {
+        let playable = unlock::playable_doctrines(c, unlocked);
+        if c.archetype(archetype).is_some() && !playable.iter().any(|d| d == archetype) {
+            return Err(format!("archetype '{archetype}' is not unlocked"));
+        }
+        Run::of_any_class(c, archetype, seed, unlocked)
+    }
+
+    /// `new_with` without asking whether the class is unlocked: a recorded run played again, or a measure.
+    pub fn of_any_class(
         c: &Content,
         archetype: &str,
         seed: u64,
@@ -141,12 +177,6 @@ impl Run {
         let a = c
             .archetype(archetype)
             .ok_or(format!("unknown archetype '{archetype}'"))?;
-        if !unlock::playable_doctrines(c, unlocked)
-            .iter()
-            .any(|d| d == archetype)
-        {
-            return Err(format!("archetype '{archetype}' is not unlocked"));
-        }
         let map = Map::generate(c, seed)?;
         // Mixed twice: not the map's sequence.
         let rng = Rng::new(mix(mix(seed)));
@@ -167,10 +197,14 @@ impl Run {
                 .take(c.rules.energy.loadout)
                 .collect(),
             last_power: None,
+            branches: Branches::new(),
             relics: (!a.starter_relic.is_empty())
                 .then(|| a.starter_relic.clone())
                 .into_iter()
                 .collect(),
+            stats: Stats::default(),
+            gear: Gear::default(),
+            level: 0,
             shards: 0,
             next_enemy_life: 0,
             removals_paid: 0,
@@ -196,7 +230,7 @@ impl Run {
 
     /// Nodes the player can go to now (none unless the state is `Map`).
     pub fn choices(&self) -> Vec<NodeRef> {
-        if self.state != RunState::Map {
+        if self.state != RunState::Map || !self.gear.offer.is_empty() {
             return Vec::new();
         }
         if let Some(node) = self.committed {
@@ -228,16 +262,32 @@ impl Run {
             add: self.cards.clone(),
             remove: self.removed.clone(),
             powers: self.equipped.clone(),
+            branches: self.active_branches(c),
             relics: self.relics.clone(),
+            gear: self.gear.worn.clone(),
+            enemy_gear: self.enemy_gear(c, node),
             first_power: self.starting_power(c),
             // The fight seed decides, so the fights before don't change who starts.
             player_first: None,
             player_life: Some(self.start_life),
+            max_life: Some(self.max_life(c)),
+            start_energy: self.start_energy(c),
             stepping,
             before_chest: before_chest(c, node),
             enemy_life_percent: self.enemy_life_percent(c, node),
             pool_turns: c.biome(self.biome).map(|b| b.pool_turns),
+            enemy_rank: self.rank(c, node),
         }
+    }
+
+    /// The rank of the enemy of `node`, in the current biome (`rules.ranks`).
+    pub fn rank(&self, c: &Content, node: NodeRef) -> u32 {
+        let ranks = &c.rules.ranks;
+        let elite = match self.map.node(node) {
+            Some(n) if n.kind == NodeKind::Elite => ranks.elite,
+            _ => 0,
+        };
+        ranks.rank(self.biome, !before_chest(c, node), self.level) + elite
     }
 
     /// The percent of its life points the enemy of `node` starts with: the current biome's curve at that floor, then
@@ -266,7 +316,7 @@ impl Run {
             NodeKind::Reminder => {
                 return Err("a Reminder has no fight: use open_reminder".to_owned());
             }
-            NodeKind::Fight | NodeKind::Boss => {}
+            NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {}
         }
         let enemy = n.enemy.clone();
         let setup = self.fight_setup(c, node, stepping);
@@ -293,6 +343,7 @@ impl Run {
             return Err("no fight to finish".to_owned());
         }
         self.next_enemy_life = 0;
+        self.gear.spoils = None;
         let boss = self
             .at()
             .and_then(|at| self.map.node(at))
@@ -301,6 +352,12 @@ impl Run {
             let s = &c.rules.shards;
             let found = self.roll_shards(if boss { s.per_boss } else { s.per_fight });
             self.gain_shards(c, found);
+            self.count_won_fight(c);
+            self.take_spoils(c);
+            if boss {
+                self.temper_worn(1);
+                self.see_signature(c);
+            }
         }
         self.state = match outcome {
             Outcome::Lost => RunState::Lost,
@@ -309,20 +366,11 @@ impl Run {
                 let damage = (self.start_life - life_left.max(0)).max(0);
                 let loss = damage * self.loss_percent(c) as i32 / 100;
                 self.start_life -= loss;
-                self.start_life =
-                    (self.start_life + self.heal_after_win(c)).min(c.rules.player_life_points);
+                self.start_life = (self.start_life + self.heal_after_win(c)).min(self.max_life(c));
                 self.reward_state(c)?
             }
         };
         Ok(())
-    }
-
-    /// A card reward offer, drawn now.
-    fn reward_state(&mut self, c: &Content) -> Result<RunState, String> {
-        let extra = self.vestiges_len(c);
-        let offered = self.reward_offered(c);
-        let offer = reward_offer_of(c, &self.archetype, extra, offered, &mut self.rng)?;
-        Ok(RunState::Reward(offer))
     }
 
     /// Takes the reward cards in `slots` of the offer (none is fine), then back to the map.
@@ -334,29 +382,6 @@ impl Run {
         self.gain_cards(c, &taken);
         self.state = RunState::Map;
         Ok(())
-    }
-
-    /// Every card of the run: the starter's (Vestiges included) and the cards taken, minus the removed ones.
-    pub fn deck(&self, c: &Content) -> Vec<CardId> {
-        let starter = c.archetype(&self.archetype).map(|a| &a.starter);
-        let mut out: Vec<CardId> = starter
-            .into_iter()
-            .flat_map(|s| [c.expand(&s.main), c.expand(&s.extra)].concat())
-            .collect();
-        out.extend(self.cards.iter().filter_map(|id| c.cards.find(id)));
-        for id in self.removed.iter().filter_map(|id| c.cards.find(id)) {
-            if let Some(i) = out.iter().position(|&x| x == id) {
-                out.remove(i);
-            }
-        }
-        out
-    }
-
-    /// Cards in the Vestiges.
-    fn vestiges_len(&self, c: &Content) -> usize {
-        let deck = self.deck(c);
-        let extra = deck.iter().filter(|&&id| c.cards.get(id).kind.is_vestige());
-        extra.count()
     }
 
     fn go_to(&mut self, node: NodeRef) {

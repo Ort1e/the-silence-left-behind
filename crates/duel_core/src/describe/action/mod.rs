@@ -6,6 +6,7 @@ use crate::lang::Language;
 use crate::lang::phrases::{
     ActionPhrase, Cards, CounterPhrase, Monsters, Mood, OwnPhrase, SentencePhrase,
 };
+use crate::util::capitalize;
 
 /// This many banished cards are all of them.
 use crate::card::ALL;
@@ -15,6 +16,15 @@ pub fn action_text(l: &Language, a: &Action) -> String {
     l.say(SentencePhrase::End {
         text: text(l, a, Mood::Do),
     })
+}
+
+/// What several actions do in turn: `action_text` of each, the ones after the first capitalized.
+pub fn actions_text(l: &Language, actions: &[Action]) -> String {
+    let each = actions.iter().enumerate().map(|(i, a)| match i {
+        0 => action_text(l, a),
+        _ => capitalize(&action_text(l, a)),
+    });
+    each.collect::<Vec<_>>().join(" ")
 }
 
 /// One option of an effect, without its period ("deal 800 damage").
@@ -97,6 +107,7 @@ pub(super) fn text_as(l: &Language, a: &Action, mood: Mood, enemy: bool) -> Stri
         Action::NegateEffect => P::NegateEffect,
         Action::QuickGraveyardEffects(f) => P::QuickGraveyardEffects { card: Cards(f) },
         Action::AddBanishedToHand(f) => P::AddBanishedToHand { card: Cards(f) },
+        Action::PickBanishedToHand(f) => P::PickBanishedToHand { card: Cards(f) },
         Action::SetFromDeck(f) => P::SetFromDeck { card: Cards(f) },
         Action::SetFromDeckOrGraveyard(f) => P::SetFromDeckOrGraveyard { card: Cards(f) },
         Action::DestroyCards {
@@ -132,6 +143,9 @@ pub(super) fn text_as(l: &Language, a: &Action, mood: Mood, enemy: bool) -> Stri
         Action::DetachInstead => P::DetachInstead,
         Action::UnequipInstead => P::UnequipInstead,
         Action::CortegeSummonFromGraveyard => P::CortegeSummonFromGraveyard,
+        Action::CortegeSummonFewer => P::CortegeSummonFewer,
+        Action::CortegeSummonBanished => P::CortegeSummonBanished,
+        Action::TargetTurnAtk(n) => P::TargetTurnAtk { n: *n },
         Action::BanishFromOpponentGraveyard => P::BanishFromOpponentGraveyard,
         Action::BanishTopOfDeck(n) => P::BanishTopOfDeck { n: *n },
         Action::MillTopOfDeck(n) => P::MillTopOfDeck { n: *n },

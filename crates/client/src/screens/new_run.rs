@@ -1,12 +1,13 @@
-//! Class and seed of a new run.
+//! Who sets out on a new run, and its seed.
 
 use super::frame;
 use super::setup::{choice, label, row};
-use crate::layout::new_run::{CHOICES, PHONE_CHOICES};
+use super::travelers;
+use crate::layout::new_run::{CARDS, SEED};
 use crate::look::button::button_node;
 use crate::look::icons::Icons;
 use crate::look::panel;
-use crate::look::theme::{self, text};
+use crate::look::theme::{self, centered, text};
 use crate::state::Fight;
 use crate::target::{Go, NavGo, SetupGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -25,6 +26,7 @@ pub(super) fn class_row(c: &mut ChildSpawnerCommands, v: &ClassSeedView) {
     });
 }
 
+/// The seed and its buttons. A phone has one line for them, keys included, and no room for the label.
 pub(super) fn seed_row(c: &mut ChildSpawnerCommands, f: &Fight, v: &ClassSeedView) {
     label(c, v.seed_label.clone());
     row(c, |c| {
@@ -37,25 +39,23 @@ pub(super) fn seed_row(c: &mut ChildSpawnerCommands, f: &Fight, v: &ClassSeedVie
         choice(c, &v.random, Go::Setup(SetupGo::RandomSeed));
     });
     if f.digit_pad() {
-        digits(c, f, &v.erase);
+        row(c, |c| digits(c, &v.erase));
     }
 }
 
 /// The seed without a keyboard: a button a digit, and one that erases.
-fn digits(c: &mut ChildSpawnerCommands, f: &Fight, erase: &str) {
-    let size = f.layout.pick(theme::BODY, theme::TITLE);
-    let width = f.layout.pick(54.0, 80.0);
-    row(c, |c| {
-        for d in 0..10 {
-            digit(
-                c,
-                &d.to_string(),
-                Go::Setup(SetupGo::SeedDigit(d)),
-                (width, size),
-            );
-        }
-        digit(c, erase, Go::Setup(SetupGo::SeedErase), (width * 2.0, size));
-    });
+fn digits(c: &mut ChildSpawnerCommands, erase: &str) {
+    let size = theme::BODY;
+    let width = 54.0;
+    for d in 0..10 {
+        digit(
+            c,
+            &d.to_string(),
+            Go::Setup(SetupGo::SeedDigit(d)),
+            (width, size),
+        );
+    }
+    digit(c, erase, Go::Setup(SetupGo::SeedErase), (width * 1.7, size));
 }
 
 fn digit(c: &mut ChildSpawnerCommands, label: &str, go: Go, (width, size): (f32, f32)) {
@@ -66,29 +66,31 @@ fn digit(c: &mut ChildSpawnerCommands, label: &str, go: Go, (width, size): (f32,
 }
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    frame::base(c, f);
-    let layout = f.layout;
+    frame::base(c);
     let v = NewRunView::of(&f.session);
     let rows = ClassSeedView::of(&f.session);
-    frame::title(c, f, v.title);
-    let mut choices = layout.pick(CHOICES, PHONE_CHOICES);
-    if f.digit_pad() && !layout.compact() {
-        choices.max.y += DIGITS;
+    frame::title(c, v.title);
+    travelers::cards(c, icons, CARDS, &v.travelers);
+    let mut seed = SEED;
+    if f.digit_pad() {
+        seed.max.y += DIGITS;
     }
-    c.spawn(panel::padded(choices)).with_children(|c| {
-        class_row(c, &rows);
+    let warning = |words: String| centered(words, theme::BODY_S, theme::error());
+    c.spawn(panel::padded(seed)).with_children(|c| {
+        if let Some(levels) = &v.levels {
+            row(c, |c| {
+                label(c, levels.label.clone());
+                for n in 0..=levels.open {
+                    choice(c, &n.to_string(), Go::Setup(SetupGo::Level(n)));
+                }
+            });
+        }
         seed_row(c, f, &rows);
-        if let Some(warning) = v.replaces {
-            c.spawn((
-                text(warning, theme::BODY, theme::error()),
-                Node {
-                    margin: UiRect::top(px(16.0)),
-                    ..default()
-                },
-            ));
+        if let Some(words) = &v.replaces {
+            c.spawn(warning(words.clone()));
         }
     });
-    let start = f.keyless(v.start);
+    let start = v.start;
     let main = Some((start, Target::Screen(Go::Setup(SetupGo::StartRun))));
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), main);
 }

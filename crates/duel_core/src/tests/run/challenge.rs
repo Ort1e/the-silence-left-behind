@@ -28,7 +28,7 @@ fn bot(c: &Content, challenge: &Challenge) -> RunResult {
 #[test]
 fn a_challenge_is_the_same_run_and_the_bot_plays_it_apart() {
     let c = test_content();
-    let (challenge, run) = Challenge::new(c, "dirgewrought", 7, &[]).unwrap();
+    let (challenge, run) = Challenge::new(c, "dirgewrought", 7, &[], Default::default()).unwrap();
     // Being raced changes nothing in the run.
     let plain = Run::new_with(c, "dirgewrought", 7, &[]).unwrap();
     assert_eq!(format!("{run:?}"), format!("{plain:?}"));
@@ -42,7 +42,7 @@ fn a_challenge_is_the_same_run_and_the_bot_plays_it_apart() {
 #[test]
 fn a_record_keeps_the_setup_and_compares_the_player_to_the_bot() {
     let c = test_content();
-    let (mut challenge, _) = Challenge::new(c, "dirgewrought", 3, &[]).unwrap();
+    let (mut challenge, _) = Challenge::new(c, "dirgewrought", 3, &[], Default::default()).unwrap();
     let won = RunResult {
         won: true,
         floors: 99,
@@ -64,7 +64,7 @@ fn a_record_keeps_the_setup_and_compares_the_player_to_the_bot() {
 #[test]
 fn a_run_lost_on_the_map_keeps_its_floors_and_no_life() {
     let c = test_content();
-    let (_, run) = Challenge::new(c, "dirgewrought", 2, &[]).unwrap();
+    let (_, run) = Challenge::new(c, "dirgewrought", 2, &[], Default::default()).unwrap();
     let lost = RunResult::lost(&run);
     assert_eq!((lost.won, lost.floors, lost.life), (false, 0, 0));
 }
@@ -72,7 +72,7 @@ fn a_run_lost_on_the_map_keeps_its_floors_and_no_life() {
 #[test]
 fn the_bots_trail_gives_its_run_again_without_playing_the_fights() {
     let c = test_content();
-    let (challenge, new) = Challenge::new(c, "dirgewrought", 1, &[]).unwrap();
+    let (challenge, new) = Challenge::new(c, "dirgewrought", 1, &[], Default::default()).unwrap();
     let mut job = challenge.job(c, small()).unwrap();
     let result = loop {
         if let Some(result) = job.step(c).unwrap() {

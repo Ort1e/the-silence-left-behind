@@ -1,0 +1,13 @@
+// The Cracked Signet: Sexton dies attacking Hollow Plate, and you draw Knight.
+#![enable(implicit_some)]
+(
+    rule: "A piece can draw a card the first time each fight you lose a monster",
+    doc: "docs/design/game-design.md#gear-in-a-fight",
+    first: Enemy,
+    gear: ["cracked_signet"],
+    board: (player: (monsters: ["sexton"], hand: [], deck: ["knight"]), enemy: (monsters: ["hollow_plate"])),
+    steps: [
+        Do(Attack(attacker: "sexton", target: "hollow_plate")),
+        Expect((player: (hand: ["knight"]))),
+    ],
+)

@@ -1,6 +1,7 @@
 //! Archetype definitions: starter deck, powers, class relics.
 
 use super::RelicDef;
+use super::Stat;
 use crate::card::Action;
 use serde::{Deserialize, Serialize};
 
@@ -54,7 +55,7 @@ impl ArchetypeDef {
     }
 }
 
-/// An archetype power: costs energy, used in the main phase. Its text comes from `action`.
+/// An archetype power: costs energy, used in the main phase. Its text comes from `actions`.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PowerDef {
@@ -62,5 +63,44 @@ pub struct PowerDef {
     /// The power every run starts with.
     #[serde(default)]
     pub basic: bool,
-    pub action: Action,
+    /// What it does, in order. Only the first decides whether it can be used.
+    pub actions: Vec<Action>,
+    /// Its own energy cost; left out: `rules.energy.power_cost`.
+    #[serde(default)]
+    pub cost: Option<u32>,
+    /// The Power tree (docs/design/traveler.md): each replaces the root once its stat reaches the first step.
+    #[serde(default)]
+    pub branches: Vec<PowerBranch>,
+}
+
+/// One branch of a Power: what it does and costs instead of the root.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct PowerBranch {
+    pub stat: Stat,
+    pub actions: Vec<Action>,
+    #[serde(default)]
+    pub cost: Option<u32>,
+}
+
+impl PowerDef {
+    /// The actions of the root and of every branch.
+    pub fn every_action(&self) -> impl Iterator<Item = &Action> {
+        let branches = self.branches.iter().flat_map(|b| &b.actions);
+        self.actions.iter().chain(branches)
+    }
+
+    pub fn branch(&self, stat: Stat) -> Option<&PowerBranch> {
+        self.branches.iter().find(|b| b.stat == stat)
+    }
+
+    /// The Power as its `stat` branch plays it.
+    pub fn branched(&self, stat: Stat) -> Option<PowerDef> {
+        let b = self.branch(stat)?;
+        Some(PowerDef {
+            actions: b.actions.clone(),
+            cost: b.cost,
+            ..self.clone()
+        })
+    }
 }

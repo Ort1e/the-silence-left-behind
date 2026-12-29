@@ -102,6 +102,7 @@ fn choice() -> Action {
 /// What a boost gives.
 const AMOUNT: i32 = 300;
 
+#[expect(clippy::too_many_lines, reason = "a sample per card-language word")]
 fn actions() -> Vec<Action> {
     use Action::*;
     every!(Action:
@@ -125,6 +126,7 @@ fn actions() -> Vec<Action> {
         NegateEffect => [vec![NegateEffect]],
         QuickGraveyardEffects(_) => [with(QuickGraveyardEffects)],
         AddBanishedToHand(_) => [with(AddBanishedToHand)],
+        PickBanishedToHand(_) => [with(PickBanishedToHand)],
         SetFromDeck(_) => [with(SetFromDeck)],
         SetFromDeckOrGraveyard(_) => [with(SetFromDeckOrGraveyard)],
         DestroyCards { .. } => [hits(0), hits(1), hits(2)],
@@ -136,6 +138,9 @@ fn actions() -> Vec<Action> {
         DetachInstead => [vec![DetachInstead]],
         UnequipInstead => [vec![UnequipInstead]],
         CortegeSummonFromGraveyard => [vec![CortegeSummonFromGraveyard]],
+        CortegeSummonFewer => [vec![CortegeSummonFewer]],
+        CortegeSummonBanished => [vec![CortegeSummonBanished]],
+        TargetTurnAtk(_) => [vec![TargetTurnAtk(500)]],
         BanishFromOpponentGraveyard => [vec![BanishFromOpponentGraveyard]],
         BanishTopOfDeck(_) => [vec![BanishTopOfDeck(2)]],
         MillTopOfDeck(_) => [vec![MillTopOfDeck(2)]],

@@ -38,7 +38,15 @@ pub fn play_seed(c: &Content, s: &RunScenario, seed: u64) -> Played {
         }
         Err(_) if s.refused => return out,
         Ok(mut r) => {
+            let pieces = s.binder.iter().cloned().collect();
+            let level = s.level;
+            r.begin_with(c, &crate::run::Start { pieces, level });
             r.relics.extend(s.relics.iter().cloned());
+            r.stats.points = s.points;
+            r.shards = s.shards;
+            for id in &s.gear {
+                r.gain_gear(c, id);
+            }
             r
         }
         Err(e) => {
@@ -93,6 +101,7 @@ fn is(run: &Run, at: NodeRef, p: &Place) -> bool {
     };
     match p {
         Place::Fight => n.kind == NodeKind::Fight,
+        Place::Elite => n.kind == NodeKind::Elite,
         Place::Event => n.kind == NodeKind::Event,
         Place::Chest => n.kind == NodeKind::Chest,
         Place::Rest => n.kind == NodeKind::Rest,
@@ -105,6 +114,7 @@ fn is(run: &Run, at: NodeRef, p: &Place) -> bool {
 pub(super) fn place(k: NodeKind) -> Place {
     match k {
         NodeKind::Fight => Place::Fight,
+        NodeKind::Elite => Place::Elite,
         NodeKind::Event => Place::Event,
         NodeKind::Chest => Place::Chest,
         NodeKind::Rest => Place::Rest,
@@ -134,7 +144,7 @@ fn next_of(run: &Run, p: &Place) -> Result<NodeRef, String> {
 /// Enters `at`, whatever it holds.
 fn enter(c: &Content, run: &mut Run, at: NodeRef) -> Result<(), String> {
     match kind_at(run, at).ok_or("no such node")? {
-        NodeKind::Fight | NodeKind::Boss => run.enter(c, at, false).map(|_| ()),
+        NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => run.enter(c, at, false).map(|_| ()),
         NodeKind::Event => run.open_event(at),
         NodeKind::Chest => run.open_chest(c, at),
         NodeKind::Rest => run.open_rest(at),
@@ -198,6 +208,7 @@ fn plainly(c: &Content, run: &mut Run) -> Result<(), String> {
                 EventStep::Done => run.leave_event(c)?,
             },
             RunState::Shop(_) => run.leave_reminder()?,
+            RunState::Gear(_) => run.take_gear(c, None)?,
             other => return Err(format!("can't go on plainly from {other:?}")),
         }
     }
@@ -213,6 +224,9 @@ fn reload(c: &Content, save: &RunSave) -> Result<Run, String> {
 
 /// Refuses a step that names an unknown card, power, enemy or event: a typo would make its `Cannot` pass.
 fn known(c: &Content, s: &RunScenario, step: &RunStep) -> Result<(), String> {
+    if let Some(id) = s.gear.iter().find(|id| c.piece(id).is_none()) {
+        return Err(format!("unknown piece `{id}`"));
+    }
     match step {
         RunStep::Take(ids) => ids.iter().try_for_each(|id| card(c, id).map(|_| ())),
         RunStep::Pick(id)
@@ -231,6 +245,10 @@ fn known(c: &Content, s: &RunScenario, step: &RunStep) -> Result<(), String> {
                 None => Ok(()),
             }
         }
+        RunStep::Wear(id) | RunStep::TakeOff(id) | RunStep::SellGear(id) => c
+            .piece(id)
+            .map(|_| ())
+            .ok_or(format!("unknown piece `{id}`")),
         RunStep::Go(Place::Named(id))
         | RunStep::ClimbTo(Place::Named(id))
         | RunStep::ReloadInside(Place::Named(id)) => {
@@ -279,15 +297,24 @@ pub(crate) fn run_step(
         RunStep::BuyRelic => run.buy_relic(),
         RunStep::RemoveForShards(id) => run.buy_removal(c, card(c, id)?),
         RunStep::Leave => match run.state {
+            RunState::Map if run.gear_offered().is_some() => run.take_gear(c, None),
             RunState::Chest(_) => run.leave_chest(),
             RunState::Rest(_) => run.leave_rest(),
             RunState::Event(_) => run.leave_event(c),
             RunState::Shop(_) => run.leave_reminder(),
+            RunState::Gear(_) => run.take_gear(c, None),
             ref other => Err(format!("nothing to leave ({other:?})")),
         },
         RunStep::Upgrade(id) => upgrade(c, run, id),
         RunStep::Equip(p) => run.equip(c, p),
         RunStep::StartOn(p) => run.start_on(p),
+        RunStep::Raise(stat) => run.raise(c, *stat),
+        RunStep::Branch(id, stat) => run.choose_branch(c, id, *stat),
+        RunStep::TakeGear(slot) => run.take_gear(c, Some(*slot)),
+        RunStep::Wear(id) => run.wear(c, id),
+        RunStep::TakeOff(id) => run.take_off(c, id),
+        RunStep::BuyGear => run.buy_gear(c),
+        RunStep::SellGear(id) => run.sell_gear(c, id),
         RunStep::Reload => {
             let save = run.save().ok_or("only a run on the map is saved")?;
             *run = reload(c, &save)?;
@@ -318,9 +345,17 @@ fn climb_to(c: &Content, run: &mut Run, p: &Place) -> Result<(), String> {
         if next_of(run, p).is_ok() {
             return Ok(());
         }
-        let at = *run
-            .choices()
-            .first()
+        // Around an elite when one can be: its piece would change what the scenario tells.
+        let choices = run.choices();
+        let plain = |at: &&NodeRef| {
+            run.map
+                .node(**at)
+                .is_some_and(|n| n.kind != NodeKind::Elite)
+        };
+        let at = *choices
+            .iter()
+            .find(plain)
+            .or(choices.first())
             .ok_or(format!("no {p:?} before the end ({:?})", run.state))?;
         enter(c, run, at)?;
         plainly(c, run)?;

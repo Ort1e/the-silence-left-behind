@@ -4,7 +4,7 @@ use std::cmp::Ordering;
 
 use super::daily::Day;
 use super::mirror::{self, TrailStep};
-use super::{Run, RunState, Unlock};
+use super::{Run, RunState, Start, Unlock};
 use crate::bot::{self, Limits};
 use crate::content::Content;
 use serde::{Deserialize, Serialize};
@@ -83,6 +83,9 @@ pub struct Challenge {
     pub archetype: String,
     /// The unlocks both runs started with.
     pub unlocks: Vec<Unlock>,
+    /// The binder and level both runs started with.
+    #[serde(default)]
+    pub start: Start,
     pub stamp: Stamp,
     /// The day of the daily run (`Day::label`), `None` for any other run.
     #[serde(default)]
@@ -101,6 +104,8 @@ pub struct Record {
     pub seed: u64,
     pub archetype: String,
     pub unlocks: Vec<Unlock>,
+    #[serde(default)]
+    pub start: Start,
     pub stamp: Stamp,
     /// The day of the daily run, `None` for any other run.
     #[serde(default)]
@@ -123,12 +128,15 @@ impl Challenge {
         archetype: &str,
         seed: u64,
         unlocks: &[Unlock],
+        start: Start,
     ) -> Result<(Challenge, Run), String> {
-        let run = Run::new_with(c, archetype, seed, unlocks)?;
+        let mut run = Run::new_with(c, archetype, seed, unlocks)?;
+        run.begin_with(c, &start);
         let challenge = Challenge {
             seed,
             archetype: archetype.to_owned(),
             unlocks: unlocks.to_vec(),
+            start,
             stamp: Stamp::now(c),
             day: None,
             mirror: None,
@@ -137,17 +145,19 @@ impl Challenge {
         Ok((challenge, run))
     }
 
-    /// The run of `day`, the same for everyone: its seed, its class, no unlock.
+    /// The run of `day`, the same for everyone: its seed, its class, no unlock, three pieces and level 0.
     pub fn daily(c: &Content, day: &Day) -> Result<(Challenge, Run), String> {
         let class = day.class(c).ok_or("no class for the daily run")?;
-        let (mut challenge, run) = Challenge::new(c, &class, day.seed(), &day.unlocks())?;
+        let start = day.start(c, &class);
+        let (mut challenge, run) = Challenge::new(c, &class, day.seed(), &day.unlocks(c), start)?;
         challenge.day = Some(day.label());
         Ok((challenge, run))
     }
 
     /// Mirror Bot's run of this challenge, to play. The game passes `Limits::default()`; tests pass smaller ones.
     pub fn job(&self, c: &Content, limits: Limits) -> Result<mirror::Job, String> {
-        let run = Run::new_with(c, &self.archetype, self.seed, &self.unlocks)?;
+        let mut run = Run::of_any_class(c, &self.archetype, self.seed, &self.unlocks)?;
+        run.begin_with(c, &self.start);
         Ok(mirror::Job::new(run, limits))
     }
 
@@ -157,6 +167,7 @@ impl Challenge {
             seed: self.seed,
             archetype: self.archetype.clone(),
             unlocks: self.unlocks.clone(),
+            start: self.start.clone(),
             stamp: self.stamp,
             day: self.day.clone(),
             player,
@@ -174,6 +185,7 @@ impl Record {
             seed: self.seed,
             archetype: self.archetype.clone(),
             unlocks: self.unlocks.clone(),
+            start: self.start.clone(),
             stamp: self.stamp,
             day: self.day.clone(),
             mirror: None,

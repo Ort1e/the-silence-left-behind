@@ -64,7 +64,7 @@ impl Game {
     }
 
     /// The link `i` does nothing when its turn comes. `by`: the monster whose effect negates it (`None`: a trap).
-    pub(super) fn negate_link(&mut self, i: usize, by: Option<CardId>) {
+    pub(in crate::game) fn negate_link(&mut self, i: usize, by: Option<CardId>) {
         let links = self.queue.chain.as_mut().map(|c| &mut c.links);
         let Some(link) = links.and_then(|l| l.get_mut(i)).filter(|l| !l.negated) else {
             return;

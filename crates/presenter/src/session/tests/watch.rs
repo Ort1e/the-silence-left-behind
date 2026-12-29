@@ -15,6 +15,8 @@ fn over(dir: &Folder, seed: u64) -> Session {
     s.open_new_run();
     s.setup.seed = "11".to_owned();
     s.start_run();
+    // The win left pieces in the binder.
+    s.take_gear();
     let node = choices(&s)[0];
     visit(&mut s, node);
     s.open_menu();

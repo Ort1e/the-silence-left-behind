@@ -1,0 +1,13 @@
+// Finale, Memory branch: a banished monster can be the material, and stays banished.
+#![enable(implicit_some)]
+(
+    rule: "Banished monsters can be Cortege materials",
+    doc: "docs/design/traveler.md#the-power-tree",
+    powers: ["finale"],
+    branches: [("finale", Memory)],
+    board: (player: (graveyard: [], banished: ["sexton"], extra: ["lullaby_engine"], energy: 3)),
+    steps: [
+        Do(Power(target: Card("lullaby_engine"))),
+        Expect((player: (monsters: ["lullaby_engine"], banished: ["sexton"]))),
+    ],
+)

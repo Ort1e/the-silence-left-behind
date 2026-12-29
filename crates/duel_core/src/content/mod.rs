@@ -11,7 +11,7 @@
 //!   archetypes/<id>/cards.ron      the archetype's cards
 //!   enemies/<id>/enemy.ron         life points and the 3 pools
 //!   enemies/<id>/cards.ron         the enemy's cards
-//!   generic.ron                    generic staples, event cards and generic relics
+//!   generic.ron                    generic staples, event cards, generic relics and gear
 //!   events.ron                     the run's events
 //!   biomes.ron                     the biomes of a run, in order: enemies, bosses, events
 //!   help.ron                       the help screen's sections and the scenario behind each line
@@ -29,9 +29,11 @@ mod biome;
 mod enemy;
 mod event;
 mod fingerprint;
+mod gear;
 mod generic;
 mod help;
 mod mirror;
+mod ranks;
 mod relic;
 mod rules;
 #[cfg(test)]
@@ -43,9 +45,11 @@ pub use archetype::*;
 pub use biome::*;
 pub use enemy::*;
 pub use event::*;
+pub use gear::*;
 pub use generic::*;
 pub use help::*;
 pub use mirror::MIRROR_FILE;
+pub use ranks::*;
 pub use relic::*;
 pub use rules::*;
 pub use words::{HelpLine, HelpSection};
@@ -71,6 +75,9 @@ pub struct Content {
     pub help: HelpDef,
     /// The generic relics.
     pub relics: Vec<RelicDef>,
+    /// The pieces of gear, and their sets.
+    pub gear: Vec<GearDef>,
+    pub gear_sets: Vec<GearSet>,
     /// The sentences of the program, in every language.
     pub texts: HashMap<Lang, Texts>,
     /// Which folder each card came from, e.g. "archetypes/dirgewrought".
@@ -136,6 +143,8 @@ impl Content {
             biomes: parse(files, "biomes.ron")?,
             help: parse(files, "help.ron")?,
             relics: Vec::new(),
+            gear: Vec::new(),
+            gear_sets: Vec::new(),
             texts: HashMap::new(),
             card_source: HashMap::new(),
             mirror_scores: BTreeMap::new(),
@@ -165,6 +174,8 @@ impl Content {
         let generic: GenericDef = parse(files, "generic.ron")?;
         c.add_cards(generic.staples, &files.name("generic.ron"), GENERIC)?;
         c.relics = generic.relics;
+        c.gear = generic.gear;
+        c.gear_sets = generic.gear_sets;
         for lang in Lang::ALL {
             let table = parse(files, &lang.file("text.ron"))?;
             c.texts.insert(lang, table);
@@ -235,7 +246,11 @@ impl Content {
         for a in &self.archetypes {
             for p in &a.powers {
                 let place = || format!("archetypes/{}/archetype.ron: '{}'", a.id, p.id);
-                out.extend(p.action.filters().into_iter().map(|f| (place(), f)));
+                out.extend(
+                    p.every_action()
+                        .flat_map(crate::card::Action::filters)
+                        .map(|f| (place(), f)),
+                );
             }
         }
         out

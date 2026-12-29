@@ -1,11 +1,13 @@
-//! Every screen, overlay and fight state, laid out for real on a wide screen and a phone, in every
+//! Every screen, overlay and fight state, laid out for real, in every
 //! language and text size: the same checks on each (`checks.rs`). The table of screens is `openers.rs`;
 //! one test per window, language and text size (`cells.rs`).
 
-mod cells;
+pub(crate) mod cells;
 mod checks;
 mod coverage;
+mod elite;
 mod five_offers;
+mod gear;
 mod openers;
 mod states;
 mod text;
@@ -17,19 +19,6 @@ use bevy::prelude::*;
 use duel_core::{Content, Lang};
 use openers::{CASES, Case};
 use presenter::nav::Sheet;
-
-/// Faults known and left for later, each with its reason: `(case, size, check)`; removed when its fix lands.
-const KNOWN: &[(&str, &str, &str)] = &[
-    // On the phone (844 x 390) these shrink their words to the smallest size at every text size:
-    // their boxes need a layout of their own there.
-    ("menu", "phone", "text at floor"),
-    ("reward", "phone", "text at floor"),
-    ("upgrade", "phone", "text at floor"),
-    ("event, card given", "phone", "text at floor"),
-    ("event, rare card", "phone", "text at floor"),
-    ("event, swap offer", "phone", "text at floor"),
-    ("rest, swap offer", "phone", "text at floor"),
-];
 
 /// What is open: the screen, and what is over it.
 pub(super) fn state(f: &Fight) -> String {

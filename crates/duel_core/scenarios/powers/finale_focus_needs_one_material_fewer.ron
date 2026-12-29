@@ -1,0 +1,13 @@
+// Finale, Focus branch: a Cortege-2 from a single graveyard monster's rating.
+#![enable(implicit_some)]
+(
+    rule: "A Cortege summon can ask one material fewer, never less than one",
+    doc: "docs/design/traveler.md#the-power-tree",
+    powers: ["finale"],
+    branches: [("finale", Focus)],
+    board: (player: (graveyard: ["sexton"], extra: ["lullaby_engine"], energy: 3)),
+    steps: [
+        Do(Power(target: Card("lullaby_engine"))),
+        Expect((player: (monsters: ["lullaby_engine"], graveyard: [], banished: ["sexton"]))),
+    ],
+)

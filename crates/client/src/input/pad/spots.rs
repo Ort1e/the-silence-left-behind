@@ -1,8 +1,9 @@
 //! What the focus can be on: every clickable thing a mouse could hit now. As picking does, from the
 //! front: what is covered by a screen, a panel or another card isn't there.
 
+use crate::fight::sync::{Area, Home, Slot};
 use crate::input::Clickable;
-use crate::layout::Layout;
+use crate::layout;
 use crate::target::Target;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
@@ -14,8 +15,8 @@ pub struct Spot {
     pub entity: Entity,
     pub target: Target,
     pub rect: Rect,
-    /// Where the D-pad sees it: `rect`, but a hand card's resting place, so that the hand stays one row
-    /// at the bottom while its focused card rises.
+    /// Where the D-pad sees it: `rect`, but the resting place of a card of the hand or the tray, so that they
+    /// stay one row at the bottom while the focused card rises.
     pub nav: Rect,
 }
 
@@ -49,6 +50,7 @@ pub struct Spots<'w, 's> {
     nodes: Query<'w, 's, Parts>,
     clickables: Query<'w, 's, (Entity, &'static Clickable)>,
     parents: Query<'w, 's, &'static ChildOf>,
+    cards: Query<'w, 's, (&'static Slot, &'static Home)>,
 }
 
 impl Spots<'_, '_> {
@@ -87,15 +89,11 @@ impl Spots<'_, '_> {
         false
     }
 
-    pub fn all(&self, layout: Layout) -> Vec<Spot> {
+    pub fn all(&self) -> Vec<Spot> {
         let Some(stack) = &self.stack else {
             return vec![];
         };
-        let screen = layout.screen();
-        let in_hand = self.clickables.iter();
-        let in_hand = in_hand
-            .filter(|(_, c)| matches!(c.0, Target::Hand(_)))
-            .count();
+        let screen = layout::TABLE.screen;
         let mut out = Vec::new();
         for (entity, click) in &self.clickables {
             // The zones' rows take drops only: their cards are clicked.
@@ -125,8 +123,8 @@ impl Spots<'_, '_> {
             let tried =
                 |t: Vec2| shown.contains(corner(t) * k) && self.hits(stack, corner(t), entity);
             if TRIED.iter().any(|&t| tried(t)) {
-                let nav = match click.0 {
-                    Target::Hand(i) => layout.hand(i, in_hand).0,
+                let nav = match self.cards.get(entity) {
+                    Ok((slot, home)) if matches!(slot.area, Area::Hand | Area::Shelf) => home.rect,
                     _ => rect,
                 };
                 out.push(Spot {

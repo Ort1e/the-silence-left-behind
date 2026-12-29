@@ -1,5 +1,5 @@
 //! Offscreen pictures of the game (a fight or any other screen), without a window.
-//! cargo run -p client --example shot -- out.png 1920 1080 [bot actions] [enemy] [hold|click|drawer|deck|menu|newrun|reset|setup|map|loadout|reward|deckpanel|chest|rest|prepare|rested|event|remove|staple|result|upgrade|over|lost|entrance|options|pause|collection|collectionrelics|help|maphelp|maptools|touchhint|tools|notes|news|rundeck|fightdeck|error|log|fightlog|picker|window|target|shelf|attack|anim] [ms]
+//! cargo run -p client --example shot -- out.png 1920 1080 [bot actions] [enemy] [hold|click|drawer|deck|menu|newrun|travelers|levels|firstpiece|binder|reset|setup|map|loadout|traveler|bossgear|sell|mappoint|reward|deckpanel|chest|rest|prepare|rested|event|remove|staple|result|upgrade|over|lost|entrance|options|pause|collection|collectionrelics|help|maphelp|maptools|tools|notes|news|rundeck|fightdeck|error|log|fightlog|picker|window|target|shelf|attack|anim] [ms]
 //! A language code (`fr`) anywhere among them: in that language; `nohover`: nothing pointed at;
 //! `pad` or `pad:rra`: a controller's focus, after these pushes (`pad.rs`).
 //! `field`: your monster with the most effects on it is pointed at.
@@ -12,6 +12,7 @@
 //! `large`: the largest text; `colorblind`: the other palette.
 //! `term`: the first marked word on screen is pointed at.
 //! `guide<n>`: the help's n-th section (from 0).
+//! `elite:map|fight|reward|traveler`: an elite's node, its fight, what it leaves, the pieces worn.
 //! `relics`: a run's first fight with two relics, the first pointed at.
 //! `attack` / `anim`: that long after an attack, or the bot's next action, has started.
 
@@ -24,7 +25,6 @@ use bevy::time::TimeUpdateStrategy;
 use bevy::window::ExitCondition;
 use bevy::winit::WinitPlugin;
 use client::input::Hover;
-use client::layout::Layout;
 use client::state::{Fight, Start};
 use client::target::{Go, OverGo, Pile, RunGo, SetupGo, Target};
 use client::{FightScreen, Playing};
@@ -127,7 +127,9 @@ fn scene(asked: &Asked) -> Fight {
 /// At most `actions` of the bot, stopping at what `mode` is a picture of.
 fn play_bot(fight: &mut Fight, actions: u32, mode: Option<&str>) {
     for _ in 0..actions {
-        if mode == Some("picker") && !fight.picker().is_empty() {
+        if (mode == Some("picker") && !fight.picker().is_empty())
+            || (mode == Some("shelf") && !fight.shelf().is_empty())
+        {
             break;
         }
         while fight.session.bout.busy() {
@@ -263,8 +265,6 @@ fn main() {
     let mode = asked.mode();
     let nohover = asked.nohover;
     // As in a window of this size.
-    let layout = Layout::for_window(w as f32, h as f32);
-    fight.set_layout(layout);
     if let Some(m) = mode {
         screen(&mut fight, m);
     }
@@ -306,7 +306,7 @@ fn main() {
                 .disable::<WinitPlugin>(),
         )
         .add_plugins(ScheduleRunnerPlugin::run_loop(Duration::from_millis(16)))
-        .insert_resource(UiScale(layout.scale(w as f32, h as f32)))
+        .insert_resource(UiScale(client::layout::scale(w as f32, h as f32)))
         .insert_resource(Hover(Some(pointed)))
         .insert_resource(Playing(fight))
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
@@ -317,11 +317,10 @@ fn main() {
             Some("reward") => Target::Screen(Go::Run(RunGo::Reward(0))),
             Some("upgrade") => Target::Screen(Go::Run(RunGo::Upgrade(0))),
             Some("setup") => Target::Screen(Go::Setup(SetupGo::AddCard(0))),
-            Some("map") => Target::Screen(Go::Run(RunGo::Node((0, 0)))),
+            Some("map" | "elite:map") => Target::Screen(Go::Run(RunGo::Node((0, 0)))),
             Some("collection") => Target::Screen(Go::Over(OverGo::Look(0))),
             Some("field") => pointed,
             Some(m) if m.starts_with("guide") => pointed,
-            Some("relics") if h < 520 => Target::Relics,
             Some("relics") => Target::Relic(0),
             _ => Target::Hand(0),
         })));

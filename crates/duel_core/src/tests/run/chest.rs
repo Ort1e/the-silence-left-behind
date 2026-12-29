@@ -23,7 +23,7 @@ fn run_to_chest(c: &Content, seed: u64) -> Run {
                 visit_reminder(c, &mut run, node);
                 continue;
             }
-            NodeKind::Fight | NodeKind::Boss => {}
+            NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {}
         }
         let _ = run.enter(c, node, false).unwrap();
         run.finish(c, Outcome::Won, c.rules.player_life_points)
@@ -58,8 +58,8 @@ fn a_chest_gives_one_real_relic_then_the_map() {
         // The relic is in the next fight.
         let next = next_fight(c, &mut run);
         let g = run.enter(c, next, false).unwrap();
-        assert_eq!(g.relics.len(), 2);
-        assert_eq!(g.relics[1].id, id);
+        assert_eq!(g.relics().len(), 2);
+        assert_eq!(g.relics()[1].id, id);
     }
 }
 

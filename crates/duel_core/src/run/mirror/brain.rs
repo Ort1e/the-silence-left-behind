@@ -7,8 +7,9 @@ use crate::content::Content;
 use crate::game::{Game, Outcome};
 use crate::record::Move;
 use crate::rng::mix;
+use crate::run::Stat;
 use crate::run::matchup;
-use crate::run::sensible::{Chooser, Purchase};
+use crate::run::sensible::{Chooser, GearChange, Purchase};
 use crate::run::{EventStep, NodeRef, RestStep, Run, RunState};
 use serde::{Deserialize, Serialize};
 
@@ -18,6 +19,10 @@ pub enum Choice {
     Equip(Vec<String>),
     /// The power the next fights start on. The player's only: Mirror Bot keeps the default.
     StartOn(String),
+    /// A stat point placed.
+    Raise(Stat),
+    /// The branch of a power chosen (`Run::choose_branch`).
+    Branch(String, Option<Stat>),
     /// Goes to this node of the map.
     Node(NodeRef),
     /// The reward slots to take.
@@ -29,6 +34,15 @@ pub enum Choice {
     /// Buys the card on this shelf of the Reminder.
     BuyCard(usize),
     BuyRelic,
+    BuyGear,
+    /// Sells this piece of the bag at the Reminder. The player's only: Mirror Bot keeps its pieces.
+    SellGear(String),
+    /// Wears this piece of the bag.
+    Wear(String),
+    /// Puts this worn piece in the bag.
+    TakeOff(String),
+    /// The slot of the boss's pieces to take, or none.
+    TakeGear(Option<usize>),
     /// Pays the Reminder to remove this card.
     BuyRemoval(CardId),
     LeaveReminder,
@@ -84,8 +98,20 @@ impl Brain {
                 .map_or(&[], Vec::as_slice),
         };
         Ok(match &run.state {
+            RunState::Map if !run.gear.offer.is_empty() => {
+                Choice::TakeGear(chooser.gear(c, run, &run.gear.offer))
+            }
             RunState::Map => {
-                if run.powers.len() != self.owned {
+                if let Some(stat) = chooser.raise(c, run) {
+                    Choice::Raise(stat)
+                } else if let Some(change) = chooser.dress(c, run) {
+                    match change {
+                        GearChange::Wear(id) => Choice::Wear(id),
+                        GearChange::TakeOff(id) => Choice::TakeOff(id),
+                    }
+                } else if let Some((id, stat)) = chooser.branch(c, run) {
+                    Choice::Branch(id, Some(stat))
+                } else if run.powers.len() != self.owned {
                     self.owned = run.powers.len();
                     Choice::Equip(chooser.equip(&run.powers, c.rules.energy.loadout))
                 } else {
@@ -105,9 +131,11 @@ impl Brain {
             RunState::Shop(stock) => match chooser.purchase(c, run, stock) {
                 Some(Purchase::Card(shelf)) => Choice::BuyCard(shelf),
                 Some(Purchase::Relic) => Choice::BuyRelic,
+                Some(Purchase::Gear) => Choice::BuyGear,
                 Some(Purchase::Removal(card)) => Choice::BuyRemoval(card),
                 None => Choice::LeaveReminder,
             },
+            RunState::Gear(offer) => Choice::TakeGear(chooser.gear(c, run, offer)),
             RunState::Upgrade(offer) => Choice::Upgrade(chooser.best(offer)),
             RunState::Rest(step) => self.at_rest(c, run, &chooser, step),
             RunState::Event(e) => self.at_event(c, run, &chooser, &e.step)?,

@@ -8,7 +8,7 @@ use crate::look::icons::Icons;
 use crate::look::panel;
 use crate::look::shrink::Shrink;
 use crate::look::theme::{self, centered};
-use crate::state::{Fight, Roll};
+use crate::state::Roll;
 use crate::target::Target;
 use crate::{Playing, Step, place};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -27,11 +27,10 @@ pub(super) fn plugin(app: &mut App) {
     app.add_systems(Update, run.in_set(Step::Tick));
 }
 
-fn bar(c: &mut ChildSpawnerCommands, f: &Fight, percent: u8, mark: Option<f32>, refused: bool) {
-    let l = f.layout;
+fn bar(c: &mut ChildSpawnerCommands, percent: u8, mark: Option<f32>, refused: bool) {
     let height = match mark {
-        Some(_) => l.pick(56.0, 44.0),
-        None => l.pick(28.0, 22.0),
+        Some(_) => 56.0,
+        None => 28.0,
     };
     let row = Node {
         height: px(height),
@@ -55,7 +54,7 @@ fn bar(c: &mut ChildSpawnerCommands, f: &Fight, percent: u8, mark: Option<f32>, 
                 ..default()
             };
             let color = if refused { theme::MUTED } else { color };
-            let size = l.pick(theme::BODY_S, theme::SMALL);
+            let size = theme::BODY_S;
             c.spawn((segment, BackgroundColor(color), Pickable::IGNORE))
                 .with_child(centered(format!("{share}%"), size, theme::DARK_TEXT));
         }
@@ -86,12 +85,11 @@ fn percent_of(share: f32) -> Val {
 /// The bar and both results, side by side.
 fn both(
     c: &mut ChildSpawnerCommands,
-    f: &Fight,
     icons: &Icons,
     (view, mark): (&OddsView, Option<f32>),
     refused: bool,
 ) {
-    bar(c, f, view.percent, mark, refused);
+    bar(c, view.percent, mark, refused);
     let row = Node {
         column_gap: px(sizes::SPACE_S),
         align_self: AlignSelf::Stretch,
@@ -108,37 +106,25 @@ fn both(
                 ..default()
             };
             c.spawn((column, Pickable::IGNORE))
-                .with_children(|c| choice::rows(c, f, icons, side, refused));
+                .with_children(|c| choice::rows(c, icons, side, refused));
         }
     });
 }
 
 /// A choice's roll, on its card.
-pub(super) fn sides(
-    c: &mut ChildSpawnerCommands,
-    f: &Fight,
-    icons: &Icons,
-    view: &OddsView,
-    refused: bool,
-) {
-    both(c, f, icons, (view, None), refused);
+pub(super) fn sides(c: &mut ChildSpawnerCommands, icons: &Icons, view: &OddsView, refused: bool) {
+    both(c, icons, (view, None), refused);
 }
 
 /// The roll on screen: the bar alone over the scene. A click anywhere skips it.
-pub(super) fn draw(
-    c: &mut ChildSpawnerCommands,
-    f: &Fight,
-    icons: &Icons,
-    (name, roll): (&str, &Roll),
-) {
-    let l = f.layout;
-    head(c, f, (name, ""));
+pub(super) fn draw(c: &mut ChildSpawnerCommands, icons: &Icons, (name, roll): (&str, &Roll)) {
+    head(c, (name, ""));
     let node = Node {
         flex_direction: FlexDirection::Column,
         row_gap: px(sizes::SPACE_M),
         padding: px(sizes::SPACE_M).all(),
         overflow: Overflow::clip(),
-        ..panel::node(layout::roll(l))
+        ..panel::node(layout::roll())
     };
     // The middle of the side that came up.
     let good = f32::from(roll.odds.percent) / 100.0;
@@ -154,8 +140,8 @@ pub(super) fn draw(
         Shrink,
         Pickable::IGNORE,
     ))
-    .with_children(|c| both(c, f, icons, (&roll.odds, Some(stop)), false));
-    let all = Rect::from_corners(Vec2::ZERO, l.screen());
+    .with_children(|c| both(c, icons, (&roll.odds, Some(stop)), false));
+    let all = Rect::from_corners(Vec2::ZERO, crate::layout::TABLE.screen);
     c.spawn((place(all), crate::input::Clickable(Target::Skip)));
 }
 

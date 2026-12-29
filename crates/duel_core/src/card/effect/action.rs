@@ -74,6 +74,9 @@ pub enum Action {
     QuickGraveyardEffects(Filter),
     /// Add 1 matching banished card to your hand.
     AddBanishedToHand(Filter),
+    /// Add 1 matching banished card to your hand, picked when it resolves: a second one after `AddBanishedToHand`.
+    /// A player's power.
+    PickBanishedToHand(Filter),
     /// Set 1 matching spell or trap from your deck.
     SetFromDeck(Filter),
     /// Set 1 matching spell or trap from your deck or your graveyard, chosen when the effect resolves: the
@@ -109,6 +112,13 @@ pub enum Action {
     UnequipInstead,
     /// Power: Cortege summon using monsters in your graveyard as material (they are banished).
     CortegeSummonFromGraveyard,
+    /// Power: `CortegeSummonFromGraveyard` needing one material fewer, never less than 1.
+    CortegeSummonFewer,
+    /// Power: `CortegeSummonFromGraveyard` where your banished cards can be materials too (they stay banished).
+    CortegeSummonBanished,
+    /// The monster this effect targeted, once on your field, gains ATK until the end of this turn: a second action
+    /// after a summon.
+    TargetTurnAtk(i32),
     /// Banish 1 card from the opponent's graveyard (the last monster, else the last card).
     BanishFromOpponentGraveyard,
     /// Banish the top cards of the opponent's deck (this many), face up. A side with no deck (an enemy) loses that
@@ -234,6 +244,10 @@ pub enum Action {
 impl Action {
     /// True if the action only acts where the engine reads it (continuous, replacement and trap actions, through
     /// `Game::active_effects` and the card's own effects): resolving it does nothing.
+    #[expect(
+        clippy::too_many_lines,
+        reason = "one exhaustive match: every word on one side"
+    )]
     pub(crate) fn is_passive(&self) -> bool {
         // No wildcard: a new variant must be put on one side, and `resolve_action` must then handle it or not.
         match self {
@@ -284,6 +298,10 @@ impl Action {
             | Action::BurnOnBattleDestroy(..)
             | Action::CannotAttackNextTurn
             | Action::CortegeSummonFromGraveyard
+            | Action::CortegeSummonFewer
+            | Action::CortegeSummonBanished
+            | Action::TargetTurnAtk(..)
+            | Action::PickBanishedToHand(..)
             | Action::DestroyAll { .. }
             | Action::DestroyCards { .. }
             | Action::DestroySelf

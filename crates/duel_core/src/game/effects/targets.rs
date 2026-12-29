@@ -85,6 +85,7 @@ impl Game {
             | Action::SendFromDeckToGraveyard(f)
             | Action::SetFromDeck(f)
             | Action::SetFromDeckOrGraveyard(f)
+            | Action::PickBanishedToHand(f)
             | Action::BanishFromDeck(f)
             | Action::BanishFromOwnGraveyard(f) => Some(f),
             _ => None,
@@ -100,6 +101,7 @@ impl Game {
         let s = self.side(w);
         let pile = match a {
             Action::BanishFromOwnGraveyard(_) => s.graveyard.clone(),
+            Action::PickBanishedToHand(_) => s.banished.clone(),
             Action::SetFromDeckOrGraveyard(_) => [&s.graveyard[..], &s.deck[..]].concat(),
             _ => s.deck.clone(),
         };
@@ -133,13 +135,15 @@ impl Game {
                 .filter_map(|a| self.targets(w, a))
                 .flatten()
                 .collect(),
-            Action::CortegeSummonFromGraveyard => {
+            Action::CortegeSummonFromGraveyard
+            | Action::CortegeSummonFewer
+            | Action::CortegeSummonBanished => {
                 let mut out: Vec<Target> = Vec::new();
                 for &c in &self.board.player.vestiges {
                     let t = Target::Card(c);
                     if self.card(c).kind == Kind::Cortege
                         && !out.contains(&t)
-                        && self.graveyard_cortege_materials(c).is_some()
+                        && self.graveyard_cortege_materials(c, a).is_some()
                     {
                         out.push(t);
                     }
@@ -201,7 +205,9 @@ impl Game {
         match a {
             Action::SpecialSummonFromDeck(_)
             | Action::SpecialSummonFromGraveyard(_)
-            | Action::CortegeSummonFromGraveyard => s.free_monster_zone().is_some(),
+            | Action::CortegeSummonFromGraveyard
+            | Action::CortegeSummonFewer
+            | Action::CortegeSummonBanished => s.free_monster_zone().is_some(),
             Action::SetFromDeck(_) | Action::SetFromDeckOrGraveyard(_) => {
                 s.free_spell_trap_zone().is_some()
             }

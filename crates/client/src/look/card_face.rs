@@ -1,9 +1,9 @@
 //! The inside of a card: its name, level and rarity, icon and numbers, laid out on the frame.
 
-use crate::layout::Layout;
 use crate::look::baked::{self, Ask};
 use crate::look::card::{marks, name, status};
 use crate::look::card_name;
+use crate::look::emblem;
 use crate::look::frames;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, bold, centered, text};
@@ -34,11 +34,8 @@ fn stat_size(size: f32, width: f32) -> f32 {
 #[derive(Clone, Copy)]
 struct Fit {
     size: Vec2,
-    layout: Layout,
     /// The small text: level, flat name, flat numbers.
     small: f32,
-    /// A phone's field card is short: the level and the rarity (the name's color) give way.
-    low: bool,
     /// The frame has artwork, with its panels.
     art: bool,
     /// The card has its own picture: the name, the level and the numbers are all the text on it.
@@ -49,19 +46,9 @@ struct Fit {
     on_panel: f32,
 }
 
-pub fn face(
-    c: &mut ChildSpawnerCommands,
-    icons: &Icons,
-    voice: Voice,
-    v: &CardView,
-    (size, layout): (Vec2, Layout),
-) {
+pub fn face(c: &mut ChildSpawnerCommands, icons: &Icons, voice: Voice, v: &CardView, size: Vec2) {
     let big = size.x > 140.0;
-    let small = if big || layout.compact() {
-        15.0
-    } else {
-        theme::SMALL
-    };
+    let small = if big { 15.0 } else { theme::SMALL };
     let art = frames::has_art(size);
     let picture = art.then(|| icons.picture(&v.id)).flatten();
     let has_picture = picture.is_some();
@@ -70,9 +57,7 @@ pub fn face(
         picture: has_picture,
         baked: baked.is_some(),
         size,
-        layout,
         small,
-        low: layout.compact() && size.y < 96.0,
         art,
         on_panel: (size.y * PANEL_TEXT)
             .max(small)
@@ -87,7 +72,7 @@ pub fn face(
         c.spawn(icons.frame(v.kind, art, v.atk.is_some()));
         title(c, v, voice, fit);
     }
-    if !fit.low && !fit.baked {
+    if !fit.baked {
         meta_row(c, icons, v, fit);
     }
     // On a picture: no icon over it, no status lines.
@@ -97,10 +82,8 @@ pub fn face(
         status(v, voice)
     };
     middle(c, icons, v, &lines, fit);
-    if !fit.low {
-        for line in lines {
-            c.spawn(text(line, theme::TINY, theme::MUTED));
-        }
+    for line in lines {
+        c.spawn(text(line, theme::TINY, theme::MUTED));
     }
     if fit.picture || fit.baked {
         band(c, icons, &marks(v, voice));
@@ -242,10 +225,7 @@ fn meta_row(c: &mut ChildSpawnerCommands, icons: &Icons, v: &CardView, fit: Fit)
 
 /// The big icon, or on a low card what it says in the icon's place.
 fn middle(c: &mut ChildSpawnerCommands, icons: &Icons, v: &CardView, lines: &[String], fit: Fit) {
-    let icon = (!fit.low || lines.is_empty())
-        .then_some(v.icon)
-        .filter(|_| !fit.picture && !fit.baked);
-    let color = theme::kind_color(v.kind);
+    let shown = !fit.picture && !fit.baked;
     c.spawn((
         Node {
             flex_grow: 1.0,
@@ -259,19 +239,15 @@ fn middle(c: &mut ChildSpawnerCommands, icons: &Icons, v: &CardView, lines: &[St
         Pickable::IGNORE,
     ))
     .with_children(|c| {
-        let Some(icon) = icon else {
+        if !shown {
             for line in lines {
                 c.spawn(centered(line.clone(), theme::TINY, theme::MUTED));
             }
             return;
         };
         let dim = if v.face_down { 0.45 } else { 0.95 };
-        let side = match (fit.low, fit.layout.compact()) {
-            (true, _) => 18.0,
-            (false, true) => fit.size.y * 0.2,
-            (false, false) => fit.size.x.min(fit.size.y) * 0.42,
-        };
-        c.spawn(icons.node(icon, side, color.with_alpha(dim)));
+        let side = fit.size.x.min(fit.size.y) * 0.42;
+        emblem::spawn(c, icons, v, side, dim);
     });
 }
 

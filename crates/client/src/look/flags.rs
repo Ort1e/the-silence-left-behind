@@ -1,6 +1,6 @@
-//! The three display options the free functions of `theme` and `motion` read (text size, colorblind palette,
-//! reduced motion, phone layout). One value per process in the game; in tests one per thread, so a test that turns an option
-//! on cannot change the layout of another running beside it. That holds only for an app whose systems run on its
+//! The display options the free functions of `theme` and `motion` read (text size, colorblind palette,
+//! reduced motion). One value per process in the game; in tests one per thread, so a test that turns an option
+//! on cannot change the look of another running beside it. That holds only for an app whose systems run on its
 //! test's thread: the tests' `on_this_thread` sees to it.
 
 #[cfg(test)]
@@ -15,7 +15,6 @@ mod store {
     static TEXT_SCALE: AtomicU32 = AtomicU32::new(0x3F80_0000);
     static COLORBLIND: AtomicBool = AtomicBool::new(false);
     static REDUCED: AtomicBool = AtomicBool::new(false);
-    static COMPACT: AtomicBool = AtomicBool::new(false);
 
     pub fn text_bits() -> u32 {
         TEXT_SCALE.load(Relaxed)
@@ -35,12 +34,6 @@ mod store {
     pub fn set_reduced(on: bool) {
         REDUCED.store(on, Relaxed);
     }
-    pub fn swap_compact(on: bool) -> bool {
-        COMPACT.swap(on, Relaxed)
-    }
-    pub fn compact() -> bool {
-        COMPACT.load(Relaxed)
-    }
 }
 
 #[cfg(test)]
@@ -51,7 +44,6 @@ mod local {
         static TEXT_SCALE: Cell<u32> = const { Cell::new(0x3F80_0000) };
         static COLORBLIND: Cell<bool> = const { Cell::new(false) };
         static REDUCED: Cell<bool> = const { Cell::new(false) };
-        static COMPACT: Cell<bool> = const { Cell::new(false) };
     }
 
     pub fn text_bits() -> u32 {
@@ -71,11 +63,5 @@ mod local {
     }
     pub fn set_reduced(on: bool) {
         REDUCED.with(|c| c.set(on));
-    }
-    pub fn swap_compact(on: bool) -> bool {
-        COMPACT.with(|c| c.replace(on))
-    }
-    pub fn compact() -> bool {
-        COMPACT.with(Cell::get)
     }
 }

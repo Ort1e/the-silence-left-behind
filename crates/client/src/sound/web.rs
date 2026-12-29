@@ -1,6 +1,6 @@
 //! The browser's audio output (WebAudio). A browser only starts sound at a press: the context is
-//! made at the first one and woken at the next ones (a phone suspends it after a call, or with the
-//! screen off). A cue that comes while it sleeps is dropped, not played late.
+//! made at the first one and woken at the next ones (a system may suspend it, as when the computer
+//! sleeps). A cue that comes while it sleeps is dropped, not played late.
 
 use super::{RATE, samples};
 use presenter::Cue;
@@ -15,8 +15,8 @@ use web_sys::{AudioBuffer, AudioContext, AudioContextState, GainNode, Response};
 /// The looping track, next to the page (`releaser web`): fetched after the first press, so the page does not wait for it.
 const MUSIC: &str = "music.m4a";
 
-/// What counts as a press: a phone's browser takes the end of a touch.
-const PRESSES: [&str; 4] = ["pointerdown", "pointerup", "touchend", "keydown"];
+/// What counts as a press.
+const PRESSES: [&str; 3] = ["pointerdown", "pointerup", "keydown"];
 
 #[derive(Default)]
 struct State {

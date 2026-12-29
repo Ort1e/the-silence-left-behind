@@ -188,7 +188,7 @@ fn sync(
                 .entity(e)
                 .despawn_related::<Children>()
                 .with_children(|c| {
-                    card_face::face(c, &icons, voice, &w.view, (size, fight.layout));
+                    card_face::face(c, &icons, voice, &w.view, size);
                     badge::chip(c, &icons, size, w.look.tribute);
                     state_mark::chip(c, &icons, size, w.slot.area);
                 });
@@ -216,11 +216,11 @@ fn sync(
         if let Some((id, _)) = w.staged {
             e.insert(Staged(id));
         }
-        let size = (w.home.rect.size(), fight.layout);
+        let size = w.home.rect.size();
         e.with_children(|c| {
             card_face::face(c, &icons, voice, &w.view, size);
-            badge::chip(c, &icons, size.0, w.look.tribute);
-            state_mark::chip(c, &icons, size.0, w.slot.area);
+            badge::chip(c, &icons, size, w.look.tribute);
+            state_mark::chip(c, &icons, size, w.slot.area);
         });
     }
 }

@@ -170,3 +170,33 @@ fn a_monster_turned_face_down_is_shown_as_new() {
     assert_eq!((v.card, v.atk), (Some(card), Some(c.cards.get(card).atk)));
     assert!(v.face_down && !v.attack_position && !v.negated && !v.cannot_attack);
 }
+
+/// The copy of a card that acts from its zone doesn't fly: it appears on the played spot.
+#[test]
+fn the_copy_of_a_card_at_work_appears_in_place() {
+    let c = test_content();
+    let enemy = c.enemies[0].id.clone();
+    let session = Fight::new(c.clone(), start(c, &enemy, 3, false), true).session;
+    let g = session.bout.game().expect("a fight");
+    let card = g.player().deck[0];
+    let mut stage = Stage::opening(g, &[]);
+    let view = presenter::view::CardView::of(g, card);
+    let born = Default::default();
+    stage.player.monsters[0] = Some(Card {
+        id: 101,
+        view,
+        born,
+    });
+    let place = presenter::Place {
+        who: Who::Player,
+        spot: presenter::Spot::Monster(0),
+    };
+    let activated = EventView::Activated {
+        who: Who::Player,
+        card: Some(card),
+        place: Some(place),
+    };
+    let _ = stage.apply(g, &activated);
+    let copy = stage.player.played.first().expect("a copy");
+    assert_eq!(copy.born, crate::layout::preview_card());
+}

@@ -1,6 +1,6 @@
 //! The board as shown, without Bevy: it follows the events one by one, so it may be behind the
 //! game. Once they are all shown, `settle` compares it with the game. Where things are on screen
-//! comes through `Spots` (the client's `Layout`).
+//! comes through `Spots` (the client's `layout::Places`).
 
 mod apply;
 mod held;
@@ -102,7 +102,7 @@ pub struct Stage<L: Spots> {
     pub chain: Vec<LinkMark>,
     pub resolving: bool,
     /// Where the screen puts the cards: `born` rects and the effects.
-    pub layout: L,
+    pub spots: L,
     /// Where the last attack and the last activation came from: what a negation is about (a card id alone
     /// can't tell two copies apart).
     attacker: Option<Place>,
@@ -204,22 +204,24 @@ impl<L: Spots> Stage<L> {
     /// Where a place is on screen.
     pub fn rect(&self, p: Place) -> L::Rect {
         let s = self.side(p.who);
-        let l = self.layout;
+        let spots = self.spots;
         let player = p.who == Who::Player;
-        let pile = |mine, theirs| l.pile_rect(if player { mine } else { theirs });
+        let pile = |mine, theirs| spots.pile_rect(if player { mine } else { theirs });
         match p.spot {
             Spot::Graveyard(_) => pile(Pile::Graveyard, Pile::EnemyGraveyard),
             Spot::Banished(_) => pile(Pile::Banished, Pile::EnemyBanished),
-            Spot::Deck if player => l.pile_rect(Pile::Deck),
-            Spot::Extra(_) if player => l.pile_rect(Pile::Extra),
-            Spot::Hand(i) if player => l.hand_rect(i, s.hand.len().max(i + 1)),
+            Spot::Deck if player => spots.pile_rect(Pile::Deck),
+            Spot::Extra(_) if player => spots.pile_rect(Pile::Extra),
+            Spot::Hand(i) if player => spots.hand_rect(i, s.hand.len().max(i + 1)),
             Spot::Monster(i) | Spot::Attached { zone: i, .. } => {
-                l.zone_rect(p.who, Zone::Monster(i), s.monsters.len())
+                spots.zone_rect(p.who, Zone::Monster(i), s.monsters.len())
             }
-            Spot::SpellTrap(i) => l.zone_rect(p.who, Zone::SpellTrap(i), s.spell_traps.len()),
-            Spot::Field => l.zone_rect(p.who, Zone::Field, s.monsters.len()),
-            Spot::Played => l.played_rect(p.who),
-            Spot::Deck | Spot::Extra(_) | Spot::Hand(_) | Spot::Outside => l.outside_rect(p.who),
+            Spot::SpellTrap(i) => spots.zone_rect(p.who, Zone::SpellTrap(i), s.spell_traps.len()),
+            Spot::Field => spots.zone_rect(p.who, Zone::Field, s.monsters.len()),
+            Spot::Played => spots.played_rect(p.who),
+            Spot::Deck | Spot::Extra(_) | Spot::Hand(_) | Spot::Outside => {
+                spots.outside_rect(p.who)
+            }
         }
     }
 }

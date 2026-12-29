@@ -1,0 +1,14 @@
+// Unbar, Focus branch: the card is banished, not destroyed.
+#![enable(implicit_some)]
+(
+    rule: "A branch can change what the root does to its target",
+    doc: "docs/design/traveler.md#the-power-tree",
+    class: "lychgate",
+    powers: ["unbar"],
+    branches: [("unbar", Focus)],
+    board: (player: (energy: 3), enemy: (set: ["barred_way"])),
+    steps: [
+        Do(Power(target: Enemy("barred_way"))),
+        Expect((enemy: (spell_traps: [], graveyard: [], banished: ["barred_way"]))),
+    ],
+)

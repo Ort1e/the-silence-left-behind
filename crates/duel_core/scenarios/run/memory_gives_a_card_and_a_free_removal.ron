@@ -1,0 +1,22 @@
+// Memory 3: the reward offers 6 cards instead of 5, and a removal still costs 50 shards. Memory 6: it costs 0.
+#![enable(implicit_some)]
+Run(
+    seed: 2,
+    rule: "Memory at 3 offers one more card; at 6, one card removal at a Reminder costs nothing",
+    doc: "docs/design/traveler.md#stats",
+    points: 6,
+    steps: [
+        Raise(Memory),
+        Raise(Memory),
+        Raise(Memory),
+        Expect((removal_price: 50)),
+        Go(Fight),
+        Win,
+        Expect((offer: (size: 6))),
+        Take([]),
+        Raise(Memory),
+        Raise(Memory),
+        Raise(Memory),
+        Expect((removal_price: 0)),
+    ],
+)

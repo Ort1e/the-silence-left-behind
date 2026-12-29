@@ -36,6 +36,15 @@ pub struct Rules {
     pub reward: RewardRules,
     pub flavor: FlavorRules,
     pub life: LifeRules,
+    /// The traveler's stats; absent: no point is ever won.
+    #[serde(default)]
+    pub stats: StatRules,
+    /// The traveler's gear; absent: none is ever found.
+    #[serde(default)]
+    pub gear: GearRules,
+    /// Enemy ranks; absent: none.
+    #[serde(default)]
+    pub ranks: super::RankRules,
     pub map: MapRules,
     pub shards: ShardRules,
     pub shop: ShopRules,
@@ -46,6 +55,9 @@ pub struct Rules {
     /// The Doctrines (a part of `doctrines`) a new save can play; the others are unlocked by a win.
     #[serde(default)]
     pub doctrines_at_start: Vec<String>,
+    /// The Doctrines (a part of `doctrines`) a save can play once one of its runs has ended, won or lost.
+    #[serde(default)]
+    pub doctrines_after_first_run: Vec<String>,
 }
 
 /// The run map (docs/design/game-design.md, "Run structure").
@@ -69,6 +81,9 @@ pub struct MapRules {
     /// (min, max) Reminders (shops) on every path, among the fights, never on the first floor. If no layout fits, the map has none.
     #[serde(default)]
     pub reminders: (usize, usize),
+    /// The elite fights of a map; none by default.
+    #[serde(default)]
+    pub elites: EliteRules,
     /// Fights on the floors below the chest play only this many of the enemy's 3 pools (the last one allowed is
     /// kept for the rest of the fight); `None` = all 3. `Setup::before_chest`.
     #[serde(default)]
@@ -109,6 +124,57 @@ pub struct LifeRules {
     /// Arriving in the next biome: the starting life goes up to this percent of `player_life_points` (100: full
     /// life; never lowered). A difficulty level can take it down.
     pub biome_heal_percent: u32,
+}
+
+/// The traveler's gear (docs/design/traveler.md, "Gear"). Prices in memory shards, by rarity: common, uncommon, rare.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct GearRules {
+    /// Pieces a boss offers, to take one (0: none).
+    pub boss_offered: usize,
+    /// What a piece costs at the Reminder.
+    pub price: (u32, u32, u32),
+    /// What the Reminder pays for a piece of the bag.
+    pub sell: (u32, u32, u32),
+    /// The shards an elite gives when the run already has its piece.
+    #[serde(default)]
+    pub elite_shards: u32,
+}
+
+/// `rules.map.elites`: the elite fights, above the chest floor.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct EliteRules {
+    /// At most this many on a map: each map draws its number, none included.
+    pub nodes: usize,
+}
+
+/// The traveler's stats (docs/design/traveler.md, "Stats").
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct StatRules {
+    /// Won fights for one point to place (0: none).
+    pub fights_per_point: u32,
+    /// The points a stat needs for its first and second step.
+    pub steps: (u32, u32),
+    pub vigor: VigorRules,
+    /// The energy a fight starts with at Focus's two steps.
+    pub focus_energy: (u32, u32),
+    pub memory: MemoryRules,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct VigorRules {
+    /// Maximum and starting life each point adds.
+    pub life: i32,
+    /// At the second step, a rest site gives this percent of the maximum life.
+    pub rest_percent: u32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct MemoryRules {
+    /// Memory shards each point adds, in percent.
+    pub shards_percent: u32,
+    /// At the first step, a reward offers this many more cards. (At the second, one free removal per biome.)
+    pub offered: usize,
 }
 
 /// Flavor texts (docs/lore/narrative.md, "Flavor text").

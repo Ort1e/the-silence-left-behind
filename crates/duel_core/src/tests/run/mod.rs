@@ -1,10 +1,12 @@
 //! The run: map generation, reward flow, the chest floor, whole runs played by the bot.
-//! Life: `life.rs`; from one biome to the next: `biome.rs`; the choice of the rest site: `campfire.rs`; the race against Mirror Bot: `challenge.rs`; the chest floor: `chest.rs`; event nodes: `event.rs`; what events give: `outcomes.rs`; removed cards: `remove.rs`; powers: `power.rs`; seeding: `seed.rs`; memory shards: `shards.rs`; saved runs: `save.rs`; cards met: `met.rs`; offers: `reward.rs`.
+//! The binder and levels: `binder.rs`; life: `life.rs`; from one biome to the next: `biome.rs`; the choice of the rest site: `campfire.rs`; the race against Mirror Bot: `challenge.rs`; the chest floor: `chest.rs`; event nodes: `event.rs`; what events give: `outcomes.rs`; removed cards: `remove.rs`; powers: `power.rs`; seeding: `seed.rs`; memory shards: `shards.rs`; saved runs: `save.rs`; cards met: `met.rs`; offers: `reward.rs`.
 
+mod binder;
 mod biome;
 mod campfire;
 mod challenge;
 mod chest;
+mod elites;
 mod enemy;
 mod event;
 mod event_costs;
@@ -47,11 +49,11 @@ fn map_is_deterministic_and_connected() {
                 } else {
                     matches!(
                         n.kind,
-                        NodeKind::Fight | NodeKind::Event | NodeKind::Reminder
+                        NodeKind::Fight | NodeKind::Elite | NodeKind::Event | NodeKind::Reminder
                     )
                 };
                 assert!(ok, "seed {seed}: floor {f} has a {:?}", n.kind);
-                assert_eq!(n.enemy.is_empty(), n.kind != NodeKind::Fight);
+                assert_eq!(n.enemy.is_empty(), !n.kind.fights());
                 assert!(!n.next.is_empty(), "seed {seed}: dead end on floor {f}");
                 assert!(n.next.iter().all(|&i| i < map.floors[f + 1].len()));
             }
@@ -77,7 +79,7 @@ fn every_path_has_its_fights_and_events_a_middle_chest_and_one_rest_before_the_b
                 let count = |k: NodeKind| path.iter().filter(|x| **x == k).count();
                 assert_eq!(path.len(), 13, "seed {seed}: 12 floors and the boss");
                 let (fights, events, reminders) = (
-                    count(NodeKind::Fight),
+                    count(NodeKind::Fight) + count(NodeKind::Elite),
                     count(NodeKind::Event),
                     count(NodeKind::Reminder),
                 );
@@ -237,7 +239,7 @@ fn fights_below_chest_start_with_scaled_enemy_life() {
                 }
                 NodeKind::Event => visit_event(c, &mut later, n),
                 NodeKind::Reminder => visit_reminder(c, &mut later, n),
-                NodeKind::Fight | NodeKind::Boss => {
+                NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
                     let g = later.enter(c, n, false).unwrap();
                     let (outcome, life) = bot_fight(g);
                     later.finish(c, outcome, life).unwrap();
@@ -257,7 +259,9 @@ fn fights_below_chest_start_with_scaled_enemy_life() {
                 .find(|&&n| later.map.node(n).unwrap().kind == NodeKind::Fight)
         {
             let enemy_id = later.map.node(fight_node).unwrap().enemy.clone();
-            let expected = c.enemy(&enemy_id).unwrap().life_points;
+            let ranked = c.rules.ranks.bonus(later.rank(c, fight_node));
+            let life = c.enemy(&enemy_id).unwrap().life_points;
+            let expected = life * (100 + ranked.life_percent) as i32 / 100;
             let late_game = later.enter(c, fight_node, false).unwrap();
             assert_eq!(late_game.board.enemy.life_points, expected);
             checked = true;
