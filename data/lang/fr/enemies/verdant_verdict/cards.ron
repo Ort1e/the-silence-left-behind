@@ -20,6 +20,10 @@
         name: "Citation Sylvestre",
         flavor: "On attendait quelqu'un. Peut-être pas vous.",
     ),
+    "vv_summons": (
+        name: "Assignation Sylvestre",
+        flavor: "La cour en appelle un de plus à la barre.",
+    ),
     "vv_decree": (
         name: "Décret Sylvestre",
         flavor: "Que rien ne soit gardé ici qui n'y était pas auparavant.",

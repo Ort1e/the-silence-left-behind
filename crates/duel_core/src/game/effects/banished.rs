@@ -41,7 +41,7 @@ impl Game {
         if !self.banish_acts(w, c, None) {
             return;
         }
-        self.side_mut(w).used_once_per_turn.push(c);
+        self.mark_used(w, c, |e| e.trigger == Trigger::OnBanished);
         self.queue_trigger(w, c, Trigger::OnBanished, None);
     }
 
@@ -56,7 +56,7 @@ impl Game {
         let t = Trigger::OnBanished;
         self.has_trigger(c, t)
             && !self.spent(w, c)
-            && !self.side(w).used_once_per_turn.contains(&c)
+            && !self.limit_reached(w, c, |e| e.trigger == t)
             && (leaves.is_some() || !self.only_wasted(w, c, t))
             && self.effect_payable(w, c, t)
     }

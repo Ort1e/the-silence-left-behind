@@ -13,6 +13,7 @@ impl Fight {
         let s = &self.session;
         let on = |x: Screen| s.screen == x;
         let run = ScreenView::of(s);
+        let branches = on(Screen::Traveler) && s.pages.tree().is_some();
         match go {
             RunGo::Node(n) => when(on(Screen::Map) && run.nodes.contains(&n), move |f| {
                 f.session.pick_node(n);
@@ -20,7 +21,7 @@ impl Fight {
             RunGo::Reward(_) | RunGo::Upgrade(_) | RunGo::Found(_) | RunGo::Take => {
                 self.offer_action(go)
             }
-            RunGo::Inventory => when(on(Screen::Map) && !self.broken(), |f| {
+            RunGo::Inventory => when((on(Screen::Map) || branches) && !self.broken(), |f| {
                 f.session.open_inventory();
             }),
             RunGo::Traveler
@@ -139,6 +140,8 @@ impl Fight {
     fn traveler_action(&self, go: RunGo) -> Option<Act> {
         let s = &self.session;
         let on = |x: Screen| s.screen == x;
+        // Its pages can be turned where it is only read.
+        let shown = on(Screen::Traveler) || self.traveler_over();
         match go {
             RunGo::Traveler => when(on(Screen::Map) && !self.broken(), |f| {
                 f.session.open_traveler();
@@ -152,14 +155,15 @@ impl Fight {
             RunGo::PlacePoint => when(on(Screen::Traveler) && s.stat_pick().is_some(), |f| {
                 f.session.place_point();
             }),
-            RunGo::Tree => when(on(Screen::Traveler) && s.pages.tree().is_none(), |f| {
+            RunGo::Tree if on(Screen::Inventory) && !self.traveler_over() => {
+                when(s.can_leave_for_tree(), |f| f.session.leave_for_tree())
+            }
+            RunGo::Tree => when(shown && s.pages.tree().is_none(), |f| {
                 f.session.open_tree();
             }),
-            RunGo::TreePower(i) => {
-                when(on(Screen::Traveler) && s.pages.tree().is_some(), move |f| {
-                    f.session.show_tree_power(i);
-                })
-            }
+            RunGo::TreePower(i) => when(shown && s.pages.tree().is_some(), move |f| {
+                f.session.show_tree_power(i);
+            }),
             RunGo::TreeBranch(i) => when(on(Screen::Traveler) && s.can_choose(i), move |f| {
                 f.session.pick_branch(i);
             }),

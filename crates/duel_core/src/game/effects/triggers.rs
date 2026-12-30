@@ -34,13 +34,14 @@ impl Game {
             };
             let c = m.card;
             let has = self.card(c).effects.iter().any(|e| e.trigger == trigger);
-            if !has || self.side(w).used_once_per_turn.contains(&c) || self.outcome.is_some() {
+            if !has || self.limit_reached(w, c, |e| e.trigger == trigger) || self.outcome.is_some()
+            {
                 continue;
             }
             if self.only_wasted(w, c, trigger) || !self.effect_payable(w, c, trigger) {
                 continue;
             }
-            self.side_mut(w).used_once_per_turn.push(c);
+            self.mark_used(w, c, |e| e.trigger == trigger);
             self.pool_trigger(w, c, trigger, z);
         }
     }

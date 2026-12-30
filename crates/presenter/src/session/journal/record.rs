@@ -43,7 +43,7 @@ fn title(c: &Content, run: &Run, at: NodeRef) -> String {
             format!("Floor {floor}: event, {name}")
         }
         NodeKind::Chest => format!("Floor {floor}: a chest"),
-        NodeKind::Rest => format!("Floor {floor}: a campfire"),
+        NodeKind::Rest => format!("Floor {floor}: a meditation spot"),
         NodeKind::Reminder => format!("Floor {floor}: the Reminder"),
     }
 }

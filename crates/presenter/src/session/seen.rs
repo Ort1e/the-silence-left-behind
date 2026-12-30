@@ -124,10 +124,16 @@ impl Session {
         // The bot's run, watched, shows nothing to the collection.
         if !self.mirror.detached() && !run.cheated {
             let ids = shown_by(&self.content, run);
-            self.keeper.save.progress.seen.extend(ids);
-            let binders = &mut self.keeper.save.progress.binders;
-            let binder = binders.entry(run.archetype.clone()).or_default();
-            binder.keep(&self.content, run);
+            let progress = &mut self.keeper.save.progress;
+            progress.see(ids);
+            let binder = progress.binders.entry(run.archetype.clone()).or_default();
+            let had = binder.pieces.clone();
+            if binder.keep(&self.content, run) {
+                let new = binder.pieces.keys().filter(|id| !had.contains_key(*id));
+                let new: Vec<String> = new.cloned().collect();
+                let gear = &mut progress.fresh.gear;
+                gear.entry(run.archetype.clone()).or_default().extend(new);
+            }
         }
         self.note_run();
     }

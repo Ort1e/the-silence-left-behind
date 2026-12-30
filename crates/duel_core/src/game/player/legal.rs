@@ -234,7 +234,9 @@ impl Game {
         let mut seen: Vec<CardId> = Vec::new();
         for (i, &c) in p.graveyard.iter().enumerate() {
             if seen.contains(&c)
-                || p.used_once_per_turn.contains(&c)
+                || self.limit_reached(Who::Player, c, |e| {
+                    e.trigger == Trigger::BanishFromGraveyard
+                })
                 || self.spent(Who::Player, c)
                 || only.is_some_and(|f| !f.matches(self.card(c)))
             {
@@ -278,8 +280,8 @@ impl Game {
     pub(in crate::game) fn monster_effect_actions(&self, quick_only: bool) -> Vec<PlayerAction> {
         let mut out = Vec::new();
         let p = &self.board.player;
-        for z in 0..self.rules.zones {
-            let Some(m) = p.monsters[z].as_ref().filter(|m| m.acts()) else {
+        for (z, m) in p.monsters.iter().enumerate().take(self.rules.zones) {
+            let Some(m) = m.as_ref().filter(|m| m.acts()) else {
                 continue;
             };
             let d = self.card(m.card);
@@ -288,7 +290,7 @@ impl Game {
             }) else {
                 continue;
             };
-            if (e.once_per_turn && p.used_once_per_turn.contains(&m.card))
+            if self.limit_reached(Who::Player, m.card, |x| x.trigger == e.trigger)
                 || self.spent(Who::Player, m.card)
             {
                 continue;

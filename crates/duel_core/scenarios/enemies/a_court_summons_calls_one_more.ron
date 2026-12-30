@@ -1,0 +1,21 @@
+// Verdant Summons (continuous spell): it special summons 1 more Verdant monster at the start of each of its turns.
+#![enable(implicit_some)]
+(
+    rule: "Verdant Summons calls one more monster of the court",
+    doc: "docs/design/enemies.md#boss-verdant-verdict",
+    against: "verdant_verdict",
+    board: (
+        player: (deck: [], life: 100000),
+        enemy: (life: 12000),
+    ),
+    enemy_pools: (
+        (monsters: ["vv_rootling", "vv_rootwall"], spells: [], traps: [], opening: "vv_summons"),
+        (monsters: [], spells: [], traps: []),
+        (monsters: [], spells: [], traps: []),
+    ),
+    steps: [
+        Do(EndTurn),
+        Do(EndTurn),
+        Expect((turn: 3, enemy: (monsters: ["vv_rootling", "vv_rootwall"]))),
+    ],
+)

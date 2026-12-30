@@ -20,7 +20,7 @@ impl Game {
         let Some((card, zone, answers)) = self.negation(w) else {
             return false;
         };
-        self.side_mut(w).used_once_per_turn.push(card);
+        self.mark_used(w, card, |e| matches!(e.action, Action::NegateSpellTrap));
         crate::used::named(&self.reg, card, "Action", "NegateSpellTrap");
         self.focus = Some((w, Zone::Monster(zone)));
         let r = Resolution::new(w, Some(card), None, Some(zone));

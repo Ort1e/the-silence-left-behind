@@ -68,6 +68,7 @@ pub fn plugin(app: &mut App) {
             Update,
             (
                 stop_button,
+                spawn::run_bar,
                 lines,
                 life,
                 button::enabled.in_set(Draw::Buttons),
@@ -75,6 +76,7 @@ pub fn plugin(app: &mut App) {
                 side_buttons,
                 relics::chips,
                 button::paint,
+                preview::take,
                 preview::keep,
                 preview::preview,
                 preview::bar,

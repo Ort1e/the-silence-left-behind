@@ -15,6 +15,7 @@ pub enum Help {
     KeyHand,
     KeyDeck,
     KeyLog,
+    KeyTraveler,
     KeyOlder,
     KeyNewer,
     KeyMenu,
@@ -28,6 +29,8 @@ pub enum Help {
     Hand,
     Deck,
     Log,
+    /// The traveler's page.
+    Traveler,
     Older,
     Newer,
     Mute,

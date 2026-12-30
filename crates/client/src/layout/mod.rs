@@ -3,6 +3,7 @@
 //! parts and screens in a file per owner.
 
 pub mod action_bar;
+pub mod binder;
 pub mod button;
 pub mod cards;
 pub mod collection;

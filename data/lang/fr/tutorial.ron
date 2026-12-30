@@ -16,5 +16,5 @@
     "let_pass": "{card:unfinished_spire} permet aussi à votre cimetière de répondre au tour ennemi. Inutile ici : laissez faire.",
     "tribute": "{card:hollow_plate} est votre gros attaquant. De niveau 5, il demande un tribut : invoquez-le en donnant la Berceuse, qui a fait son travail.",
     "attack": "L'ennemi n'a plus de monstre. Attaquez avec {card:hollow_plate} pour frapper directement ses PV.",
-    "done": "Gagné ! Retenez le chemin : un monstre Cortège va chercher ce qu'il vous faut, puis paie votre gros attaquant. Le bouton Aide explique le reste.",
+    "done": "Gagné ! Dans votre deck, les deux {card:hollow_plate} concluent les combats : un monstre Cortège va en chercher un, puis sert de tribut pour l'invoquer. Le bouton Aide explique le reste.",
 }

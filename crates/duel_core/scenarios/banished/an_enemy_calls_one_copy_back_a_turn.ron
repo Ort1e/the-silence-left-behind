@@ -1,0 +1,13 @@
+// Two copies of the same fish wait among the enemy's banished cards; its return is once per turn, by name: in its
+// turn one comes back and the other stays.
+#![enable(implicit_some)]
+(
+    rule: "A main-phase return from the banished cards is used once a turn by all copies",
+    doc: "docs/design/enemies.md",
+    against: "pit",
+    board: (enemy: (banished: ["pt_scale", "pt_scale"])),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (monsters: ["pt_scale"], banished: ["pt_scale"]))),
+    ],
+)

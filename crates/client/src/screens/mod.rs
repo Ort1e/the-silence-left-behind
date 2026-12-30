@@ -4,6 +4,7 @@ mod cards;
 mod challenge;
 mod rest;
 pub use challenge::watch::PickTag;
+mod binder;
 mod chest;
 mod collection;
 mod confirm;
@@ -124,6 +125,7 @@ fn draw(
                 Some(Covering::Report) => report::draw(c, &fight, &icons),
                 Some(Covering::Log) => journal::draw(c, &fight, &icons),
                 Some(Covering::Relics) => relics::draw(c, &fight, &icons),
+                Some(Covering::Traveler) => stats::read(c, &fight, &icons),
                 Some(Covering::Deck) => deck::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Map)) => map::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Inventory)) => inventory::draw(c, &fight, &icons),
@@ -158,6 +160,9 @@ fn draw(
                 Some(Covering::Screen(Screen::Guide)) => guide::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Collection)) => {
                     collection::draw(c, &fight, &icons, &scrolled)
+                }
+                Some(Covering::Screen(Screen::Binder)) => {
+                    binder::draw(c, &fight, &icons, &scrolled)
                 }
                 Some(Covering::Screen(Screen::Notes)) => notes::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Credits)) => credits::draw(c, &fight, &icons),
@@ -320,6 +325,9 @@ pub fn about(f: &Fight, go: Go) -> Option<[String; 3]> {
         Go::Run(RunGo::Reward(_) | RunGo::Upgrade(_)) => card_of(f, go).map(|c| cards::about(f, c)),
         Go::Run(RunGo::Shelf(i)) => shop::about(f, i),
         Go::Run(RunGo::EventChoice(i)) => event::named_card(f, i).map(|c| cards::about(f, c)),
+        Go::Nav(NavGo::Entry(i)) if f.session.screen == Screen::Binder => {
+            view::BinderView::of(&f.session).about(i)
+        }
         Go::Nav(NavGo::Entry(i)) => collection::about(f, i),
         go => setup::about(f, go),
     }

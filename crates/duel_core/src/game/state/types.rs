@@ -147,9 +147,8 @@ pub struct Side {
     /// ATK bonuses to this side's matching monsters until the end of the turn they were given in (cleared when that
     /// turn ends). Examples: Crowd's Toll, Gilded Visor (`battle/a_turn_boost_ends_with_your_turn`).
     pub turn_boosts: Vec<(Filter, i32)>,
-    pub(in crate::game) used_once_per_turn: Vec<CardId>,
-    /// `OnLifePaid` and `OnLifeRegained` effects used this turn: each card name has one of each.
-    pub(in crate::game) used_life_triggers: Vec<(CardId, Trigger)>,
+    /// Limited effects used this turn: the card name and the effect's place on the card (`limits.rs`).
+    pub(in crate::game) used_once_per_turn: Vec<(CardId, usize)>,
     /// Relics and pieces of gear.
     pub(crate) perks: Perks,
     /// Cards whose once-per-fight effect was used.

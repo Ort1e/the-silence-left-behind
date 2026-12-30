@@ -18,6 +18,7 @@ mod demo;
 mod fight;
 mod flavor;
 mod flow;
+mod fresh;
 mod gear;
 mod guide;
 mod inventory;

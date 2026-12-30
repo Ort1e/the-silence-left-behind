@@ -85,9 +85,10 @@ fn the_map_has_its_run_bar_and_back_at_the_spec_rects_in_both_layouts() {
     let menu = Target::Screen(Go::Over(OverGo::RunMenu));
     let backs: Vec<Rect> = shown.iter().filter(|b| b.0 == menu).map(|b| b.1).collect();
     assert!(backs.contains(&action_bar::back()), "Back at its rect");
-    for a in Action::shown() {
+    for a in Action::shown(true) {
         let spot = run_bar::action(*a).expect("a button of the bar");
         let go = match a {
+            Action::Traveler => Go::Over(OverGo::Traveler),
             Action::Deck => Go::Over(OverGo::Deck),
             Action::Log => Go::Over(OverGo::Log),
             Action::Help => Go::Nav(NavGo::Guide),

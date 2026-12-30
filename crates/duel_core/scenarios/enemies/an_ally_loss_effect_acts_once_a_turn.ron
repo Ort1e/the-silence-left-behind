@@ -1,0 +1,18 @@
+// Symbiote Colony Heart heals 500 when an ally is destroyed, once per turn. Your two Scepters of Silence destroy its
+// two Vinelets in the same turn: the two attacks deal 1000 damage and it heals only once (5000 -> 4500).
+#![enable(implicit_some)]
+(
+    rule: "An effect that answers an ally's destruction does it once a turn",
+    doc: "docs/design/enemies.md#the-symbiotes",
+    against: "symbiotes",
+    first: Enemy,
+    board: (
+        player: (monsters: ["scepter_of_silence", "scepter_of_silence"]),
+        enemy: (monsters: ["sy_vinelet", "sy_vinelet", "sy_colony_heart"], life: 5000),
+    ),
+    steps: [
+        Do(Attack(attacker: "scepter_of_silence", target: "sy_vinelet")),
+        Do(Attack(attacker: "scepter_of_silence", target: "sy_vinelet")),
+        Expect((enemy: (monsters: ["sy_colony_heart"], life: 4500))),
+    ],
+)

@@ -22,7 +22,7 @@ enum Back {
 }
 
 /// Every screen, with what Esc does and whether Start opens the run menu.
-const TABLE: [(Screen, Back, bool); 27] = [
+const TABLE: [(Screen, Back, bool); 28] = [
     (Screen::Menu, Back::Nothing, false),
     (Screen::NewRun, Back::Leaves, false),
     (Screen::TutorialOffer, Back::Leaves, false),
@@ -36,6 +36,7 @@ const TABLE: [(Screen, Back, bool); 27] = [
     (Screen::Help, Back::Leaves, false),
     (Screen::Guide, Back::Leaves, false),
     (Screen::Collection, Back::Leaves, false),
+    (Screen::Binder, Back::Leaves, false),
     (Screen::Notes, Back::Leaves, false),
     (Screen::Credits, Back::Leaves, false),
     (Screen::Map, Back::Menu, true),
@@ -125,6 +126,7 @@ fn the_table_lists_every_screen_once() {
         | Screen::Help
         | Screen::Guide
         | Screen::Collection
+        | Screen::Binder
         | Screen::Notes
         | Screen::Credits => 1,
     };
@@ -196,7 +198,7 @@ fn the_run_menu_lists_its_items_and_back_returns_to_it_from_each() {
     let items: Vec<_> = fight(&mut app)
         .run_menu_items()
         .into_iter()
-        .map(|(_, t)| t)
+        .map(|(_, _, t)| t)
         .collect();
     for go in [
         Go::Over(OverGo::RunMenu),

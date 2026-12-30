@@ -6,9 +6,11 @@ pub mod analytics;
 pub mod changelog;
 pub mod credits;
 pub mod cue;
+pub mod destination;
 pub mod icon;
 pub mod intent;
 pub mod nav;
+
 pub mod save;
 pub mod scene;
 pub mod session;
@@ -26,6 +28,7 @@ pub use duel_core::run::{Map, NodeKind, NodeRef, Unlock};
 pub use duel_core::{CardId, Content, Lang, Outcome, Rarity, Setup, Who, Zone};
 
 pub use cue::Cue;
+pub use destination::Destination;
 pub use duel_core::run::Stat;
 pub use icon::Icon;
 pub use intent::{Intent, Item, Selection, Verb};

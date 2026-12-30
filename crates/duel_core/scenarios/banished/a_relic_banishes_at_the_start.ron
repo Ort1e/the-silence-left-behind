@@ -11,6 +11,6 @@
         (id: "test_lych_lantern", effect: Some(StartBanished(count: 1, filter: (archetype: Some("dirgewrought"), monster: true)))),
     ],
     steps: [
-        Expect((prompt: false, player: (banished: ["knell_golem"]))),
+        Expect((prompt: false, player: (banished: ["sexton"]))),
     ],
 )

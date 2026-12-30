@@ -12,6 +12,7 @@ pub enum Covering {
     Report,
     Log,
     Relics,
+    Traveler,
     Deck,
     Screen(Screen),
 }
@@ -25,6 +26,7 @@ impl Fight {
             Overlay::Report(_) => Some(Covering::Report),
             Overlay::Log(_) => self.log_over().then_some(Covering::Log),
             Overlay::Relics => self.relics_over().then_some(Covering::Relics),
+            Overlay::Traveler => self.traveler_over().then_some(Covering::Traveler),
             Overlay::Deck => self.deck_over().then_some(Covering::Deck),
             Overlay::Board => Some(Covering::Board),
             Overlay::Abandon

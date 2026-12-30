@@ -5,8 +5,6 @@ use crate::session::Speed;
 
 super::keys::keys! { "Options";
 pub enum Options {
-    /// The button that opens them, in a fight and on the map.
-    Open,
     Title,
     Paused,
     PausedHint,

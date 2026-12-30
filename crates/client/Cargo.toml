@@ -1,6 +1,6 @@
 [package]
 name = "client"
-version = "1.11.0-beta"
+version = "1.11.1-beta"
 edition = "2024"
 license.workspace = true
 repository.workspace = true

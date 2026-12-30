@@ -21,9 +21,11 @@ pub enum Overlay {
     RunMenu,
     /// Options: the choice list of one setting, over the options screen.
     OptionsPick(OptionPick),
-    /// The run's deck, the relics and the journal: only read, one at a time.
+    /// The run's deck, the relics, the traveler and the journal: only read, one at a time.
     Deck,
     Relics,
+    /// The traveler's stats, gear and branches.
+    Traveler,
     /// The journal at this page (`None`: the newest).
     Log(Option<usize>),
     Report(ReportPanel),
@@ -41,6 +43,7 @@ pub enum Sheet {
     OptionsPick,
     Deck,
     Relics,
+    Traveler,
     Log,
     Report,
     Abandon,
@@ -56,6 +59,7 @@ impl Overlay {
             Overlay::OptionsPick(_) => Sheet::OptionsPick,
             Overlay::Deck => Sheet::Deck,
             Overlay::Relics => Sheet::Relics,
+            Overlay::Traveler => Sheet::Traveler,
             Overlay::Log(_) => Sheet::Log,
             Overlay::Report(_) => Sheet::Report,
             Overlay::Abandon => Sheet::Abandon,
@@ -94,13 +98,17 @@ impl Navigation {
         }
     }
 
-    /// The deck, the relics and the journal: they stay with the screen they were opened on.
+    /// The deck, the relics, the traveler and the journal: they stay with the screen they were opened on.
     pub fn close_reading(&mut self) {
-        self.stack
-            .retain(|o| !matches!(o.sheet(), Sheet::Deck | Sheet::Relics | Sheet::Log));
+        self.stack.retain(|o| {
+            !matches!(
+                o.sheet(),
+                Sheet::Deck | Sheet::Relics | Sheet::Traveler | Sheet::Log
+            )
+        });
     }
 
-    /// Opens or closes one of those three; the two others close.
+    /// Opens or closes one of those; the others close.
     pub fn toggle_reading(&mut self, o: Overlay) {
         let was = self.has(o.sheet());
         self.close_reading();

@@ -1,0 +1,18 @@
+// Three monsters fill the zones. A test spell draws Rotting Burden: it can't be summoned and stays in hand.
+#![enable(implicit_some)]
+(
+    rule: "A card that summons itself when drawn stays in your hand when no monster zone is free",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(1))]),
+    ],
+    board: (
+        player: (hand: ["tc_draw"], monsters: ["knight", "sexton", "clangbone"], deck: ["rotting_burden"]),
+    ),
+    steps: [
+        Do(Spell(card: "tc_draw")),
+        Expect((player: (hand: ["rotting_burden"], monsters: ["knight", "sexton", "clangbone"]))),
+        Can(EndTurn),
+    ],
+)

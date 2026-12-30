@@ -128,7 +128,7 @@ impl Game {
     fn ability_usable(&self, w: Who, c: CardId, t: Trigger) -> bool {
         self.has_trigger(c, t)
             && !self.banished_effect_locked(w, c, t)
-            && !self.side(w).used_once_per_turn.contains(&c)
+            && !self.limit_reached(w, c, |e| e.trigger == t)
             && !self.spent(w, c)
             && self.effect_payable(w, c, t)
             && !self.only_wasted(w, c, t)
@@ -162,7 +162,7 @@ impl Game {
         } else {
             return;
         };
-        self.side_mut(w).used_once_per_turn.push(card);
+        self.mark_used(w, card, |e| e.trigger == trigger);
         self.note(LogEntry::Card {
             who: w,
             deed: Deed::ActivateEffect,

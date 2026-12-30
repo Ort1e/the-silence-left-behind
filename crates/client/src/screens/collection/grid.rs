@@ -9,12 +9,14 @@ use crate::look::card;
 use crate::look::card_face;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
+use crate::look::new_mark;
 use crate::look::theme::{self, text};
 use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, OverGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
+use presenter::text::Collection;
 use presenter::view::{CardView, Page};
 
 /// Room kept around the cards inside the scroll area: their shadow and edge glow stay visible.
@@ -97,5 +99,12 @@ fn slot(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, v: &CardView, si
             Clickable(Target::Screen(Go::Over(OverGo::Look(id)))),
         ));
     }
-    e.with_children(|c| card_face::face(c, icons, f.session.voice(), v, size));
+    let s = &f.session;
+    let id = v.card.map(|id| &s.content.cards.get(id).id);
+    e.with_children(|c| {
+        card_face::face(c, icons, s.voice(), v, size);
+        if id.is_some_and(|id| s.marked(id)) {
+            new_mark::on_card(c, s.say(Collection::New));
+        }
+    });
 }

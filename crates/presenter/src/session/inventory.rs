@@ -16,8 +16,9 @@ pub struct Inventory {
 }
 
 impl Session {
-    /// Map: opens the inventory.
+    /// Map, or the branches of the powers: opens the inventory.
     pub fn open_inventory(&mut self) {
+        self.close_tree();
         self.show_inventory(None);
     }
 
@@ -47,6 +48,21 @@ impl Session {
         self.pages.set_inventory(Some(inventory));
         self.error = None;
         self.screen = Screen::Inventory;
+    }
+
+    /// Inventory, from the map: can its powers' branches be opened? Not before a fight, which waits.
+    pub fn can_leave_for_tree(&self) -> bool {
+        self.screen == Screen::Inventory && self.pages.inventory().is_some_and(|i| i.then.is_none())
+    }
+
+    /// Inventory: leaves it, on the powers' branches.
+    pub fn leave_for_tree(&mut self) {
+        if !self.can_leave_for_tree() {
+            return;
+        }
+        self.leave_inventory();
+        self.open_traveler();
+        self.open_tree();
     }
 
     /// Inventory: equips the chosen powers, then goes back to the map, or starts the fight.

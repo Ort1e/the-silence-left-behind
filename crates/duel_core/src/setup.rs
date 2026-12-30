@@ -38,8 +38,11 @@ pub struct Setup {
     pub start_energy: u32,
     /// Run the enemy turn one `Game::step()` at a time (the front end).
     pub stepping: bool,
-    /// A fight on a floor below the run's chest: the enemy plays only its first `rules.map.pools_before_chest` pools.
+    /// A fight on a floor below the run's chest: the enemy plays only its first pools
+    /// (`pools_before_chest`).
     pub before_chest: bool,
+    /// The pools played below the chest floor (the run's biome's); `None` = `Content::home_pools_before_chest`.
+    pub pools_before_chest: Option<usize>,
     /// Enemy turns per pool (the run's biome's `pool_turns`); `None` = the biome that lists the enemy first.
     pub pool_turns: Option<u32>,
     /// The percent of its life points the enemy starts with (the biome's `enemy_life_curve`, `Run::enemy_life_percent`);
@@ -119,7 +122,10 @@ pub fn fight_with(
             max_life: setup.max_life,
             energy: setup.start_energy,
             stepping: setup.stepping,
-            last_pool: match c.rules.map.pools_before_chest {
+            last_pool: match setup
+                .pools_before_chest
+                .or_else(|| c.home_pools_before_chest(&e.id))
+            {
                 Some(n) if setup.before_chest => Some(n.saturating_sub(1)),
                 _ => None,
             },

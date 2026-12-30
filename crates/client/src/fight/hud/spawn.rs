@@ -19,7 +19,8 @@ use crate::{Playing, place};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
 use presenter::Icon;
-use presenter::Who;
+use presenter::view::RunBarView;
+use presenter::{Lang, Who};
 
 /// A root of the HUD.
 #[derive(Component)]
@@ -29,8 +30,8 @@ pub(super) struct Hud;
 #[derive(Component)]
 pub(super) struct SideButtons;
 
-pub(super) fn spawn(mut commands: Commands, playing: Res<Playing>, icons: Res<Icons>) {
-    run_bar(&mut commands, &playing, &icons);
+pub(super) fn spawn(mut commands: Commands, icons: Res<Icons>) {
+    commands.spawn((Hud, frame::FightBar, Node::default(), Pickable::IGNORE));
     player_bar(&mut commands, &icons);
     side_buttons(&mut commands);
     preview_panel(&mut commands);
@@ -76,21 +77,42 @@ fn preview_panel(commands: &mut Commands) {
         .with_children(|c| scroll::bar(c, beside, panel));
 }
 
-/// The RunBar on top; the enemy's slot is filled here, with the parts that follow the fight.
-fn run_bar(commands: &mut Commands, playing: &Playing, icons: &Icons) {
+/// What the RunBar of a fight says that its live parts don't: written again when it changes.
+#[derive(PartialEq)]
+pub(super) struct Said {
+    lang: Lang,
+    /// The floor and the Traveler button, in a run.
+    run: Option<[String; 2]>,
+    /// The acts of a boss.
+    notches: Vec<u32>,
+}
+
+/// The RunBar on top; the enemy's slot is filled here, with the parts that follow the fight. The fight's parts are
+/// there from the start of the game, on the menu: each fight, in a run or not, needs its own bar.
+pub(super) fn run_bar(
+    mut commands: Commands,
+    playing: Res<Playing>,
+    icons: Res<Icons>,
+    root: Single<Entity, With<frame::FightBar>>,
+    mut said: Local<Option<Said>>,
+) {
     let f = &playing.0;
-    commands
-        .spawn((Hud, frame::FightBar, Node::default(), Pickable::IGNORE))
-        .with_children(|c| {
-            frame::fight_bar(c, f, icons);
-            let notches = f
-                .session
-                .bout
-                .table()
-                .map(|g| g.act_notches())
-                .unwrap_or_default();
-            enemy_slot(c, icons, &notches);
-        });
+    let table = f.session.bout.table();
+    let now = Said {
+        lang: f.session.lang(),
+        run: RunBarView::of(&f.session).map(|r| [r.floor, r.traveler]),
+        notches: table.map(|g| g.act_notches()).unwrap_or_default(),
+    };
+    if said.as_ref() == Some(&now) {
+        return;
+    }
+    let mut root = commands.entity(*root);
+    root.despawn_related::<Children>();
+    root.with_children(|c| {
+        frame::fight_bar(c, f, &icons);
+        enemy_slot(c, &icons, &now.notches);
+    });
+    *said = Some(now);
 }
 
 fn life_bar(

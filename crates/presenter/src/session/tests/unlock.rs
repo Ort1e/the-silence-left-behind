@@ -108,7 +108,7 @@ fn a_locked_class_is_refused_and_hidden_until_its_unlock() {
         .unlocked
         .push(Unlock::Doctrine("lychgate".to_owned()));
     assert_eq!(names(&s), ["dirgewrought", "lychgate"]);
-    assert_eq!(pages(&s), locked + 2);
+    assert_eq!(pages(&s), locked + 1);
     assert_eq!(page_count(&s), pages(&s));
 }
 

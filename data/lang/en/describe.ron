@@ -97,6 +97,7 @@
         "ReturnAttackerOrHalve": "return the attacking monster to its owner's hand if its level is {n} or less, otherwise halve its ATK",
         "BurnEachTurn": "<|apply this effect: >at the start of each of your turns, deal {n} damage",
         "AttackToll": "<|apply this effect: >each attack of the opponent (on you or your monsters) costs them {n} Life Points",
+        "SpecialSummonSelf": "<you special summon this card|special summon this card>",
         "MustNormalSummon": "<you must normal summon this card|normal summon this card>",
         "DestroySelf": "destroy this card",
         "FlipFaceDown": "turn 1 face-up monster on the field face-down in defense position (except a Cortege monster): it loses everything affecting it",

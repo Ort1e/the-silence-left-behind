@@ -35,6 +35,7 @@ impl Fight {
             OverGo::Log => when(self.log_at_hand(), |f| f.toggle_log()),
             OverGo::LogPage(p) => when(self.log_over(), move |f| f.nav.open(Overlay::Log(Some(p)))),
             OverGo::Relics => when(self.relics_at_hand(), |f| f.toggle_relics()),
+            OverGo::Traveler => when(self.traveler_at_hand(), |f| f.toggle_traveler()),
             OverGo::Look(_) => None,
             OverGo::Board => when(self.board_at_hand(), |f| f.nav.toggle(Overlay::Board)),
             OverGo::Report => when(self.report_at_hand(), |f| f.toggle_report()),

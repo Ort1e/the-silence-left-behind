@@ -11,9 +11,11 @@
         events: ["forgotten_blade", "forgotten_offering", "hollow_well", "last_campsite", "old_passage", "open_burrow", "root_bargain", "shed_antlers", "the_snare", "toll_stone", "verdant_spring"],
         enemy_life_points: (4000, 8000),
         boss_life_points: (8000, 12000),
-        // Enemy life by floor of the map (percent): a gentler start, full life from the chest floor.
-        enemy_life_curve: [(from_floor: 0, percent: 80), (from_floor: 5, percent: 100)],
+        // Enemy life by floor of the map (percent): the road to the first boss is easy (`devtools early`).
+        enemy_life_curve: [(from_floor: 0, percent: 40), (from_floor: 5, percent: 60)],
         // The backdrop's light by screen (sRGB, 0 to 1): night blue, moss, campfire, dawn green.
+        // Below the chest its enemies stay on their first pool (the user: an easy road up to the boss).
+        pools_before_chest: Some(1),
         lights: Some((fight: (0.125, 0.14, 0.215), map: (0.10, 0.165, 0.185), site: (0.19, 0.15, 0.10), end: (0.11, 0.18, 0.145))),
     ),
     // Its own enemies are The Veiled and the Dirgewrought mirror; the other places are Deep Forest fillers, swapped

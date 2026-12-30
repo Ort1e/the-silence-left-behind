@@ -6,6 +6,15 @@ use duel_core::run::challenge::RunResult;
 use duel_core::run::unlock::run_end_unlocks;
 
 impl Progress {
+    /// Cards and relics seen face up: those never seen before are new.
+    pub fn see(&mut self, ids: impl IntoIterator<Item = String>) {
+        for id in ids {
+            if self.seen.insert(id.clone()) {
+                self.fresh.found.insert(id);
+            }
+        }
+    }
+
     /// Keeps `result` if it beats the class's best: a win over a loss, then the floors cleared.
     pub(crate) fn keep_best(&mut self, archetype: &str, result: RunResult) {
         let better = |old: &RunResult| (result.won, result.floors) > (old.won, old.floors);

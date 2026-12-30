@@ -13,7 +13,10 @@ impl Game {
         f: &Filter,
         choice: Option<CardId>,
     ) {
-        if let Some(i) = self.find(w, pile, f, choice) {
+        // The zone may have been taken since the activation (a curse drawn meanwhile): the card stays in its pile.
+        if self.side(w).free_monster_zone().is_some()
+            && let Some(i) = self.find(w, pile, f, choice)
+        {
             let (c, from) = self.take(w, pile, i);
             self.summon(w, c, How::Special, from);
         }
@@ -27,6 +30,9 @@ impl Game {
         summon: &Action,
     ) {
         let Some(cortege) = choice else { return };
+        if self.board.player.free_monster_zone().is_none() {
+            return;
+        }
         let Some(materials) = self.graveyard_cortege_materials(cortege, summon) else {
             return;
         };
@@ -68,6 +74,18 @@ impl Game {
             && w == Who::Player
         {
             self.board.player.must_summon.push(c);
+        }
+    }
+
+    /// `SpecialSummonSelf`: your effect's card leaves your hand for a free monster zone.
+    pub(super) fn special_summon_self(&mut self, w: Who, card: Option<CardId>) {
+        // Without a zone, `summon` would lose the card.
+        if w == Who::Player
+            && self.board.player.free_monster_zone().is_some()
+            && let Some(i) = self.board.player.hand.iter().position(|&h| Some(h) == card)
+        {
+            let (c, from) = self.take(w, Pile::Hand, i);
+            self.summon(w, c, How::Special, from);
         }
     }
 

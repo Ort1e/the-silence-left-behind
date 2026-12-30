@@ -18,12 +18,14 @@
         ),
         (
             // Ravens: small damage every turn, a sentence that grows. The Verdict comes back if it was destroyed.
+            opening: Some("vv_summons"),
             monsters: ["vv_raven_witness", "vv_raven_crier", "vv_rootwall", "vv_rootling"],
             spells: ["vv_the_verdict", "vv_mounting_sentence", "vv_decree", "vv_subpoena"],
             traps: ["vv_gavel", "vv_contempt", "vv_entangling_writ"],
         ),
         (
             // The Guardian and the finisher.
+            opening: Some("vv_summons"),
             monsters: ["vv_guardian", "vv_raven_witness", "vv_raven_crier", "vv_buttress"],
             spells: ["vv_the_verdict", "vv_final_sentence", "vv_mounting_sentence", "vv_decree"],
             traps: ["vv_gavel", "vv_contempt", "vv_stay_of_roots"],

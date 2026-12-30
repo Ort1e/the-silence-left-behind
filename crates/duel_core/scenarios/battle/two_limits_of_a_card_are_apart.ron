@@ -1,0 +1,25 @@
+// The test Warden blocks one attack a turn, and once per turn keeps another monster from being destroyed. Your first
+// Scepter of Silence (2500 ATK) attacks the Warden: blocked. The second attacks its 100 ATK Page: the block is used
+// up, the protection isn't, and the Page stays.
+#![enable(implicit_some)]
+(
+    rule: "Two once-per-turn effects of a card are used up apart",
+    doc: "docs/design/game-design.md#costs--graveyard",
+    first: Enemy,
+    test_cards: [
+        (id: "tc_warden", kind: Monster, level: 4, atk: 100, def: 100, effects: [
+            (trigger: Continuous, action: BlockAttack, once_per_turn: true),
+            (trigger: Continuous, action: ProtectAllies((monster: true)), once_per_turn: true),
+        ]),
+        (id: "tc_page", kind: Monster, level: 4, atk: 100, def: 0),
+    ],
+    board: (
+        player: (monsters: ["scepter_of_silence", "scepter_of_silence"]),
+        enemy: (monsters: ["tc_warden", "tc_page"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "scepter_of_silence", target: "tc_warden")),
+        Do(Attack(attacker: "scepter_of_silence", target: "tc_page")),
+        Expect((enemy: (monsters: ["tc_warden", "tc_page"]))),
+    ],
+)

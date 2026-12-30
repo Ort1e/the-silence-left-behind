@@ -25,7 +25,7 @@ impl Session {
             if self.flow.run().is_some() && !detached && !demo {
                 let cards = &self.content.cards;
                 let shown = seen::shown(&e).into_iter().map(|c| cards.get(c).id.clone());
-                self.keeper.save.progress.seen.extend(shown);
+                self.keeper.save.progress.see(shown);
             }
             match &e {
                 GameEvent::Logged(i) => line = *i,

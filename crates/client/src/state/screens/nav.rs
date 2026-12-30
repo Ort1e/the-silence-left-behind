@@ -15,8 +15,8 @@ impl Fight {
                 f.session.screen = Screen::Help;
             }),
             NavGo::Guide => {
-                let at_hand = on(Screen::Menu) || on(Screen::Options) || on(Screen::Map);
-                let here = at_hand || on(Screen::Fight) || self.run_menu_over();
+                let at_hand = on(Screen::Menu) || on(Screen::Options) || on(Screen::Fight);
+                let here = at_hand || self.run_menu_at_hand();
                 when(here && !self.broken(), |f| f.session.open_guide())
             }
             NavGo::GuideAt(id) => {
@@ -37,6 +37,7 @@ impl Fight {
                     Screen::Setup,
                     Screen::Options,
                     Screen::Collection,
+                    Screen::Binder,
                     Screen::Notes,
                     Screen::Credits,
                     Screen::Help,
@@ -67,7 +68,10 @@ impl Fight {
                 when(here, |f| f.session.open_menu())
             }
             NavGo::NewRun => when(on(Screen::Menu), |f| f.session.open_new_run()),
-            NavGo::AskReset => when(on(Screen::Menu) && s.can_reset(), |f| f.session.ask_reset()),
+            NavGo::AskReset => {
+                let here = on(Screen::Options) && !s.paused();
+                when(here && s.can_reset(), |f| f.session.ask_reset())
+            }
             NavGo::Reset => when(on(Screen::ResetProgress) && s.can_reset(), |f| {
                 f.session.reset_progress();
             }),
@@ -85,8 +89,14 @@ impl Fight {
             NavGo::Collection => when(on(Screen::Menu), |f| f.session.open_collection()),
             NavGo::CollectionPage(i) => when(
                 on(Screen::Collection) && i < view::page_count(s),
-                move |f| f.session.pages.show_collection_page(i),
+                move |f| f.session.turn_collection(i),
             ),
+            NavGo::Binder => when(on(Screen::Menu), |f| f.session.open_binder()),
+            NavGo::BinderPage(i) => {
+                when(on(Screen::Binder) && i < view::binder_pages(s), move |f| {
+                    f.session.turn_binder(i);
+                })
+            }
             NavGo::Entry(_) => None,
             NavGo::Credits => when(on(Screen::Menu), |f| f.session.open_credits()),
             NavGo::Notes => when(on(Screen::Menu), |f| f.session.open_notes(crate::VERSION)),
@@ -139,6 +149,7 @@ impl Fight {
             Screen::Traveler => s.leave_traveler(),
             Screen::Event | Screen::Rest | Screen::Shop => s.card_back(),
             Screen::Help => s.screen = Screen::Options,
+            Screen::ResetProgress => s.keep_progress(),
             Screen::Guide => s.close_guide(),
             Screen::Options => s.close_options(),
             Screen::Notes => s.close_notes(),

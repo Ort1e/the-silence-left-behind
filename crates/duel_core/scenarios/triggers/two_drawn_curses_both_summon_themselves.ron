@@ -1,0 +1,19 @@
+// A test spell draws 2, both Rotting Burdens: each summons itself at once; you order their two effects.
+#![enable(implicit_some)]
+(
+    rule: "Two cards that summon themselves when drawn both do at once",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(2))]),
+    ],
+    board: (
+        player: (hand: ["tc_draw"], deck: ["rotting_burden", "rotting_burden"]),
+    ),
+    steps: [
+        Do(Spell(card: "tc_draw")),
+        Do(Use(card: "rotting_burden")),
+        Expect((prompt: false, player: (hand: [], monsters: [], graveyard: ["tc_draw", "rotting_burden", "rotting_burden"]))),
+        Can(EndTurn),
+    ],
+)

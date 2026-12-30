@@ -151,7 +151,10 @@ pub(super) fn about(f: &Fight, slot: usize) -> Option<[String; 3]> {
     match relic.filter(|_| slot == cards.len()) {
         Some((name, words)) => Some([name, price, words]),
         None => gear.map(|p| {
-            let words: Vec<String> = [Some(p.stats), p.set].into_iter().flatten().collect();
+            let words: Vec<String> = [Some(p.stats), p.worn, p.set]
+                .into_iter()
+                .flatten()
+                .collect();
             [p.name, price, words.join(". ")]
         }),
     }
@@ -303,6 +306,9 @@ fn gear_shelf(
         card::rarity_word(c, &piece.rarity_name, piece.rarity);
         c.spawn(centered(piece.slot.clone(), theme::NOTE, theme::MUTED));
         c.spawn(centered(piece.stats.clone(), theme::BODY_S, theme::GLOW));
+        if let Some(worn) = &piece.worn {
+            c.spawn(centered(worn.clone(), theme::BODY_S, theme::MUTED));
+        }
         if let Some(set) = &piece.set {
             c.spawn(centered(set.clone(), theme::BODY_S, theme::MUTED));
         }

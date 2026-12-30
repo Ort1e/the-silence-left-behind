@@ -137,6 +137,16 @@ fn traveler_as(s: &mut Session, named: Option<&str>) {
     }
 }
 
+/// A run's first fight, gear worn and in the bag, a point waiting.
+pub(super) fn traveler_in_fight(fight: &mut Fight) {
+    start_run(&mut fight.session);
+    if let Some(run) = fight.session.flow.run_mut() {
+        place::give_gear(run);
+        run.stats.points = 1;
+    }
+    to_first_fight(fight);
+}
+
 /// The traveler's page of a run with points.
 fn traveler(s: &mut Session, pick: bool) {
     if let Some(run) = s.flow.run_mut() {
@@ -176,6 +186,16 @@ pub(super) fn fill_binders(s: &mut Session) {
         };
         s.keeper.save.progress.binders.insert(class.clone(), binder);
     }
+}
+
+/// Everything found, and nothing looked at yet.
+pub(super) fn all_new(s: &mut Session) {
+    s.unlock_everything();
+    let progress = &mut s.keeper.save.progress;
+    progress.fresh.found = progress.seen.clone();
+    let binders = progress.binders.iter();
+    let gear = binders.map(|(class, b)| (class.clone(), b.pieces.keys().cloned().collect()));
+    progress.fresh.gear = gear.collect();
 }
 
 /// A new run, seen from where `mode` starts.

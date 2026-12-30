@@ -63,8 +63,8 @@ fn outcome_row(s: &Session, o: &EventOutcome) -> EffectRow {
     let (role, icon) = match o {
         EventOutcome::Life(n) if *n < 0 => (Cost, Icon::Hearts),
         EventOutcome::Life(_) => (Gain, Icon::HeartPlus),
-        EventOutcome::PayShards(_) => (Cost, Icon::Gems),
-        EventOutcome::Shards(..) => (Gain, Icon::Gems),
+        EventOutcome::PayShards(_) => (Cost, Icon::TwoCoins),
+        EventOutcome::Shards(..) => (Gain, Icon::TwoCoins),
         EventOutcome::NextFight(n) if *n > 0 => (Cost, Icon::CrossedSwords),
         EventOutcome::NextFight(_) => (Gain, Icon::CrossedSwords),
         EventOutcome::GainCurse(_) => (Curse, Icon::BrokenSkull),
@@ -98,8 +98,8 @@ pub(super) fn gain_row(s: &Session, archetype: &str, gain: &Gain) -> EffectRow {
     let (role, icon, card) = match gain {
         Gain::Life(n) if *n < 0 => (Cost, Icon::Hearts, None),
         Gain::Life(_) => (won, Icon::HeartPlus, None),
-        Gain::ShardsPaid(_) => (Cost, Icon::Gems, None),
-        Gain::Shards(_) => (won, Icon::Gems, None),
+        Gain::ShardsPaid(_) => (Cost, Icon::TwoCoins, None),
+        Gain::Shards(_) => (won, Icon::TwoCoins, None),
         Gain::NextFight(n) if *n > 0 => (Cost, Icon::CrossedSwords, None),
         Gain::NextFight(_) => (won, Icon::CrossedSwords, None),
         Gain::Card(id) if curse(*id) => (Curse, Icon::BrokenSkull, Some(*id)),

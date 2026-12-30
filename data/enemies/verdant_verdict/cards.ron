@@ -48,6 +48,15 @@
         archetypes: ["verdant"],
         effects: [(trigger: OnActivate, action: Burn(300))],
     ),
+    // The court calls one more to the stand: the boss's second summon, a card you can destroy.
+    (
+        id: "vv_summons",
+        kind: ContinuousSpell,
+        archetypes: ["verdant"],
+        effects: [
+            (trigger: AtTurnStart, action: SpecialSummonFromDeck((archetype: Some("verdant"), monster: true))),
+        ],
+    ),
     (
         id: "vv_decree",
         kind: Spell,

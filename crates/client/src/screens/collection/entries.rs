@@ -6,7 +6,6 @@ use crate::input::Clickable;
 use crate::input::scroll::{self, Memory, Reveals, Scrollable};
 use crate::layout::collection::GRID;
 use crate::look::hit_box;
-use crate::look::icons::Icons;
 use crate::look::panel;
 use crate::look::theme::{self, text};
 use crate::screens::setup::label;
@@ -16,13 +15,8 @@ use bevy::math::Rect;
 use bevy::prelude::*;
 use presenter::view::{Entry, Page};
 
-/// The page's titled entry lists (powers and relics, or a binder's pieces and sets).
-pub fn list(
-    c: &mut ChildSpawnerCommands,
-    icons: &Icons,
-    (number, page): (usize, &Page),
-    at: &Memory,
-) {
+/// The page's titled entry lists.
+pub fn list(c: &mut ChildSpawnerCommands, (number, page): (usize, &Page), at: &Memory) {
     let width = 420.0;
     let room = GRID;
     let area = Rect::new(
@@ -45,7 +39,7 @@ pub fn list(
             label(c, heading.clone());
             grid(c, |c| {
                 for (i, e) in entries.iter().enumerate() {
-                    entry(c, icons, e, offset + i, width);
+                    entry(c, e, offset + i, width);
                 }
             });
             offset += entries.len();
@@ -70,32 +64,17 @@ fn grid(c: &mut ChildSpawnerCommands, fill: impl FnOnce(&mut ChildSpawnerCommand
     .with_children(fill);
 }
 
-/// A power, relic, piece or set: its name and whether it is had; pointed at, its text.
-fn entry(c: &mut ChildSpawnerCommands, icons: &Icons, e: &Entry, i: usize, width: f32) {
+/// A power or relic: its name and whether it is had; pointed at, its text.
+fn entry(c: &mut ChildSpawnerCommands, e: &Entry, i: usize, width: f32) {
     let color = if e.on { theme::TEXT } else { theme::MUTED };
     let name = theme::TITLE;
     let line = theme::BODY_S;
-    let row = e.piece.is_some();
     c.spawn((
         Node {
             width: px(width),
             min_height: px(84.0),
-            flex_direction: if row {
-                FlexDirection::Row
-            } else {
-                FlexDirection::Column
-            },
-            align_items: if row {
-                AlignItems::Center
-            } else {
-                AlignItems::Stretch
-            },
-            justify_content: if row {
-                JustifyContent::FlexStart
-            } else {
-                JustifyContent::Center
-            },
-            column_gap: px(10.0),
+            flex_direction: FlexDirection::Column,
+            justify_content: JustifyContent::Center,
             padding: UiRect::axes(px(12.0), px(6.0)),
             border: px(2.0).all(),
             border_radius: BorderRadius::all(px(8.0)),
@@ -107,22 +86,10 @@ fn entry(c: &mut ChildSpawnerCommands, icons: &Icons, e: &Entry, i: usize, width
         Clickable(Target::Screen(Go::Nav(NavGo::Entry(i)))),
     ))
     .with_children(|c| {
-        if let Some((icon, rarity)) = e.piece {
-            let tint = rarity.map_or(theme::MUTED, |r| theme::rarity_color(Some(r)));
-            c.spawn(icons.node(icon, 36.0, tint));
+        c.spawn(text(e.name.clone(), name, color));
+        c.spawn(text(e.line.clone(), line, theme::MUTED));
+        if let Some(new) = &e.new {
+            c.spawn(text(new.clone(), theme::NOTE, theme::GLOW));
         }
-        let mut column = c.spawn((
-            Node {
-                flex_direction: FlexDirection::Column,
-                justify_content: JustifyContent::Center,
-                flex_shrink: 1.0,
-                ..default()
-            },
-            Pickable::IGNORE,
-        ));
-        column.with_children(|c| {
-            c.spawn(text(e.name.clone(), name, color));
-            c.spawn(text(e.line.clone(), line, theme::MUTED));
-        });
     });
 }

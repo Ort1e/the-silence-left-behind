@@ -1,17 +1,15 @@
-// Stage Fright wants a card discarded, and the hand is empty once it is summoned: it isn't destroyed, and it holds a
-// monster zone. The turn can go on.
+// Forgotten Line wants 3 cards eroded and the deck is empty: it isn't destroyed, and it holds a monster zone.
 #![enable(implicit_some)]
 (
     rule: "A curse whose cost can't be paid stays on the field",
-    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
     first: Player,
     board: (
-        player: (hand: [], deck: ["stage_fright"]),
+        player: (hand: [], deck: ["forgotten_line"]),
     ),
     steps: [
         Do(EndTurn),
-        Do(Summon(card: "stage_fright")),
-        Expect((prompt: false, player: (monsters: ["stage_fright"], graveyard: []))),
+        Expect((prompt: false, player: (monsters: ["forgotten_line"], graveyard: []))),
         Can(EndTurn),
     ],
 )

@@ -54,6 +54,11 @@ pub fn screen_key(s: presenter::Screen) -> usize {
     1000 + s as usize
 }
 
+/// The memory key of a traveler's page of the gear screen.
+pub fn binder_key(page: usize) -> usize {
+    3000 + page
+}
+
 /// The memory key of a run's map: a step on it opens it anew on where the run stands.
 pub fn map_key(s: &presenter::Session) -> usize {
     let run = s.flow.run();
@@ -193,6 +198,7 @@ fn follow(
             presenter::Screen::Guide => s.pages.guide().section,
             presenter::Screen::Options => OPTIONS,
             presenter::Screen::Collection => s.pages.collection_page(),
+            presenter::Screen::Binder => binder_key(s.pages.binder_page()),
             presenter::Screen::Map => map_key(s),
             other => screen_key(other),
         };

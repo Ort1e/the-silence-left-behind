@@ -27,6 +27,10 @@ pub struct BiomeDef {
     /// enemy first.
     #[serde(default = "three", skip_serializing_if = "is_three")]
     pub pool_turns: u32,
+    /// Fights below the chest floor play only the first this many of the enemy's pools here; none:
+    /// `rules.map.pools_before_chest`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pools_before_chest: Option<usize>,
     /// The light in the middle of the game window's backdrop here, by screen; none: the default (the forest's).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lights: Option<BiomeLights>,
@@ -102,6 +106,15 @@ impl Content {
             .map_or(DEFAULT_POOL_TURNS, |b| b.pool_turns)
     }
 
+    /// The pools `enemy` plays below the chest floor: its biome's (the first that lists it), else the rules'.
+    pub fn home_pools_before_chest(&self, enemy: &str) -> Option<usize> {
+        self.biomes
+            .iter()
+            .find(|b| b.enemies.iter().chain(&b.bosses).any(|e| e == enemy))
+            .and_then(|b| b.pools_before_chest)
+            .or(self.rules.map.pools_before_chest)
+    }
+
     pub fn biome(&self, index: usize) -> Option<&BiomeDef> {
         self.biomes.get(index)
     }
@@ -109,5 +122,21 @@ impl Content {
     /// Whether `index` is the run's last biome (its boss wins the run).
     pub fn last_biome(&self, index: usize) -> bool {
         index + 1 >= self.biomes.len()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::Content;
+
+    #[test]
+    fn a_biome_sets_the_pools_below_its_chest() {
+        let c = Content::load_default().unwrap();
+        let rules = c.rules.map.pools_before_chest;
+        for b in &c.biomes {
+            let enemy = &b.enemies[0];
+            let wanted = b.pools_before_chest.or(rules);
+            assert_eq!(c.home_pools_before_chest(enemy), wanted, "{}", b.id);
+        }
     }
 }

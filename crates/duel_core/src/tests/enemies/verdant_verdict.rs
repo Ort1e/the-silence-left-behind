@@ -33,6 +33,7 @@ fn a_destroyed_verdict_comes_back_from_turn_4_only() {
             p.spells.retain(|s| s == "vv_the_verdict");
             p.monsters.clear();
             p.traps.clear();
+            p.opening = None;
         }
         while g.enemy_ai.turns < 4 {
             assert!(
@@ -58,6 +59,8 @@ fn the_guardian_never_comes_before_turn_7() {
     let mut met = 0;
     for seed in 0..60 {
         let mut g = boss(seed);
+        // Its life also calls the next phase early: the clock alone is checked here.
+        g.enemy_ai.def_mut().acts_at_life.clear();
         crate::bot::play_out(
             &mut g,
             &mut crate::bot::Greedy,

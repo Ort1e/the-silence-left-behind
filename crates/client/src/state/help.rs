@@ -6,7 +6,7 @@ use crate::target::{Does, Key};
 use presenter::text::Help;
 
 /// Each key the player can press, its name and what it does, in the order of the help.
-pub const KEYS: [(Key, Help, Help); 12] = [
+pub const KEYS: [(Key, Help, Help); 13] = [
     (Key::EndTurn, Help::KeyEndTurn, Help::EndTurn),
     (Key::Skip, Help::KeySkip, Help::Skip),
     (Key::Enter, Help::KeyEnter, Help::Enter),
@@ -14,6 +14,7 @@ pub const KEYS: [(Key, Help, Help); 12] = [
     (Key::Digit(1), Help::KeyHand, Help::Hand),
     (Key::Deck, Help::KeyDeck, Help::Deck),
     (Key::Log, Help::KeyLog, Help::Log),
+    (Key::Traveler, Help::KeyTraveler, Help::Traveler),
     (Key::Older, Help::KeyOlder, Help::Older),
     (Key::Newer, Help::KeyNewer, Help::Newer),
     (Key::Menu, Help::KeyMenu, Help::Menu),

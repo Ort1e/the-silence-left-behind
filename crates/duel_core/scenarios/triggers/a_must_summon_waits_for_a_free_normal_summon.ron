@@ -1,25 +1,25 @@
-// The normal summon is spent (Knight). A test spell draws Rotting Burden: it stays in hand, the turn ends freely; next
-// turn (Sexton is drawn too), its summon is the only move.
+// The normal summon is spent (Knight). A test spell draws Stage Fright: the turn ends freely; next turn its summon is
+// the only move.
 #![enable(implicit_some)]
 (
     rule: "A drawn card that must be summoned waits for your next normal summon when this turn's is already used",
-    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
     first: Player,
     test_cards: [
         (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(1))]),
     ],
     board: (
-        player: (hand: ["knight", "tc_draw"], deck: ["sexton", "rotting_burden"]),
+        player: (hand: ["knight", "tc_draw"], deck: ["sexton", "stage_fright"]),
     ),
     steps: [
         Do(Summon(card: "knight")),
         Do(Spell(card: "tc_draw")),
-        Expect((player: (hand: ["rotting_burden"]))),
+        Expect((player: (hand: ["stage_fright"]))),
         Can(EndTurn),
         Do(EndTurn),
-        Expect((turn: 2, player: (hand: ["rotting_burden", "sexton"]))),
+        Expect((turn: 2, player: (hand: ["stage_fright", "sexton"]))),
         Cannot(EndTurn),
-        Do(Summon(card: "rotting_burden")),
-        Expect((player: (graveyard: ["rotting_burden", "tc_draw"], hand: ["sexton"]))),
+        Do(Summon(card: "stage_fright")),
+        Expect((player: (graveyard: ["tc_draw", "stage_fright"], hand: ["sexton"]))),
     ],
 )

@@ -15,13 +15,15 @@ pub enum Gear {
     /// The boss's pieces: what to do, and the button.
     FoundHint,
     StartHint,
-    /// The heading of a binder's pieces, and of its sets.
-    Heading,
+    /// The heading of a binder's sets.
     Sets,
     Tempered,
     Foil,
     /// On a piece offered that the binder didn't hold when the run began.
     NewInBinder,
+    /// Under a piece offered: what its slot holds.
+    Worn { name: String, stats: String },
+    WornNone,
     Take { name: String },
     TakeNone,
     /// On the traveler's page.

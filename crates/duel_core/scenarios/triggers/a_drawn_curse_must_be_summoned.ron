@@ -1,25 +1,22 @@
-// Rotting Burden (a curse: WhenDrawn MustNormalSummon, then OnSummon DestroySelf) is on top of the deck. You draw it at
-// the start of turn 2: the only moves are its summons (Knight, in hand, can't be summoned, nothing else is offered, you
-// can't end the turn). Summoned, it destroys itself, and the turn goes on freely.
+// Stage Fright is drawn: the only moves are its summons. Summoned, it draws a card and destroys itself.
 #![enable(implicit_some)]
 (
     rule: "A card with a when-drawn must-summon effect, once drawn, must be normal summoned before anything else",
-    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
     first: Player,
     board: (
-        player: (hand: ["knight"], deck: ["rotting_burden"]),
+        player: (hand: ["knight"], deck: ["sexton", "stage_fright"]),
     ),
     steps: [
         Do(EndTurn),
-        Expect((turn: 2, player: (hand: ["knight", "rotting_burden"]))),
+        Expect((turn: 2, player: (hand: ["knight", "stage_fright"]))),
         Legal([
-            Summon(card: "rotting_burden"),
-            Summon(card: "rotting_burden", defense: true),
+            Summon(card: "stage_fright"),
+            Summon(card: "stage_fright", defense: true),
         ]),
+        Do(Summon(card: "stage_fright")),
+        Expect((prompt: false, player: (hand: ["knight", "sexton"], monsters: [], graveyard: ["stage_fright"]))),
         Cannot(Summon(card: "knight")),
-        Cannot(EndTurn),
-        Do(Summon(card: "rotting_burden")),
-        Expect((prompt: false, player: (hand: ["knight"], monsters: [], graveyard: ["rotting_burden"]))),
         Can(EndTurn),
     ],
 )

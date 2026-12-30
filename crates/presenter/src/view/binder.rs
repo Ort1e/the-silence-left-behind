@@ -1,17 +1,136 @@
-//! The binder pages of the collection: a character's pieces numbered, a shadow until found, and their sets.
+//! The gear screen: a page per traveler, their pieces by slot (a shadow until found) with how tempered each is, and
+//! their sets.
 
-use super::collection::pool_cards;
-use super::{Entry, Page};
+use super::Entry;
+use super::collection::{playable, pool_cards};
+use crate::Icon;
+use crate::scene::portrait;
 use crate::session::Session;
-use crate::text::{Collection, Gear};
+use crate::text::{Binder, Collection, Gear};
 use crate::view::screens::{PieceView, slot_icon, slot_name};
-use duel_core::content::{ArchetypeDef, GearDef};
-use duel_core::run::Pieces;
+use duel_core::Rarity;
+use duel_core::content::{ArchetypeDef, GearDef, Slot};
+use duel_core::run::{MAX_TEMPER, Pieces};
+use std::collections::BTreeSet;
+
+/// A traveler's button.
+pub struct BinderTab {
+    pub name: String,
+    pub portrait: Icon,
+    pub seen: usize,
+    pub all: usize,
+    /// Has pieces not looked at yet.
+    pub new: bool,
+}
+
+/// One piece, found or not.
+#[derive(Debug, Clone)]
+pub struct BinderPiece {
+    pub name: String,
+    pub icon: Icon,
+    /// Known once it is found.
+    pub rarity: Option<Rarity>,
+    /// What it gives; where to find it until then.
+    pub line: String,
+    /// How tempered it is, of `MAX_TEMPER`; none until it is found.
+    pub temper: Option<u8>,
+    /// The same in words, once it is.
+    pub tempered: Option<String>,
+    /// Says it was found since the page was last open.
+    pub new: Option<String>,
+    /// Pointed at: its title, small line and text.
+    pub about: [String; 3],
+}
+
+pub struct BinderView {
+    pub title: String,
+    pub hint: String,
+    pub tabs: Vec<BinderTab>,
+    /// The traveler shown, from 0.
+    pub at: usize,
+    /// A column per slot: its name, its pieces.
+    pub slots: Vec<(String, Vec<BinderPiece>)>,
+    /// The heading of the sets, then each: `on` once a piece of it is found.
+    pub sets: (String, Vec<Entry>),
+}
+
+impl BinderView {
+    /// The most a piece is tempered.
+    pub const TEMPERS: u8 = MAX_TEMPER;
+
+    pub fn of(s: &Session) -> BinderView {
+        let travelers = playable(s);
+        let at = s.pages.binder_page().min(travelers.len().saturating_sub(1));
+        let (slots, sets) = travelers
+            .get(at)
+            .map_or_else(Default::default, |a| page(s, a));
+        BinderView {
+            title: s.say(Binder::Open),
+            hint: s.say(Binder::Hint),
+            tabs: travelers.iter().map(|a| tab(s, a)).collect(),
+            at,
+            slots,
+            sets: (s.say(Gear::Sets), sets),
+        }
+    }
+
+    /// What is told of the thing numbered `i`: the pieces, column after column, then the sets.
+    pub fn about(&self, i: usize) -> Option<[String; 3]> {
+        let pieces = self.slots.iter().flat_map(|(_, ps)| ps);
+        let sets = self.sets.1.iter();
+        pieces
+            .map(|p| p.about.clone())
+            .chain(sets.map(|e| [e.name.clone(), e.line.clone(), e.text.clone()]))
+            .nth(i)
+    }
+}
+
+/// How many travelers have a page.
+pub fn binder_pages(s: &Session) -> usize {
+    playable(s).len()
+}
+
+/// The traveler of a page, and their pieces not looked at yet.
+pub(crate) fn binder_new(s: &Session, page: usize) -> Option<(String, BTreeSet<String>)> {
+    let class = playable(s).get(page)?.id.clone();
+    let gear = &s.keeper.save.progress.fresh.gear;
+    let new = gear.get(&class).cloned().unwrap_or_default();
+    Some((class, new))
+}
+
+/// Is a piece still to look at?
+pub(crate) fn binder_waits(s: &Session) -> bool {
+    (0..binder_pages(s)).any(|i| binder_new(s, i).is_some_and(|(_, new)| !new.is_empty()))
+}
+
+/// What `class` has recorded.
+fn kept<'a>(s: &'a Session, class: &str) -> Option<&'a Pieces> {
+    let binders = &s.keeper.save.progress.binders;
+    binders.get(class).map(|b| &b.pieces)
+}
+
+fn tab(s: &Session, a: &ArchetypeDef) -> BinderTab {
+    let kept = kept(s, &a.id);
+    let pieces = s.content.gear.iter().filter(|g| s.content.finds(&a.id, g));
+    let (all, seen) = pieces.fold((0, 0), |(all, seen), g| {
+        let found = kept.is_some_and(|k| k.contains_key(&g.id));
+        (all + 1, seen + usize::from(found))
+    });
+    let title = s.content.archetype_title(s.lang(), a);
+    let name = title.map_or_else(|| s.voice().archetype(a), str::to_owned);
+    BinderTab {
+        name: s.say(Binder::Tab { name, n: seen, all }),
+        portrait: portrait(&a.id).0,
+        seen,
+        all,
+        new: s.content.gear.iter().any(|g| s.fresh_piece(&a.id, &g.id)),
+    }
+}
 
 /// Where an unfound piece is to be had. An enemy not met yet isn't named.
 fn source(s: &Session, g: &GearDef) -> String {
     let Some(enemy) = &g.signature_of else {
-        return s.say(Collection::FromRoad);
+        return s.say(Binder::FromRoad);
     };
     let met = s.content.enemy(enemy);
     let met = met.filter(|e| {
@@ -20,86 +139,85 @@ fn source(s: &Session, g: &GearDef) -> String {
             .any(|&c| s.seen(&s.content.cards.get(c).id))
     });
     match met {
-        Some(e) => s.say(Collection::WornBy {
+        Some(e) => s.say(Binder::WornBy {
             name: s.voice().enemy(e),
         }),
-        None => s.say(Collection::WornByStranger),
+        None => s.say(Binder::WornByStranger),
     }
 }
 
-/// The piece numbered `n`, found or not.
-fn entry(s: &Session, n: usize, g: &GearDef, kept: Option<u8>) -> Entry {
+/// The piece numbered `n`, tempered `temper` times if it is found.
+fn piece(s: &Session, n: usize, g: &GearDef, temper: Option<u8>) -> BinderPiece {
     let slot = slot_name(s, g.slot);
-    let line = s.say(Collection::Numbered { n, slot });
-    let Some(temper) = kept else {
-        return Entry {
-            name: s.say(Collection::NotFound),
-            line,
-            text: source(s, g),
-            on: false,
-            piece: Some((slot_icon(g.slot), None)),
+    let small = s.say(Binder::Numbered { n, slot });
+    let Some(t) = temper else {
+        let (name, from) = (s.say(Collection::NotFound), source(s, g));
+        return BinderPiece {
+            name: name.clone(),
+            icon: slot_icon(g.slot),
+            rarity: None,
+            line: from.clone(),
+            temper,
+            tempered: None,
+            new: None,
+            about: [name, small, from],
         };
     };
-    let p = PieceView::tempered(s, g, temper);
-    let parts = [Some(p.stats), p.tempered, p.effect, p.set];
-    Entry {
-        name: p.name,
-        line,
-        text: parts.into_iter().flatten().collect::<Vec<_>>().join("\n"),
-        on: true,
-        piece: Some((p.icon, Some(p.rarity))),
+    let p = PieceView::tempered(s, g, t);
+    let parts = [Some(p.stats.clone()), p.tempered.clone(), p.effect, p.set];
+    let text: Vec<String> = parts.into_iter().flatten().collect();
+    BinderPiece {
+        name: p.name.clone(),
+        icon: p.icon,
+        rarity: Some(p.rarity),
+        line: p.stats,
+        temper,
+        tempered: p.tempered,
+        new: s.marked(&g.id).then(|| s.say(Collection::New)),
+        about: [p.name, small, text.join("\n")],
     }
 }
 
 /// The sets `class` can gather, each with how many of its pieces are recorded.
-fn sets(s: &Session, class: &str, kept: &Pieces) -> Vec<Entry> {
-    let c = &s.content;
-    let of_set = |id: &str| {
-        let pieces = c.gear.iter().filter(|g| c.finds(class, g));
-        pieces
-            .filter(|g| g.set.as_deref() == Some(id))
-            .collect::<Vec<_>>()
-    };
+fn sets(s: &Session, class: &str) -> Vec<Entry> {
+    let (c, kept) = (&s.content, kept(s, class));
     let sets = c.gear_sets.iter().filter_map(|set| {
-        let pieces = of_set(&set.id);
-        let n = pieces.iter().filter(|g| kept.contains_key(&g.id)).count();
+        let pieces = c.gear.iter().filter(|g| c.finds(class, g));
+        let pieces: Vec<&GearDef> = pieces
+            .filter(|g| g.set.as_deref() == Some(&set.id))
+            .collect();
+        let found = |g: &&&GearDef| kept.is_some_and(|k| k.contains_key(&g.id));
+        let n = pieces.iter().filter(found).count();
         let first = pieces.first()?;
         let name = c.cards.languages.gear_set_name(s.lang(), &set.id);
         Some(Entry {
             name: name.to_owned(),
-            line: s.say(Collection::SetFound {
+            line: s.say(Binder::SetFound {
                 n,
                 all: pieces.len(),
             }),
-            text: PieceView::of(s, first).set.unwrap_or_default(),
+            text: PieceView::tempered(s, first, 0).set.unwrap_or_default(),
             on: n > 0,
-            piece: None,
+            new: None,
         })
     });
     sets.collect()
 }
 
-/// The binder page of `a`'s character.
-pub(super) fn page(s: &Session, a: &ArchetypeDef) -> Page {
-    let empty = Pieces::new();
-    let binders = &s.keeper.save.progress.binders;
-    let kept = binders.get(&a.id).map_or(&empty, |b| &b.pieces);
+type Columns = Vec<(String, Vec<BinderPiece>)>;
+
+/// The page of `a`'s traveler.
+fn page(s: &Session, a: &ArchetypeDef) -> (Columns, Vec<Entry>) {
+    let kept = kept(s, &a.id);
     let pieces = s.content.gear.iter().filter(|g| s.content.finds(&a.id, g));
-    let entries: Vec<Entry> = pieces
-        .enumerate()
-        .map(|(i, g)| entry(s, i + 1, g, kept.get(&g.id).copied()))
-        .collect();
-    let title = s.content.archetype_title(s.lang(), a);
-    Page {
-        name: title.map_or_else(|| s.voice().archetype(a), str::to_owned),
-        rows: vec![],
-        seen: entries.iter().filter(|e| e.on).count(),
-        all: entries.len(),
-        lists: [
-            (s.say(Gear::Heading), entries),
-            (s.say(Gear::Sets), sets(s, &a.id, kept)),
-        ]
-        .into(),
-        enemy: false,
-    }
+    let numbered: Vec<(usize, &GearDef)> = pieces.enumerate().collect();
+    let column = |slot: Slot| {
+        let of = numbered.iter().filter(|(_, g)| g.slot == slot);
+        let of = of.map(|&(i, g)| {
+            let temper = kept.and_then(|k| k.get(&g.id).copied());
+            piece(s, i + 1, g, temper)
+        });
+        (slot_name(s, slot), of.collect())
+    };
+    (Slot::ALL.map(column).into(), sets(s, &a.id))
 }

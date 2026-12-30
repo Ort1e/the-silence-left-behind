@@ -16,9 +16,9 @@ use crate::target::{Go, NavGo, OverGo, RunGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::ecs::system::EntityCommands;
 use bevy::prelude::*;
-use presenter::Icon;
 use presenter::text::{Help, Hud, Route, Stop};
 use presenter::view::RunBarView;
+use presenter::{Destination, Icon};
 
 /// The RunBar.
 #[derive(Component)]
@@ -113,13 +113,15 @@ fn button_at(
 }
 
 /// A third button of the ActionBar, between Back and the main action.
-pub fn middle_button(c: &mut ChildSpawnerCommands, icons: &Icons, (label, target): (&str, Target)) {
-    let size = theme::BAR;
+pub fn middle_button(
+    c: &mut ChildSpawnerCommands,
+    icons: &Icons,
+    (place, label, target): (Destination, &str, Target),
+) {
     let room = action_bar::middle();
     let back = action_bar::back();
     let at = Rect::from_center_size(room.center(), back.size());
-    let label = Some((label, size));
-    button_at(c, (at, target), Role::Secondary, (icons, None), label);
+    led(c, icons, at, (place, label.to_owned(), target));
 }
 
 /// Back at the left, always there; the main action at the right, when the screen has one.
@@ -177,13 +179,27 @@ pub fn look_at_board(c: &mut ChildSpawnerCommands, f: &Fight) {
 pub fn ends(
     c: &mut ChildSpawnerCommands,
     icons: &Icons,
-    (left, right): ((String, Target), (String, Target)),
+    (left, right): ((Destination, String, Target), (Destination, String, Target)),
 ) {
-    let size = theme::BAR;
-    for (at, (words, target)) in [(action_bar::back(), left), (action_bar::main(), right)] {
-        let label = Some((words.as_str(), size));
-        button_at(c, (at, target), Role::Secondary, (icons, None), label);
-    }
+    led(c, icons, action_bar::back(), left);
+    led(c, icons, action_bar::main(), right);
+}
+
+/// A button at the right end that is not the screen's main action.
+pub fn end_button(c: &mut ChildSpawnerCommands, icons: &Icons, to: (Destination, String, Target)) {
+    led(c, icons, action_bar::main(), to);
+}
+
+/// A button to another screen, by its icon.
+fn led(
+    c: &mut ChildSpawnerCommands,
+    icons: &Icons,
+    at: Rect,
+    (place, words, target): (Destination, String, Target),
+) {
+    let label = Some((words.as_str(), theme::BAR));
+    let icon = Some(place.icon());
+    button_at(c, (at, target), Role::Secondary, (icons, icon), label);
 }
 
 /// The title of a screen, top left of the Panel.
@@ -289,12 +305,12 @@ fn bar(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, fight: bool) {
             _ => plain(c, r, icon, (&words, size)),
         }
     }
-    for &a in Action::shown() {
+    for &a in Action::shown(run.is_some()) {
         let Some(r) = run_bar::action(a) else {
             continue;
         };
-        let (words, target) = action(f, a);
-        let label = Some((words.as_str(), size));
+        let (words, target) = action(f, run.as_ref(), a);
+        let label = a.worded().then_some((words.as_str(), size));
         let icon = (icons, Some(a.icon()));
         button_at(c, (r, target), Role::Secondary, icon, label);
     }
@@ -337,9 +353,13 @@ fn info_text(run: &RunBarView, i: Info) -> &str {
     }
 }
 
-fn action(f: &Fight, a: Action) -> (String, Target) {
+fn action(f: &Fight, run: Option<&RunBarView>, a: Action) -> (String, Target) {
     let s = &f.session;
     let (words, go) = match a {
+        Action::Traveler => {
+            let words = run.map_or_else(String::new, |r| r.traveler.clone());
+            (words, Go::Over(OverGo::Traveler))
+        }
         Action::Deck => (s.say(Stop::OpenDeck), Go::Over(OverGo::Deck)),
         Action::Log => (s.say(Hud::Log), Go::Over(OverGo::Log)),
         Action::Help => (s.say(Help::Open), Go::Nav(NavGo::Guide)),

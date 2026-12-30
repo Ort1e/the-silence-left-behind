@@ -74,7 +74,10 @@
     // intercept in the fit, so the pick lifts give the prices without it. `value` is its mean, `spread` how far it may go.
     pick_dilution: (value: 0.0, spread: 0.05),
     // What `devtools difficulty` solves the biomes' enemy life curves for: per biome, the share of the runs reaching it that clear it.
-    difficulty: (clear: [0.85, 0.60]),
+    difficulty: (clear: [0.80, 0.60]),
+    // The start of the game (`devtools early`; user, 2026-12-30): the Deep Forest is easy up to its boss, the boss
+    // is the test. The greedy bot stands for a beginner, the planner for a strong player.
+    early: (first_lost: 0.08, reach_boss: 0.75, boss_won: 0.50, boss_won_strong: 0.80),
 
     // Simulator flags (`devtools sweep`): what to look at in a playtest, not targets. First guesses.
     // Rates and margins are parts of 1. A flag also needs to be more than noise.

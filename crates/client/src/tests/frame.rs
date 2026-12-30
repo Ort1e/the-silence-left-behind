@@ -202,7 +202,7 @@ fn a_fight_has_the_run_bar_with_its_buttons_and_the_enemy() {
         })
         .map(|(_, c, n)| (c.0, placed(n)))
         .collect();
-    for a in run_bar::Action::shown() {
+    for a in run_bar::Action::shown(false) {
         let spot = run_bar::action(*a).expect("a button of the bar");
         assert!(shown.iter().any(|b| b.1 == spot), "{a:?}");
     }

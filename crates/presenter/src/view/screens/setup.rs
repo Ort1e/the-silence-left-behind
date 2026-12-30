@@ -166,6 +166,8 @@ pub struct InventoryView {
     pub equip: String,
     pub powers: Vec<InventoryPower>,
     pub done: String,
+    /// The button to the powers' branches; none before a fight, which waits.
+    pub branches: Option<String>,
 }
 
 impl InventoryView {
@@ -199,6 +201,7 @@ impl InventoryView {
             equip: s.say(Route::Equip { max, picked }),
             powers: powers.iter().enumerate().map(power).collect(),
             done: s.say(Route::InventoryDone),
+            branches: s.can_leave_for_tree().then(|| s.say(Route::TreeButton)),
         })
     }
 }

@@ -76,6 +76,7 @@ pub(crate) enum ActionPhrase<'a> {
     BurnEachTurn { n: i32 },
     AttackToll { n: i32 },
     ReflectAttack,
+    SpecialSummonSelf,
     MustNormalSummon,
     DestroySelf,
     FlipFaceDown,

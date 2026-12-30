@@ -11,6 +11,6 @@
         (id: "test_box", effect: Some(StartInGraveyard(count: 1, filter: (archetype: Some("dirgewrought"), monster: true)))),
     ],
     steps: [
-        Expect((player: (graveyard: ["knell_golem"]))),
+        Expect((player: (graveyard: ["sexton"]))),
     ],
 )

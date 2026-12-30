@@ -1675,6 +1675,15 @@ Action.ReflectAttack.1.can
 Action.ReflectAttack.1.monster
   en: Lasting\nEffect: negate the attack, then deal damage equal to the attacker's ATK to its controller.
   fr: Permanent\nEffet : annulez l'attaque, puis infligez au contrôleur de l'attaquant des dégâts égaux à l'ATK de l'attaquant.
+Action.SpecialSummonSelf.1
+  en: you special summon this card.
+  fr: vous invoquez spécialement cette carte.
+Action.SpecialSummonSelf.1.can
+  en: On summon (optional)\nEffect: you special summon this card.
+  fr: À l'invocation (facultatif)\nEffet : vous invoquez spécialement cette carte.
+Action.SpecialSummonSelf.1.monster
+  en: Lasting\nEffect: you special summon this card.
+  fr: Permanent\nEffet : vous invoquez spécialement cette carte.
 Action.MustNormalSummon.1
   en: you must normal summon this card.
   fr: vous devez invoquer normalement cette carte.

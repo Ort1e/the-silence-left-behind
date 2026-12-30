@@ -3,7 +3,18 @@
 
 use super::Drag;
 use crate::target::Target;
+use bevy::math::Vec2;
 use presenter::{CardId, Item, Selection, Verb};
+
+/// A place and the card there: another card at the same place is not it.
+type Placed = (Target, Option<CardId>);
+
+/// Where the pointer was when a card at work took the panel.
+struct Taken {
+    /// The card it rested on, which does not take the panel back.
+    rest: Option<Target>,
+    pointer: Option<Vec2>,
+}
 
 #[derive(Default)]
 pub struct Picking {
@@ -17,7 +28,11 @@ pub struct Picking {
     pinned: Option<Target>,
     /// The last card pointed at, whose panel stays once the pointer leaves it, and which card it was:
     /// another card at the same place is not it.
-    kept: Option<(Target, Option<CardId>)>,
+    kept: Option<Placed>,
+    /// The card at work last frame.
+    working: Option<Placed>,
+    /// Set while the card that started at work has the panel.
+    taken: Option<Taken>,
 }
 
 impl Picking {
@@ -39,6 +54,9 @@ impl Picking {
 
     pub(crate) fn pin(&mut self, at: Option<Target>) {
         self.pinned = at;
+        if at.is_some() {
+            self.taken = None;
+        }
     }
 
     pub fn kept(&self) -> Option<(Target, Option<CardId>)> {
@@ -52,6 +70,41 @@ impl Picking {
     /// Closes the kept panel.
     pub(crate) fn forget(&mut self) {
         self.kept = None;
+        self.taken = None;
+    }
+
+    pub(crate) fn taken(&self) -> bool {
+        self.taken.is_some()
+    }
+
+    /// A card that starts at work takes the panel. The player takes it back by moving the pointer onto
+    /// another card (`onto`): a card that slides under a pointer at rest does not.
+    pub(crate) fn work(
+        &mut self,
+        now: Option<Placed>,
+        onto: Option<Target>,
+        pointer: Option<Vec2>,
+    ) {
+        if now.is_some() && now != self.working {
+            self.taken = Some(Taken {
+                rest: onto,
+                pointer,
+            });
+        }
+        self.working = now;
+        let Some(taken) = &mut self.taken else { return };
+        // No position: nothing says the pointer is at rest.
+        let moved = pointer.is_none() || pointer != taken.pointer;
+        match onto {
+            Some(t) if moved && taken.rest != Some(t) => self.taken = None,
+            None if moved => taken.rest = None,
+            _ => {}
+        }
+    }
+
+    /// Gives the panel back: something else is over the fight.
+    pub(crate) fn release(&mut self) {
+        self.taken = None;
     }
 
     pub fn drag(&self) -> Option<Drag> {
@@ -108,6 +161,8 @@ impl Picking {
             selection: mine,
             // The panel outlives the actions.
             kept: self.kept,
+            working: self.working,
+            taken: self.taken.take(),
             ..Picking::default()
         };
     }

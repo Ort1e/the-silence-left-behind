@@ -20,18 +20,12 @@ pub enum Collection {
     StarterRelic,
     Unlocked,
     Locked,
+    /// On what was found since its page was last open.
+    New,
     /// A relic not found yet: its name stays hidden.
     NotFound,
     /// An enemy none of whose cards was seen: its name stays hidden.
     Unmet,
-    /// An unfound piece of gear: a boss or the Reminder shows it.
-    FromRoad,
-    /// A signature piece: who wears it.
-    WornBy { name: String },
-    WornByStranger,
-    /// A piece's number in the binder, and its slot.
-    Numbered { n: usize, slot: String },
-    SetFound { n: usize, all: usize },
 }}
 
 #[cfg(test)]

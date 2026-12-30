@@ -8,10 +8,10 @@
     starter: (
         main: [
             ("sexton", 3),               // Starter: fills the graveyard
-            ("clangbone", 2),     // Extender: revives from the graveyard
-            ("hollow_plate", 1),         // Beater: 1 tribute, 2100 ATK, piercing
+            ("clangbone", 3),     // Extender: revives from the graveyard
+            ("hollow_plate", 2),         // Beater: 1 tribute, 2100 ATK, piercing
             ("knell_golem", 1),          // Removal: banished from the graveyard, destroys a spell/trap
-            ("reprise", 3),  // Recycling: banished cards back into the deck
+            ("reprise", 1),  // Recycling: banished cards back into the deck
             ("unfinished_spire", 1),   // Enabler (Unique): +300 ATK to every Machine
             ("downbeat", 1), // Protection
         ],

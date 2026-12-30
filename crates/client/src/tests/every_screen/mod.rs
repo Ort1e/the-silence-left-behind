@@ -29,6 +29,7 @@ pub(super) fn state(f: &Fight) -> String {
         (f.log_over(), "log"),
         (f.nav.has(Sheet::Board), "board"),
         (f.relics_over(), "relics"),
+        (f.traveler_over(), "traveler"),
         (f.nav.has(Sheet::Report), "report"),
         (f.nav.has(Sheet::Abandon), "confirm"),
     ];

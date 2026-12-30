@@ -66,12 +66,24 @@ pub struct Progress {
     pub unlocked: Vec<Unlock>,
     /// Ids of the cards and relics seen face up, for the collection (`session/seen.rs`); the starters aren't in it.
     pub seen: BTreeSet<String>,
+    /// What of it was not looked at yet (`session/fresh.rs`).
+    pub fresh: Fresh,
     /// The best run of each class, by archetype id.
     pub best: BTreeMap<String, RunResult>,
     /// The first-fight tutorial was finished or skipped: "New run" no longer offers it (`session/tutorial.rs`).
     pub tutorial_done: bool,
     /// Each character's gear binder and open levels, by archetype id (`duel_core::run::Binder`).
     pub binders: BTreeMap<String, Binder>,
+}
+
+/// What was found and not looked at yet. A save from before the marks has none.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Fresh {
+    /// Ids of cards and relics.
+    pub found: BTreeSet<String>,
+    /// Ids of pieces of gear, by archetype id.
+    pub gear: BTreeMap<String, BTreeSet<String>>,
 }
 
 impl Default for Save {

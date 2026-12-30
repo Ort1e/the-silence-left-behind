@@ -12,14 +12,14 @@ fn the_tools_open_over_the_map_and_a_pick_or_esc_closes_them() {
     go(&mut app, Go::Over(OverGo::RunMenu));
     let f = fight(&mut app);
     assert!(f.run_menu_over() && f.frozen());
-    let items: Vec<Target> = f.run_menu_items().into_iter().map(|(_, t)| t).collect();
+    let items: Vec<Target> = f.run_menu_items().into_iter().map(|(_, _, t)| t).collect();
     assert!(items.contains(&Target::Screen(Go::Nav(NavGo::Options))));
     // The wide run bar has these: the menu does not list them twice.
     for bar in [
         Go::Over(OverGo::Log),
         Go::Over(OverGo::Deck),
-        Go::Nav(NavGo::Guide),
         Go::Run(RunGo::Inventory),
+        Go::Over(OverGo::Traveler),
     ] {
         assert!(!items.contains(&Target::Screen(bar)), "{bar:?}");
     }

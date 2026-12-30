@@ -114,7 +114,12 @@ fn cell(lang: Lang, text: TextSize) {
         "{} faults at {name}:\n{}\n{}",
         faults.len(),
         faults.join("\n"),
-        if faults.is_empty() { said.as_ref() } else { "" },
+        // Without a fault it stopped before the end: why is on the error side.
+        if faults.is_empty() {
+            String::from_utf8_lossy(&run.stderr)
+        } else {
+            "".into()
+        },
     );
     let _ = std::fs::create_dir_all(stamp.parent().expect("a folder"));
     let _ = std::fs::write(stamp, now);

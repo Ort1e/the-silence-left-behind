@@ -1,0 +1,19 @@
+// The normal summon is spent (Knight). A test spell draws Rotting Burden: it summons itself all the same.
+#![enable(implicit_some)]
+(
+    rule: "A card that summons itself when drawn needs no normal summon",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
+    first: Player,
+    test_cards: [
+        (id: "tc_draw", kind: Spell, effects: [(trigger: OnActivate, action: Draw(1))]),
+    ],
+    board: (
+        player: (hand: ["knight", "tc_draw"], deck: ["rotting_burden"]),
+    ),
+    steps: [
+        Do(Summon(card: "knight")),
+        Do(Spell(card: "tc_draw")),
+        Expect((player: (hand: [], monsters: ["knight"], graveyard: ["tc_draw", "rotting_burden"]))),
+        Can(EndTurn),
+    ],
+)

@@ -22,7 +22,7 @@ impl Game {
         let field = field.map(|st| (st.card, Zone::Field));
         let cards: Vec<(CardId, Zone)> = monsters.chain(spell_traps).chain(field).collect();
         for (c, zone) in cards {
-            if self.outcome.is_some() || self.side(w).used_life_triggers.contains(&(c, t)) {
+            if self.outcome.is_some() || self.limit_reached(w, c, |e| e.trigger == t) {
                 continue;
             }
             let mut acted = false;
@@ -32,7 +32,7 @@ impl Game {
                 }
             }
             if acted {
-                self.side_mut(w).used_life_triggers.push((c, t));
+                self.mark_used(w, c, |e| e.trigger == t);
             }
         }
     }

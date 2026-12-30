@@ -261,7 +261,11 @@ fn fights_below_chest_start_with_scaled_enemy_life() {
             let enemy_id = later.map.node(fight_node).unwrap().enemy.clone();
             let ranked = c.rules.ranks.bonus(later.rank(c, fight_node));
             let life = c.enemy(&enemy_id).unwrap().life_points;
-            let expected = life * (100 + ranked.life_percent) as i32 / 100;
+            let curve = c
+                .biome(later.biome)
+                .unwrap()
+                .enemy_life_percent(fight_node.0);
+            let expected = life * curve as i32 / 100 * (100 + ranked.life_percent) as i32 / 100;
             let late_game = later.enter(c, fight_node, false).unwrap();
             assert_eq!(late_game.board.enemy.life_points, expected);
             checked = true;

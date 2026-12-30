@@ -46,7 +46,11 @@ fn the_run_bar_covers_nothing() {
     let t = layout::TABLE;
     let mut bar = vec![run_bar::bar()];
     bar.extend(run_bar::infos(true).iter().map(|&i| run_bar::info(i)));
-    bar.extend(Action::shown().iter().filter_map(|&a| run_bar::action(a)));
+    bar.extend(
+        Action::shown(true)
+            .iter()
+            .filter_map(|&a| run_bar::action(a)),
+    );
     let mut under = zones();
     under.extend(Pile::ALL.map(layout::pile));
     under.extend([

@@ -41,7 +41,6 @@ impl Game {
         self.board.enemy.used_once_per_turn.clear();
         self.board.player.banished_this_turn.clear();
         self.board.enemy.banished_this_turn.clear();
-        self.board.player.used_life_triggers.clear();
         for side in [&mut self.board.player, &mut self.board.enemy] {
             side.perks.used_this_turn.clear();
         }

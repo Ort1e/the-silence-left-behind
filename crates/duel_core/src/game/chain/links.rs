@@ -57,6 +57,7 @@ impl Game {
         if effects.any(|e| e.trigger == trigger && e.once_per_fight) {
             self.side_mut(r.who).used_once_per_fight.push(card);
         }
+        self.mark_used(r.who, card, |e| e.trigger == trigger && e.once_per_turn);
         let set = self.turned_up_spell(r.who, card);
         let kind = set.map_or(LinkKind::Effect, LinkKind::SetSpell);
         self.add_link(ChainLink {
@@ -122,10 +123,13 @@ impl Game {
         if !spell_trap || link.negated || link.who() == w {
             return None;
         }
-        let used = &self.side(w).used_once_per_turn;
         self.active_effects(w)
             .find_map(|(src, e)| match (src, &e.action) {
-                (Source::Monster(z, m), Action::NegateSpellTrap) if !used.contains(&m.card) => {
+                (Source::Monster(z, m), Action::NegateSpellTrap)
+                    if !self.limit_reached(w, m.card, |x| {
+                        matches!(x.action, Action::NegateSpellTrap)
+                    }) =>
+                {
                     Some((m.card, z, Answered::Effect(i)))
                 }
                 _ => None,

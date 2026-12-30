@@ -1,0 +1,14 @@
+// Symbiote Mosscap heals 300 when another Symbiote is summoned beside it, once per turn. Symbiote Sporemother comes
+// from the pool and calls Symbiote Vinelet: two summons, one heal (5000 -> 5300).
+#![enable(implicit_some)]
+(
+    rule: "An effect that answers an ally's summon does it once a turn",
+    doc: "docs/design/enemies.md#the-symbiotes",
+    against: "symbiotes",
+    board: (enemy: (monsters: ["sy_mosscap"], life: 5000)),
+    enemy_turn: (monsters: ["sy_sporemother", "sy_vinelet"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((enemy: (monsters: ["sy_mosscap", "sy_sporemother", "sy_vinelet"], life: 5300))),
+    ],
+)

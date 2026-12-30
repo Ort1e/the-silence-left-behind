@@ -1,0 +1,19 @@
+// Vesper of the Watch deals 400 when you recover life, once per turn. After two Hourglasses of the Watch (8000 ->
+// 6400), the first Dawn of the Watch burns the enemy (8000 -> 7600); the second recovers life too and burns nothing.
+#![enable(implicit_some)]
+(
+    rule: "Your effect that waits for a heal acts once a turn",
+    doc: "docs/design/class-lychgate.md#subset-the-watch",
+    board: (
+        player: (hand: ["watch_hourglass", "watch_hourglass", "watch_dawn", "watch_dawn"], defense: ["watch_vesper"]),
+        enemy: (life: 8000),
+    ),
+    steps: [
+        Do(Spell(card: "watch_hourglass")),
+        Do(Spell(card: "watch_hourglass")),
+        Do(Spell(card: "watch_dawn")),
+        Expect((player: (life: 7000), enemy: (life: 7600))),
+        Do(Spell(card: "watch_dawn")),
+        Expect((player: (life: 7600), enemy: (life: 7600))),
+    ],
+)

@@ -35,6 +35,7 @@ impl Fight {
     pub fn frozen(&self) -> bool {
         let over =
             self.deck_over() || self.log_over() || self.relics_over() || self.run_menu_over();
+        let over = over || self.traveler_over();
         let over = over || self.nav.has(Sheet::Report) || self.nav.has(Sheet::Abandon);
         self.screen().is_some() || over
     }

@@ -143,6 +143,8 @@ impl Game {
             g.gain_energy();
             g.first_turn_relics();
             g.enter_phase(Who::Player, Phase::Main);
+            // What the opening hand set off (a card that summons itself when drawn).
+            g.settle();
         } else {
             g.note(LogEntry::EnemyGoesFirst);
             g.queue.steps.push_back(QueuedStep::Begin(Who::Enemy));

@@ -19,10 +19,13 @@ mod stats;
 pub use prompt::{Asking, ChoiceView, Press, PromptView, ShelfCard, Tone};
 pub use screens::*;
 mod table;
+pub use binder::{BinderPiece, BinderTab, BinderView, binder_pages};
+pub(crate) use binder::{binder_new, binder_waits};
 pub use card::{CardKind, CardView};
 pub use collection::{
     CollectionView, Entry, Page, RarityRow, collection, entries, page_count, playable,
 };
+pub(crate) use collection::{collection_new, collection_waits};
 pub use events::EventView;
 pub use table::{KnownCard, Table};
 

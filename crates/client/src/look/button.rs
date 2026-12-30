@@ -2,7 +2,9 @@
 
 use crate::Playing;
 use crate::input::{Clickable, Hover};
+use crate::layout::sizes;
 use crate::look::hit_box;
+use crate::look::icons::Icons;
 use crate::look::theme::{self, centered, text};
 use crate::target::Target;
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -83,6 +85,29 @@ pub fn button(c: &mut ChildSpawnerCommands, label: &str, target: Target, size: f
 /// A button of a spec role (the ActionBar's Back and main action): it takes the role's fill and edge.
 #[derive(Component)]
 pub struct Roled(pub Role);
+
+/// A button with its icon: a menu's line, a tab.
+pub fn with_icon<'a>(
+    c: &'a mut ChildSpawnerCommands,
+    icons: &Icons,
+    (icon, label): (Icon, &str),
+    target: Target,
+    (role, size): (Role, f32),
+) -> EntityCommands<'a> {
+    let mut b = c.spawn((
+        Node {
+            column_gap: px(sizes::SPACE_S),
+            ..frame()
+        },
+        look(target),
+        Roled(role),
+    ));
+    b.with_children(|c| {
+        c.spawn(icons.node(icon, size + 2.0, role.text()));
+        c.spawn(centered(label, size, role.text()));
+    });
+    b
+}
 
 /// A button that leads on (start, back): its edge stands out.
 #[derive(Component)]

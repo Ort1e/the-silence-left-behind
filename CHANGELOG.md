@@ -9,6 +9,33 @@ A release's first bullet, above the categories, sums it up; the game shows it un
 
 ## Unreleased
 
+## 1.11.1-beta - 2026-12-30
+
+### Changes
+
+- The campfire is now the Meditation spot.
+- The card words in the help are in alphabetical order.
+- Gear has its own screen in the start menu: each traveler's pieces by slot, with how tempered each one is.
+- The Traveler button (T) is on every screen of a run, fights included: see your stats, gear and branches at any time.
+- A piece of gear on offer says what you wear in its place.
+- A mark shows where something new waits in Gear and in the Collection.
+- The start menu is sorted, menu buttons have icons, and Reset progression moved to Options.
+- The branches of your powers are now called Branches, and the Powers screen leads to them.
+- The end of the tutorial now says which card of your deck finishes a fight.
+- The boss of the first biome is a real test now, and it calls for help with a card you can destroy.
+- Enemies on the first road start with much less life. The boss at the end of it keeps all of its own.
+- In the first biome, enemies met before the chest keep to their opening cards.
+- Lychgate's starter deck hits harder, and its trap now takes the attacker down.
+- Dirgewrought's starter deck has more fighters and less recycling: an easier first road.
+
+### Bug fixes
+
+- A card that activates is now shown on the left, even with the pointer resting on another card.
+- The bar on top of a fight shows the floor again, and a boss's life shows where its next act begins.
+- A drawn curse no longer takes both your draw and your Normal Summon.
+- "Once per turn" now holds everywhere it is written: a second copy no longer repeats an effect on summon, and Evening Verse is saved from destruction only once a turn.
+- Using one "once per turn" effect of a card no longer uses up its other one.
+
 ## 1.11.0-beta - 2026-12-29
 
 *Carried From Home*

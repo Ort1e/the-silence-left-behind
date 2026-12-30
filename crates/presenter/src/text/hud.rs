@@ -25,6 +25,9 @@ pub enum Hud {
     Shards { n: u32 },
     /// The run bar: how many powers the run has.
     PowersCount { n: usize },
+    /// The run bar's button of the traveler's page, and with points to place.
+    Traveler,
+    TravelerPoints { n: u32 },
     /// The run bar's button of the run menu.
     RunMenu,
     You,

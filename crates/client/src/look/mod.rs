@@ -16,6 +16,7 @@ pub mod frames;
 pub mod hit_box;
 pub mod icons;
 pub mod message;
+pub mod new_mark;
 pub mod panel;
 pub mod part;
 pub mod run_bar;

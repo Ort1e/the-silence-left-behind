@@ -1,0 +1,19 @@
+// Sexton: on summon, you can send 1 Dirgewrought monster from your deck to the graveyard, once per turn. You use it
+// (one Knight goes). Clangbone then brings a second Sexton back from the graveyard: its effect isn't offered again,
+// and the deck keeps its other Knight (1 card).
+#![enable(implicit_some)]
+(
+    rule: "A once-per-turn on-summon effect isn't offered to a second copy summoned the same turn",
+    doc: "docs/design/game-design.md#chain--responses",
+    board: (
+        player: (hand: ["sexton"], graveyard: ["clangbone", "sexton"], deck: ["knight", "knight"]),
+    ),
+    steps: [
+        Do(Summon(card: "sexton")),
+        Expect((prompt: true)),
+        Do(Use()),
+        Expect((prompt: false, player: (deck_size: 1))),
+        Do(Graveyard(card: "clangbone", target: Card("sexton"))),
+        Expect((prompt: false, player: (monsters: ["sexton", "sexton"], deck_size: 1))),
+    ],
+)

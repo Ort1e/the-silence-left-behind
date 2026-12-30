@@ -133,6 +133,7 @@ impl SetupState {
             stepping: true,
             // A single fight is not part of a run: all three pools.
             before_chest: false,
+            pools_before_chest: None,
             enemy_life_percent: None,
             enemy_rank: 0,
             pool_turns: None,

@@ -12,7 +12,7 @@ use presenter::nav::Sheet;
 pub struct Context {
     screen: Screen,
     /// The report, the help, the journal, the deck, the run menu, Abandon's question.
-    over: [bool; 6],
+    over: [bool; 7],
     /// A pile is open, the end panel is shown, cards wait to be picked.
     open: [bool; 3],
     /// A question: the held card's verbs, an answer to the enemy, a target to choose, an effect's.
@@ -29,7 +29,7 @@ impl Context {
 }
 
 /// Buttons that are around everything: the focus doesn't start on them.
-const AROUND: [Target; 11] = [
+const AROUND: [Target; 12] = [
     Target::Mute,
     Target::Speed,
     Target::Answers,
@@ -37,6 +37,7 @@ const AROUND: [Target; 11] = [
     Target::Screen(Go::Over(OverGo::Report)),
     Target::Screen(Go::Over(OverGo::Log)),
     Target::Screen(Go::Over(OverGo::Relics)),
+    Target::Screen(Go::Over(OverGo::Traveler)),
     Target::Screen(Go::Over(OverGo::Deck)),
     Target::Screen(Go::Nav(NavGo::Back)),
     Target::Screen(Go::Run(RunGo::Inventory)),
@@ -53,6 +54,7 @@ impl Fight {
                 self.session.screen == Screen::Help,
                 self.log_over(),
                 self.deck_over(),
+                self.traveler_over(),
                 self.run_menu_over(),
                 self.nav.has(Sheet::Abandon),
             ],

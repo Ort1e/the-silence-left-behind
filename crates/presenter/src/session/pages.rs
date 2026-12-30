@@ -3,12 +3,17 @@
 use super::{Guide, Inventory, Notes, Screen, TreePage};
 use crate::changelog::Release;
 use duel_core::run::Stat;
+use std::collections::BTreeSet;
 
 pub struct Pages {
     /// Challenge records screen: the page shown.
     records_page: usize,
     /// Collection screen: the page shown.
     collection_page: usize,
+    /// Gear screen: the traveler shown.
+    binder_page: usize,
+    /// Collection and gear screens: what was new on the page shown (`fresh.rs`).
+    marked: BTreeSet<String>,
     /// The screen the options were opened from, and go back to.
     options_from: Screen,
     /// Patch notes screen: what it lists.
@@ -34,6 +39,8 @@ impl Default for Pages {
         Pages {
             records_page: 0,
             collection_page: 0,
+            binder_page: 0,
+            marked: BTreeSet::new(),
             options_from: Screen::Menu,
             notes: Notes::default(),
             guide: Guide::default(),
@@ -75,6 +82,22 @@ impl Pages {
 
     pub fn show_collection_page(&mut self, page: usize) {
         self.collection_page = page;
+    }
+
+    pub fn binder_page(&self) -> usize {
+        self.binder_page
+    }
+
+    pub fn show_binder_page(&mut self, page: usize) {
+        self.binder_page = page;
+    }
+
+    pub fn marked(&self, id: &str) -> bool {
+        self.marked.contains(id)
+    }
+
+    pub(super) fn mark(&mut self, new: BTreeSet<String>) {
+        self.marked = new;
     }
 
     /// Where the options were opened from.

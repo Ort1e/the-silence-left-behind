@@ -67,6 +67,8 @@ pub enum Key {
     Menu,
     Mute,
     Log,
+    /// The traveler's page.
+    Traveler,
     /// The run's deck, open or closed.
     Deck,
     /// The journal's page before, or after.

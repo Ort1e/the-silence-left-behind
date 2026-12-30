@@ -1,0 +1,16 @@
+// Two Verdant Summons (acts two and three each open with one) call one monster a turn, then the normal summon: two.
+#![enable(implicit_some)]
+(
+    rule: "A second Verdant Summons calls no one more that turn",
+    doc: "docs/design/enemies.md#boss-verdant-verdict",
+    against: "verdant_verdict",
+    board: (
+        player: (deck: [], life: 100000),
+        enemy: (spells: ["vv_summons", "vv_summons"], life: 12000),
+    ),
+    enemy_turn: (monsters: ["vv_rootling", "vv_rootwall", "vv_buttress"], spells: [], traps: []),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, enemy: (monsters: ["vv_buttress", "vv_rootwall"]))),
+    ],
+)

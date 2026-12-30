@@ -1,6 +1,6 @@
 //! Hits, destroying and banishing.
 
-use crate::card::{Action, CardId, Trigger, Zones};
+use crate::card::{Action, CardId, Effect, Trigger, Zones};
 use crate::game::{Exit, Game, Pile, Source, Target, Who, Zone};
 use crate::game::{Fate, LogEntry};
 
@@ -115,12 +115,12 @@ impl Game {
 
     /// Once per turn, another monster of `w` keeps `c`, in `zone`, from being destroyed (`ProtectAllies`).
     fn protected_by_ally(&mut self, w: Who, zone: usize, c: CardId) -> bool {
-        let used = &self.side(w).used_once_per_turn;
+        let protects = |e: &Effect| matches!(e.action, Action::ProtectAllies(_));
         let d = self.card(c);
         let protector = self
             .in_force(w, |src, e| match (src, &e.action) {
                 (Source::Monster(z, m), Action::ProtectAllies(f))
-                    if z != zone && !used.contains(&m.card) && f.matches(d) =>
+                    if z != zone && f.matches(d) && !self.limit_reached(w, m.card, protects) =>
                 {
                     Some(m.card)
                 }
@@ -128,7 +128,7 @@ impl Game {
             })
             .next();
         let Some(p) = protector else { return false };
-        self.side_mut(w).used_once_per_turn.push(p);
+        self.mark_used(w, p, protects);
         crate::used::named(&self.reg, p, "Action", "ProtectAllies");
         let card = self.public_name(w, zone);
         self.note(LogEntry::Protects {
@@ -145,13 +145,19 @@ impl Game {
         let acts = self.side(w).monsters[zone]
             .as_ref()
             .is_some_and(|m| m.acts());
-        let replaces = |f: fn(&Action) -> bool| {
-            let mut effects = self.card(c).effects.iter();
-            acts && effects.any(|e| e.trigger == Trigger::WouldBeDestroyed && f(&e.action))
+        let detach = |e: &Effect| {
+            e.trigger == Trigger::WouldBeDestroyed && matches!(e.action, Action::DetachInstead)
         };
-        let detaches = replaces(|a| matches!(a, Action::DetachInstead));
-        let unequips = replaces(|a| matches!(a, Action::UnequipInstead));
+        let unequip = |e: &Effect| {
+            e.trigger == Trigger::WouldBeDestroyed && matches!(e.action, Action::UnequipInstead)
+        };
+        let replaces = |f: &dyn Fn(&Effect) -> bool| {
+            acts && self.card(c).effects.iter().any(f) && !self.limit_reached(w, c, f)
+        };
+        let detaches = replaces(&detach);
+        let unequips = replaces(&unequip);
         if detaches && let Some(mat) = self.detach(w, zone) {
+            self.mark_used(w, c, |e| detach(e) && e.once_per_turn);
             crate::used::applied(&self.reg, c, &Action::DetachInstead);
             self.note(LogEntry::Detaches {
                 who: w,
@@ -164,6 +170,7 @@ impl Game {
             && let Some(s) = self.weakest_equip(w, zone)
             && let Some(equip) = self.remove_spell_trap(w, s, Pile::Graveyard)
         {
+            self.mark_used(w, c, |e| unequip(e) && e.once_per_turn);
             crate::used::applied(&self.reg, c, &Action::UnequipInstead);
             self.note(LogEntry::Unequips {
                 who: w,

@@ -2,7 +2,8 @@
 
 use super::elite;
 use super::gear::{
-    binder_page, boss_gear, first_piece, levels, piece_picked, selling, tree_picked,
+    binder_page, boss_gear, branches_read, first_piece, geared_shop, levels, new_on, new_relics,
+    piece_picked, selling, tree_picked,
 };
 use super::{fight, settle};
 use crate::target::{ChallengeGo, Go, NavGo, OverGo, Pile, Route, RunGo, SetupGo, Target};
@@ -74,12 +75,18 @@ pub(super) const CASES: &[Case] = &[
     case("notes", M, none, |a| tap(a, Go::Nav(NavGo::Notes)), ("Notes", "Menu")),
     case("credits", M, none, |a| tap(a, Go::Nav(NavGo::Credits)), ("Credits", "Menu")),
     case("collection", M, none, |a| tap(a, Go::Nav(NavGo::Collection)), ("Collection", "Menu")),
-    case("collection, binder", M, none, binder_page, ("Collection", "Menu")),
+    case("gear found", M, none, binder_page, ("Binder", "Menu")),
+    case("gear found, none", M, none, |a| tap(a, Go::Nav(NavGo::Binder)), ("Binder", "Menu")),
+    case("start menu, new", M, none, |a| new_on(a, &[]), ("Menu", "Menu")),
+    case("gear found, new", M, none, |a| new_on(a, &[NavGo::Binder]), ("Binder", "Menu")),
+    case("collection, new", M, none, |a| new_on(a, &[NavGo::Collection]), ("Collection", "Menu")),
+    case("collection, new relics", M, none, new_relics, ("Collection", "Menu")),
     case("records", M, recorded, |a| tap(a, Go::Challenge(ChallengeGo::Records)), ("ChallengeRecords", "Menu")),
     case("record", M, records, |a| tap(a, Go::Challenge(ChallengeGo::Record(0))), ("ChallengeOver", "ChallengeRecords")),
     case("route", M, record, route, ("Route", "ChallengeOver")),
     case("reset records", M, records, |a| tap(a, Go::Challenge(ChallengeGo::AskResetRecords)), ("ResetChallenge", "ChallengeRecords")),
-    case("reset progress", M, left, |a| tap(a, Go::Nav(NavGo::AskReset)), ("ResetProgress", "Menu")),
+    case("options, reset", M, left, |a| tap(a, Go::Nav(NavGo::Options)), ("Options", "Menu")),
+    case("reset progress", M, |a| { left(a); tap(a, Go::Nav(NavGo::Options)); }, |a| tap(a, Go::Nav(NavGo::AskReset)), ("ResetProgress", "Options")),
     case("error", M, none, broken, ("Fight", "Fight")),
     // The stops of a run.
     case("map", R, none, map, ("Map", "Map+tools")),
@@ -115,6 +122,8 @@ pub(super) const CASES: &[Case] = &[
     case("deck", O, map, |a| click(a, Target::Screen(Go::Over(OverGo::Deck))), ("Map+deck", "Map")),
     case("journal", O, map, |a| tap(a, Go::Over(OverGo::Log)), ("Map+log", "Map")),
     case("relics", O, map, |a| click(a, Target::Screen(Go::Over(OverGo::Relics))), ("Map+relics", "Map")),
+    case("traveler, read", O, geared_shop, |a| tap(a, Go::Over(OverGo::Traveler)), ("Shop+traveler", "Shop")),
+    case("traveler, branches read", O, geared_shop, branches_read, ("Shop+traveler", "Shop+traveler")),
     // From the run menu: Esc goes back to it.
     case("report", O, map, |a| tap(a, Go::Over(OverGo::Report)), ("Map+report", "Map+tools")),
     case("run menu", O, map, |a| tap(a, Go::Over(OverGo::RunMenu)), ("Map+tools", "Map")),
@@ -166,7 +175,7 @@ fn setup(app: &mut App) {
 }
 
 /// A run on its map.
-fn map(app: &mut App) {
+pub(super) fn map(app: &mut App) {
     tap(app, Go::Nav(NavGo::NewRun));
     with(app, |s| s.setup.seed = SEED.into());
     tap(app, Go::Setup(SetupGo::StartRun));
@@ -185,7 +194,7 @@ fn point_picked(app: &mut App) {
         (run.stats.vigor, run.stats.focus, run.stats.memory) = (6, 3, 6);
         run.stats.points = 12;
     });
-    tap(app, Go::Run(RunGo::Traveler));
+    tap(app, Go::Over(OverGo::Traveler));
     tap(app, Go::Run(RunGo::Stat(2)));
 }
 

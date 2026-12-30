@@ -50,6 +50,7 @@ mod run_menu;
 mod screen_fight;
 mod screens;
 mod terms;
+mod traveler;
 mod tutorial;
 mod window;
 

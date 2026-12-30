@@ -1,0 +1,22 @@
+// Two copies of the same herald wait among the enemy's banished cards; its return is once per turn, by name. Your
+// first Scepter of Silence attacks the Keeper: one herald comes back to answer. Your second attacks: the other stays.
+#![enable(implicit_some)]
+(
+    rule: "A quick return from the banished cards is used once a turn by all copies",
+    doc: "docs/design/enemies.md",
+    against: "pit",
+    first: Enemy,
+    test_cards: [
+        (id: "tc_keeper", kind: Monster, level: 4, atk: 0, def: 4000),
+    ],
+    board: (
+        player: (monsters: ["scepter_of_silence", "scepter_of_silence"]),
+        enemy: (defense: ["tc_keeper"], banished: ["pt_gill", "pt_gill"]),
+    ),
+    steps: [
+        Do(Attack(attacker: "scepter_of_silence", target: "tc_keeper")),
+        Expect((enemy: (banished: ["pt_gill"]))),
+        Do(Attack(attacker: "scepter_of_silence", target: "tc_keeper")),
+        Expect((enemy: (banished: ["pt_gill"]))),
+    ],
+)

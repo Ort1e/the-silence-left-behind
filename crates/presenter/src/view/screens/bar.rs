@@ -10,6 +10,8 @@ pub struct RunBarView {
     pub shards: String,
     pub relics: String,
     pub powers: String,
+    /// The Traveler button, with the points waiting.
+    pub traveler: String,
 }
 
 impl RunBarView {
@@ -32,6 +34,10 @@ impl RunBarView {
             }),
             powers: s.say(Hud::PowersCount {
                 n: run.powers.len(),
+            }),
+            traveler: s.say(match run.stats.points {
+                0 => Hud::Traveler,
+                n => Hud::TravelerPoints { n },
             }),
         })
     }

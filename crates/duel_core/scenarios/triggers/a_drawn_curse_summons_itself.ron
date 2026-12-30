@@ -1,0 +1,17 @@
+// Rotting Burden is on top of the deck. Drawn at the start of turn 2, it summons itself and destroys itself: the
+// normal summon is still there for Knight.
+#![enable(implicit_some)]
+(
+    rule: "A card that summons itself when drawn leaves your normal summon free",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
+    first: Player,
+    board: (
+        player: (hand: ["knight"], deck: ["rotting_burden"]),
+    ),
+    steps: [
+        Do(EndTurn),
+        Expect((turn: 2, prompt: false, player: (hand: ["knight"], monsters: [], graveyard: ["rotting_burden"]))),
+        Can(Summon(card: "knight")),
+        Can(EndTurn),
+    ],
+)

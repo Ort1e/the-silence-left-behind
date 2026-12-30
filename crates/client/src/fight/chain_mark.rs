@@ -79,7 +79,8 @@ fn show(
 ) {
     let mut now = marks(fight.playback.stage());
     // Another card read where the card at work is: its numbers are not that one's.
-    let other = pointing(&fight, hover.0).is_some_and(|t| at_work(&fight) != Some(t));
+    let other = !fight.picking.taken()
+        && pointing(&fight, hover.0).is_some_and(|t| at_work(&fight) != Some(t));
     if other {
         let slot = At::Rect(layout::preview_card());
         now.retain(|(at, _)| *at != slot);

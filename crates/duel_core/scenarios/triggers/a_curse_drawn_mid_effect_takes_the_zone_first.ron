@@ -1,0 +1,22 @@
+// Two monsters on the field. A test spell draws Rotting Burden, then revives Knight: the curse holds the last zone until
+// its own effect destroys it, so Knight stays in the graveyard instead of being lost.
+#![enable(implicit_some)]
+(
+    rule: "A summon that finds no free zone leaves the card where it was",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
+    first: Player,
+    test_cards: [
+        (id: "tc_call", kind: Spell, effects: [
+            (trigger: OnActivate, action: Draw(1)),
+            (trigger: OnActivate, action: SpecialSummonFromGraveyard((monster: true))),
+        ]),
+    ],
+    board: (
+        player: (hand: ["tc_call"], monsters: ["sexton", "clangbone"], graveyard: ["knight"], deck: ["rotting_burden"]),
+    ),
+    steps: [
+        Do(Spell(card: "tc_call", target: Card("knight"))),
+        Expect((prompt: false, player: (monsters: ["sexton", "clangbone"], graveyard: ["knight", "rotting_burden", "tc_call"]))),
+        Can(EndTurn),
+    ],
+)

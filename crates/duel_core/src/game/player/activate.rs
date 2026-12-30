@@ -1,7 +1,7 @@
 //! Activating effects of cards already in play: graveyard and monster effects, the power, and the trap that
 //! answers.
 
-use crate::card::Trigger;
+use crate::card::{Action, Trigger};
 use crate::game::{ChainLink, Game, GameEvent, LinkKind, Pile, Resolution, Spot, Target, Who};
 use crate::game::{Deed, LogEntry, Note};
 
@@ -26,7 +26,9 @@ impl Game {
         if self.queue.window.is_some()
             && let Some((quick, _)) = self.quick_graveyard()
         {
-            self.board.player.used_once_per_turn.push(quick);
+            self.mark_used(Who::Player, quick, |e| {
+                matches!(e.action, Action::QuickGraveyardEffects(_))
+            });
             crate::used::named(&self.reg, quick, "Action", "QuickGraveyardEffects");
             self.note(LogEntry::About {
                 card: quick,
@@ -44,7 +46,9 @@ impl Game {
         // Its own banishing counts too: an effect when banished waits for this one to resolve. Logged after
         // the `Activated` event, so not `banish_graveyard_card`.
         self.graveyard_banished(Who::Player, &[c]);
-        self.board.player.used_once_per_turn.push(c);
+        self.mark_used(Who::Player, c, |e| {
+            e.trigger == Trigger::BanishFromGraveyard
+        });
         self.activate_with_cost(
             Trigger::BanishFromGraveyard,
             Resolution::new(Who::Player, Some(c), choice, None),
@@ -61,9 +65,9 @@ impl Game {
             .find(|e| matches!(e.trigger, Trigger::Quick | Trigger::Ignition))
             .cloned()
             .unwrap();
-        if e.once_per_turn {
-            self.board.player.used_once_per_turn.push(c);
-        }
+        self.mark_used(Who::Player, c, |x| {
+            x.trigger == e.trigger && x.once_per_turn
+        });
         self.note(LogEntry::Card {
             who: Who::Player,
             deed: Deed::ActivateEffect,

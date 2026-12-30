@@ -55,6 +55,26 @@ pub struct StatsView {
 }
 
 impl StatsView {
+    /// The page over a stop or a fight: the same, and nothing to pick.
+    pub fn read(s: &Session) -> Option<StatsView> {
+        let mut v = StatsView::of(s)?;
+        v.note = s.say(Route::TravelerRead);
+        for stat in &mut v.stats {
+            (stat.open, stat.picked) = (false, false);
+        }
+        for card in v.tree.iter_mut().flat_map(|t| &mut t.cards) {
+            (card.open, card.picked) = (false, false);
+        }
+        if let Some(tree) = &mut v.tree {
+            tree.choose = None;
+        }
+        for place in &mut v.pieces {
+            place.picked = false;
+        }
+        (v.change, v.place, v.wear) = (None, None, None);
+        Some(v)
+    }
+
     /// `None` without a run.
     pub fn of(s: &Session) -> Option<StatsView> {
         let run = s.flow.run()?;

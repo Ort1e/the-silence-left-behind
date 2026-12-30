@@ -16,6 +16,8 @@ use serde::{Deserialize, Serialize, de::Error as _};
 pub struct Effect {
     pub trigger: Trigger,
     pub action: Action,
+    /// One use a turn for all copies of the card, each effect of a card on its own. An effect you decline isn't
+    /// used; one that is negated is.
     #[serde(default)]
     pub once_per_turn: bool,
     /// The card's effects of this kind can be used only once in the whole fight.

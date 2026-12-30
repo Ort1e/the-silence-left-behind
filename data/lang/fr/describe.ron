@@ -97,6 +97,7 @@
         "ReturnAttackerOrHalve": "<renvoyez|renvoyer> le monstre attaquant dans la main de son propriétaire si son niveau est de {n} ou moins, sinon <divisez|diviser> son ATK par deux",
         "BurnEachTurn": "<|appliquer cet effet : >au début de chacun de vos tours, infligez {n} dégâts",
         "AttackToll": "<|appliquer cet effet : >chaque attaque de l'adversaire (contre vous ou vos monstres) lui coûte {n} PV",
+        "SpecialSummonSelf": "<vous invoquez spécialement cette carte|invoquer spécialement cette carte>",
         "MustNormalSummon": "<vous devez invoquer normalement cette carte|invoquer normalement cette carte>",
         "DestroySelf": "<détruisez|détruire> cette carte",
         "FlipFaceDown": "<retournez|retourner> face cachée, en position de défense, 1 monstre face visible sur le terrain (sauf un monstre Cortège) : il perd tout ce qui l'affecte",

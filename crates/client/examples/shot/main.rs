@@ -1,5 +1,5 @@
 //! Offscreen pictures of the game (a fight or any other screen), without a window.
-//! cargo run -p client --example shot -- out.png 1920 1080 [bot actions] [enemy] [hold|click|drawer|deck|menu|newrun|travelers|levels|firstpiece|binder|reset|setup|map|loadout|traveler|bossgear|sell|mappoint|reward|deckpanel|chest|rest|prepare|rested|event|remove|staple|result|upgrade|over|lost|entrance|options|pause|collection|collectionrelics|help|maphelp|maptools|tools|notes|news|rundeck|fightdeck|error|log|fightlog|picker|window|target|shelf|attack|anim] [ms]
+//! cargo run -p client --example shot -- out.png 1920 1080 [bot actions] [enemy] [hold|click|drawer|deck|menu|newrun|travelers|levels|firstpiece|binder|bindernew|menunew|collectionnew|relicsnew|travelerread|branchesread|reset|setup|map|loadout|traveler|bossgear|sell|mappoint|reward|deckpanel|chest|rest|prepare|rested|event|remove|staple|result|upgrade|over|lost|entrance|options|pause|collection|collectionrelics|help|maphelp|maptools|tools|notes|news|rundeck|fightdeck|error|log|fightlog|picker|window|target|shelf|attack|anim] [ms]
 //! A language code (`fr`) anywhere among them: in that language; `nohover`: nothing pointed at;
 //! `pad` or `pad:rra`: a controller's focus, after these pushes (`pad.rs`).
 //! `field`: your monster with the most effects on it is pointed at.

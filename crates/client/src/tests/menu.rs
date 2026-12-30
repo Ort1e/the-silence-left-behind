@@ -114,10 +114,12 @@ fn a_reset_asks_first() {
     let mut app = file.open();
     // `app` marks the tutorial seen: a fresh save has not.
     fight(&mut app).session.keeper.save.progress.tutorial_done = false;
+    go(&mut app, Go::Nav(NavGo::Options));
     assert!(
         !fight(&mut app).can(Go::Nav(NavGo::AskReset)),
         "nothing to erase"
     );
+    go(&mut app, Go::Nav(NavGo::Back));
     fight(&mut app).session.setup.seed = "5".into();
     fight(&mut app).session.start_run();
     let progress = &mut fight(&mut app).session.keeper.save.progress;
@@ -130,14 +132,16 @@ fn a_reset_asks_first() {
     fight(&mut app).touched();
     app.update();
     let saved = std::fs::read_to_string(file.path_buf()).expect("saved");
+    go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::AskReset));
     assert_eq!(screen(&mut app), Screen::ResetProgress);
     key(&mut app, Key::Enter);
     assert_eq!(screen(&mut app), Screen::ResetProgress, "a click only");
     key(&mut app, Key::Cancel);
+    assert_eq!(screen(&mut app), Screen::Options, "back where it was asked");
     go(&mut app, Go::Nav(NavGo::AskReset));
     go(&mut app, Go::Nav(NavGo::Back));
-    assert_eq!(screen(&mut app), Screen::Menu);
+    assert_eq!(screen(&mut app), Screen::Options);
     assert_eq!(
         std::fs::read_to_string(file.path_buf()).expect("saved"),
         saved
@@ -151,10 +155,13 @@ fn a_reset_asks_first() {
     assert_eq!(screen(&mut app), Screen::Menu);
     for mut app in [app, file.open()] {
         fight(&mut app).session.keeper.save.progress.tutorial_done = false;
-        assert!(
-            !drawn(&mut app, Go::Run(RunGo::ContinueRun))
-                && !fight(&mut app).can(Go::Nav(NavGo::AskReset))
-        );
+        assert!(!drawn(&mut app, Go::Run(RunGo::ContinueRun)));
+        // A reset asks for analytics again, in place of the menu.
+        if drawn(&mut app, Go::Nav(NavGo::AnalyticsDecline)) {
+            go(&mut app, Go::Nav(NavGo::AnalyticsDecline));
+        }
+        go(&mut app, Go::Nav(NavGo::Options));
+        assert!(!fight(&mut app).can(Go::Nav(NavGo::AskReset)));
         let save = &fight(&mut app).session.keeper.save;
         assert!(save.run.is_none() && save.progress == Default::default());
     }
@@ -173,6 +180,7 @@ fn reset_asks_for_analytics_again() {
     }
     fight(&mut app).touched();
     app.update();
+    go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::AskReset));
     go(&mut app, Go::Nav(NavGo::Reset));
     assert!(fight(&mut app).session.analytics_unasked());
@@ -190,10 +198,9 @@ fn a_newer_save_is_not_erased() {
     fight(&mut app).session.setup.seed = "5".into();
     fight(&mut app).session.start_run();
     fight(&mut app).session.open_menu();
-    assert!(
-        fight(&mut app).can(Go::Run(RunGo::ContinueRun))
-            && !fight(&mut app).can(Go::Nav(NavGo::AskReset))
-    );
+    assert!(fight(&mut app).can(Go::Run(RunGo::ContinueRun)));
+    fight(&mut app).session.open_options();
+    assert!(!fight(&mut app).can(Go::Nav(NavGo::AskReset)));
     let text = std::fs::read_to_string(file.path_buf()).expect("there");
     assert_eq!(text, "(version: 999)");
 }
@@ -228,4 +235,14 @@ fn the_language_is_changed_in_the_options_and_is_kept() {
     app.update();
     assert!(texts(&mut app).iter().any(|t| t == "Nouvelle partie"));
     assert_eq!(fight(&mut app).session.lang(), duel_core::Lang::Fr);
+}
+
+/// Over a run the options are the pause: the progression is not erased from there.
+#[test]
+fn the_reset_is_not_in_the_pause() {
+    let mut app = run(40);
+    go(&mut app, Go::Nav(NavGo::Options));
+    assert!(fight(&mut app).session.can_reset());
+    assert!(!fight(&mut app).can(Go::Nav(NavGo::AskReset)));
+    assert!(!drawn(&mut app, Go::Nav(NavGo::AskReset)));
 }

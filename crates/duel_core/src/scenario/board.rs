@@ -122,6 +122,7 @@ pub fn start_with(c: &Content, s: &Scenario, stepping: bool) -> Result<Game, Str
         gear: s.gear.clone(),
         enemy_gear: s.enemy_gear.clone(),
         before_chest: s.before_chest,
+        pools_before_chest: None,
         enemy_rank: s.enemy_rank,
         stepping,
         ..Setup::default()

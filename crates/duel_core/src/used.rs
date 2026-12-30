@@ -25,6 +25,15 @@ pub fn variant_name(debug: &str) -> String {
         .to_owned()
 }
 
+/// The word a once-per-turn limit of `e` goes by: its trigger, or its action if it is continuous.
+pub fn limit_word(e: &crate::card::Effect) -> String {
+    let debug = match e.trigger {
+        crate::card::Trigger::Continuous => format!("{:?}", e.action),
+        t => format!("{t:?}"),
+    };
+    variant_name(&debug)
+}
+
 /// Runs `f` and gives what it used, on this thread.
 pub fn watch<R>(f: impl FnOnce() -> R) -> (R, Vec<Use>) {
     let outer = USED.with(|u| u.borrow_mut().replace(Vec::new()));

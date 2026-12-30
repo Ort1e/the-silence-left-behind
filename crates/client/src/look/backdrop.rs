@@ -113,6 +113,7 @@ fn tint(f: &Fight) -> Color {
             | Screen::Help
             | Screen::Guide
             | Screen::Collection
+            | Screen::Binder
             | Screen::Notes
             | Screen::Credits,
         ) => theme::LIGHT_SETUP,

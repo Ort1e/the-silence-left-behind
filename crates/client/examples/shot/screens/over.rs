@@ -3,7 +3,7 @@
 use super::screen;
 use client::features::report::Exported;
 use client::state::Fight;
-use client::target::{Go, NavGo, OverGo, Target};
+use client::target::{Go, NavGo, OverGo, RunGo, Target};
 
 /// `tutorial<n>`: the first-fight tutorial, `n` steps in.
 fn tutorial(fight: &mut Fight, mode: &str) {
@@ -51,14 +51,38 @@ pub(super) fn over_the_game(fight: &mut Fight, mode: &str) -> bool {
         }
         // The Tools panel over the fight.
         "tools" => fight.click(Target::Screen(Go::Over(OverGo::RunMenu))),
+        // The traveler's page read over a fight, or its branches.
+        "travelerread" | "branchesread" => {
+            super::traveler_in_fight(fight);
+            fight.click(Target::Screen(Go::Over(OverGo::Traveler)));
+            if mode == "branchesread" {
+                fight.click(Target::Screen(Go::Run(RunGo::Tree)));
+            }
+        }
         "maptools" => {
             screen(fight, "map");
             fight.click(Target::Screen(Go::Over(OverGo::RunMenu)));
         }
         "report" | "reportsaved" => report(fight, mode),
-        "collection" | "collectionrelics" | "binder" => {
-            if mode == "binder" {
-                super::fill_binders(&mut fight.session);
+        // The same with everything on it new.
+        "menunew" => {
+            super::all_new(&mut fight.session);
+            fight.session.open_menu();
+            fight.click(Target::Screen(Go::Nav(NavGo::AnalyticsDecline)));
+        }
+        "bindernew" => {
+            super::all_new(&mut fight.session);
+            fight.session.open_menu();
+            fight.click(Target::Screen(Go::Nav(NavGo::Binder)));
+        }
+        "binder" => {
+            super::fill_binders(&mut fight.session);
+            fight.session.open_menu();
+            fight.click(Target::Screen(Go::Nav(NavGo::Binder)));
+        }
+        "collection" | "collectionrelics" | "collectionnew" | "relicsnew" => {
+            if mode.ends_with("new") {
+                super::all_new(&mut fight.session);
             }
             fight.session.open_menu();
             fight.click(Target::Screen(Go::Nav(NavGo::Collection)));
@@ -68,10 +92,8 @@ pub(super) fn over_the_game(fight: &mut Fight, mode: &str) -> bool {
                 .pages
                 .iter()
                 .position(|p| p.rows.is_empty() && !p.enemy);
-            // The binders follow the relics' page.
             let page = match mode {
-                "collectionrelics" => relics,
-                "binder" => relics.map(|i| i + 1),
+                "collectionrelics" | "relicsnew" => relics,
                 _ => None,
             };
             if let Some(i) = page {

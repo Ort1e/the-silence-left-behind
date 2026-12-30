@@ -1,0 +1,23 @@
+// Evening Verse keeps Knight and Sexton as materials (its on-summon effect, which would pay one, is declined). In the
+// enemy's turn two 3000 ATK monsters attack it: the first time it loses a material instead of being destroyed, the
+// second time it is destroyed, though it still has one.
+#![enable(implicit_some)]
+(
+    rule: "A once-per-turn replacement saves its monster from one destruction a turn",
+    doc: "docs/design/game-design.md#effigy",
+    test_cards: [
+        (id: "tc_beater", kind: Monster, level: 4, atk: 3000, def: 0),
+    ],
+    board: (
+        player: (monsters: ["knight", "sexton"], extra: ["evening_verse"]),
+        enemy: (monsters: ["tc_beater", "tc_beater"]),
+    ),
+    enemy_turn: (monsters: [], spells: [], traps: []),
+    steps: [
+        Do(Effigy(card: "evening_verse", materials: ["knight", "sexton"])),
+        Do(Decline),
+        Expect((player: (monsters: ["evening_verse"], graveyard: []))),
+        Do(EndTurn),
+        Expect((player: (monsters: []))),
+    ],
+)

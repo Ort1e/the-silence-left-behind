@@ -1,5 +1,6 @@
 //! Attack declarations, and what stops an attack.
 
+use crate::card::Effect;
 use crate::card::{Action, CardId, Trigger};
 use crate::game::{Game, GameEvent, Phase, Source, Who, Zone};
 use crate::game::{LogEntry, Note};
@@ -136,17 +137,19 @@ impl Game {
     /// A face-up monster of `defender` with `BlockAttack` not used this turn negates the attack:
     /// nothing comes of it.
     pub(in crate::game) fn block_attack(&mut self, defender: Who) -> bool {
-        let used = &self.side(defender).used_once_per_turn;
+        let blocks = |e: &Effect| matches!(e.action, Action::BlockAttack);
         let found = self
             .in_force(defender, |src, e| match (src, &e.action) {
-                (Source::Monster(_, m), Action::BlockAttack) if !used.contains(&m.card) => {
+                (Source::Monster(_, m), Action::BlockAttack)
+                    if !self.limit_reached(defender, m.card, blocks) =>
+                {
                     Some(m.card)
                 }
                 _ => None,
             })
             .next();
         let Some(c) = found else { return false };
-        self.side_mut(defender).used_once_per_turn.push(c);
+        self.mark_used(defender, c, blocks);
         if let Some((w, z)) = self.attacking
             && let Some(card) = self.side(w).monsters[z].as_ref().map(|m| m.card)
         {

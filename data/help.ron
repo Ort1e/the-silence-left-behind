@@ -184,6 +184,8 @@
     ),
     // Edge cases for whoever writes rules, and the enemies' side of a rule.
     not_for_players: [
+        "battle/two_limits_of_a_card_are_apart",
+        "extra/evening_verse_is_saved_once_a_turn",
         "powers/dusk_focus_draws_one",
         "powers/ferry_memory_takes_two",
         "powers/finale_focus_needs_one_material_fewer",

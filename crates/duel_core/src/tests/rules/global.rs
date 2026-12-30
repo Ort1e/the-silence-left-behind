@@ -54,7 +54,7 @@ fn starter_deck_matches_design_doc() {
         deck.iter()
             .filter(|&&x| c.cards.get(x).kind == Kind::Monster)
             .count(),
-        7
+        9
     );
     assert_eq!(c.expand(&a.starter.extra).len(), 1);
 }

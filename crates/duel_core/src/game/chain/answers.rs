@@ -106,11 +106,12 @@ impl Game {
         if !self.enemy_ai.active {
             return None;
         }
-        let used = &self.board.player.used_once_per_turn;
         self.active_effects(Who::Player)
             .find_map(|(src, e)| match (src, &e.action) {
                 (Source::Spell(st), Action::QuickGraveyardEffects(f))
-                    if !used.contains(&st.card) =>
+                    if !self.limit_reached(Who::Player, st.card, |x| {
+                        matches!(x.action, Action::QuickGraveyardEffects(_))
+                    }) =>
                 {
                     Some((st.card, f.clone()))
                 }

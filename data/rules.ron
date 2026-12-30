@@ -85,7 +85,7 @@
     // middle and one rest site right before the boss. The other floors mix fights and events: every
     // path meets between `events` (min, max) events and `reminders` shops: 4 to 6 fights.
     // Fights below the chest floor play only the first `pools_before_chest` of the enemy's 3 pools: no pool 3
-    // early in the run, where it was too punishing.
+    // early in the run, where it was too punishing. A biome may set its own (data/biomes.ron).
     // Enemy life by floor is the biome's `enemy_life_curve` (data/biomes.ron).
     map: (
         floors: 12, width: 4, paths: 3, chest_floor: Some(5), rest_floor: Some(11), events: (3, 4), reminders: (1, 2),

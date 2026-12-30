@@ -61,6 +61,7 @@ impl Game {
                 p.trigger == Trigger::WhenMilled && self.side(w).graveyard.contains(&p.card);
             if !(milled || self.there(&p))
                 || self.spent(w, p.card)
+                || self.trigger_limited(w, p.card, p.trigger)
                 || self.only_wasted(w, p.card, p.trigger)
                 || !self.effect_payable(w, p.card, p.trigger)
             {
@@ -106,7 +107,8 @@ impl Game {
 
     /// Your waiting trigger as the prompt offers it, if it can be used now.
     fn usable(&self, p: &Pending) -> Option<Waiting> {
-        if !self.there(p) || self.spent(p.who, p.card) {
+        let limited = || self.trigger_limited(p.who, p.card, p.trigger);
+        if !self.there(p) || self.spent(p.who, p.card) || limited() {
             return None;
         }
         let options = self.trigger_options(p.who, p.card, p.trigger);

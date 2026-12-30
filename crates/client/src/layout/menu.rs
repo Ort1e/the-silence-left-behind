@@ -2,10 +2,10 @@
 
 use bevy::math::{Rect, Vec2};
 
-/// A column of buttons as wide as each other, in the middle: 7 fit above the notice.
+/// A column of buttons as wide as each other, in the middle.
 pub(crate) const BUTTONS: Rect = Rect {
-    min: Vec2::new(660.0, 304.0),
-    max: Vec2::new(1260.0, 960.0),
+    min: Vec2::new(560.0, 320.0),
+    max: Vec2::new(1360.0, 960.0),
 };
 /// Where the column of a menu's buttons is.
 pub fn area() -> Rect {

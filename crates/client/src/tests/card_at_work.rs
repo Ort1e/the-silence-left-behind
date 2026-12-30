@@ -4,9 +4,11 @@ use super::animation::{choice, timed, wait};
 use super::{fight, test_content};
 use crate::fight::hud::{PanelCard, Preview, at_work};
 use crate::fight::prompt::Panel;
+use crate::input::Hover;
 use crate::state::{Step, Tone};
+use crate::target::Target;
 use bevy::prelude::*;
-use duel_core::{CardId, Kind, PlayerAction};
+use duel_core::{CardId, Kind, PlayerAction, Who};
 use presenter::Speed;
 
 /// The card drawn at the top of the preview panel.
@@ -46,6 +48,76 @@ fn a_card_at_work_is_read_in_the_left_panel() {
         panic!("the spell is never at work");
     }
     panic!("no seed offers a spell");
+}
+
+/// Plays until an enemy card is at work with the pointer resting on a card of the hand.
+fn work_under_a_resting_pointer(app: &mut App, trap: bool) -> Option<CardId> {
+    for _ in 0..100 {
+        wait(app);
+        app.update();
+        if fight(app).over() {
+            return None;
+        }
+        let (_, i) = choice(app);
+        app.world_mut().resource_mut::<Hover>().0 = Some(Target::Hand(0));
+        app.update();
+        fight(app).play(Step::Act(i));
+        for _ in 0..600 {
+            app.update();
+            let f = fight(app);
+            let seen = at_work(&f).and_then(|t| match t {
+                Target::Played(Who::Enemy, _) => f.card_at(t),
+                _ => None,
+            });
+            let is_trap = |c: CardId| f.game().is_some_and(|g| g.card(c).kind == Kind::Trap);
+            if let Some(card) = seen.filter(|&c| is_trap(c) == trap) {
+                app.update();
+                return Some(card);
+            }
+            if !f.playback.playing() {
+                break;
+            }
+        }
+    }
+    None
+}
+
+/// The card activated takes the panel from the card under a resting pointer, and keeps it until the
+/// pointer moves onto another card.
+fn an_enemy_card_takes_the_panel(trap: bool) {
+    let c = test_content();
+    for enemy in c.enemies.iter().map(|e| e.id.clone()) {
+        for seed in 0..5 {
+            let mut app = timed(c, &enemy, seed, Speed::Normal);
+            let Some(card) = work_under_a_resting_pointer(&mut app, trap) else {
+                continue;
+            };
+            assert_eq!(panel_card(&mut app), Some(card));
+            wait(&mut app);
+            app.update();
+            if fight(&mut app).over() || fight(&mut app).frozen() {
+                continue;
+            }
+            assert_eq!(panel_card(&mut app), Some(card), "it stays once done");
+            let other = Some(Target::Hand(1));
+            let under = fight(&mut app).card_at(Target::Hand(1));
+            app.world_mut().resource_mut::<Hover>().0 = other;
+            app.update();
+            assert_eq!(panel_card(&mut app), under, "another card takes it back");
+            return;
+        }
+    }
+    panic!("no enemy card is at work");
+}
+
+#[test]
+fn an_enemy_activation_takes_the_panel_from_a_resting_pointer() {
+    an_enemy_card_takes_the_panel(false);
+}
+
+#[test]
+fn an_enemy_trap_takes_the_panel_from_a_resting_pointer() {
+    an_enemy_card_takes_the_panel(true);
 }
 
 /// A question about a card at work is written on the right: the card keeps its panel, words and all.

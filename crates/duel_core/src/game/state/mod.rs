@@ -7,6 +7,7 @@ mod counters;
 mod decider;
 mod imagine;
 mod life;
+mod limits;
 mod modifiers;
 mod names;
 mod perks;

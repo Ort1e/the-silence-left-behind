@@ -2,7 +2,7 @@
 
 use super::*;
 use crate::save::tests::Folder;
-use crate::view::NewRunView;
+use crate::view::{BinderPiece, BinderView, NewRunView};
 
 /// Starts a run of this seed and wins every fight at once, to its end.
 fn win_run(s: &mut Session, seed: u64) {
@@ -61,4 +61,42 @@ fn a_new_run_shows_its_levels_once_one_is_open() {
     // Each traveler has their own.
     s.setup.archetype = "lychgate".to_owned();
     assert!(NewRunView::of(&s).levels.is_none());
+}
+
+#[test]
+fn the_gear_screen_lists_every_piece_by_slot_and_tells_how_tempered_it_is() {
+    let mut s = Session::new(test_content().clone(), None);
+    s.open_binder();
+    let empty = BinderView::of(&s);
+    assert_eq!(empty.tabs.len(), 1, "a locked traveler has no page");
+    assert_eq!(empty.tabs[0].seen, 0);
+    let pieces = |v: &BinderView| -> Vec<BinderPiece> {
+        v.slots.iter().flat_map(|(_, p)| p.clone()).collect()
+    };
+    assert_eq!(pieces(&empty).len(), empty.tabs[0].all);
+    assert!(pieces(&empty).iter().all(|p| p.temper.is_none()));
+    let ids: Vec<String> = s
+        .content
+        .gear
+        .iter()
+        .filter(|g| s.content.finds("dirgewrought", g))
+        .take(2)
+        .map(|g| g.id.clone())
+        .collect();
+    let binders = &mut s.keeper.save.progress.binders;
+    let binder = binders.entry("dirgewrought".to_owned()).or_default();
+    binder.pieces.extend(ids.into_iter().zip([0, 2]));
+    let found = BinderView::of(&s);
+    assert_eq!(found.tabs[0].seen, 2);
+    let mut tempers: Vec<u8> = pieces(&found).iter().filter_map(|p| p.temper).collect();
+    tempers.sort_unstable();
+    assert_eq!(tempers, [0, 2]);
+    let foil = pieces(&found).into_iter().find(|p| p.temper == Some(2));
+    let foil = foil.expect("the foil piece");
+    assert_eq!(foil.tempered, Some(s.say(crate::text::Gear::Foil)));
+    assert!(foil.rarity.is_some());
+    // Each one, and each set, tells about itself.
+    let all = found.tabs[0].all + found.sets.1.len();
+    assert!((0..all).all(|i| found.about(i).is_some()));
+    assert!(found.about(all).is_none());
 }

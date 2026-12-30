@@ -2,6 +2,7 @@
 //! here, the sentences in `data/lang/<code>/text.ron`; `check` compares them when the game loads.
 
 mod ask;
+mod binder;
 mod card;
 mod challenge;
 mod collection;
@@ -23,6 +24,7 @@ mod stop;
 mod told;
 
 pub use ask::{Ask, Choice};
+pub use binder::Binder;
 pub use card::CardWord;
 pub use challenge::Challenge;
 pub use collection::Collection;

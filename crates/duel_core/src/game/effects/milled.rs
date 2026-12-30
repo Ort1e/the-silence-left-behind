@@ -92,13 +92,13 @@ impl Game {
         if self.outcome.is_some()
             || !self.piloted(w)
             || !self.has_trigger(c, t)
-            || self.side(w).used_once_per_turn.contains(&c)
+            || self.limit_reached(w, c, |e| e.trigger == t)
             || self.only_wasted(w, c, t)
             || !self.effect_payable(w, c, t)
         {
             return;
         }
-        self.side_mut(w).used_once_per_turn.push(c);
+        self.mark_used(w, c, |e| e.trigger == t);
         self.queue_trigger(w, c, t, None);
     }
 
@@ -110,13 +110,13 @@ impl Game {
             return;
         }
         for (c, zone) in self.cards_in_force_with(w, t) {
-            if self.side(w).used_once_per_turn.contains(&c)
+            if self.limit_reached(w, c, |e| e.trigger == t)
                 || self.only_wasted(w, c, t)
                 || !self.effect_payable(w, c, t)
             {
                 continue;
             }
-            self.side_mut(w).used_once_per_turn.push(c);
+            self.mark_used(w, c, |e| e.trigger == t);
             self.queue_trigger(w, c, t, zone);
         }
     }

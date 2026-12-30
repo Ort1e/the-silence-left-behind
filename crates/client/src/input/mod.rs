@@ -160,11 +160,12 @@ fn scale(
 
 /// The keys that have no role (`roles::ROLES` has the others) and what they are (the digits apart): the
 /// help lists them all (`state::help::KEYS`).
-pub const BINDINGS: [(KeyCode, Key); 6] = [
+pub const BINDINGS: [(KeyCode, Key); 7] = [
     (KeyCode::KeyE, Key::EndTurn),
     (KeyCode::Space, Key::Skip),
     (KeyCode::Backspace, Key::Erase),
     (KeyCode::KeyL, Key::Log),
+    (KeyCode::KeyT, Key::Traveler),
     (KeyCode::KeyD, Key::Deck),
     (KeyCode::KeyI, Key::Read),
 ];

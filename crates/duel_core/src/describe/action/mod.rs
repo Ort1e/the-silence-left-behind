@@ -176,6 +176,7 @@ pub(super) fn text_as(l: &Language, a: &Action, mood: Mood, enemy: bool) -> Stri
         Action::BurnEachTurn(n) => P::BurnEachTurn { n: *n },
         Action::AttackToll(n) => P::AttackToll { n: *n },
         Action::ReflectAttack => P::ReflectAttack,
+        Action::SpecialSummonSelf => P::SpecialSummonSelf,
         Action::MustNormalSummon => P::MustNormalSummon,
         Action::DestroySelf => P::DestroySelf,
         Action::FlipFaceDown => P::FlipFaceDown,

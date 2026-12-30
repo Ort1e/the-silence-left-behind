@@ -39,7 +39,8 @@ pub struct Tile<'a> {
 pub fn tile(c: &mut ChildSpawnerCommands, icons: &Icons, t: Tile) {
     let edge = if t.chosen {
         theme::selected()
-    } else if t.piece.is_some() {
+    } else if t.piece.is_some() && t.go.is_some() {
+        // Gold is for what can be picked: a piece only read has none.
         theme::GLOW
     } else {
         theme::PANEL_EDGE
@@ -89,6 +90,9 @@ pub fn tile(c: &mut ChildSpawnerCommands, icons: &Icons, t: Tile) {
         // What the binder says of it: how tempered, and whether it has just been recorded.
         for words in [&p.tempered, &p.new].into_iter().flatten() {
             c.spawn(centered(words.clone(), theme::NOTE, theme::TEXT));
+        }
+        if let Some(worn) = &p.worn {
+            c.spawn(centered(worn.clone(), theme::NOTE, theme::MUTED));
         }
         if let Some(effect) = &p.effect {
             c.spawn(centered(effect.clone(), theme::NOTE, theme::TEXT));

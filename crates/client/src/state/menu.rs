@@ -20,6 +20,7 @@ impl Fight {
             Sheet::Deck,
             Sheet::Log,
             Sheet::Relics,
+            Sheet::Traveler,
             Sheet::Report,
             Sheet::Abandon,
         ];
@@ -33,6 +34,7 @@ impl Fight {
             Go::Over(OverGo::Deck)
                 | Go::Over(OverGo::Log)
                 | Go::Over(OverGo::Relics)
+                | Go::Over(OverGo::Traveler)
                 | Go::Over(OverGo::Report)
                 | Go::Nav(NavGo::Options)
                 | Go::Nav(NavGo::Guide)

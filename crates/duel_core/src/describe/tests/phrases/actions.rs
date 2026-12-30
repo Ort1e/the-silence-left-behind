@@ -168,6 +168,7 @@ fn actions() -> Vec<Action> {
         BurnEachTurn(_) => [vec![BurnEachTurn(200)]],
         AttackToll(_) => [vec![AttackToll(300)]],
         ReflectAttack => [vec![ReflectAttack]],
+        SpecialSummonSelf => [vec![SpecialSummonSelf]],
         MustNormalSummon => [vec![MustNormalSummon]],
         DestroySelf => [vec![DestroySelf]],
         Unearth(_) => [vec![Unearth(1), Unearth(2)]],

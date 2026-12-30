@@ -4,7 +4,7 @@
 use super::openers::{tap, win, with};
 use super::{fight, settle};
 use crate::input::Hover;
-use crate::target::{Go, RunGo, Target};
+use crate::target::{Go, OverGo, RunGo, Target};
 use bevy::prelude::*;
 use duel_core::run::{NodeKind, NodeRef};
 use presenter::Session;
@@ -57,6 +57,6 @@ pub(super) fn beaten(app: &mut App) {
 
 pub(super) fn rare_picked(app: &mut App) {
     with(app, give_effect_pieces);
-    tap(app, Go::Run(RunGo::Traveler));
+    tap(app, Go::Over(OverGo::Traveler));
     tap(app, Go::Run(RunGo::Piece(3)));
 }

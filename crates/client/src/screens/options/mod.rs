@@ -7,6 +7,7 @@ use super::{column, frame};
 use crate::input::Clickable;
 use crate::input::scroll::{self, Memory, Scrollable};
 use crate::layout::options::CHOICES;
+use crate::look::button::{Role, with_icon};
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
 use crate::look::{hit_box, panel};
@@ -17,7 +18,7 @@ use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
 use bevy::window::{MonitorSelection, PrimaryWindow, WindowMode};
 use presenter::text::{Menu, Options, Report, Route};
-use presenter::{AnalyticsConsent, Settings};
+use presenter::{AnalyticsConsent, Destination, Settings};
 
 mod pick;
 #[cfg(target_arch = "wasm32")]
@@ -78,6 +79,9 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     list.with_children(|c| {
         sound_settings(c, f);
         play_settings(c, f);
+        if !paused && s.can_reset() {
+            reset(c, f, icons);
+        }
     });
     scroll::bar(c, area, list_id);
     bars(c, f, icons);
@@ -199,6 +203,19 @@ fn play_settings(c: &mut ChildSpawnerCommands, f: &Fight) {
     });
 }
 
+/// Erases the progression, once asked again: apart from the settings, and red.
+fn reset(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
+    let label = f.session.say(Menu::ResetProgression);
+    let go = Target::Screen(Go::Nav(NavGo::AskReset));
+    let look = (Role::Danger, theme::BODY_S);
+    with_icon(c, icons, (Destination::Reset.icon(), &label), go, look)
+        .entry::<Node>()
+        .and_modify(|mut n| {
+            n.align_self = AlignSelf::FlexEnd;
+            n.margin = UiRect::top(px(24.0));
+        });
+}
+
 /// Back (Resume, over a fight) and the report.
 fn bars(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     let s = &f.session;
@@ -208,11 +225,9 @@ fn bars(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
     } else {
         s.say(Route::BackEsc)
     };
-    let main = Some((
-        s.say(Report::Open),
-        Target::Screen(Go::Over(OverGo::Report)),
-    ));
-    frame::action_bar_as(c, icons, (back, Target::Screen(Go::Nav(NavGo::Back))), main);
+    frame::action_bar_as(c, icons, (back, Target::Screen(Go::Nav(NavGo::Back))), None);
+    let report = Target::Screen(Go::Over(OverGo::Report));
+    frame::end_button(c, icons, (Destination::Report, s.say(Report::Open), report));
 }
 
 /// The music's level: one box per step, and the percentage.

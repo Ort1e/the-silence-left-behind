@@ -1,8 +1,8 @@
-// Rotting Burden added to the hand by a search (not a draw) owes nothing: the turn ends freely.
+// Rotting Burden added to the hand by a search (not a draw) stays there.
 #![enable(implicit_some)]
 (
-    rule: "A when-drawn effect happens only for a draw: a card added to the hand by a search owes nothing",
-    doc: "docs/design/game-design.md#a-card-that-must-be-summoned",
+    rule: "A when-drawn effect happens only for a draw: a card added to the hand by a search stays there",
+    doc: "docs/design/game-design.md#a-card-that-summons-itself-when-drawn",
     first: Player,
     test_cards: [
         (id: "tc_search", kind: Spell, effects: [(trigger: OnActivate, action: SearchDeck((monster: true)))]),

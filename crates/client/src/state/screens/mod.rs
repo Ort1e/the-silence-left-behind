@@ -66,6 +66,9 @@ impl Fight {
             Go::Nav(NavGo::CollectionPage(i)) => {
                 s.screen == Screen::Collection && s.pages.collection_page() == i
             }
+            Go::Nav(NavGo::BinderPage(i)) => {
+                s.screen == Screen::Binder && s.pages.binder_page() == i
+            }
             Go::Nav(NavGo::GuideSection(i)) => {
                 s.screen == Screen::Guide && s.pages.guide().section == i
             }
@@ -95,10 +98,12 @@ impl Fight {
         match (k, self.session.screen) {
             (Key::Mute, _) => self.toggle_mute(),
             (Key::Deck, _) => self.go(Go::Over(OverGo::Deck)),
+            (Key::Traveler, _) => self.go(Go::Over(OverGo::Traveler)),
             (Key::Log, _) => self.go(Go::Over(OverGo::Log)),
             (
                 Key::Older | Key::Newer,
                 Screen::Collection
+                | Screen::Binder
                 | Screen::Notes
                 | Screen::Guide
                 | Screen::ChallengeRecords
@@ -174,6 +179,7 @@ impl Fight {
                 let leg = s.mirror.route().map_or(0, |r| r.leg);
                 (leg, |i| Go::Route(Route::Biome(i)))
             }
+            Screen::Binder => (s.pages.binder_page(), |p| Go::Nav(NavGo::BinderPage(p))),
             _ => (s.pages.collection_page(), |p| {
                 Go::Nav(NavGo::CollectionPage(p))
             }),

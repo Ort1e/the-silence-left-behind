@@ -241,6 +241,9 @@ impl Fight {
         if self.relics_over() {
             return self.relics_key(k);
         }
+        if self.traveler_over() {
+            return self.traveler_key(k);
+        }
         if self.deck_over() {
             return self.deck_key(k);
         }
@@ -272,6 +275,7 @@ impl Fight {
             // The input layer pins: it knows what is pointed at.
             Key::Menu | Key::Read => {}
             Key::Log => self.click(Target::Screen(Go::Over(OverGo::Log))),
+            Key::Traveler => self.click(Target::Screen(Go::Over(OverGo::Traveler))),
             Key::Deck => self.click(Target::Screen(Go::Over(OverGo::Deck))),
             Key::Digit(n) if n > 0 => self.click(Target::Hand(usize::from(n) - 1)),
             Key::Digit(_) | Key::Erase | Key::Older | Key::Newer => {}

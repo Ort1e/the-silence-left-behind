@@ -20,6 +20,12 @@ impl Session {
         self.pages.set_tree(Some(TreePage::default()));
     }
 
+    /// Back to the first page, nothing picked.
+    pub fn close_tree(&mut self) {
+        self.forget_traveler_picks();
+        self.pages.set_tree(None);
+    }
+
     /// Shows the tree of the run's power at `i`.
     pub fn show_tree_power(&mut self, i: usize) {
         let owned = self.flow.run().map_or(0, |r| r.powers.len());

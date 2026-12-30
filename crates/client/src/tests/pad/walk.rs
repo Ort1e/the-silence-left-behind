@@ -316,8 +316,10 @@ fn a_controller_walks_the_menus_screens() {
     );
     go(&mut app, pad, Go::Over(OverGo::AbandonYes));
     assert_eq!(screen(&mut app), Screen::Menu);
+    go(&mut app, pad, Go::Nav(NavGo::Options));
     go(&mut app, pad, Go::Nav(NavGo::AskReset));
     all_reached(&mut app, "reset");
+    press(&mut app, pad, GamepadButton::East);
     press(&mut app, pad, GamepadButton::East);
     assert_eq!(screen(&mut app), Screen::Menu);
 }

@@ -8,6 +8,7 @@ mod collection;
 mod console;
 mod event;
 mod flavor;
+mod fresh;
 mod inventory;
 mod journal;
 mod notes;

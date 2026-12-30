@@ -10,6 +10,7 @@ use crate::input::scroll::Memory;
 use crate::layout::collection::{HEAD, TABS};
 use crate::look::button::button_node;
 use crate::look::icons::Icons;
+use crate::look::new_mark;
 use crate::look::theme::{self, centered, text};
 use crate::place;
 use crate::state::Fight;
@@ -45,7 +46,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     tabs(c, f, &all);
     if let Some(page) = all.pages.get(all.at) {
         match page.rows.is_empty() {
-            true => entries::list(c, icons, (all.at, page), at),
+            true => entries::list(c, (all.at, page), at),
             false => grid::cards(c, f, icons, (all.at, page), at),
         }
     }
@@ -81,13 +82,18 @@ fn tabs(c: &mut ChildSpawnerCommands, f: &Fight, v: &CollectionView) {
                         theme::MUTED,
                     ));
                 }
-                tab(c, &p.tab(&f.session), i, (142.0, 40.0));
+                tab(c, (&p.tab(&f.session), !p.new.is_empty()), i, (142.0, 40.0));
             }
         });
 }
 
-/// A page's button; two a row.
-fn tab(c: &mut ChildSpawnerCommands, name: &str, i: usize, (width, height): (f32, f32)) {
+/// A page's button, with a dot if something on it is new; two a row.
+fn tab(
+    c: &mut ChildSpawnerCommands,
+    (name, new): (&str, bool),
+    i: usize,
+    (width, height): (f32, f32),
+) {
     let mut b = c.spawn(button_node(Target::Screen(Go::Nav(NavGo::CollectionPage(
         i,
     )))));
@@ -97,6 +103,9 @@ fn tab(c: &mut ChildSpawnerCommands, name: &str, i: usize, (width, height): (f32
         n.padding = UiRect::horizontal(px(3.0));
     });
     b.with_child(centered(name, theme::LABEL, theme::TEXT));
+    if new {
+        b.with_children(new_mark::dot);
+    }
 }
 
 /// Title, small line, text of a power or relic.

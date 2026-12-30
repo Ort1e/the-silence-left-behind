@@ -81,6 +81,7 @@ impl Game {
             Action::TargetTurnAtk(v) => self.boost_target(w, choice, *v),
             Action::SummonFromPool(f) => self.summon_from_pool(w, f, zone),
             Action::AmalgamSummon => self.pool_amalgam(w),
+            Action::SpecialSummonSelf => self.special_summon_self(w, card),
             Action::MustNormalSummon => self.must_normal_summon(w, card),
             Action::AttachBanished(f) => self.attach_banished(w, zone, f, choice),
             Action::SetAtk(v) => self.with_monster_mut(w, zone, |m| m.atk_override = Some(*v)),

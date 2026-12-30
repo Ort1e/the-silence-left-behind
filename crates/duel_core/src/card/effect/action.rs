@@ -226,6 +226,9 @@ pub enum Action {
     BurnCounters(i32),
     /// Trap (`WhenEnemyAttacks`, with `NegateAttack`): the attacking monster is destroyed.
     DestroyAttacker,
+    /// `WhenDrawn`: this card is special summoned from your hand (your normal summon isn't used). With no free monster
+    /// zone it stays in your hand.
+    SpecialSummonSelf,
     /// `WhenDrawn`: you must normal summon this card at your next chance (the legal moves are only its summons, with the
     /// tributes it needs). Waits while your normal summon is used; dropped if no monster zone is free when your main
     /// phase starts or when it is drawn. One normal summon a turn: two such cards are summoned in two turns.
@@ -312,6 +315,7 @@ impl Action {
             | Action::HalveOpponentAtk
             | Action::MillSelf(..)
             | Action::MillTopOfDeck(..)
+            | Action::SpecialSummonSelf
             | Action::MustNormalSummon
             | Action::NextPoolEarly
             | Action::OneOf(..)

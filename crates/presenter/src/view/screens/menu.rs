@@ -2,7 +2,8 @@
 
 use crate::Session;
 use crate::changelog::releases;
-use crate::text::{Challenge, Menu, Notes, Report, Route};
+use crate::text::{Binder, Challenge, Menu, Notes, Report, Route};
+use crate::view::{binder_waits, collection_waits};
 
 pub struct MenuView {
     pub intro: String,
@@ -13,10 +14,10 @@ pub struct MenuView {
     pub records: String,
     pub options: String,
     pub collection: String,
+    pub gear: String,
     pub help: String,
     pub tutorial: String,
     pub credits: String,
-    pub reset: String,
     pub quit: String,
     /// What went wrong with the save.
     pub notice: Option<String>,
@@ -59,6 +60,11 @@ impl MenuView {
             accept: say(Menu::AnalyticsAccept),
             decline: say(Menu::AnalyticsDecline),
         });
+        // Says that something found was not looked at yet.
+        let marked = |name: String, new: bool| match new {
+            true => say(Menu::WithNew { name }),
+            false => name,
+        };
         MenuView {
             intro: say(Menu::Intro),
             resume,
@@ -66,11 +72,11 @@ impl MenuView {
             daily: s.say(Challenge::Daily),
             records: s.say(Challenge::Records),
             options: say(Menu::Options),
-            collection: say(Menu::Collection),
+            collection: marked(say(Menu::Collection), collection_waits(s)),
+            gear: marked(s.say(Binder::Open), binder_waits(s)),
             help: say(Menu::Help),
             tutorial: say(Menu::Tutorial),
             credits: say(Menu::Credits),
-            reset: say(Menu::ResetProgression),
             quit: say(Menu::Quit),
             notice: s.keeper.notice.clone().map(|n| s.say(n)),
             notes: s.say(notes),

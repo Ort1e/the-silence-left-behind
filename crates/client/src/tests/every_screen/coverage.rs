@@ -36,6 +36,7 @@ fn screen(s: Screen) -> &'static str {
         Screen::Help => "help",
         Screen::Guide => "guide",
         Screen::Collection => "collection",
+        Screen::Binder => "gear found",
         Screen::Notes => "notes",
         Screen::Credits => "credits",
     }
@@ -47,6 +48,7 @@ fn overlay(o: Covering) -> &'static str {
         Covering::Report => "report",
         Covering::Log => "journal",
         Covering::Relics => "relics",
+        Covering::Traveler => "traveler, read",
         Covering::Deck => "deck",
         Covering::Board => "board",
         Covering::Screen(s) => screen(s),
@@ -54,7 +56,7 @@ fn overlay(o: Covering) -> &'static str {
 }
 
 /// Every screen, for the test below. A new variant already fails to build in `screen`; add it here too.
-const ALL: [Screen; 27] = [
+const ALL: [Screen; 28] = [
     Screen::Menu,
     Screen::NewRun,
     Screen::TutorialOffer,
@@ -80,6 +82,7 @@ const ALL: [Screen; 27] = [
     Screen::Help,
     Screen::Guide,
     Screen::Collection,
+    Screen::Binder,
     Screen::Notes,
     Screen::Credits,
 ];
@@ -90,6 +93,7 @@ fn every_screen_and_overlay_has_a_case() {
         Covering::Report,
         Covering::Log,
         Covering::Relics,
+        Covering::Traveler,
         Covering::Deck,
         Covering::Board,
     ];

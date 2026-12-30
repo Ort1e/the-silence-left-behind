@@ -135,7 +135,8 @@
             ],
         ),
         // Curses: events give them. Never a reward, a shop or a pick; a rest site, the Reminder or an event removes them.
-        // Each is summoned when drawn and pays its cost to go (unpaid, it stays on the field), or has no effect (Silt).
+        // Drawn, each summons itself and pays its cost to go (unpaid, it stays on the field). Stage Fright is normal summoned
+        // by you instead, and draws a card. Silt has no effect.
         (
             id: "rotting_burden",
             look: Some((icon: "swap-bag", mark: "hazard-sign", tint: "blood")),
@@ -145,7 +146,7 @@
             curse: true,
             level: 1,
             effects: [
-                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: WhenDrawn, action: SpecialSummonSelf, mandatory: true),
                 (trigger: OnSummon, action: DestroySelf, mandatory: true),
             ],
         ),
@@ -158,7 +159,7 @@
             curse: true,
             level: 1,
             effects: [
-                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: WhenDrawn, action: SpecialSummonSelf, mandatory: true),
                 (trigger: OnSummon, cost: Some(Life(500)), action: DestroySelf, mandatory: true),
             ],
         ),
@@ -180,7 +181,7 @@
             curse: true,
             level: 1,
             effects: [
-                (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
+                (trigger: WhenDrawn, action: SpecialSummonSelf, mandatory: true),
                 (trigger: OnSummon, cost: Some(Mill(count: 3)), action: DestroySelf, mandatory: true),
             ],
         ),
@@ -194,7 +195,8 @@
             level: 1,
             effects: [
                 (trigger: WhenDrawn, action: MustNormalSummon, mandatory: true),
-                (trigger: OnSummon, cost: Some(Discard(count: 1, filter: ())), action: DestroySelf, mandatory: true),
+                (trigger: OnSummon, action: Draw(1), mandatory: true),
+                (trigger: OnSummon, action: DestroySelf, mandatory: true),
             ],
         ),
         // Event card: The Hollow Well.

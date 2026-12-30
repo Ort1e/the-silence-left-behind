@@ -2,7 +2,7 @@
 
 use super::{Preview, PreviewBar};
 use crate::Playing;
-use crate::input::Hover;
+use crate::input::{Hover, PointerAt};
 use crate::layout;
 use crate::look::card;
 use crate::look::card_big;
@@ -34,6 +34,19 @@ pub(super) struct Filled {
 pub(super) struct Pointed<'w> {
     fight: Res<'w, Playing>,
     hover: Res<'w, Hover>,
+}
+
+/// Gives the panel to a card that starts at work, until the player points elsewhere.
+pub(super) fn take(mut fight: ResMut<Playing>, hover: Res<Hover>, pointer: Res<PointerAt>) {
+    let now = at_work(&fight).map(|t| (t, fight.card_at(t)));
+    let onto = hover.0.filter(|&t| preview_text(&fight, t).is_some());
+    let frozen = fight.frozen();
+    // Only the panel reads it, as in `keep`.
+    let picking = &mut fight.bypass_change_detection().picking;
+    picking.work(now, onto, pointer.0);
+    if frozen {
+        picking.release();
+    }
 }
 
 /// Remembers the card the pointer comes on, so that its panel stays when it leaves.
@@ -147,8 +160,14 @@ pub(super) fn preview(
     let told = |t: &Target| preview_text(&fight, *t).is_some();
     let pointed = pointing(&fight, hover.0);
     let working = at_work(&fight);
-    let at = pointed.or(working).or_else(|| kept(&fight).filter(told));
-    let wanted = at.and_then(|t| preview_text(&fight, t));
+    let wanted = if fight.picking.taken() {
+        // Once its work is done, the card stays as it was read.
+        let now = working.and_then(|t| preview_text(&fight, t));
+        now.or_else(|| shown.card.clone())
+    } else {
+        let at = pointed.or(working).or_else(|| kept(&fight).filter(told));
+        at.and_then(|t| preview_text(&fight, t))
+    };
     if shown.panel == Some(e) && shown.card == wanted {
         return;
     }

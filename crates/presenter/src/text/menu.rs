@@ -10,6 +10,8 @@ pub enum Menu {
     Help,
     Credits,
     Collection,
+    /// Gear or Collection, with something found and not looked at yet.
+    WithNew { name: String },
     Quit,
     /// The button that switches the language: names the one in use.
     Language,

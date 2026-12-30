@@ -75,13 +75,26 @@ impl Session {
 
     /// Every card seen so far, from its first page.
     pub fn open_collection(&mut self) {
-        self.pages.show_collection_page(0);
+        self.turn_collection(0);
         self.screen = Screen::Collection;
+    }
+
+    /// The gear found, on the traveler of the last run set up.
+    pub fn open_binder(&mut self) {
+        let travelers = crate::view::playable(self);
+        let last = travelers.iter().position(|a| a.id == self.setup.archetype);
+        self.turn_binder(last.unwrap_or(0));
+        self.screen = Screen::Binder;
     }
 
     /// Asks before the progression is erased.
     pub fn ask_reset(&mut self) {
         self.screen = Screen::ResetProgress;
+    }
+
+    /// Back from the question to the options.
+    pub fn keep_progress(&mut self) {
+        self.screen = Screen::Options;
     }
 
     /// Is there something to erase, and may it be?

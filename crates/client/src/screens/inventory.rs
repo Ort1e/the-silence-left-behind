@@ -7,9 +7,10 @@ use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
 use crate::state::Fight;
-use crate::target::{Go, NavGo, SetupGo, Target};
+use crate::target::{Go, NavGo, RunGo, SetupGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
+use presenter::Destination;
 use presenter::view::{InventoryPower, InventoryView};
 
 const WIDTH: f32 = 760.0;
@@ -31,6 +32,10 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         each(c);
     });
     frame::run_bar(c, f, icons);
+    if let Some(words) = &v.branches {
+        let go = Target::Screen(Go::Run(RunGo::Tree));
+        frame::middle_button(c, icons, (Destination::Branches, words, go));
+    }
     let done = v.done;
     let main = Some((done, Target::Screen(Go::Setup(SetupGo::StartFight))));
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), main);

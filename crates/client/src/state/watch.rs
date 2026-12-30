@@ -5,7 +5,7 @@ use super::Fight;
 use super::screens::{Act, when};
 use crate::slice::Slice;
 use crate::stage;
-use crate::target::{Go, NavGo, OptionGo, OverGo, Watch};
+use crate::target::{Go, NavGo, OptionGo, OverGo, RunGo, Watch};
 use presenter::nav::Sheet;
 use presenter::{Screen, Speed};
 use std::time::Duration;
@@ -119,6 +119,9 @@ impl Fight {
                     | Go::Over(OverGo::Deck)
                     | Go::Over(OverGo::Log)
                     | Go::Over(OverGo::Relics)
+                    | Go::Over(OverGo::Traveler)
+                    | Go::Run(RunGo::Tree)
+                    | Go::Run(RunGo::TreePower(_))
                     | Go::Over(OverGo::LogPage(_))
                     | Go::Over(OverGo::Look(_))
                     | Go::Over(OverGo::RunMenu)
@@ -143,6 +146,7 @@ impl Fight {
         let over = self.deck_over()
             || self.log_over()
             || self.relics_over()
+            || self.traveler_over()
             || self.nav.has(Sheet::Report);
         self.session.mirror.watching() && self.session.screen.in_run() && !over
     }

@@ -9,12 +9,12 @@
         main: [
             ("wick", 1),        // Resource: the returning body
             ("sill", 2),        // Wall: holds the field, heals when banished
-            ("hasp", 1),        // Beater: banished, it searches a Lychgate spell
+            ("hasp", 2),        // Beater: banished, it searches a Lychgate spell
             ("lintel", 3),      // Resource: sends a monster through the gate
             ("threshold", 1),   // Enabler (Unique): the destroyed are banished
-            ("vigil", 2),       // Resource: graveyard to banished, some life back
+            ("vigil", 1),       // Resource: graveyard to banished, some life back
             ("tithe", 1),       // Answer
-            ("barred_way", 1),  // Protection
+            ("latchfall", 1),   // Protection: destroys the attacker
         ],
         extra: [],
     ),
@@ -28,7 +28,7 @@
         "watch_candle", "watch_lamp", "watch_hourglass", // The watch.
         "bearer", "ossuary", "procession", // Too many to bury.
         "watch_elder", "watch_sleepless", "watch_last_hour", // Those who stayed up.
-        "lock", "latchfall", "key", // What was shut.
+        "lock", "barred_way", "key", // What was shut.
         "opening", "usher", "last_key", // The night it was opened.
         "keeper", "watcher", "watch_vesper", // Who came through.
         "lit_threshold", "worn_threshold", "gatewarden", // Left open.

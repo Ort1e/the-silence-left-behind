@@ -28,6 +28,8 @@ pub struct PieceView {
     pub tempered: Option<String>,
     /// Not in the binder when this run began.
     pub new: Option<String>,
+    /// On an offer: what is worn in its slot now.
+    pub worn: Option<String>,
 }
 
 pub fn slot_icon(slot: Slot) -> Icon {
@@ -119,6 +121,7 @@ impl PieceView {
                 })
             }),
             new: None,
+            worn: None,
         }
     }
 
@@ -130,6 +133,23 @@ impl PieceView {
         let new = gear.is_some_and(|x| x.found.contains_key(&g.id) && kept.is_none());
         view.new = new.then(|| s.say(Gear::NewInBinder));
         view
+    }
+
+    /// The piece on offer, beside what is worn in its slot. Nothing worn at all: nothing to compare.
+    pub(crate) fn offered(s: &Session, id: &str) -> Option<PieceView> {
+        let g = s.content.piece(id)?;
+        let mut view = PieceView::of(s, g);
+        let gear = s.flow.run().map(|r| &r.gear);
+        let gear = gear.filter(|x| !x.worn.is_empty());
+        view.worn = gear.map(|x| match x.in_slot(&s.content, g.slot) {
+            Some(now) => {
+                let now = PieceView::of(s, now);
+                let (name, stats) = (now.name, now.stats);
+                s.say(Gear::Worn { name, stats })
+            }
+            None => s.say(Gear::WornNone),
+        });
+        Some(view)
     }
 
     pub(crate) fn find(s: &Session, id: &str) -> Option<PieceView> {
@@ -153,7 +173,10 @@ impl GearOfferView {
         let run = s.flow.run()?;
         let ids = run.gear_offered()?;
         let first = run.state == RunState::Map;
-        let offer: Vec<PieceView> = ids.iter().filter_map(|id| PieceView::find(s, id)).collect();
+        let offer: Vec<PieceView> = ids
+            .iter()
+            .filter_map(|id| PieceView::offered(s, id))
+            .collect();
         let take = (!s.mirror.watching()).then(|| {
             let picked = s.flow.picked().first().and_then(|&i| offer.get(i));
             s.say(match picked {

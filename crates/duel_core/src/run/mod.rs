@@ -276,6 +276,10 @@ impl Run {
             before_chest: before_chest(c, node),
             enemy_life_percent: self.enemy_life_percent(c, node),
             pool_turns: c.biome(self.biome).map(|b| b.pool_turns),
+            pools_before_chest: c
+                .biome(self.biome)
+                .and_then(|b| b.pools_before_chest)
+                .or(c.rules.map.pools_before_chest),
             enemy_rank: self.rank(c, node),
         }
     }
@@ -290,10 +294,19 @@ impl Run {
         ranks.rank(self.biome, !before_chest(c, node), self.level) + elite
     }
 
-    /// The percent of its life points the enemy of `node` starts with: the current biome's curve at that floor, then
-    /// what events did to it (`None` = 100%).
+    /// The percent of its life points the enemy of `node` starts with: the current biome's curve at that floor (not
+    /// for the boss), then what events did to it (`None` = 100%).
     pub fn enemy_life_percent(&self, c: &Content, node: NodeRef) -> Option<u32> {
-        let curve = c.biome(self.biome)?.enemy_life_percent(node.0);
+        let boss = self
+            .map
+            .node(node)
+            .is_some_and(|n| n.kind == NodeKind::Boss);
+        let biome = c.biome(self.biome)?;
+        let curve = if boss {
+            100
+        } else {
+            biome.enemy_life_percent(node.0)
+        };
         // An enemy always has some life.
         let events = (100 + self.next_enemy_life).max(10).unsigned_abs();
         let pct = curve * events / 100;

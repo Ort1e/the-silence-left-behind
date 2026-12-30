@@ -59,6 +59,8 @@ pub enum Route {
     TravelerPoints { n: u32 },
     TravelerNoPoint { fights: u32 },
     TravelerNote,
+    /// Its note where nothing can be changed.
+    TravelerRead,
     TravelerPlace,
     /// On the map, when the run's first point waits.
     TravelerFirstPoint,

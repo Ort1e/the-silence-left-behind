@@ -22,20 +22,15 @@ impl Game {
             .iter()
             .filter(|e| e.trigger == Trigger::Quick)
             .collect();
-        let spent_today = &self.side(w).used_once_per_turn;
         let shared_used = || {
-            spent_today.iter().any(|&u| {
-                self.card(u)
-                    .effects
-                    .iter()
-                    .any(|x| x.trigger == Trigger::Quick && x.shared_answer)
+            self.side(w).used_once_per_turn.iter().any(|&(u, i)| {
+                let x = &self.card(u).effects[i];
+                x.trigger == Trigger::Quick && x.shared_answer
             })
         };
-        let used = |e: &&Effect| {
-            e.once_per_turn && (spent_today.contains(&c) || (e.shared_answer && shared_used()))
-        };
         !quick.is_empty()
-            && !quick.iter().any(used)
+            && !self.limit_reached(w, c, |e| e.trigger == Trigger::Quick)
+            && !(quick.iter().any(|e| e.shared_answer) && shared_used())
             && !self.spent(w, c)
             && self.effect_payable(w, c, Trigger::Quick)
             && !self.only_wasted(w, c, Trigger::Quick)
@@ -65,12 +60,9 @@ impl Game {
             .iter()
             .filter(|e| e.trigger == Trigger::BanishedQuick)
             .collect();
-        let spent_today = &self.side(w).used_once_per_turn;
         !quick.is_empty()
             && !self.banished_effect_locked(w, c, Trigger::BanishedQuick)
-            && !quick
-                .iter()
-                .any(|e| e.once_per_turn && spent_today.contains(&c))
+            && !self.limit_reached(w, c, |e| e.trigger == Trigger::BanishedQuick)
             && !self.spent(w, c)
             && self.effect_payable(w, c, Trigger::BanishedQuick)
             && !self.only_wasted(w, c, Trigger::BanishedQuick)
@@ -78,10 +70,7 @@ impl Game {
 
     /// Notes the turn's use of a once-per-turn effect of `t`.
     fn mark_quick_used(&mut self, w: Who, c: CardId, t: Trigger) {
-        let once = self.card(c).effects.iter();
-        if once.filter(|e| e.trigger == t).any(|e| e.once_per_turn) {
-            self.side_mut(w).used_once_per_turn.push(c);
-        }
+        self.mark_used(w, c, |e| e.trigger == t && e.once_per_turn);
     }
 
     /// `w` uses its first usable Quick effect, a field monster's, then one of a banished card (the Pit's herald comes back

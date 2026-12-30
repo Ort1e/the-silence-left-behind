@@ -22,6 +22,10 @@
         name: "Verdant Subpoena",
         flavor: "Someone was expected. Perhaps not you.",
     ),
+    "vv_summons": (
+        name: "Verdant Summons",
+        flavor: "The court calls one more to the stand.",
+    ),
     "vv_decree": (
         name: "Verdant Decree",
         flavor: "Let nothing be kept here that was not here before.",

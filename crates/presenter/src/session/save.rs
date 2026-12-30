@@ -111,7 +111,7 @@ impl Session {
         let ids = revealed.iter().map(|&c| cards.get(c).id.clone());
         progress.revealed.extend(ids.clone());
         // The story may tell of a card never met: the collection turns it up, or its text couldn't be read.
-        progress.seen.extend(ids);
+        progress.see(ids);
         // Won or lost, a first run opens its Doctrines; then a win unlocks its own thing.
         let mut unlocked = match honest {
             true => unlock::run_end_unlocks(&self.content, &progress.unlocked),

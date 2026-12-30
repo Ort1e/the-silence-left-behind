@@ -5,3 +5,4 @@ pub mod relics;
 pub mod report;
 pub mod route;
 pub mod run_menu;
+mod traveler;

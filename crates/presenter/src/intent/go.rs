@@ -129,6 +129,8 @@ pub enum OverGo {
     Deck,
     /// The journal over the screen, or closed again.
     Log,
+    /// The traveler's page: from the map, or only read over another screen of the run.
+    Traveler,
     /// The journal: shows this page (0 = the oldest).
     LogPage(usize),
     /// The run's relics, read over a screen of the run (the RunBar's chip).
@@ -189,7 +191,11 @@ pub enum NavGo {
     Collection,
     /// Collection: shows this page.
     CollectionPage(usize),
-    /// Collection: a power or a relic, only read (`presenter::view::entries`).
+    /// Menu: the gear found.
+    Binder,
+    /// Gear screen: shows this traveler's.
+    BinderPage(usize),
+    /// Collection: a power or a relic, gear screen: a piece or a set. Only read.
     Entry(usize),
     /// Menu: who made the game.
     Credits,

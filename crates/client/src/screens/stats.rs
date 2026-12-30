@@ -12,12 +12,12 @@ use crate::motion;
 use crate::motion::tween::ease;
 use crate::sound::Sound;
 use crate::state::Fight;
-use crate::target::{Go, NavGo, RunGo, Target};
+use crate::target::{Go, NavGo, OverGo, RunGo, Target};
 use crate::{Playing, Step};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
 use presenter::view::{BranchCard, StatCard, StatsView};
-use presenter::{Cue, Screen};
+use presenter::{Cue, Destination, Screen};
 
 pub(super) const WIDTH: f32 = 440.0;
 /// Seconds a card takes to settle once a point is in it, and how much it swells.
@@ -40,17 +40,27 @@ pub fn plugin(app: &mut App) {
     app.add_systems(Update, settle.in_set(Step::Draw));
 }
 
-pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    let Some(v) = StatsView::of(&f.session) else {
+/// The page over a stop or a fight, only read.
+pub fn read(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
+    let Some(v) = StatsView::read(&f.session) else {
         return;
     };
-    frame::base(c);
+    frame::overlay(c, f, icons, Go::Over(OverGo::Traveler));
+    page(c, f, icons, &v, false);
+    if v.tree.is_none() {
+        let go = Target::Screen(Go::Run(RunGo::Tree));
+        frame::middle_button(c, icons, (Destination::Branches, &v.tree_button, go));
+    }
+}
+
+/// The stats, or the branches; `live`: its pieces can be picked.
+fn page(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, v: &StatsView, live: bool) {
     frame::column(c).with_children(|c| {
         if let Some(tree) = &v.tree {
-            tree::draw(c, &v, tree);
+            tree::draw(c, v, tree);
             return;
         }
-        traveler(c, icons, &v);
+        traveler(c, icons, v);
         c.spawn(text(v.points.clone(), theme::BODY, theme::GLOW));
         let row = Node {
             flex_wrap: FlexWrap::Wrap,
@@ -71,9 +81,17 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             c.spawn(text(v.note.clone(), theme::BODY_S, theme::MUTED));
         }
         if !v.pieces.is_empty() {
-            gear_row(c, f, icons, &v);
+            gear_row(c, f, icons, v, live);
         }
     });
+}
+
+pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
+    let Some(v) = StatsView::of(&f.session) else {
+        return;
+    };
+    frame::base(c);
+    page(c, f, icons, &v, true);
     frame::run_bar(c, f, icons);
     let place = v.place.map(|words| (words, RunGo::PlacePoint));
     let on_stats = v.tree.is_none();
@@ -85,9 +103,10 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         .or(wear)
         .map(|(words, go)| (words, Target::Screen(Go::Run(go))));
     frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), main);
+    // The branches have the RunBar's button to the equipped powers.
     if on_stats {
-        let go = Target::Screen(Go::Run(RunGo::Tree));
-        frame::middle_button(c, icons, (&v.tree_button, go));
+        let tree = Target::Screen(Go::Run(RunGo::Tree));
+        frame::middle_button(c, icons, (Destination::Branches, &v.tree_button, tree));
     }
 }
 
@@ -153,7 +172,7 @@ fn card(c: &mut ChildSpawnerCommands, (i, width): (usize, f32), v: &StatCard) {
 }
 
 /// The three slots and the bag, then what the picked piece would change.
-fn gear_row(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, v: &StatsView) {
+fn gear_row(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, v: &StatsView, live: bool) {
     let row = Node {
         flex_wrap: FlexWrap::Wrap,
         justify_content: JustifyContent::Center,
@@ -173,7 +192,7 @@ fn gear_row(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, v: &StatsVie
                 piece: place.piece.as_ref(),
                 empty: &empty,
                 chosen: place.picked,
-                go: place.piece.as_ref().map(|_| go),
+                go: place.piece.as_ref().filter(|_| live).map(|_| go),
                 width: 250.0,
                 set: false,
                 picture: true,

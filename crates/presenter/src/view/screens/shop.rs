@@ -80,7 +80,7 @@ fn shelves(s: &Session, run: &Run, stock: &ShopStock, title: String) -> ShopView
     let gear = stock
         .gear
         .as_ref()
-        .and_then(|(id, _)| PieceView::find(s, id));
+        .and_then(|(id, _)| PieceView::offered(s, id));
     let spares: Vec<(PieceView, String)> = run
         .gear
         .bag

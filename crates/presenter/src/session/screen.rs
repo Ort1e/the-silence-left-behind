@@ -49,6 +49,8 @@ pub enum Screen {
     Guide,
     /// Every card seen so far (the others face down), the powers, the relics.
     Collection,
+    /// The gear each traveler found, for good, and how tempered it is.
+    Binder,
     /// The patch notes: once after an update, or every release.
     Notes,
     /// Who made the game and what it uses: one page, from the menu.

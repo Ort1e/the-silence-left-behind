@@ -1,8 +1,7 @@
 //! The collection screen: every card of the classes, the generic cards and the enemies' cards, a page each,
 //! grouped by rarity; a card not seen yet is a face-down slot. Then the powers (locked or not) and the relics.
 
-use super::{CardView, binder, deck_key, relic_text};
-use crate::Icon;
+use super::{CardView, deck_key, relic_text};
 use crate::session::Session;
 use crate::text::{CardWord, Collection};
 use duel_core::CardId;
@@ -11,6 +10,7 @@ use duel_core::content::{ArchetypeDef, EnemyDef};
 use duel_core::content::{GENERIC, RelicDef};
 use duel_core::describe::{actions_text, capitalize};
 use duel_core::run::unlock::{playable_doctrines, unlocked_powers};
+use std::collections::BTreeSet;
 
 /// One row of a page: the cards of a rarity (`None`: an enemy's, which have none).
 #[derive(Debug, Clone)]
@@ -32,20 +32,22 @@ pub struct Entry {
     pub text: String,
     /// Unlocked, or found.
     pub on: bool,
-    /// A piece's picture, in its rarity's color; a shadow without one, until the piece is found.
-    pub piece: Option<(Icon, Option<Rarity>)>,
+    /// Says it was found since the page was last open.
+    pub new: Option<String>,
 }
 
 #[derive(Debug, Clone)]
 pub struct Page {
     pub name: String,
     pub rows: Vec<RarityRow>,
-    /// The titled lists of a page without cards: powers and relics, or a binder's pieces and sets.
+    /// The titled lists of the page without cards: powers and relics.
     pub lists: Vec<(String, Vec<Entry>)>,
     /// The page of an enemy.
     pub enemy: bool,
     pub seen: usize,
     pub all: usize,
+    /// The ids of the cards or relics found and not looked at yet.
+    pub new: BTreeSet<String>,
 }
 
 impl Page {
@@ -142,7 +144,13 @@ fn page(s: &Session, name: String, cards: &[CardId], enemy: bool) -> Page {
         enemy,
         seen: seen.count(),
         all: cards.len(),
+        new: fresh(s, cards.iter().map(|&c| &s.content.cards.get(c).id)),
     }
+}
+
+/// Those of these ids not looked at yet.
+fn fresh<'a>(s: &Session, ids: impl Iterator<Item = &'a String>) -> BTreeSet<String> {
+    ids.filter(|id| s.fresh(id)).cloned().collect()
 }
 
 fn relic(s: &Session, r: &RelicDef) -> Entry {
@@ -163,7 +171,7 @@ fn relic(s: &Session, r: &RelicDef) -> Entry {
             String::new()
         },
         on,
-        piece: None,
+        new: s.marked(&r.id).then(|| s.say(Collection::New)),
     }
 }
 
@@ -184,21 +192,24 @@ pub fn powers(s: &Session) -> Vec<Entry> {
                 }),
                 text: capitalize(&actions_text(s.voice().language(), &p.actions)),
                 on,
-                piece: None,
+                new: None,
             });
         }
     }
     powers
 }
 
-/// Every relic that can be found: the classes' ones, then the generic ones.
-pub fn relics(s: &Session) -> Vec<Entry> {
+fn relic_defs(s: &Session) -> impl Iterator<Item = &RelicDef> {
     let class = playable(s).into_iter().flat_map(|a| &a.relics);
-    let all = class.chain(&s.content.relics).filter(|r| r.implemented());
-    all.map(|r| relic(s, r)).collect()
+    class.chain(&s.content.relics).filter(|r| r.implemented())
 }
 
-/// The entries of the open list page (powers and relics, or a binder).
+/// Every relic that can be found: the classes' ones, then the generic ones.
+pub fn relics(s: &Session) -> Vec<Entry> {
+    relic_defs(s).map(|r| relic(s, r)).collect()
+}
+
+/// The entries of the open list page (powers and relics).
 pub fn entries(s: &Session) -> Vec<Entry> {
     let view = collection(s);
     let Some(page) = view.pages.get(view.at) else {
@@ -210,9 +221,9 @@ pub fn entries(s: &Session) -> Vec<Entry> {
         .collect()
 }
 
-/// How many pages: the classes, the generic cards, the powers and relics, the binders, the enemies.
+/// How many pages: the classes, the generic cards, the powers and relics, the enemies.
 pub fn page_count(s: &Session) -> usize {
-    2 * playable(s).len() + 2 + s.content.enemies.len()
+    playable(s).len() + 2 + s.content.enemies.len()
 }
 
 fn powers_and_relics(s: &Session) -> Page {
@@ -229,7 +240,20 @@ fn powers_and_relics(s: &Session) -> Page {
             (s.say(Collection::Relics), relics),
         ],
         enemy: false,
+        new: fresh(s, relic_defs(s).map(|r| &r.id)),
     }
+}
+
+/// What a page has that was not looked at yet.
+pub(crate) fn collection_new(s: &Session, page: usize) -> BTreeSet<String> {
+    let mut pages = collection(s).pages.into_iter();
+    pages.nth(page).map(|p| p.new).unwrap_or_default()
+}
+
+/// Is something of the collection still to look at?
+pub(crate) fn collection_waits(s: &Session) -> bool {
+    !s.keeper.save.progress.fresh.found.is_empty()
+        && collection(s).pages.iter().any(|p| !p.new.is_empty())
 }
 
 /// Every page, and the counters over all the cards.
@@ -252,7 +276,6 @@ pub fn collection(s: &Session) -> CollectionView {
     }
     add(&mut pages, s.say(Collection::Generic), GENERIC, false);
     pages.push(powers_and_relics(s));
-    pages.extend(playable(s).into_iter().map(|a| binder::page(s, a)));
     for e in &c.enemies {
         let cards = pool_cards(s, e);
         pages.push(page(s, s.voice().enemy(e), &cards, true));
