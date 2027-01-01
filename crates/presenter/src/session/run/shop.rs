@@ -1,9 +1,9 @@
 //! The Reminder's screen: pick something on the shelves and buy it, pay to remove a card, leave.
 //! A shelf is a slot: the cards first, then the relic, the piece of gear and the pieces of the bag to sell.
 
-use super::super::{Screen, Session};
+use super::super::Session;
 use duel_core::CardId;
-use duel_core::mirror::{Choice, TrailStep};
+use duel_core::run::{Choice, TrailStep};
 use duel_core::run::{Refusal, RunState, ShopStock};
 
 /// What a slot of the Reminder holds.
@@ -108,16 +108,8 @@ impl Session {
     }
 
     fn purchase(&mut self, choice: Choice) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match choice.apply(&self.content, run) {
-            Ok(_) => {
-                self.flow.clear_picked();
-                self.trace(TrailStep::Do(choice));
-                self.see_run();
-            }
-            Err(e) => self.error = Some(e),
+        if self.act(TrailStep::Do(choice)).is_ok() {
+            self.flow.clear_picked();
         }
     }
 
@@ -161,17 +153,8 @@ impl Session {
     }
 
     pub fn leave_shop(&mut self) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.leave_reminder() {
-            Ok(()) => {
-                self.flow.forget_picks();
-                self.trace(TrailStep::Do(Choice::LeaveReminder));
-                self.screen = Screen::Map;
-                self.keep_run();
-            }
-            Err(e) => self.error = Some(e),
+        if self.act(TrailStep::Do(Choice::LeaveReminder)).is_ok() {
+            self.flow.forget_picks();
         }
     }
 }

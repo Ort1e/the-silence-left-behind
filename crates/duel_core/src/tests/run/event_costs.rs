@@ -99,6 +99,6 @@ fn the_next_enemy_alone_starts_with_the_life_events_gave_it() {
     let mut run = run.save().unwrap().restore(&c).unwrap();
     assert_eq!(run.next_enemy_life, -25);
     run.enter(&c, node, false).unwrap();
-    run.finish(&c, Outcome::Won, 5000).unwrap();
+    run.end_fight(&c, Outcome::Won, 5000, None).unwrap();
     assert_eq!(run.next_enemy_life, 0);
 }

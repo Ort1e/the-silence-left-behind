@@ -8,6 +8,7 @@
     board: (player: (graveyard: ["sexton"], energy: 3)),
     steps: [
         Do(Power(target: Card("sexton"))),
+        Do(SummonPosition(card: "sexton", defense: false)),
         Expect((player: (energy: 0, monsters: ["sexton"], atk: [("sexton", 1100)]))),
         Do(Decline),
         Do(EndTurn),

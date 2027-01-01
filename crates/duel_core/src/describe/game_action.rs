@@ -83,7 +83,18 @@ impl Game {
             }
             PlayerAction::Recycle { card } => format!("Shuffle {} back", self.name(*card)),
             PlayerAction::StopRecycling => "Shuffle back the ones picked".into(),
+            PlayerAction::SummonPosition { defense } => self.describe_summon_position(*defense),
         }
+    }
+
+    /// A special summon's battle position answer.
+    fn describe_summon_position(&self, defense: bool) -> String {
+        let card = match &self.queue.prompt {
+            Some(Prompt::SummonPosition { card, .. }) => self.name(*card),
+            _ => "?".into(),
+        };
+        let position = if defense { "defense" } else { "attack" };
+        format!("Special summon {card} in {position}")
     }
 
     /// The names of your monsters in `zones`.

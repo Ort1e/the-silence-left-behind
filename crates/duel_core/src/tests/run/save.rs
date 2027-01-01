@@ -1,7 +1,7 @@
 //! Saved runs: written, read back, refused when they don't fit the content.
 
 use super::*;
-use crate::run::RunSave;
+use crate::run::{Choice, EventStep, RunSave, TrailStep};
 
 fn text(save: &RunSave) -> String {
     ron::to_string(save).expect("written")
@@ -41,7 +41,8 @@ fn step(c: &Content, run: &mut Run) {
         NodeKind::Reminder => visit_reminder(c, run, node),
         NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
             run.enter(c, node, false).unwrap();
-            run.finish(c, Outcome::Won, run.start_life / 2).unwrap();
+            run.end_fight(c, Outcome::Won, run.start_life / 2, None)
+                .unwrap();
             if let RunState::Reward(offer) = &run.state {
                 let picks = c.rules.reward.picks.min(offer.len());
                 run.take(c, &(0..picks).collect::<Vec<_>>()).unwrap();
@@ -157,4 +158,161 @@ fn a_saved_card_gone_from_the_game_is_replaced() {
     let mut run = Run::new(c, "lychgate", 3).unwrap();
     run.cards.push("long_wake".into());
     assert_eq!(again(c, &run).cards, ["barred_way"]);
+}
+
+/// The game closed at this moment off the map: the map save with the committed `node`, and the `steps`
+/// since, through the file format, bring the run back where it is.
+fn closed_at(c: &Content, map: &Run, node: NodeRef, steps: &[TrailStep], run: &Run) {
+    let mut save = map.save().expect("the map save");
+    save.commit(node);
+    let save = read(&text(&save));
+    let text = ron::to_string(steps).expect("the steps written");
+    let steps: Vec<TrailStep> = ron::from_str(&text).expect("the steps read");
+    let back = save
+        .restore_steps(c, &steps)
+        .expect("restored with its steps");
+    same(run, &back);
+}
+
+/// One node played through, recording the steps since the map; at each moment off the map the game could
+/// be closed, and it comes back where it was. Returns how many such moments there were.
+fn visit(c: &Content, run: &mut Run, map: &Run) -> usize {
+    let node = run.choices()[0];
+    let kind = run.map.node(node).expect("a node").kind;
+    let mut since: Vec<TrailStep> = Vec::new();
+    let mut closed = 0;
+    match kind {
+        NodeKind::Chest => {
+            since.push(TrailStep::Do(Choice::Node(node)));
+            run.open_chest(c, node).unwrap();
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+            let step = if run.take_chest_relic().is_ok() {
+                TrailStep::Do(Choice::TakeRelic)
+            } else {
+                run.leave_chest().unwrap();
+                TrailStep::Do(Choice::LeaveChest)
+            };
+            since.push(step);
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+        }
+        NodeKind::Rest => {
+            since.push(TrailStep::Do(Choice::Node(node)));
+            run.open_rest(node).unwrap();
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+            since.push(TrailStep::Do(Choice::Rest));
+            run.rest(c).unwrap();
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+            since.push(TrailStep::Do(Choice::LeaveRest));
+            run.leave_rest().unwrap();
+        }
+        NodeKind::Event => {
+            since.push(TrailStep::Do(Choice::Node(node)));
+            run.open_event(node).unwrap();
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+            while matches!(&run.state, RunState::Event(e) if e.step != EventStep::Done) {
+                let i = run.safe_event_choices(c)[0];
+                since.push(TrailStep::Do(Choice::EventChoice(i)));
+                run.choose_event(c, i).unwrap();
+                answer_event_steps(c, run, &mut since);
+            }
+            since.push(TrailStep::Do(Choice::LeaveEvent));
+            run.leave_event(c).unwrap();
+            if matches!(run.state, RunState::Reward(_)) {
+                since.push(TrailStep::Do(Choice::Take(Vec::new())));
+                run.take(c, &[]).unwrap();
+            }
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+        }
+        NodeKind::Reminder => {
+            since.push(TrailStep::Do(Choice::Node(node)));
+            run.open_reminder(c, node).unwrap();
+            closed_at(c, map, node, &since, run);
+            closed += 1;
+            since.push(TrailStep::Do(Choice::LeaveReminder));
+            run.leave_reminder().unwrap();
+        }
+        NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
+            closed += fight_visit(c, run, map, node, &mut since);
+        }
+    }
+    closed
+}
+
+/// A fight node: the going to it isn't a step, so closed during the fight the run comes back on the map
+/// before it, with its life and its enemy unchanged; once won, the end is a step and the run comes back on
+/// the reward. Returns how many moments off the map were checked.
+fn fight_visit(
+    c: &Content,
+    run: &mut Run,
+    map: &Run,
+    node: NodeRef,
+    since: &mut Vec<TrailStep>,
+) -> usize {
+    run.enter(c, node, false).unwrap();
+    let mut save = map.save().expect("the map save");
+    save.commit(node);
+    let back = read(&text(&save)).restore(c).expect("restored");
+    assert_eq!(back.state, RunState::Map);
+    assert_eq!(back.choices(), [node]);
+    assert_eq!(back.start_life, map.start_life);
+    assert_eq!(
+        back.map.node(node).map(|n| &n.enemy),
+        map.map.node(node).map(|n| &n.enemy)
+    );
+    let mut closed = 0;
+    let life = run.start_life / 2;
+    since.push(TrailStep::fought(Outcome::Won, life, None));
+    run.end_fight(c, Outcome::Won, life, None).unwrap();
+    closed_at(c, map, node, since, run);
+    closed += 1;
+    if let RunState::Reward(offer) = &run.state {
+        let picks = c.rules.reward.picks.min(offer.len());
+        since.push(TrailStep::Do(Choice::Take((0..picks).collect())));
+        run.take(c, &(0..picks).collect::<Vec<_>>()).unwrap();
+        closed_at(c, map, node, since, run);
+        closed += 1;
+    }
+    closed
+}
+
+/// The event's card questions, each answered with the first card and recorded as its step.
+fn answer_event_steps(c: &Content, run: &mut Run, since: &mut Vec<TrailStep>) {
+    loop {
+        let RunState::Event(e) = &run.state else {
+            return;
+        };
+        let card = match &e.step {
+            EventStep::Remove => run.removable(c)[0],
+            EventStep::Swap => run.swappable(c)[0],
+            EventStep::Copy => run.copyable(c)[0],
+            EventStep::Staple(offer) | EventStep::Rare(offer) => offer[0],
+            EventStep::SwapOffer { cards, .. } => cards[0],
+            EventStep::Choose | EventStep::Done => return,
+        };
+        since.push(TrailStep::Do(Choice::EventCard(card)));
+        run.event_card(c, card).unwrap();
+    }
+}
+
+#[test]
+fn closed_off_the_map_the_run_comes_back_where_it_was() {
+    let c = test_content();
+    for seed in 0..6 {
+        let mut run = Run::new(c, "dirgewrought", seed).unwrap();
+        let mut closed = 0;
+        while run.state == RunState::Map {
+            let map = run.clone();
+            closed += visit(c, &mut run, &map);
+        }
+        assert!(
+            closed >= 3,
+            "seed {seed}: {closed} moments off the map checked"
+        );
+    }
 }

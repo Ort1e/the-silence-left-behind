@@ -2,8 +2,8 @@
 
 use super::elite;
 use super::gear::{
-    binder_page, boss_gear, branches_read, first_piece, geared_shop, levels, new_on, new_relics,
-    piece_picked, selling, tree_picked,
+    binder_page, boss_gear, branches_read, geared_shop, levels, new_on, new_relics, piece_picked,
+    selling, tree_picked, walk,
 };
 use super::{fight, settle};
 use crate::target::{ChallengeGo, Go, NavGo, OverGo, Pile, Route, RunGo, SetupGo, Target};
@@ -69,28 +69,34 @@ pub(super) const CASES: &[Case] = &[
     case("new run, seed refused", M, |a| tap(a, Go::Nav(NavGo::NewRun)), refused, ("NewRun", "Menu")),
     // Dev builds only.
     case("single fight", M, none, setup, ("Setup", "Menu")),
-    case("options", M, none, |a| tap(a, Go::Nav(NavGo::Options)), ("Options", "Menu")),
-    case("help", M, |a| tap(a, Go::Nav(NavGo::Options)), |a| tap(a, Go::Nav(NavGo::Controls)), ("Help", "Options")),
-    case("guide", M, none, |a| tap(a, Go::Nav(NavGo::Guide)), ("Guide", "Menu")),
+    case("options", M, none, |a| tap(a, Go::Nav(NavGo::Options)), ("Menu+options", "Menu")),
+    case("help", M, |a| tap(a, Go::Nav(NavGo::Options)), |a| tap(a, Go::Nav(NavGo::Controls)), ("Menu+options+help", "Menu+options")),
+    case("guide", M, none, |a| tap(a, Go::Nav(NavGo::Guide)), ("Menu+guide", "Menu")),
+    case("guide, contents", M, none, |a| walk(a, &[NavGo::Guide, NavGo::GuideContents]), ("Menu+guide", "Menu")),
+    case("guide, section", M, none, |a| walk(a, &[NavGo::Guide, NavGo::GuideContents, NavGo::GuideSection(5)]), ("Menu+guide", "Menu")),
     case("notes", M, none, |a| tap(a, Go::Nav(NavGo::Notes)), ("Notes", "Menu")),
     case("credits", M, none, |a| tap(a, Go::Nav(NavGo::Credits)), ("Credits", "Menu")),
     case("collection", M, none, |a| tap(a, Go::Nav(NavGo::Collection)), ("Collection", "Menu")),
+    case("collection, contents", M, none, |a| walk(a, &[NavGo::Collection, NavGo::CollectionContents]), ("Collection", "Menu")),
+    case("powers", M, none, |a| tap(a, Go::Nav(NavGo::Powers)), ("Powers", "Menu")),
+    case("powers, contents", M, none, |a| walk(a, &[NavGo::Powers, NavGo::PowersContents]), ("Powers", "Menu")),
+    case("powers, page", M, none, |a| walk(a, &[NavGo::Powers, NavGo::PowersContents, NavGo::PowersPage(0)]), ("Powers", "Menu")),
     case("gear found", M, none, binder_page, ("Binder", "Menu")),
     case("gear found, none", M, none, |a| tap(a, Go::Nav(NavGo::Binder)), ("Binder", "Menu")),
+    case("gear found, contents", M, none, |a| walk(a, &[NavGo::Binder, NavGo::BinderContents]), ("Binder", "Menu")),
     case("start menu, new", M, none, |a| new_on(a, &[]), ("Menu", "Menu")),
     case("gear found, new", M, none, |a| new_on(a, &[NavGo::Binder]), ("Binder", "Menu")),
     case("collection, new", M, none, |a| new_on(a, &[NavGo::Collection]), ("Collection", "Menu")),
-    case("collection, new relics", M, none, new_relics, ("Collection", "Menu")),
+    case("powers, new relics", M, none, new_relics, ("Powers", "Menu")),
     case("records", M, recorded, |a| tap(a, Go::Challenge(ChallengeGo::Records)), ("ChallengeRecords", "Menu")),
     case("record", M, records, |a| tap(a, Go::Challenge(ChallengeGo::Record(0))), ("ChallengeOver", "ChallengeRecords")),
     case("route", M, record, route, ("Route", "ChallengeOver")),
     case("reset records", M, records, |a| tap(a, Go::Challenge(ChallengeGo::AskResetRecords)), ("ResetChallenge", "ChallengeRecords")),
-    case("options, reset", M, left, |a| tap(a, Go::Nav(NavGo::Options)), ("Options", "Menu")),
-    case("reset progress", M, |a| { left(a); tap(a, Go::Nav(NavGo::Options)); }, |a| tap(a, Go::Nav(NavGo::AskReset)), ("ResetProgress", "Options")),
+    case("options, reset", M, left, |a| tap(a, Go::Nav(NavGo::Options)), ("Menu+options", "Menu")),
+    case("reset progress", M, |a| { left(a); tap(a, Go::Nav(NavGo::Options)); }, |a| tap(a, Go::Nav(NavGo::AskReset)), ("ResetProgress", "Menu")),
     case("error", M, none, broken, ("Fight", "Fight")),
     // The stops of a run.
     case("map", R, none, map, ("Map", "Map+tools")),
-    case("first piece", R, none, first_piece, ("Gear", "Gear+tools")),
     case("inventory", R, map, |a| tap(a, Go::Run(RunGo::Inventory)), ("Inventory", "Map")),
     case("map, point to place", R, none, map_point, ("Map", "Map+tools")),
     case("map, elite pointed at", R, map, elite::pointed_at, ("Map", "Map+tools")),

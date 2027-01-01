@@ -5,7 +5,8 @@ use crate::bot::Limits;
 use crate::content::Content;
 use crate::run::NodeKind;
 use crate::run::challenge::{Challenge, RunResult, Stamp};
-use crate::run::mirror::{self, Choice, TrailStep};
+use crate::run::mirror;
+use crate::run::{Choice, TrailStep};
 use std::cmp::Ordering;
 
 fn small() -> Limits {

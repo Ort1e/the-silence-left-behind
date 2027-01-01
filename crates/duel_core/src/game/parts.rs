@@ -25,7 +25,7 @@ pub(crate) struct Queue {
     /// The open player decision (a trigger to use or not, a deck pick), if any.
     pub(crate) prompt: Option<Prompt>,
     /// The declared attack, until its answers are given.
-    pub(in crate::game) attack: Option<HeldAttack>,
+    pub(crate) attack: Option<HeldAttack>,
     /// What you are asked to answer now, if anything: the chain waits.
     pub(crate) window: Option<Window>,
 }

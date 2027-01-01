@@ -7,7 +7,7 @@ use crate::run::{Gain, NodeKind, RestStep, Run, RunState};
 fn win(c: &Content, run: &mut Run, life_left: i32) {
     let node = next_fight(c, run);
     let _ = run.enter(c, node, false).unwrap();
-    run.finish(c, Outcome::Won, life_left).unwrap();
+    run.end_fight(c, Outcome::Won, life_left, None).unwrap();
     if let RunState::Reward(_) = run.state {
         run.take(c, &[0, 1]).unwrap();
     }
@@ -31,7 +31,7 @@ fn damage_lowers_the_next_start_with_no_floor() {
     for start in [1, 3, 1000] {
         let mut low = run.clone();
         low.start_life = start;
-        low.finish(c, Outcome::Won, -50_000).unwrap();
+        low.end_fight(c, Outcome::Won, -50_000, None).unwrap();
         let expected = start - start * l.loss_percent as i32 / 100;
         assert_eq!(low.start_life, expected);
         assert!(low.start_life > 0);

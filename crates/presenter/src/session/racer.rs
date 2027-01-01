@@ -4,7 +4,7 @@
 use super::Session;
 use duel_core::Content;
 use duel_core::Limits;
-use duel_core::mirror::TrailStep;
+use duel_core::run::TrailStep;
 use duel_core::run::challenge::{Challenge, RunResult, Stamp};
 
 /// Does Mirror Bot play on its own thread? If not, it only moves on `mirror_tick`.

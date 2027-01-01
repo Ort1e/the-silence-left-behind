@@ -14,6 +14,7 @@
         Do(Use()),
         Expect((prompt: false, player: (deck_size: 1))),
         Do(Graveyard(card: "clangbone", target: Card("sexton"))),
+        Do(SummonPosition(card: "sexton", defense: false)),
         Expect((prompt: false, player: (monsters: ["sexton", "sexton"], deck_size: 1))),
     ],
 )

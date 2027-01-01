@@ -51,13 +51,13 @@ pub const ROLES: [Row; 5] = [
     Row {
         role: Role::PageBack,
         key: Key::Older,
-        keys: &[KeyCode::PageUp, KeyCode::ArrowUp],
+        keys: &[KeyCode::PageUp, KeyCode::ArrowLeft],
         buttons: &[GamepadButton::LeftTrigger],
     },
     Row {
         role: Role::PageNext,
         key: Key::Newer,
-        keys: &[KeyCode::PageDown, KeyCode::ArrowDown],
+        keys: &[KeyCode::PageDown, KeyCode::ArrowRight],
         buttons: &[GamepadButton::RightTrigger],
     },
 ];

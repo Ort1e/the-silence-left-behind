@@ -11,18 +11,20 @@ use presenter::text::Report;
 impl Fight {
     /// Is there a button to open the report here?
     pub(crate) fn report_at_hand(&self) -> bool {
-        let screen = matches!(self.session.screen, Screen::Menu | Screen::Options);
-        self.nav.has(Sheet::Report) || screen || self.broken() || self.run_menu_at_hand()
+        let screen = self.session.screen == Screen::Menu || self.session.nav.has(Sheet::Options);
+        self.session.nav.has(Sheet::Report) || screen || self.broken() || self.run_menu_at_hand()
     }
 
     pub(crate) fn toggle_report(&mut self) {
-        self.nav.toggle(Overlay::Report(ReportPanel::default()));
+        self.session
+            .nav
+            .toggle(Overlay::Report(ReportPanel::default()));
         self.picking.take_drag();
     }
 
     /// Asks for the report to be sent, copied or saved.
     pub(crate) fn ask_export(&mut self, export: Export) {
-        if let Some(p) = self.nav.report_mut() {
+        if let Some(p) = self.session.nav.report_mut() {
             p.asked = Some(export);
             p.done = None;
         }
@@ -30,12 +32,12 @@ impl Fight {
 
     /// The export asked for, once.
     pub fn take_export(&mut self) -> Option<Export> {
-        self.nav.report_mut()?.asked.take()
+        self.session.nav.report_mut()?.asked.take()
     }
 
     /// The export system says how it went.
     pub fn exported(&mut self, done: Exported) {
-        if let Some(p) = self.nav.report_mut() {
+        if let Some(p) = self.session.nav.report_mut() {
             p.done = Some(done);
             self.touched();
         }
@@ -43,7 +45,7 @@ impl Fight {
 
     /// What became of the last export, and whether it failed.
     pub fn export_line(&self) -> Option<(String, bool)> {
-        let done = self.nav.report()?.done.clone()?;
+        let done = self.session.nav.report()?.done.clone()?;
         let failed = matches!(
             done,
             Exported::Insecure
@@ -69,7 +71,7 @@ impl Fight {
 
     /// What the keyboard typed while the report is open, into the player's words.
     pub fn type_report(&mut self, words: &str) {
-        if let Some(p) = self.nav.report_mut() {
+        if let Some(p) = self.session.nav.report_mut() {
             p.type_in(words);
             self.touched();
         }
@@ -80,7 +82,7 @@ impl Fight {
         match k {
             Key::Cancel => self.go(Go::Over(OverGo::Report)),
             Key::Erase => {
-                if let Some(p) = self.nav.report_mut() {
+                if let Some(p) = self.session.nav.report_mut() {
                     p.erase();
                     self.touched();
                 }

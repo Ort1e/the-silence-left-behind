@@ -109,10 +109,9 @@ impl Fight {
     /// While watching, only what reads the game or sets the sound and the window.
     pub(super) fn replay_allows(&self, go: Go) -> bool {
         match go {
-            Go::Nav(NavGo::Back) => matches!(
-                self.session.screen,
-                Screen::Options | Screen::Help | Screen::Guide
-            ),
+            Go::Nav(NavGo::Back) => [Sheet::Options, Sheet::Help, Sheet::Guide]
+                .iter()
+                .any(|&sheet| self.session.nav.has(sheet)),
             _ => matches!(
                 go,
                 Go::Watch(_)
@@ -130,7 +129,7 @@ impl Fight {
                     | Go::Nav(NavGo::Controls)
                     | Go::Nav(NavGo::Guide)
                     | Go::Nav(NavGo::GuideAt(_))
-                    | Go::Nav(NavGo::GuideSection(_))
+                    | Go::Nav(NavGo::GuideSection(_) | NavGo::GuideContents | NavGo::GuideCover)
                     | Go::Set(OptionGo::Language)
                     | Go::Set(OptionGo::Volume(_))
                     | Go::Set(OptionGo::MusicVolume(_))
@@ -147,7 +146,7 @@ impl Fight {
             || self.log_over()
             || self.relics_over()
             || self.traveler_over()
-            || self.nav.has(Sheet::Report);
+            || self.session.nav.has(Sheet::Report);
         self.session.mirror.watching() && self.session.screen.in_run() && !over
     }
 
@@ -169,6 +168,7 @@ impl Fight {
                 })
             }
             Watch::Stop => when(s.mirror.watching() || s.demoing(), |f| {
+                let back_to_guide = f.session.demo_returns_to_guide();
                 if f.session.tutorialing() {
                     f.session.end_tutorial();
                 } else if f.session.demoing() {
@@ -177,6 +177,10 @@ impl Fight {
                     f.session.stop_watch();
                 }
                 f.end_replay();
+                // Ending the replay cleared the overlays: a demo from the guide reopens it.
+                if back_to_guide {
+                    f.session.open_guide();
+                }
             }),
         }
     }
@@ -236,7 +240,7 @@ impl Fight {
                 self.playback.cut();
             }
         } else if after != before {
-            self.nav.close_reading();
+            self.session.nav.close_reading();
             self.playback.cut();
         }
     }

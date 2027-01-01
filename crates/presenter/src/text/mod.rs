@@ -3,6 +3,7 @@
 
 mod ask;
 mod binder;
+mod book;
 mod card;
 mod challenge;
 mod collection;
@@ -25,6 +26,7 @@ mod told;
 
 pub use ask::{Ask, Choice};
 pub use binder::Binder;
+pub use book::Book;
 pub use card::CardWord;
 pub use challenge::Challenge;
 pub use collection::Collection;

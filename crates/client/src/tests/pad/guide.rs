@@ -8,7 +8,8 @@ use crate::target::{Go, NavGo, OverGo};
 use crate::tests::kit::all_reached;
 use crate::tests::kit::texts;
 use duel_core::Lang;
-use presenter::Screen;
+use presenter::nav::Sheet;
+use presenter::{BookLocation, Screen};
 
 use crate::tests::every_screen::cells::WINDOW;
 
@@ -18,14 +19,19 @@ fn a_controller_reads_the_whole_help() {
     let (mut app, pad) = laid_out_in(Fight::open(test_content().clone(), true).instant(), WINDOW);
     press(&mut app, pad, GamepadButton::DPadDown);
     go(&mut app, pad, Go::Nav(NavGo::Guide));
-    assert_eq!(fight(&mut app).session.screen, Screen::Guide);
+    assert!(fight(&mut app).session.nav.has(Sheet::Guide));
     assert!(focused(&app).is_some(), "no focus");
     let count = fight(&mut app).session.content.help.sections.len();
     let mut looked = 0;
     for section in 0..count {
+        // By the content table, then a turn of the page.
+        if section == 0 {
+            go(&mut app, pad, Go::Nav(NavGo::GuideContents));
+            all_reached(&mut app, "contents");
+        }
         go(&mut app, pad, Go::Nav(NavGo::GuideSection(section)));
-        let here = Some(Target::Screen(Go::Nav(NavGo::GuideSection(section))));
-        assert_eq!(focused(&app), here, "the focus stays");
+        let at = fight(&mut app).session.pages.guide_location();
+        assert_eq!(at, BookLocation::Page(section));
         assert!(focused(&app).is_some(), "focus lost");
         let label = format!("section {section}");
         all_reached(&mut app, &label);
@@ -66,11 +72,12 @@ fn the_focus_survives_the_last_section() {
     press(&mut app, pad, GamepadButton::DPadDown);
     go(&mut app, pad, Go::Nav(NavGo::Guide));
     let last = fight(&mut app).session.content.help.sections.len() - 1;
-    go(&mut app, pad, Go::Nav(NavGo::GuideSection(last)));
+    fight(&mut app).click(Target::Screen(Go::Nav(NavGo::GuideSection(last))));
+    frames(&mut app, 2);
     let on = focused(&app).expect("a focus");
     all_reached(&mut app, "last page");
     press(&mut app, pad, GamepadButton::South);
-    assert_eq!(fight(&mut app).session.screen, Screen::Guide, "on {on:?}");
+    assert!(fight(&mut app).session.nav.has(Sheet::Guide), "on {on:?}");
 }
 
 /// B goes back to where the help was opened from: the fight under its run bar.

@@ -106,23 +106,88 @@ fn an_interrupted_fight_can_not_be_dodged() {
     assert_eq!(s.flow.run().expect("a run").path.last(), Some(&node));
 }
 
-/// An open chest, event or rest site is opened again.
+/// An open chest, event or rest site is resumed where it was left, not from the map.
 #[test]
-fn an_interrupted_visit_is_the_only_choice() {
+fn an_interrupted_visit_is_resumed_where_it_was() {
     let dir = Folder::new("run-visit");
     for seed in 0..20 {
         let mut s = begin(&dir, seed);
         let node = choices(&s)[0];
         s.pick_node(node);
         if s.screen == Screen::Event {
-            let mut s = reopen(&dir);
-            assert_eq!(choices(&s), [node]);
-            s.pick_node(node);
+            let mut s = open(&dir);
+            s.resume();
+            assert!(s.error.is_none(), "{:?}", s.error);
             assert_eq!(s.screen, Screen::Event);
+            assert_eq!(s.flow.run().expect("a run").at(), Some(node));
             return;
         }
     }
     panic!("no event on a first floor");
+}
+
+/// Closed on the reward screen after a won fight, the run comes back on that reward, and goes on from there.
+#[test]
+fn an_interrupted_reward_is_resumed_where_it_was() {
+    let dir = Folder::new("run-reward");
+    let mut s = begin(&dir, 20);
+    let node = loop {
+        let node = choices(&s)[0];
+        visit(&mut s, node);
+        if s.screen == Screen::Fight {
+            break node;
+        }
+    };
+    s.win_fight(7000);
+    assert_eq!(s.screen, Screen::Reward);
+    let life = s.flow.run().expect("a run").start_life;
+    let mut s = open(&dir);
+    s.resume();
+    assert!(s.error.is_none(), "{:?}", s.error);
+    assert_eq!(s.screen, Screen::Reward);
+    let run = s.flow.run().expect("a run");
+    assert_eq!(run.at(), Some(node));
+    assert_eq!(run.start_life, life);
+    s.take_rewards();
+    assert_eq!(s.screen, Screen::Map);
+}
+
+/// The steps since the map made on other data are not applied: the run resumes from the map, with that node
+/// as the only choice.
+#[test]
+fn steps_of_other_data_are_not_applied() {
+    let dir = Folder::new("run-since-data");
+    let mut s = begin(&dir, 20);
+    let node = loop {
+        let node = choices(&s)[0];
+        if !s
+            .flow
+            .run()
+            .expect("a run")
+            .map
+            .node(node)
+            .expect("a node")
+            .kind
+            .fights()
+        {
+            s.pick_node(node);
+            break node;
+        }
+        visit(&mut s, node);
+        if s.screen == Screen::Fight {
+            s.win_fight(i32::MAX);
+        }
+        if s.screen == Screen::Reward {
+            s.take_rewards();
+        }
+    };
+    assert_ne!(s.screen, Screen::Map);
+    let mut s = open(&dir);
+    assert!(!s.keeper.save.since.steps.is_empty(), "the steps are kept");
+    s.keeper.save.since.data_hash = s.keeper.save.since.data_hash.wrapping_add(1);
+    s.resume();
+    assert_eq!(s.screen, Screen::Map);
+    assert_eq!(choices(&s), [node]);
 }
 
 #[test]
@@ -213,17 +278,21 @@ fn the_settings_are_written_and_the_speed_starts_from_them() {
     );
 }
 
-/// Over a fight the options are a pause: closing them goes back to the same fight.
+/// Over a fight the options are a pause: they are an overlay, and closing them leaves the fight as it was.
 #[test]
-fn the_options_go_back_where_they_were_opened() {
+fn the_options_are_an_overlay_over_the_screen() {
+    use crate::nav::Sheet;
     let mut s = Session::new(test_content().clone(), Some(4));
+    assert_eq!(s.screen, Screen::Fight);
     s.open_options();
-    assert!(s.screen == Screen::Options && s.paused());
+    assert!(s.nav.has(Sheet::Options) && s.paused());
+    assert_eq!(s.screen, Screen::Fight, "the screen under is untouched");
     s.close_options();
+    assert!(!s.nav.has(Sheet::Options) && !s.paused());
     assert!(s.screen == Screen::Fight && s.bout.game().is_some());
     s.open_menu();
     s.open_options();
-    assert!(!s.paused() && s.pages.options_from() == Screen::Menu);
+    assert!(!s.paused(), "over the menu, no pause");
     s.close_options();
     assert_eq!(s.screen, Screen::Menu);
 }

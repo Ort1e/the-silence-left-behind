@@ -25,15 +25,17 @@ fn the_journal_opens_on_the_map() {
     // The keys of the map do nothing under it; D doesn't open the deck over it.
     key(&mut app, Key::Deck);
     key(&mut app, Key::Enter);
-    assert!(fight(&mut app).log_over() && !fight(&mut app).nav.has(Sheet::Deck));
+    assert!(fight(&mut app).log_over() && !fight(&mut app).session.nav.has(Sheet::Deck));
     key(&mut app, Key::Cancel);
     let f = fight(&mut app);
-    assert!(!f.nav.has(Sheet::Log) && f.session.screen == Screen::Map && !f.session.paused());
+    assert!(
+        !f.session.nav.has(Sheet::Log) && f.session.screen == Screen::Map && !f.session.paused()
+    );
     go(&mut app, Go::Over(OverGo::Log));
     assert!(fight(&mut app).log_over());
     go(&mut app, Go::Over(OverGo::Deck));
     assert!(
-        fight(&mut app).deck_over() && !fight(&mut app).nav.has(Sheet::Log),
+        fight(&mut app).deck_over() && !fight(&mut app).session.nav.has(Sheet::Log),
         "one at a time"
     );
 }
@@ -90,5 +92,5 @@ fn the_journal_of_a_fight_has_pages() {
     key(&mut app, Key::Newer);
     assert_eq!(fight(&mut app).log_page().0, page);
     key(&mut app, Key::Log);
-    assert!(!fight(&mut app).nav.has(Sheet::Log));
+    assert!(!fight(&mut app).session.nav.has(Sheet::Log));
 }

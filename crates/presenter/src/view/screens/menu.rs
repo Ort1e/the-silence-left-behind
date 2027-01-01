@@ -2,8 +2,8 @@
 
 use crate::Session;
 use crate::changelog::releases;
-use crate::text::{Binder, Challenge, Menu, Notes, Report, Route};
-use crate::view::{binder_waits, collection_waits};
+use crate::text::{Binder, Challenge, Collection, Menu, Notes, Report, Route};
+use crate::view::{binder_waits, collection_waits, powers_waits};
 
 pub struct MenuView {
     pub intro: String,
@@ -13,8 +13,15 @@ pub struct MenuView {
     pub daily: String,
     pub records: String,
     pub options: String,
+    /// The collection book's plain title; `collection_new` feeds the spine's badge.
     pub collection: String,
+    pub collection_new: bool,
+    /// The gear book's plain title; `gear_new` feeds the spine's badge.
     pub gear: String,
+    pub gear_new: bool,
+    /// The powers and relics book's plain title; `powers_new` feeds the spine's badge.
+    pub powers: String,
+    pub powers_new: bool,
     pub help: String,
     pub tutorial: String,
     pub credits: String,
@@ -60,11 +67,6 @@ impl MenuView {
             accept: say(Menu::AnalyticsAccept),
             decline: say(Menu::AnalyticsDecline),
         });
-        // Says that something found was not looked at yet.
-        let marked = |name: String, new: bool| match new {
-            true => say(Menu::WithNew { name }),
-            false => name,
-        };
         MenuView {
             intro: say(Menu::Intro),
             resume,
@@ -72,8 +74,12 @@ impl MenuView {
             daily: s.say(Challenge::Daily),
             records: s.say(Challenge::Records),
             options: say(Menu::Options),
-            collection: marked(say(Menu::Collection), collection_waits(s)),
-            gear: marked(s.say(Binder::Open), binder_waits(s)),
+            collection: say(Menu::Collection),
+            collection_new: collection_waits(s),
+            gear: s.say(Binder::Open),
+            gear_new: binder_waits(s),
+            powers: s.say(Collection::PowersAndRelics),
+            powers_new: powers_waits(s),
             help: say(Menu::Help),
             tutorial: say(Menu::Tutorial),
             credits: say(Menu::Credits),

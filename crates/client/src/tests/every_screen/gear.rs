@@ -36,6 +36,7 @@ fn fill_binders(s: &mut Session) {
         let binder = Binder {
             pieces: found.map(|g| (g.id.clone(), 2)).collect(),
             level: c.rules.ranks.levels,
+            starting: Vec::new(),
         };
         s.keeper.save.progress.binders.insert(class.clone(), binder);
     }
@@ -54,17 +55,21 @@ fn all_new(s: &mut Session) {
 /// The menu's screens with everything on them new: `go` opens one from the menu.
 pub(super) fn new_on(app: &mut App, to: &[NavGo]) {
     with(app, all_new);
-    for go in to {
+    walk(app, to);
+}
+
+/// From the menu through these screens and pages, by their buttons.
+pub(super) fn walk(app: &mut App, through: &[NavGo]) {
+    for go in through {
         tap(app, Go::Nav(*go));
     }
 }
 
-/// The one page of the collection without cards: powers and relics.
+/// The relics page of the powers book, where a newly found relic shows its "new" mark.
 pub(super) fn new_relics(app: &mut App) {
-    new_on(app, &[NavGo::Collection]);
-    let pages = presenter::view::collection(&fight(app).session).pages;
-    let page = pages.iter().position(|p| p.rows.is_empty() && !p.enemy);
-    tap(app, Go::Nav(NavGo::CollectionPage(page.expect("the page"))));
+    new_on(app, &[NavGo::Powers]);
+    tap(app, Go::Nav(NavGo::PowersContents));
+    tap(app, Go::Nav(NavGo::PowersPage(1)));
 }
 
 /// A new run with every level to pick from.
@@ -74,17 +79,13 @@ pub(super) fn levels(app: &mut App) {
     tap(app, Go::Setup(SetupGo::Level(1)));
 }
 
-/// The pieces a run sets out among.
-pub(super) fn first_piece(app: &mut App) {
-    with(app, fill_binders);
-    tap(app, Go::Nav(NavGo::NewRun));
-    tap(app, Go::Setup(SetupGo::StartRun));
-}
-
 /// A full page of the binder.
 pub(super) fn binder_page(app: &mut App) {
     with(app, fill_binders);
-    tap(app, Go::Nav(NavGo::Binder));
+    walk(
+        app,
+        &[NavGo::Binder, NavGo::BinderContents, NavGo::BinderPage(0)],
+    );
 }
 
 /// The first of the bag picked, on the Reminder's selling side.

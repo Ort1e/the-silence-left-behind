@@ -8,6 +8,8 @@ publish = false
 
 # No UI library here: the front end (client) depends on this, not the reverse.
 [features]
+# The data files are built into the program (the web has no disk).
+embedded = ["duel_core/embedded"]
 # Lets other crates' tests set a session up.
 test-support = []
 

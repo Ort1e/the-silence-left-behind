@@ -5,7 +5,7 @@ use super::story::Update;
 use super::{Header, Session, journal, seen};
 use crate::text::Told;
 use duel_core::RunResult;
-use duel_core::mirror::TrailStep;
+use duel_core::run::TrailStep;
 use duel_core::{CardId, GameEvent, Outcome, Who};
 
 impl Session {

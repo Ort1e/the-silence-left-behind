@@ -1,6 +1,7 @@
 //! "Show me": a help line's rule scenario played on the fight screen, move by move, by the game itself. The player's
 //! fight and content are set aside meanwhile and come back when it is left; nothing of it is kept (no run, no save).
 
+use super::tutorial::Tutorial;
 use super::{Bout, Screen, Session};
 use crate::intent::{Intent, Item};
 use crate::text::{Ask, Guide};
@@ -97,6 +98,14 @@ impl Session {
     /// Is a demonstration on screen?
     pub fn demoing(&self) -> bool {
         self.pages.demo.is_some()
+    }
+
+    /// Ending the demonstration on screen goes back to the guide: a "show me", or the tutorial started from it.
+    pub fn demo_returns_to_guide(&self) -> bool {
+        self.pages
+            .demo
+            .as_ref()
+            .is_some_and(|d| d.tutorial.as_ref().is_none_or(Tutorial::returns_to_guide))
     }
 
     /// Has the demonstration been played to its last move?
@@ -236,10 +245,10 @@ impl Session {
         true
     }
 
-    /// Back to the help, the player's fight and content as they were.
+    /// Back to the help overlay, the player's fight and content as they were.
     pub fn leave_demo(&mut self) {
         if self.restore_aside() {
-            self.screen = Screen::Guide;
+            self.open_guide();
         }
     }
 

@@ -1,10 +1,10 @@
 //! Reward and upgrade screens, the deck.
 
-use super::super::{Screen, Session};
+use super::super::Session;
 use crate::view::deck_key;
 use duel_core::CardId;
 use duel_core::RunState;
-use duel_core::mirror::{Choice, TrailStep};
+use duel_core::run::{Choice, TrailStep};
 
 impl Session {
     /// Reward screen: picks or unpicks an offer slot (at most `rules.reward.picks`).
@@ -52,37 +52,27 @@ impl Session {
             )),
             _ => None,
         });
-        match self.flow.take_reward(&self.content) {
-            Some(Ok(taken)) => {
-                if let Some((floor, offered)) = offer_snapshot {
-                    let picked = taken
-                        .iter()
-                        .filter_map(|&i| offered.get(i).cloned())
-                        .collect();
-                    self.record_analytics_offer(floor, offered, picked);
-                }
-                self.trace(TrailStep::Do(Choice::Take(taken)));
-                self.error = None;
-                self.bout.end_game();
-                self.screen = Screen::Map;
-                self.see_run();
-                self.keep_run();
+        let taken: Vec<usize> = self.flow.picked().to_vec();
+        if self.act(TrailStep::Do(Choice::Take(taken.clone()))).is_ok() {
+            if let Some((floor, offered)) = offer_snapshot {
+                let picked = taken
+                    .iter()
+                    .filter_map(|&i| offered.get(i).cloned())
+                    .collect();
+                self.record_analytics_offer(floor, offered, picked);
             }
-            Some(Err(e)) => self.error = Some(e),
-            None => {}
+            self.flow.clear_picked();
+            self.bout.end_game();
         }
     }
 
     /// Takes the upgrade picked: then the next biome, or the run is won.
     pub fn take_upgrade(&mut self) {
-        match self.flow.take_upgrade(&self.content) {
-            Some(Ok(slot)) => {
-                self.trace(TrailStep::Do(Choice::Upgrade(slot)));
-                self.error = None;
-                self.show_run();
-            }
-            Some(Err(e)) => self.error = Some(e),
-            None => {}
+        let Some(&slot) = self.flow.picked().first() else {
+            return;
+        };
+        if self.act(TrailStep::Do(Choice::Upgrade(slot))).is_ok() {
+            self.flow.clear_picked();
         }
     }
 }

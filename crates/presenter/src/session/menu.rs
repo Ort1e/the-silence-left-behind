@@ -1,6 +1,7 @@
 //! The start menu and what it opens.
 
 use super::{Screen, Session};
+use crate::nav::Sheet;
 use crate::text::{Say, Voice};
 use duel_core::Lang;
 use duel_core::RunResult;
@@ -73,28 +74,91 @@ impl Session {
         self.screen = Screen::Setup;
     }
 
-    /// Every card seen so far, from its first page.
+    /// Every card seen so far: a book taken from the shelf, so on its cover.
     pub fn open_collection(&mut self) {
-        self.turn_collection(0);
+        self.pages.show_collection_cover();
         self.screen = Screen::Collection;
     }
 
-    /// The gear found, on the traveler of the last run set up.
+    /// The gear found: a book taken from the shelf, so on its cover.
     pub fn open_binder(&mut self) {
-        let travelers = crate::view::playable(self);
-        let last = travelers.iter().position(|a| a.id == self.setup.archetype);
-        self.turn_binder(last.unwrap_or(0));
+        self.pages.show_binder_cover();
         self.screen = Screen::Binder;
     }
 
-    /// Asks before the progression is erased.
+    /// The powers and the relics: a book taken from the shelf, so on its cover.
+    pub fn open_powers(&mut self) {
+        self.pages.show_powers_cover();
+        self.screen = Screen::Powers;
+    }
+
+    /// The starting loadout chosen for `class`: one piece per slot, worn at the start of a run.
+    pub fn starting_pieces(&self, class: &str) -> Vec<String> {
+        self.keeper
+            .save
+            .progress
+            .binders
+            .get(class)
+            .map_or_else(Vec::new, |b| b.starting.clone())
+    }
+
+    /// Sets `id` as the starting piece of its slot for `class`, replacing the previous one.
+    pub fn set_starting_piece(&mut self, class: &str, id: &str) {
+        if self.content.piece(id).is_none() {
+            return;
+        }
+        let binder = self
+            .keeper
+            .save
+            .progress
+            .binders
+            .entry(class.to_owned())
+            .or_default();
+        binder.set_starting(&self.content, id);
+        self.keeper.write();
+    }
+
+    /// Removes the starting piece of `slot` for `class`, if any.
+    pub fn clear_starting_piece(&mut self, class: &str, slot: duel_core::content::Slot) {
+        let Some(binder) = self.keeper.save.progress.binders.get_mut(class) else {
+            return;
+        };
+        if binder.clear_starting(&self.content, slot).is_some() {
+            self.keeper.write();
+        }
+    }
+
+    /// Toggles the piece at `gear_index` as the starting one of its slot, for the traveler shown.
+    pub fn toggle_starting_piece(&mut self, gear_index: usize) {
+        let Some(page) = self.pages.binder_page() else {
+            return;
+        };
+        let travelers = crate::view::playable(self);
+        let Some(a) = travelers.get(page) else {
+            return;
+        };
+        let class = a.id.clone();
+        let Some(g) = self.content.gear.get(gear_index) else {
+            return;
+        };
+        let id = g.id.clone();
+        let already = self.starting_pieces(&class).contains(&id);
+        if already {
+            self.clear_starting_piece(&class, g.slot);
+        } else {
+            self.set_starting_piece(&class, &id);
+        }
+    }
+
+    /// Asks before the progression is erased (from the start menu's options, which close with it).
     pub fn ask_reset(&mut self) {
+        self.nav.close(Sheet::Options);
         self.screen = Screen::ResetProgress;
     }
 
-    /// Back from the question to the options.
+    /// Back from the question to the menu.
     pub fn keep_progress(&mut self) {
-        self.screen = Screen::Options;
+        self.screen = Screen::Menu;
     }
 
     /// Is there something to erase, and may it be?

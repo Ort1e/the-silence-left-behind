@@ -1,90 +1,87 @@
-//! How the game works (`data/help.ron`), from the menu, the options and the run menu: the sections on the left, a page
-//! of the one picked, a box that shows the card a line names (`presenter::session::guide` cuts the pages).
+//! How the game works (`data/help.ron`), as a book of the shelf: a cover, a contents spread, then a double page per
+//! section, its title and the card a line names on the left, its lines on the right.
 
-use super::{column, detail_box, frame};
+use super::book::{self, Part, Row};
+use super::column;
 use crate::input::Clickable;
-use crate::input::scroll::{self, Memory, Scrollable};
-use crate::layout::guide::{PAGE, SECTIONS};
-use crate::look::button::{button, button_node};
+use crate::input::scroll::{self, Memory};
+use crate::layout::collection::HEAD;
+use crate::look::books::Volume;
+use crate::look::button::button;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
-use crate::look::panel;
 use crate::look::terms;
 use crate::look::theme::{self, text};
-use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, NavGo, OverGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
 use bevy::prelude::*;
+use presenter::text::Book;
 use presenter::view::{GuideLine, GuideView};
-use presenter::{CardId, Voice};
+use presenter::{BookLocation, CardId, Destination, Voice};
 
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory) {
-    frame::base(c);
     let v = GuideView::of(&f.session);
-    let title = crate::layout::frame::title_at();
-    let size = theme::SCREEN;
-    c.spawn((place(title), crate::look::shrink::Shrink, Pickable::IGNORE))
-        .with_child(text(v.title.clone(), size, theme::selected()));
-    sections(c, &v);
-    page(c, f, &v, at);
-    detail_box(c);
-    frame::action_bar(c, f, icons, Target::Screen(Go::Nav(NavGo::Back)), None);
-}
-
-/// One button per section, the one shown marked.
-fn sections(c: &mut ChildSpawnerCommands, v: &GuideView) {
-    let area = SECTIONS;
-    let mut list = c.spawn(column(area));
-    list.entry::<Node>().and_modify(move |mut n| {
-        n.align_items = AlignItems::Stretch;
-        n.row_gap = px(8.0);
-    });
-    let size = theme::TITLE;
-    list.with_children(|c| {
-        for (i, title) in v.sections.iter().enumerate() {
-            let go = Target::Screen(Go::Nav(NavGo::GuideSection(i)));
-            let mut b = c.spawn(button_node(go));
-
-            b.with_child(text(title, size, theme::TEXT));
+    let voice = f.session.voice();
+    book::draw(c, (f, icons), &v.title, |c, part| match part {
+        Part::Head => {
+            c.spawn(column(HEAD))
+                .with_children(|c| book::title(c, &v.title));
         }
-        // The tutorial, replayed: one more entry after the sections.
-        let go = Target::Screen(Go::Nav(NavGo::Tutorial));
-        let mut b = c.spawn(button_node(go));
-
-        b.with_child(text(&v.tutorial, size, theme::TEXT));
+        Part::Contents => {
+            let heading = f.session.say(Book::Contents);
+            book::contents(c, (icons, at), &heading, rows(f, &v));
+        }
+        Part::Left(i) => {
+            let Some(shown) = &v.page else { return };
+            c.spawn(text(&shown.title, theme::HEADING, theme::PAGE_HEAD));
+            terms::rules(c, voice, &shown.intro, false, (theme::BODY, theme::TEXT));
+            // A box for the cards the lines name, where there are any.
+            if shown.lines.iter().all(|l| l.cards.is_empty()) {
+                return;
+            }
+            let key = scroll::guide_detail_key(i);
+            book::viewport(
+                c,
+                key,
+                at.get(key),
+                (super::Detail, crate::look::detail_box::filling()),
+            );
+        }
+        Part::Right(i) => {
+            let Some(shown) = &v.page else { return };
+            let key = scroll::guide_lines_key(i);
+            book::scrollable(c, key, at.get(key), |c| {
+                for line in &shown.lines {
+                    rule(c, voice, line, &v.show_me);
+                }
+            });
+        }
     });
 }
 
-fn page(c: &mut ChildSpawnerCommands, f: &Fight, v: &GuideView, at: &Memory) {
-    let Some(shown) = &v.page else {
-        return;
+/// The lines of the content table: the tutorial, replayed, then one per section.
+fn rows(f: &Fight, v: &GuideView) -> Vec<Row> {
+    let section = |(i, name): (usize, &String)| Row::Entry {
+        name: f.session.say(Book::Entry {
+            n: i + 1,
+            name: name.clone(),
+        }),
+        icon: None,
+        new: false,
+        page: BookLocation::Page(i).numbers().0,
+        target: Target::Screen(Volume::Help.go(BookLocation::Page(i))),
     };
-    let whole = PAGE;
-    let area = Rect::new(
-        whole.min.x,
-        whole.min.y,
-        whole.max.x - scroll::BAR - scroll::GAP,
-        whole.max.y,
-    );
-    let section = f.session.pages.guide().section;
-    let top = if at.0 == section { at.1 } else { 0.0 };
-    let mut list = c.spawn((
-        panel::scrolling(area),
-        ScrollPosition(Vec2::new(0.0, top)),
-        Scrollable,
-    ));
-    let list_id = list.id();
-    list.with_children(|c| {
-        let size = theme::HEADING;
-        c.spawn(text(shown.title.clone(), size, theme::GLOW));
-        let voice = f.session.voice();
-        terms::rules(c, voice, &shown.intro, false, (theme::BODY, theme::MUTED));
-        for line in &shown.lines {
-            rule(c, voice, line, &v.show_me);
-        }
-    });
-    scroll::bar(c, area, list_id);
+    // First: the sections scroll, and it is what a new player looks for.
+    let mut rows = vec![Row::Entry {
+        name: v.tutorial.clone(),
+        icon: Some(Destination::Tutorial.icon()),
+        new: false,
+        page: None,
+        target: Target::Screen(Go::Nav(NavGo::Tutorial)),
+    }];
+    rows.extend(v.sections.iter().enumerate().map(section));
+    rows
 }
 
 /// A line after its bullet, and under it the cards it names.
@@ -140,9 +137,9 @@ fn link(c: &mut ChildSpawnerCommands, card: CardId, name: &str) {
             padding: UiRect::axes(px(12.0), px(5.0)),
             ..default()
         },
-        BackgroundColor(theme::CARD),
-        BorderColor::all(theme::PANEL_EDGE),
-        hit_box::Edge(theme::PANEL_EDGE),
+        BackgroundColor(theme::PAGE_CARD),
+        BorderColor::all(theme::PAGE_EDGE),
+        hit_box::Edge(theme::PAGE_EDGE),
         Clickable(Target::Screen(Go::Over(OverGo::Look(card)))),
     ))
     .with_child(text(name, theme::BODY, theme::TEXT));

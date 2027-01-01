@@ -14,7 +14,7 @@ use presenter::{Screen, Speed, TextSize};
 fn the_options_change_the_settings_from_the_menu() {
     let mut app = app(Fight::open(test_content().clone(), false).instant());
     go(&mut app, Go::Nav(NavGo::Options));
-    assert_eq!(fight(&mut app).session.screen, Screen::Options);
+    assert!(fight(&mut app).session.nav.has(Sheet::Options));
     go(&mut app, Go::Set(OptionGo::Volume(30)));
     assert_eq!(fight(&mut app).session.settings().volume, 30);
     assert!(
@@ -106,7 +106,7 @@ fn the_choice_list_opens_picks_and_closes() {
     go(&mut app, Go::Over(OverGo::OptionsPick(OptionPick::Motion)));
     let f = fight(&mut app);
     assert_eq!(f.options_pick(), Some(OptionPick::Motion));
-    assert!(f.nav.has(Sheet::OptionsPick));
+    assert!(f.session.nav.has(Sheet::OptionsPick));
     // Picking a value applies it and closes the list.
     go(&mut app, Go::Set(OptionGo::ReducedMotion(true)));
     let f = fight(&mut app);
@@ -123,7 +123,7 @@ fn the_choice_list_opens_picks_and_closes() {
     key(&mut app, Key::Cancel);
     let f = fight(&mut app);
     assert_eq!(f.options_pick(), None);
-    assert_eq!(f.session.screen, Screen::Options);
+    assert!(f.session.nav.has(Sheet::Options));
 }
 
 #[test]
@@ -147,7 +147,7 @@ fn esc_opens_the_menu_in_a_fight_when_nothing_is_left_to_cancel() {
     fight(&mut app).click(Target::Pile(Pile::Graveyard));
     key(&mut app, Key::Cancel);
     let f = fight(&mut app);
-    assert!(!f.nav.has(Sheet::Drawer) && f.session.screen == Screen::Fight);
+    assert!(!f.session.nav.has(Sheet::Drawer) && f.session.screen == Screen::Fight);
     let hand = f.game().map(|g| g.player().hand.clone());
     key(&mut app, Key::Cancel);
     assert!(fight(&mut app).run_menu_over());
@@ -184,5 +184,7 @@ fn esc_opens_the_menu_on_the_map() {
     assert!(!fight(&mut app).run_menu_over());
     assert_eq!(fight(&mut app).session.screen, Screen::Map);
     go(&mut app, Go::Nav(NavGo::Options));
-    assert_eq!(fight(&mut app).session.pages.options_from(), Screen::Map);
+    // The options are an overlay: the map under them is untouched.
+    assert!(fight(&mut app).session.nav.has(Sheet::Options));
+    assert_eq!(fight(&mut app).session.screen, Screen::Map);
 }

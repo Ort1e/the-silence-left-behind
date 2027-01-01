@@ -1,10 +1,11 @@
-//! The save: the run is kept each time it is back on the map, and once it goes to a node.
+//! The save: the run is kept each time it is back on the map, and once it goes to a node — with the steps
+//! done since, so the game closed in the middle of a node comes back there.
 
 use super::Session;
 use super::journal::End;
 use crate::save::{Keeper, Store};
 use duel_core::RunResult;
-use duel_core::run::{NodeRef, RunSave, RunState, unlock};
+use duel_core::run::{Choice, NodeRef, RunSave, RunState, TrailStep, unlock};
 
 impl Session {
     /// Reads the save kept there, and keeps this session's progress there from now on.
@@ -32,25 +33,51 @@ impl Session {
         self.keeper.save.run.as_ref()
     }
 
-    /// Goes on with the saved run, from the map.
+    /// Goes on with the saved run: from the map, with the steps done since applied on it when they were
+    /// made on this data and none is refused.
     pub fn resume(&mut self) {
         let Some(saved) = self.saved_run() else {
             return;
         };
+        let since = self.keeper.save.since.clone();
         match saved.restore(&self.content) {
-            Ok(run) => {
+            Ok(map) => {
+                let replayed = (!since.steps.is_empty()
+                    && since.data_hash == self.content.data_hash)
+                    .then(|| saved.restore_steps(&self.content, &since.steps))
+                    .and_then(Result::ok);
+                let (run, steps) = match &replayed {
+                    Some(run) => (run.clone(), since.steps.clone()),
+                    None => (map, Vec::new()),
+                };
                 self.seed = run.seed;
                 self.bout.set_archetype(run.archetype.clone());
-                let save = &self.keeper.save.challenge;
-                self.flow
-                    .resume(run, save.racing.clone(), save.trail.clone());
+                let challenge = &self.keeper.save.challenge;
+                let mut trail = challenge.trail.clone();
+                // The map-leaving step is in both the trail and the steps.
+                if steps.first().is_some_and(|s| trail.last() == Some(s)) {
+                    trail.extend(steps.iter().skip(1).cloned());
+                } else {
+                    trail.extend(steps.iter().cloned());
+                }
+                self.flow.resume(run, challenge.racing.clone(), trail);
                 self.bout.close();
                 self.bout.forget_record();
                 self.pages.set_inventory(None);
                 self.error = None;
-                self.screen = self.map_screen();
-                self.see_run();
-                self.resume_journal();
+                match &replayed {
+                    // The steps since the map were applied: the run is where it was closed.
+                    Some(_) => {
+                        self.resume_journal(Some(&since.journal));
+                        self.show_run();
+                    }
+                    // From the map as before.
+                    None => {
+                        self.screen = self.map_screen();
+                        self.see_run();
+                        self.resume_journal(None);
+                    }
+                }
             }
             Err(why) => self.keeper.run_lost(&why),
         }
@@ -85,11 +112,45 @@ impl Session {
         }
     }
 
-    /// The saved run, and what it races against.
+    /// The saved run, and what it races against. Back on the map, the steps since are dropped: the map
+    /// save stands alone.
     fn put_run(&mut self, run: RunSave) {
         self.keeper.save.run = Some(run);
+        self.keeper.save.since = Default::default();
         self.keeper.save.challenge.racing = self.flow.challenge().cloned();
         self.keeper.save.challenge.trail = self.flow.trail().to_vec();
+    }
+
+    /// Keeps the step in the save, if the run is off the map: the steps since the map save, the data hash
+    /// they were made on, and the journal they wrote. A going to a fight node isn't kept as a step: the map
+    /// save holds the node, its end is a step. The analytics of the steps are in `analytics_trace`, written
+    /// with them; applying the steps on a resume records nothing again.
+    pub(super) fn keep_since(&mut self, step: &TrailStep) {
+        // The bot's run, watched: never kept.
+        if self.mirror.detached() {
+            return;
+        }
+        let Some(run) = self.flow.run() else {
+            return;
+        };
+        if run.state == RunState::Map {
+            return;
+        }
+        let to_fight = match step {
+            TrailStep::Do(Choice::Node(node)) => {
+                run.map.node(*node).is_some_and(|n| n.kind.fights())
+            }
+            _ => false,
+        };
+        let save = &mut self.keeper.save;
+        if save.since.steps.is_empty() {
+            save.since.data_hash = self.content.data_hash;
+        }
+        if !to_fight {
+            save.since.steps.push(step.clone());
+        }
+        save.since.journal = self.record.journal.clone();
+        self.keeper.write();
     }
 
     /// The run is over: a won one reveals flavor texts and unlocks the next thing.

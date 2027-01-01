@@ -24,7 +24,7 @@ impl Fight {
             go,
             Go::Over(OverGo::AbandonYes) | Go::Over(OverGo::AbandonNo)
         );
-        if self.nav.has(Sheet::Abandon) && !answer {
+        if self.session.nav.has(Sheet::Abandon) && !answer {
             return None;
         }
         match go {
@@ -47,9 +47,9 @@ impl Fight {
     pub(crate) fn go(&mut self, go: Go) {
         let Some(act) = self.action(go) else { return };
         self.touched();
-        let menu_was_open = self.nav.has(Sheet::RunMenu);
+        let menu_was_open = self.session.nav.has(Sheet::RunMenu);
         if go != Go::Over(OverGo::RunMenu) {
-            self.nav.close(Sheet::RunMenu);
+            self.session.nav.close(Sheet::RunMenu);
         }
         let before = self.session.screen;
         let practicing = self.session.mirror.practicing();
@@ -57,8 +57,8 @@ impl Fight {
         self.menu_return(go, menu_was_open);
         // The run's deck and the journal stay with the screen they were opened on.
         if self.session.screen != before {
-            self.nav.close_reading();
-            self.nav.close(Sheet::OptionsPick);
+            self.session.nav.close_reading();
+            self.session.nav.close(Sheet::OptionsPick);
         }
         if practicing && !self.session.mirror.practicing() {
             self.end_replay();

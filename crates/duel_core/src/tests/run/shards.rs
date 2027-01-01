@@ -9,7 +9,7 @@ fn win_fight(c: &Content, run: &mut Run) -> u32 {
     let node = next_fight(c, run);
     let before = run.shards;
     let _ = run.enter(c, node, false).unwrap();
-    run.finish(c, Outcome::Won, c.rules.player_life_points)
+    run.end_fight(c, Outcome::Won, c.rules.player_life_points, None)
         .unwrap();
     if let RunState::Reward(_) = run.state {
         run.take(c, &[]).unwrap();
@@ -35,7 +35,7 @@ fn a_loss_pays_nothing() {
     let mut run = Run::new(c, "dirgewrought", 3).unwrap();
     let node = next_fight(c, &mut run);
     let _ = run.enter(c, node, false).unwrap();
-    run.finish(c, Outcome::Lost, 0).unwrap();
+    run.end_fight(c, Outcome::Lost, 0, None).unwrap();
     assert_eq!(run.shards, 0);
 }
 

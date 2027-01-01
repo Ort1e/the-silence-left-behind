@@ -8,7 +8,8 @@ use crate::target::{Go, Key, NavGo, OverGo, RunGo};
 use crate::tests::kit::{go, run};
 use bevy::prelude::*;
 use duel_core::run::{NodeKind, RestStep, RunState, ShopStock};
-use presenter::Screen;
+use presenter::nav::{Overlay, Sheet};
+use presenter::{BookLocation, Screen};
 
 /// What Esc / B does on a screen.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -22,7 +23,14 @@ enum Back {
 }
 
 /// Every screen, with what Esc does and whether Start opens the run menu.
-const TABLE: [(Screen, Back, bool); 28] = [
+/// The overlays that were screens: what Esc does on each.
+const OVERLAYS: [(Sheet, Back); 3] = [
+    (Sheet::Options, Back::Leaves),
+    (Sheet::Help, Back::Leaves),
+    (Sheet::Guide, Back::Leaves),
+];
+
+const TABLE: [(Screen, Back, bool); 26] = [
     (Screen::Menu, Back::Nothing, false),
     (Screen::NewRun, Back::Leaves, false),
     (Screen::TutorialOffer, Back::Leaves, false),
@@ -32,11 +40,9 @@ const TABLE: [(Screen, Back, bool); 28] = [
     (Screen::ResetChallenge, Back::Leaves, false),
     (Screen::ResetProgress, Back::Leaves, false),
     (Screen::Setup, Back::Leaves, false),
-    (Screen::Options, Back::Leaves, false),
-    (Screen::Help, Back::Leaves, false),
-    (Screen::Guide, Back::Leaves, false),
     (Screen::Collection, Back::Leaves, false),
     (Screen::Binder, Back::Leaves, false),
+    (Screen::Powers, Back::Leaves, false),
     (Screen::Notes, Back::Leaves, false),
     (Screen::Credits, Back::Leaves, false),
     (Screen::Map, Back::Menu, true),
@@ -89,6 +95,22 @@ fn on(screen: Screen) -> App {
     app
 }
 
+/// A game with this overlay open over the menu.
+fn on_over(sheet: Sheet) -> App {
+    let mut app = app(Fight::open(test_content().clone(), true).instant());
+    let mut f = fight(&mut app);
+    let overlay = match sheet {
+        Sheet::Options => Overlay::Options,
+        Sheet::Help => Overlay::Help,
+        Sheet::Guide => Overlay::Guide,
+        _ => unreachable!(),
+    };
+    f.session.nav.open(overlay);
+    f.touched();
+    app.update();
+    app
+}
+
 fn press(app: &mut App, k: Key) {
     fight(app).key(k);
     app.update();
@@ -122,11 +144,9 @@ fn the_table_lists_every_screen_once() {
         | Screen::Upgrade
         | Screen::Gear
         | Screen::RunOver
-        | Screen::Options
-        | Screen::Help
-        | Screen::Guide
         | Screen::Collection
         | Screen::Binder
+        | Screen::Powers
         | Screen::Notes
         | Screen::Credits => 1,
     };
@@ -164,6 +184,16 @@ fn esc_and_b_go_back_one_step_or_open_the_run_menu() {
             ),
         }
     }
+    for (sheet, back) in OVERLAYS {
+        let mut app = on_over(sheet);
+        assert!(fight(&mut app).session.nav.has(sheet), "{sheet:?}");
+        press(&mut app, Role::Back.key());
+        let f = fight(&mut app);
+        match back {
+            Back::Leaves => assert!(!f.session.nav.has(sheet), "{sheet:?} goes back"),
+            _ => unreachable!(),
+        }
+    }
 }
 
 #[test]
@@ -188,6 +218,14 @@ fn start_and_m_open_the_run_menu_on_every_screen_of_a_run() {
                 "{screen:?}: no run menu outside a run"
             );
         }
+    }
+    for (sheet, _) in OVERLAYS {
+        let mut app = on_over(sheet);
+        press(&mut app, Role::Menu.key());
+        assert!(
+            !fight(&mut app).run_menu_over(),
+            "{sheet:?}: no run menu outside a run"
+        );
     }
 }
 
@@ -241,8 +279,13 @@ fn the_pages_role_is_only_where_there_is_a_pager() {
         assert_eq!(fight(&mut app).session.screen, Screen::Map);
         assert!(!fight(&mut app).run_menu_over());
     }
-    // The collection has one.
+    // The collection turns from its cover to contents, then to its first entry.
     let mut app = on(Screen::Collection);
     press(&mut app, Role::PageNext.key());
-    assert_eq!(fight(&mut app).session.pages.collection_page(), 1);
+    assert_eq!(
+        fight(&mut app).session.pages.collection_location(),
+        BookLocation::Contents
+    );
+    press(&mut app, Role::PageNext.key());
+    assert_eq!(fight(&mut app).session.pages.collection_page(), Some(0));
 }

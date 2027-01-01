@@ -6,7 +6,7 @@ use crate::game::{Fate, LogEntry, Note, Shortage};
 use crate::game::{FieldMonster, FieldSpellTrap, Game, GameEvent, Side, Spot, Who};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(in crate::game) enum Pile {
+pub enum Pile {
     Deck,
     Hand,
     Graveyard,

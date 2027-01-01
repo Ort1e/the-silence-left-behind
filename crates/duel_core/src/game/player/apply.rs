@@ -1,6 +1,6 @@
 //! Applying a player action.
 
-use crate::game::{Game, Paying, Pile, PlayerAction, QueuedStep, Who};
+use crate::game::{Game, Paying, Pile, PlayerAction, Prompt, QueuedStep, Who};
 use crate::game::{LogEntry, Note};
 
 impl Game {
@@ -100,6 +100,11 @@ impl Game {
                 self.set_power(slot);
             }
             PlayerAction::Attack { attacker, target } => {
+                // Answering a `Prompt::Redeclare`: the attack is declared again, not a new one.
+                if matches!(self.queue.prompt, Some(Prompt::Redeclare { .. })) {
+                    self.answer_prompt(&a);
+                    return;
+                }
                 self.board.player.monsters[attacker]
                     .as_mut()
                     .unwrap()
@@ -110,7 +115,14 @@ impl Game {
             PlayerAction::Discard { hand } => self.discard_from_hand(hand),
             PlayerAction::EndTurn => self.end_turn_or_discard(),
             PlayerAction::ActivateSet { zone, choice } => self.activate_set(zone, choice),
-            PlayerAction::Pass => self.pass_priority(),
+            PlayerAction::Pass => {
+                // Answering a `Prompt::Redeclare`: the attack is not declared again.
+                if matches!(self.queue.prompt, Some(Prompt::Redeclare { .. })) {
+                    self.answer_prompt(&a);
+                } else {
+                    self.pass_priority();
+                }
+            }
             PlayerAction::ActivateTrigger { .. }
             | PlayerAction::DeclineTrigger
             | PlayerAction::Pick { .. }
@@ -118,7 +130,8 @@ impl Game {
             | PlayerAction::Choose { .. }
             | PlayerAction::PayCost { .. }
             | PlayerAction::Recycle { .. }
-            | PlayerAction::StopRecycling => self.answer_prompt(&a),
+            | PlayerAction::StopRecycling
+            | PlayerAction::SummonPosition { .. } => self.answer_prompt(&a),
         }
     }
 }

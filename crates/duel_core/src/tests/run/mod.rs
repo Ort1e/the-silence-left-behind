@@ -111,7 +111,7 @@ fn win_offers_a_reward_and_take_adds_cards() {
     let node = next_fight(c, &mut run);
     let _ = run.enter(c, node, false).unwrap();
     assert!(run.choices().is_empty());
-    run.finish(c, Outcome::Won, c.rules.player_life_points)
+    run.end_fight(c, Outcome::Won, c.rules.player_life_points, None)
         .unwrap();
     let RunState::Reward(offer) = run.state.clone() else {
         panic!("a win gives a reward");
@@ -168,10 +168,10 @@ fn a_loss_ends_the_run() {
     let mut run = Run::new(c, "dirgewrought", 3).unwrap();
     let node = next_fight(c, &mut run);
     let _ = run.enter(c, node, false).unwrap();
-    run.finish(c, Outcome::Lost, 0).unwrap();
+    run.end_fight(c, Outcome::Lost, 0, None).unwrap();
     assert_eq!(run.state, RunState::Lost);
     assert!(run.choices().is_empty());
-    assert!(run.finish(c, Outcome::Won, 0).is_err());
+    assert!(run.end_fight(c, Outcome::Won, 0, None).is_err());
 }
 
 #[test]
@@ -242,7 +242,7 @@ fn fights_below_chest_start_with_scaled_enemy_life() {
                 NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
                     let g = later.enter(c, n, false).unwrap();
                     let (outcome, life) = bot_fight(g);
-                    later.finish(c, outcome, life).unwrap();
+                    later.end_fight(c, outcome, life, None).unwrap();
                     if let RunState::Reward(_) = &later.state {
                         later.take(c, &[]).unwrap();
                     }

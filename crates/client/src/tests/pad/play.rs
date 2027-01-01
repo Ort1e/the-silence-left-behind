@@ -14,8 +14,14 @@ use std::ops::ControlFlow;
 
 /// The first of these that is on screen.
 fn pick(app: &mut App, pad: Entity, wanted: &[Target], label: &str) {
-    let on: Vec<Target> = spots(app).iter().map(|s| s.target).collect();
-    let found = wanted.iter().find(|t| on.contains(t));
+    let mut on: Vec<Target> = spots(app).iter().map(|s| s.target).collect();
+    let mut found = wanted.iter().find(|t| on.contains(t));
+    if found.is_none() {
+        // A prompt that just opened spawns its cards on the next frames.
+        frames(app, 4);
+        on = spots(app).iter().map(|s| s.target).collect();
+        found = wanted.iter().find(|t| on.contains(t));
+    }
     let t = found.unwrap_or_else(|| panic!("{label}: none of {wanted:?} in {on:?}"));
     choose(app, pad, *t);
 }

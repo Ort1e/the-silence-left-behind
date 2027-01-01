@@ -3,14 +3,16 @@
 use super::kit::texts;
 use super::kit::{File, drawn, key, screen};
 use super::{app, fight, test_content};
+use crate::input::{Clickable, Hover};
 use crate::look::confirm_dialog::ConfirmDialog;
+use crate::screens::shelf::{Badge, Drawn};
 use crate::state::Fight;
-use crate::target::{Go, Key, NavGo, OptionGo, OverGo, RunGo, SetupGo};
+use crate::target::{Go, Key, NavGo, OptionGo, OverGo, RunGo, SetupGo, Target};
 use crate::tests::kit::{go, run};
 use bevy::prelude::*;
 use presenter::Screen;
 use presenter::save::AnalyticsConsent;
-use presenter::text::Menu;
+use presenter::text::{Binder, Collection, Menu};
 
 #[test]
 fn the_menu_starts_and_continues_a_run() {
@@ -138,10 +140,12 @@ fn a_reset_asks_first() {
     key(&mut app, Key::Enter);
     assert_eq!(screen(&mut app), Screen::ResetProgress, "a click only");
     key(&mut app, Key::Cancel);
-    assert_eq!(screen(&mut app), Screen::Options, "back where it was asked");
+    assert_eq!(screen(&mut app), Screen::Menu, "back to the menu");
+    // Asking closed the options: they are opened again to ask again.
+    go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::AskReset));
     go(&mut app, Go::Nav(NavGo::Back));
-    assert_eq!(screen(&mut app), Screen::Options);
+    assert_eq!(screen(&mut app), Screen::Menu);
     assert_eq!(
         std::fs::read_to_string(file.path_buf()).expect("saved"),
         saved
@@ -150,6 +154,7 @@ fn a_reset_asks_first() {
         !fight(&mut app).can(Go::Nav(NavGo::Reset)),
         "only once asked"
     );
+    go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::AskReset));
     go(&mut app, Go::Nav(NavGo::Reset));
     assert_eq!(screen(&mut app), Screen::Menu);
@@ -245,4 +250,140 @@ fn the_reset_is_not_in_the_pause() {
     assert!(fight(&mut app).session.can_reset());
     assert!(!fight(&mut app).can(Go::Nav(NavGo::AskReset)));
     assert!(!drawn(&mut app, Go::Nav(NavGo::AskReset)));
+}
+
+/// The books whose spine carries the badge, by the go their click does.
+fn badged(app: &mut App) -> Vec<Go> {
+    let w = app.world_mut();
+    let mut q = w.query::<(Entity, &Clickable)>();
+    let mut children = w.query::<&Children>();
+    let mut out = Vec::new();
+    for (e, c) in q.iter(w) {
+        let Target::Screen(go) = c.0 else {
+            continue;
+        };
+        if children
+            .query(w)
+            .iter_descendants(e)
+            .any(|e| w.get::<Badge>(e).is_some())
+        {
+            out.push(go);
+        }
+    }
+    out
+}
+
+/// The shelf: the four books stand spine out, a single-line title turned along each spine.
+#[test]
+fn the_books_stand_spine_out_on_the_shelf() {
+    let file = File::new("shelf");
+    let (mut app, _) = super::pad::laid_out_in(file.fight(), super::every_screen::cells::WINDOW);
+    let mut want = {
+        let f = fight(&mut app);
+        vec![
+            f.session.say(Binder::Open),
+            f.session.say(Menu::Collection),
+            f.session.say(Collection::PowersAndRelics),
+            f.session.say(Menu::Help),
+        ]
+    };
+    want.sort();
+    // One turned title per spine.
+    {
+        let w = app.world_mut();
+        let mut q = w.query::<(&Text, &UiTransform)>();
+        let mut turned: Vec<String> = q
+            .iter(w)
+            .filter(|(_, t)| t.rotation != Rot2::default())
+            .map(|(t, _)| t.0.clone())
+            .collect();
+        turned.sort();
+        assert_eq!(turned, want, "one turned title per spine");
+    }
+    // The spines are narrow and tall, not the wide buttons they replace. `spots` reads what is on
+    // top: the run's bar and the board wait under the menu, and the bar's help shares the guide's
+    // target with the help spine.
+    let spots = super::pad::walk::spots(&mut app);
+    let spines: Vec<_> = spots
+        .iter()
+        .filter(|s| {
+            matches!(
+                s.target,
+                Target::Screen(Go::Nav(NavGo::Binder))
+                    | Target::Screen(Go::Nav(NavGo::Collection))
+                    | Target::Screen(Go::Nav(NavGo::Powers))
+                    | Target::Screen(Go::Nav(NavGo::Guide))
+            )
+        })
+        .collect();
+    assert_eq!(spines.len(), 4);
+    for s in spines {
+        assert!(
+            s.rect.width() < s.rect.height(),
+            "a spine is narrow and tall: {:?}",
+            s.rect
+        );
+    }
+}
+
+/// The pointed spine rises, alone, and its clickable box stays where it is: a pointer on its foot keeps it.
+#[test]
+fn the_pointed_spine_rises_out_of_the_row() {
+    use crate::look::books::Volume;
+    let file = File::new("shelf-rise");
+    let (mut app, _) = super::pad::laid_out_in(file.fight(), super::every_screen::cells::WINDOW);
+    let gear = Target::Screen(Go::Nav(Volume::Gear.take()));
+    let at = |app: &mut App| {
+        let spots = super::pad::walk::spots(app);
+        spots.iter().find(|s| s.target == gear).map(|s| s.rect)
+    };
+    let before = at(&mut app);
+    app.world_mut().resource_mut::<Hover>().0 = Some(gear);
+    for _ in 0..30 {
+        app.update();
+    }
+    assert_eq!(app.world().resource::<Hover>().0, Some(gear));
+    let w = app.world_mut();
+    let mut q = w.query_filtered::<&UiTransform, With<Drawn>>();
+    let up = Val::Px(-crate::layout::menu::SPINE_RISE);
+    let risen = q.iter(w).filter(|t| t.translation.y == up).count();
+    assert_eq!(risen, 1, "one spine is up");
+    assert_eq!(at(&mut app), before, "its box is still");
+}
+
+/// A click on a spine opens its book, like the buttons did.
+#[test]
+fn a_click_on_a_spine_opens_its_book() {
+    let mut app = File::new("shelf-click").open();
+    go(&mut app, Go::Nav(NavGo::Collection));
+    assert_eq!(screen(&mut app), Screen::Collection);
+    go(&mut app, Go::Nav(NavGo::Back));
+    assert_eq!(screen(&mut app), Screen::Menu);
+    go(&mut app, Go::Nav(NavGo::Binder));
+    assert_eq!(screen(&mut app), Screen::Binder);
+}
+
+/// The badge marks a book with something not looked at yet; a new save has none.
+#[test]
+fn the_badge_marks_what_is_not_looked_at() {
+    let mut app = File::new("shelf-badge").open();
+    assert!(badged(&mut app).is_empty(), "a new save has nothing new");
+    {
+        let mut f = fight(&mut app);
+        let progress = &mut f.session.keeper.save.progress;
+        // A generic card found, and a piece of the first traveler's gear: the flags read the sets.
+        progress.fresh.found.insert("cold_embers".into());
+        progress.fresh.gear.insert(
+            "dirgewrought".into(),
+            ["iron_bark".into()].into_iter().collect(),
+        );
+        f.session.keeper.write();
+        f.session.open_menu();
+        f.touched();
+    }
+    app.update();
+    let badged = badged(&mut app);
+    assert_eq!(badged.len(), 2, "{badged:?}");
+    assert!(badged.contains(&Go::Nav(NavGo::Binder)), "{badged:?}");
+    assert!(badged.contains(&Go::Nav(NavGo::Collection)), "{badged:?}");
 }

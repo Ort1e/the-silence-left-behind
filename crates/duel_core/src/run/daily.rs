@@ -2,7 +2,7 @@
 //! The clock is read by the caller; here a day is a number of seconds, so the same day gives the same run everywhere.
 
 use super::{Pieces, Start, Unlock};
-use crate::content::Content;
+use crate::content::{Content, Slot};
 use crate::rng::{Rng, mix};
 
 const DAY_SECS: u64 = 86_400;
@@ -57,16 +57,27 @@ impl Day {
         all.get(n.checked_rem(all.len())?).cloned()
     }
 
-    /// The pieces everyone chooses the first one among: three of `class`'s, drawn by the day, untempered, level 0.
+    /// The pieces everyone starts with: one of `class`'s per slot, drawn by the day, untempered, level 0.
     pub fn start(&self, c: &Content, class: &str) -> Start {
-        let found = c.gear.iter().filter(|g| c.finds(class, g));
-        let mut left: Vec<&str> = found.map(|g| g.id.as_str()).collect();
         let mut rng = Rng::new(mix(self.seed()));
-        let mut pieces = Pieces::new();
-        while pieces.len() < 3 && !left.is_empty() {
-            pieces.insert(left.swap_remove(rng.below(left.len())).to_owned(), 0);
+        let mut starting = Vec::new();
+        for slot in Slot::ALL {
+            let mut left: Vec<&str> = c
+                .gear
+                .iter()
+                .filter(|g| g.slot == slot && c.finds(class, g))
+                .map(|g| g.id.as_str())
+                .collect();
+            if !left.is_empty() {
+                starting.push(left.swap_remove(rng.below(left.len())).to_owned());
+            }
         }
-        Start { pieces, level: 0 }
+        let pieces: Pieces = starting.iter().map(|id| (id.clone(), 0)).collect();
+        Start {
+            pieces,
+            level: 0,
+            starting,
+        }
     }
 
     /// What everyone starts with: every Doctrine, and no power a win unlocks.

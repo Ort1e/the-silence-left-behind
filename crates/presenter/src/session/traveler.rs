@@ -2,8 +2,8 @@
 //! since a point can't be taken back.
 
 use super::{Screen, Session};
-use duel_core::mirror::{Choice, TrailStep};
 use duel_core::run::Stat;
+use duel_core::run::{Choice, TrailStep};
 
 impl Session {
     /// Map: opens the traveler's page.
@@ -41,15 +41,11 @@ impl Session {
         let Some(stat) = self.stat_pick() else {
             return;
         };
-        let Some(run) = self.flow.run_in_progress() else {
+        if self.flow.run().is_none() {
             return;
-        };
-        match run.raise(&self.content, stat) {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::Raise(stat)));
-                self.pages.set_stat_pick(None);
-            }
-            Err(e) => self.error = Some(e),
+        }
+        if self.act(TrailStep::Do(Choice::Raise(stat))).is_ok() {
+            self.pages.set_stat_pick(None);
         }
     }
 

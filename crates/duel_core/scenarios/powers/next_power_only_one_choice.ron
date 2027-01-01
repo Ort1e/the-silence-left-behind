@@ -11,6 +11,7 @@
     steps: [
         Expect((power: "overture")),
         Do(Power(target: Card("sexton"))),
+        Do(SummonPosition(card: "sexton", defense: false)),
         Expect((power: "cadenza", player: (monsters: ["sexton"], energy: 0))),
         // Sexton's optional summon effect.
         Legal([Use(), Decline]),

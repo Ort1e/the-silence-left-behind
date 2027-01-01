@@ -3,6 +3,7 @@
 
 pub mod backdrop;
 pub mod baked;
+pub mod books;
 pub mod button;
 pub mod card;
 pub mod card_big;

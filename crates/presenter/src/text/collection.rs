@@ -3,6 +3,14 @@
 super::keys::keys! { "Collection";
 pub enum Collection {
     Title,
+    /// The heading of the book's content table, before a page is chosen.
+    Contents,
+    /// The category of a doctrine's page.
+    Doctrine,
+    /// The category of the generic cards' page.
+    Cards,
+    /// A page title prefixed by its category.
+    CategorizedPage { category: String, name: String },
     /// What a face-down slot is.
     Hint,
     CardsSeen { n: usize, all: usize },

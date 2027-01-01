@@ -130,6 +130,9 @@ fn second_breath_revives_any_monster() {
     g.board.player.graveyard.push(golem);
     g.apply(activations(&g, "second_breath")[0].clone())
         .unwrap();
+    // The special summon asks its battle position first.
+    g.apply(PlayerAction::SummonPosition { defense: false })
+        .unwrap();
     assert!(
         g.board
             .player

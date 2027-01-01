@@ -243,6 +243,8 @@ pub(in crate::game) enum How {
     /// A normal summon in defense position.
     NormalDefense,
     Special,
+    /// A special summon the player chose to be in defense position.
+    SpecialDefense,
     TagIn,
 }
 

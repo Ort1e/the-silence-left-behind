@@ -382,5 +382,7 @@
         "ChooseOne": "{card} : choisissez son effet.",
         "TakeDamage": "Subir {n} dégâts",
         "ComesBack": "« {card} » revient",
+        "RedeclareAttack": "L'attaque de « {card} » a changé de cible : déclarez-la à nouveau, ou n'attaquez pas.",
+        "SummonPosition": "« {card} » : position attaque ou défense ?",
     },
 }

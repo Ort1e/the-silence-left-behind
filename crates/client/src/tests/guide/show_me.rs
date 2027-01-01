@@ -6,7 +6,8 @@ use crate::target::{Go, NavGo, Target};
 use crate::tests::kit::{go, screen, targets};
 use crate::tests::{app, fight, test_content};
 use bevy::prelude::App;
-use presenter::Screen;
+use presenter::nav::Sheet;
+use presenter::{BookLocation, Screen};
 
 /// From the menu, the first "Show me" of the help's battle section.
 fn show_battle(app: &mut App) {
@@ -19,7 +20,7 @@ fn show_battle(app: &mut App) {
         .iter()
         .position(|s| s.id == "battle")
         .expect("a battle section");
-    go(app, Go::Nav(NavGo::GuideSection(section)));
+    crate::tests::kit::section(app, section);
     let line = (0..30)
         .find(|&i| fight(app).session.can_show_line(i))
         .expect("a line to show");
@@ -72,7 +73,16 @@ fn show_me_plays_the_scenario_and_comes_back() {
     }
     assert!(taken <= 2, "{taken} free moves");
     go(&mut app, Go::Watch(crate::target::Watch::Stop));
-    assert_eq!(screen(&mut app), Screen::Guide);
+    assert!(fight(&mut app).session.nav.has(Sheet::Guide));
+    let s = &fight(&mut app).session;
+    let battle = s
+        .content
+        .help
+        .sections
+        .iter()
+        .position(|s| s.id == "battle");
+    let back = battle.map(BookLocation::Page);
+    assert_eq!(Some(s.pages.guide_location()), back, "on its section");
     assert!(!fight(&mut app).session.demoing());
     app.update();
     assert!(!crate::tests::kit::drawn(
@@ -89,7 +99,7 @@ fn a_forbidden_try_is_refused_aloud() {
     let sections = fight(&mut app).session.content.help.sections.len();
     let mut refused = 0;
     for section in 0..sections {
-        go(&mut app, Go::Nav(NavGo::GuideSection(section)));
+        crate::tests::kit::section(&mut app, section);
         let lines = fight(&mut app)
             .session
             .guide_shown()
@@ -137,7 +147,7 @@ fn every_show_me_has_a_short_move_list() {
     let mut long: Vec<String> = Vec::new();
     let sections = fight(&mut app).session.content.help.sections.len();
     for section in 0..sections {
-        go(&mut app, Go::Nav(NavGo::GuideSection(section)));
+        crate::tests::kit::section(&mut app, section);
         let shown = fight(&mut app).session.guide_shown().unwrap();
         for line in shown
             .lines

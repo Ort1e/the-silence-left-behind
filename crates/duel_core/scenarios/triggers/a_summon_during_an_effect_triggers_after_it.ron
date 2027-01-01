@@ -13,6 +13,7 @@
         // Lyre Wraith asks which monster it summons.
         Legal([Pick("sexton"), Pick("clangbone")]),
         Do(Pick("sexton")),
+        Do(SummonPosition(card: "sexton", defense: false)),
         // Lyre Wraith's effect is over: now Sexton's asks.
         Expect((prompt: true, player: (monsters: ["sexton"], banished: ["lyre_wraith"]))),
         Do(Use()),

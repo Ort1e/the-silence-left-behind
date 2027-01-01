@@ -1,0 +1,16 @@
+// Closed at an open chest, the run comes back at that chest: the map save and the steps since the map.
+#![enable(implicit_some)]
+Run(
+    rule: "A run closed at an open chest comes back at that chest",
+    doc: "docs/design/game-design.md#saved-progress",
+    steps: [
+        ClimbTo(Chest),
+        Go(Chest),
+        // The game is closed here, at the open chest, and opened again.
+        Reload,
+        Expect((at: Chest)),
+        Leave,
+        Reload,
+        Expect((at: Map)),
+    ],
+)

@@ -13,7 +13,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons, at: &Memory)
     let Some(view) = RewardView::of(&f.session) else {
         return;
     };
-    let over = f.nav.has(Sheet::Deck);
+    let over = f.session.nav.has(Sheet::Deck);
     let line = if over { &view.deck_line } else { &view.line };
     // The deck is read on the plain Panel, the offer over its scene.
     if over {

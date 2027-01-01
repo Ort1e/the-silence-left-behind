@@ -12,6 +12,7 @@
     steps: [
         Expect((enemy: (spell_traps: ["rb_ironwheel"]))),
         Do(Power(target: Card("knight"))),
+        Do(SummonPosition(card: "knight", defense: false)),
         Expect((
             prompt: false,
             player: (monsters: ["knight"], graveyard: [], energy: 0),

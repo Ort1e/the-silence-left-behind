@@ -2,7 +2,7 @@
 //! Bests, streaks, ranking and badges are read from the records, never stored: only the records with the stamp of
 //! this game (`Stamp::now`) count; the others stay in the history.
 
-use duel_core::mirror::TrailStep;
+use duel_core::run::TrailStep;
 use duel_core::run::challenge::{Challenge, Record, Stamp, compare};
 use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;

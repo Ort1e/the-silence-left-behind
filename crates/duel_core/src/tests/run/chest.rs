@@ -26,7 +26,7 @@ fn run_to_chest(c: &Content, seed: u64) -> Run {
             NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {}
         }
         let _ = run.enter(c, node, false).unwrap();
-        run.finish(c, Outcome::Won, c.rules.player_life_points)
+        run.end_fight(c, Outcome::Won, c.rules.player_life_points, None)
             .unwrap();
         run.take(c, &[0, 1]).unwrap();
     }

@@ -2,24 +2,15 @@
 
 use super::{Screen, Session};
 use duel_core::content::Slot;
-use duel_core::mirror::{Choice, TrailStep};
 use duel_core::run::Run;
+use duel_core::run::{Choice, TrailStep};
 
 impl Session {
     /// The pieces on offer, the run's first or a boss's: takes the one picked, or none.
     pub fn take_gear(&mut self) {
         let slot = self.flow.picked().first().copied();
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.take_gear(&self.content, slot) {
-            Ok(()) => {
-                self.flow.clear_picked();
-                self.trace(TrailStep::Do(Choice::TakeGear(slot)));
-                self.error = None;
-                self.show_run();
-            }
-            Err(e) => self.error = Some(e),
+        if self.act(TrailStep::Do(Choice::TakeGear(slot))).is_ok() {
+            self.flow.clear_picked();
         }
     }
 
@@ -73,20 +64,15 @@ impl Session {
         let Some(id) = self.piece_pick().map(str::to_owned) else {
             return;
         };
-        let Some(run) = self.flow.run_in_progress() else {
+        let Some(run) = self.flow.run() else {
             return;
         };
         let choice = match run.gear.worn.contains(&id) {
             true => Choice::TakeOff(id),
             false => Choice::Wear(id),
         };
-        match choice.apply(&self.content, run) {
-            Ok(_) => {
-                self.trace(TrailStep::Do(choice));
-                self.pages.set_piece_pick(None);
-                self.error = None;
-            }
-            Err(e) => self.error = Some(e),
+        if self.act(TrailStep::Do(choice)).is_ok() {
+            self.pages.set_piece_pick(None);
         }
     }
 

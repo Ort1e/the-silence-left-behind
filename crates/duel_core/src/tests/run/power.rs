@@ -97,7 +97,7 @@ fn the_equipped_powers_are_kept_from_fight_to_fight() {
             assert_eq!(equipped_in(&g), ids);
             assert!(run.equip(c, &ids).is_err(), "not during a fight");
             let life = run.start_life;
-            run.finish(c, Outcome::Won, life).unwrap();
+            run.end_fight(c, Outcome::Won, life, None).unwrap();
             assert!(run.equip(c, &ids).is_err(), "not during the reward");
             run.take(c, &[]).unwrap();
         }
@@ -171,8 +171,8 @@ fn the_power_you_end_a_fight_on_starts_the_next_fight() {
         .find(|id| **id != g.current_power().unwrap().id)
         .unwrap()
         .clone();
-    run.remember_power(Some(other.clone()));
-    run.finish(c, Outcome::Won, run.start_life).unwrap();
+    run.end_fight(c, Outcome::Won, run.start_life, Some(other.clone()))
+        .unwrap();
     if let RunState::Reward(_) = run.state {
         run.take(c, &[0, 1]).unwrap();
     }
@@ -180,8 +180,8 @@ fn the_power_you_end_a_fight_on_starts_the_next_fight() {
         let node = next_fight(c, &mut run);
         let g = run.enter(c, node, false).unwrap();
         assert_eq!(g.current_power().unwrap().id, other);
-        run.remember_power(Some(other.clone()));
-        run.finish(c, Outcome::Won, run.start_life).unwrap();
+        run.end_fight(c, Outcome::Won, run.start_life, Some(other.clone()))
+            .unwrap();
         if let RunState::Reward(_) = run.state {
             run.take(c, &[0, 1]).unwrap();
         }

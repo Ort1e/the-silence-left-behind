@@ -7,8 +7,8 @@ use crate::target::{ChallengeGo, Go, NavGo, OverGo, RunGo, SetupGo};
 use crate::tests::kit::{all_reached, screen};
 use bevy::ecs::system::SystemState;
 use duel_core::run::NodeKind;
-use presenter::Screen;
 use presenter::nav::Sheet;
+use presenter::{BookLocation, Screen};
 use std::collections::VecDeque;
 
 const ARROWS: [(GamepadButton, Dir); 4] = [
@@ -225,7 +225,7 @@ fn a_controller_opens_and_closes_every_overlay() {
     // The report, from the run menu: B returns to the menu, B again closes it.
     press(&mut app, pad, GamepadButton::Start);
     go(&mut app, pad, Go::Over(OverGo::Report));
-    assert!(fight(&mut app).nav.has(Sheet::Report));
+    assert!(fight(&mut app).session.nav.has(Sheet::Report));
     all_reached(&mut app, "report");
     press(&mut app, pad, GamepadButton::East);
     assert!(fight(&mut app).run_menu_over(), "back to the menu");
@@ -237,9 +237,8 @@ fn a_controller_opens_and_closes_every_overlay() {
     assert!(!fight(&mut app).run_menu_over());
     press(&mut app, pad, GamepadButton::Start);
     go(&mut app, pad, Go::Nav(NavGo::Options));
-    assert_eq!(
-        screen(&mut app),
-        Screen::Options,
+    assert!(
+        fight(&mut app).session.nav.has(Sheet::Options),
         "nothing to cancel: pause"
     );
     all_reached(&mut app, "pause");
@@ -251,10 +250,10 @@ fn a_controller_opens_and_closes_every_overlay() {
 
     // A pile of the board.
     choose(&mut app, pad, Target::Pile(crate::target::Pile::Deck));
-    assert!(fight(&mut app).nav.has(Sheet::Drawer));
+    assert!(fight(&mut app).session.nav.has(Sheet::Drawer));
     all_reached(&mut app, "drawer");
     press(&mut app, pad, GamepadButton::East);
-    assert!(!fight(&mut app).nav.has(Sheet::Drawer));
+    assert!(!fight(&mut app).session.nav.has(Sheet::Drawer));
 }
 
 /// A run to its map and given up, then its record and comparison, back to the menu.
@@ -281,16 +280,24 @@ fn challenge(app: &mut App, pad: Entity) {
 fn a_controller_walks_the_menus_screens() {
     let (mut app, pad) = menu();
     go(&mut app, pad, Go::Nav(NavGo::Options));
-    assert_eq!(screen(&mut app), Screen::Options);
+    assert!(fight(&mut app).session.nav.has(Sheet::Options));
     all_reached(&mut app, "options");
     press(&mut app, pad, GamepadButton::East);
     go(&mut app, pad, Go::Nav(NavGo::Collection));
     all_reached(&mut app, "collection");
     press(&mut app, pad, GamepadButton::RightTrigger);
-    assert_eq!(fight(&mut app).session.pages.collection_page(), 1);
-    all_reached(&mut app, "collection, second page");
+    assert_eq!(
+        fight(&mut app).session.pages.collection_location(),
+        BookLocation::Contents
+    );
+    press(&mut app, pad, GamepadButton::RightTrigger);
+    assert_eq!(fight(&mut app).session.pages.collection_page(), Some(0));
+    all_reached(&mut app, "collection, first page");
     press(&mut app, pad, GamepadButton::LeftTrigger);
-    assert_eq!(fight(&mut app).session.pages.collection_page(), 0);
+    assert_eq!(
+        fight(&mut app).session.pages.collection_location(),
+        BookLocation::Contents
+    );
     press(&mut app, pad, GamepadButton::East);
     go(&mut app, pad, Go::Nav(NavGo::Notes));
     all_reached(&mut app, "notes");

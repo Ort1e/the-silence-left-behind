@@ -5,7 +5,7 @@ use super::{Place, RunScenario, RunStep, map};
 use crate::Outcome;
 use crate::card::CardId;
 use crate::content::{Content, EventOutcome};
-use crate::run::{EventStep, NodeKind, NodeRef, Run, RunSave, RunState, Unlock};
+use crate::run::{Choice, EventStep, NodeKind, NodeRef, Run, RunSave, RunState, TrailStep, Unlock};
 
 /// One seed played: each step's result, and the run after it (none once a step failed).
 pub struct Played {
@@ -40,7 +40,14 @@ pub fn play_seed(c: &Content, s: &RunScenario, seed: u64) -> Played {
         Ok(mut r) => {
             let pieces = s.binder.iter().cloned().collect();
             let level = s.level;
-            r.begin_with(c, &crate::run::Start { pieces, level });
+            r.begin_with(
+                c,
+                &crate::run::Start {
+                    pieces,
+                    level,
+                    starting: s.starting.clone(),
+                },
+            );
             r.relics.extend(s.relics.iter().cloned());
             r.stats.points = s.points;
             r.shards = s.shards;
@@ -55,9 +62,22 @@ pub fn play_seed(c: &Content, s: &RunScenario, seed: u64) -> Played {
         }
     };
     out.start = Some(run.clone());
+    // The map save and the steps done since it was made, as the game's save holds them while off the map.
+    let map = run.save();
+    let mut p = Playing {
+        run: &mut run,
+        map,
+        since: Vec::new(),
+    };
     for step in &s.steps {
-        match run_step(c, s, &mut run, step) {
-            Ok(()) => out.steps.push(Ok(run.clone())),
+        match run_step(c, s, &mut p, step) {
+            Ok(()) => {
+                if p.run.state == RunState::Map {
+                    p.map = p.run.save();
+                    p.since.clear();
+                }
+                out.steps.push(Ok(p.run.clone()))
+            }
             Err(e) => {
                 out.steps.push(Err(e));
                 break;
@@ -65,6 +85,43 @@ pub fn play_seed(c: &Content, s: &RunScenario, seed: u64) -> Played {
         }
     }
     out
+}
+
+/// A run being played by a scenario: the run, the save of it as it was last on the map, and the steps done
+/// since (as the game's save holds them while the run is off the map).
+pub(crate) struct Playing<'a> {
+    pub run: &'a mut Run,
+    pub map: Option<RunSave>,
+    pub since: Vec<TrailStep>,
+}
+
+impl Playing<'_> {
+    /// Records `step` in `since`, when the run is off the map and it isn't a going to a fight node.
+    fn trace(&mut self, step: TrailStep) {
+        if self.run.state == RunState::Map {
+            return;
+        }
+        let to_fight = match &step {
+            TrailStep::Do(Choice::Node(n)) => {
+                self.run.map.node(*n).is_some_and(|n| n.kind.fights())
+            }
+            _ => false,
+        };
+        if !to_fight {
+            self.since.push(step);
+        }
+    }
+
+    /// Runs `inner` on a throwaway copy of the run, for `Can` and `Cannot`.
+    fn on_copy(&mut self, c: &Content, s: &RunScenario, inner: &RunStep) -> Result<(), String> {
+        let mut copy = self.run.clone();
+        let mut p = Playing {
+            run: &mut copy,
+            map: None,
+            since: Vec::new(),
+        };
+        run_step(c, s, &mut p, inner)
+    }
 }
 
 /// Plays `s` on each of its seeds; the error names the first seed and step that failed.
@@ -167,7 +224,7 @@ fn plainly(c: &Content, run: &mut Run) -> Result<(), String> {
     for _ in 0..8 {
         match run.state.clone() {
             RunState::Map => return Ok(()),
-            RunState::Fight => run.finish(c, Outcome::Won, run.start_life)?,
+            RunState::Fight => run.end_fight(c, Outcome::Won, run.start_life, None)?,
             RunState::Reward(_) => run.take(c, &[])?,
             RunState::Chest(Some(_)) => run.take_chest_relic()?,
             RunState::Chest(None) => run.leave_chest()?,
@@ -222,6 +279,16 @@ fn reload(c: &Content, save: &RunSave) -> Result<Run, String> {
     back.restore(c)
 }
 
+/// Saves the run with the steps done since the map, both through the file format, and reads the run back.
+fn reload_steps(c: &Content, save: &RunSave, since: &[TrailStep]) -> Result<Run, String> {
+    let text = ron::to_string(save).map_err(|e| format!("can't write the save: {e}"))?;
+    let save: RunSave = ron::from_str(&text).map_err(|e| format!("can't read the save: {e}"))?;
+    let text = ron::to_string(since).map_err(|e| format!("can't write the steps: {e}"))?;
+    let steps: Vec<TrailStep> =
+        ron::from_str(&text).map_err(|e| format!("can't read the steps: {e}"))?;
+    save.restore_steps(c, &steps)
+}
+
 /// Refuses a step that names an unknown card, power, enemy or event: a typo would make its `Cannot` pass.
 fn known(c: &Content, s: &RunScenario, step: &RunStep) -> Result<(), String> {
     if let Some(id) = s.gear.iter().find(|id| c.piece(id).is_none()) {
@@ -263,80 +330,237 @@ fn known(c: &Content, s: &RunScenario, step: &RunStep) -> Result<(), String> {
     }
 }
 
-/// Does `step` on `run`.
+/// Does `step` on the run: the steps inside a node in `node_step`, the others in `map_step`.
 pub(crate) fn run_step(
     c: &Content,
     s: &RunScenario,
-    run: &mut Run,
+    p: &mut Playing,
     step: &RunStep,
 ) -> Result<(), String> {
     known(c, s, step)?;
     match step {
-        RunStep::Go(p) => {
-            let at = next_of(run, p)?;
-            enter(c, run, at)
-        }
-        RunStep::ClimbTo(p) => climb_to(c, run, p),
-        RunStep::Win => run.finish(c, Outcome::Won, run.start_life),
-        RunStep::WinWith(life) => run.finish(c, Outcome::Won, *life),
-        RunStep::Lose => run.finish(c, Outcome::Lost, 0),
-        RunStep::Take(want) => take(c, run, want),
-        RunStep::TakeFirst(n) => run.take(c, &(0..*n).collect::<Vec<_>>()),
-        RunStep::Choose(i) => run.choose_event(c, *i),
-        RunStep::Pick(id) => run.event_card(c, card(c, id)?),
-        RunStep::PickFirst => pick_first(c, run),
-        RunStep::Rest => run.rest(c),
-        RunStep::Swap(id) => {
-            run.prepare(c)?;
-            run.rest_card(c, card(c, id)?)
-        }
-        RunStep::SwapSlot(slot) => run.rest_swap(c, *slot),
-        RunStep::Back => run.rest_back(),
-        RunStep::TakeRelic => run.take_chest_relic(),
-        RunStep::BuyCard(shelf) => run.buy_card(c, *shelf),
-        RunStep::BuyRelic => run.buy_relic(),
-        RunStep::RemoveForShards(id) => run.buy_removal(c, card(c, id)?),
-        RunStep::Leave => match run.state {
-            RunState::Map if run.gear_offered().is_some() => run.take_gear(c, None),
-            RunState::Chest(_) => run.leave_chest(),
-            RunState::Rest(_) => run.leave_rest(),
-            RunState::Event(_) => run.leave_event(c),
-            RunState::Shop(_) => run.leave_reminder(),
-            RunState::Gear(_) => run.take_gear(c, None),
-            ref other => Err(format!("nothing to leave ({other:?})")),
-        },
-        RunStep::Upgrade(id) => upgrade(c, run, id),
-        RunStep::Equip(p) => run.equip(c, p),
-        RunStep::StartOn(p) => run.start_on(p),
-        RunStep::Raise(stat) => run.raise(c, *stat),
-        RunStep::Branch(id, stat) => run.choose_branch(c, id, *stat),
-        RunStep::TakeGear(slot) => run.take_gear(c, Some(*slot)),
-        RunStep::Wear(id) => run.wear(c, id),
-        RunStep::TakeOff(id) => run.take_off(c, id),
-        RunStep::BuyGear => run.buy_gear(c),
-        RunStep::SellGear(id) => run.sell_gear(c, id),
-        RunStep::Reload => {
-            let save = run.save().ok_or("only a run on the map is saved")?;
-            *run = reload(c, &save)?;
-            Ok(())
-        }
-        RunStep::ReloadInside(p) => {
-            let at = next_of(run, p)?;
-            let mut save = run.save().ok_or("only a run on the map is saved")?;
-            save.commit(at);
-            *run = reload(c, &save)?;
-            Ok(())
-        }
-        RunStep::Can(inner) => {
-            run_step(c, s, &mut run.clone(), inner).map_err(|e| format!("can't: {e}"))
-        }
-        RunStep::Cannot(inner) => match run_step(c, s, &mut run.clone(), inner) {
-            Ok(()) => Err("can be done".into()),
-            Err(_) => Ok(()),
-        },
-        RunStep::Expect(e) => super::expect::expect(c, s, run, e, &unlocks(s)),
-        RunStep::Map(e) => map::check(c, &run.map, run.seed, run.biome, e),
+        RunStep::Win
+        | RunStep::WinWith(_)
+        | RunStep::Lose
+        | RunStep::Take(_)
+        | RunStep::TakeFirst(_)
+        | RunStep::Choose(_)
+        | RunStep::Pick(_)
+        | RunStep::PickFirst
+        | RunStep::Rest
+        | RunStep::Swap(_)
+        | RunStep::SwapSlot(_)
+        | RunStep::Back
+        | RunStep::Leave
+        | RunStep::TakeRelic
+        | RunStep::BuyCard(_)
+        | RunStep::BuyRelic
+        | RunStep::RemoveForShards(_)
+        | RunStep::Upgrade(_) => node_step(c, p, step),
+        _ => map_step(c, s, p, step),
     }
+}
+
+/// A step done inside a node: a fight's end, a reward, an event, a rest site, a chest, the Reminder.
+fn node_step(c: &Content, p: &mut Playing, step: &RunStep) -> Result<(), String> {
+    match step {
+        RunStep::Win => {
+            let life = p.run.start_life;
+            p.run.end_fight(c, Outcome::Won, life, None)?;
+            p.trace(TrailStep::fought(Outcome::Won, life, None));
+        }
+        RunStep::WinWith(life) => {
+            p.run.end_fight(c, Outcome::Won, *life, None)?;
+            p.trace(TrailStep::fought(Outcome::Won, *life, None));
+        }
+        RunStep::Lose => {
+            p.run.end_fight(c, Outcome::Lost, 0, None)?;
+            p.trace(TrailStep::fought(Outcome::Lost, 0, None));
+        }
+        RunStep::Take(_) | RunStep::TakeFirst(_) => return reward_take(c, p, step),
+        RunStep::Choose(i) => {
+            p.run.choose_event(c, *i)?;
+            p.trace(TrailStep::Do(Choice::EventChoice(*i)));
+        }
+        RunStep::Pick(id) => {
+            let card = card(c, id)?;
+            p.run.event_card(c, card)?;
+            p.trace(TrailStep::Do(Choice::EventCard(card)));
+        }
+        RunStep::PickFirst => {
+            let first = pick_first(c, p.run)?;
+            p.trace(TrailStep::Do(Choice::EventCard(first)));
+        }
+        RunStep::Rest => {
+            p.run.rest(c)?;
+            p.trace(TrailStep::Do(Choice::Rest));
+        }
+        RunStep::Swap(id) => {
+            let card = card(c, id)?;
+            p.run.prepare(c)?;
+            p.trace(TrailStep::Do(Choice::Prepare));
+            p.run.rest_card(c, card)?;
+            p.trace(TrailStep::Do(Choice::RestCard(card)));
+        }
+        RunStep::SwapSlot(slot) => {
+            p.run.rest_swap(c, *slot)?;
+            p.trace(TrailStep::Do(Choice::RestSwap(*slot)));
+        }
+        RunStep::Back => {
+            p.run.rest_back()?;
+            p.trace(TrailStep::Back);
+        }
+        RunStep::TakeRelic => {
+            p.run.take_chest_relic()?;
+            p.trace(TrailStep::Do(Choice::TakeRelic));
+        }
+        RunStep::BuyCard(shelf) => {
+            p.run.buy_card(c, *shelf)?;
+            p.trace(TrailStep::Do(Choice::BuyCard(*shelf)));
+        }
+        RunStep::BuyRelic => {
+            p.run.buy_relic()?;
+            p.trace(TrailStep::Do(Choice::BuyRelic));
+        }
+        RunStep::RemoveForShards(id) => {
+            let card = card(c, id)?;
+            p.run.buy_removal(c, card)?;
+            p.trace(TrailStep::Do(Choice::BuyRemoval(card)));
+        }
+        RunStep::Leave => return leave(c, p),
+        RunStep::Upgrade(id) => {
+            let slot = upgrade(c, p.run, id)?;
+            p.trace(TrailStep::Do(Choice::Upgrade(slot)));
+        }
+        _ => unreachable!("a step inside a node"),
+    }
+    Ok(())
+}
+
+/// Takes from the reward on offer, as the step says.
+fn reward_take(c: &Content, p: &mut Playing, step: &RunStep) -> Result<(), String> {
+    let slots = match step {
+        RunStep::Take(want) => take(c, p.run, want)?,
+        RunStep::TakeFirst(n) => {
+            let slots: Vec<usize> = (0..*n).collect();
+            p.run.take(c, &slots)?;
+            slots
+        }
+        _ => unreachable!("a reward taken"),
+    };
+    p.trace(TrailStep::Do(Choice::Take(slots)));
+    Ok(())
+}
+
+/// Leaves the node the run is in (a chest, a rest site, an event, the Reminder, the gear offer).
+fn leave(c: &Content, p: &mut Playing) -> Result<(), String> {
+    let step = match p.run.state {
+        RunState::Chest(_) => {
+            p.run.leave_chest()?;
+            TrailStep::Do(Choice::LeaveChest)
+        }
+        RunState::Rest(_) => {
+            p.run.leave_rest()?;
+            TrailStep::Do(Choice::LeaveRest)
+        }
+        RunState::Event(_) => {
+            p.run.leave_event(c)?;
+            TrailStep::Do(Choice::LeaveEvent)
+        }
+        RunState::Shop(_) => {
+            p.run.leave_reminder()?;
+            TrailStep::Do(Choice::LeaveReminder)
+        }
+        RunState::Gear(_) => {
+            p.run.take_gear(c, None)?;
+            TrailStep::Do(Choice::TakeGear(None))
+        }
+        ref other => return Err(format!("nothing to leave ({other:?})")),
+    };
+    p.trace(step);
+    Ok(())
+}
+
+/// A step on the map or about the run: the node to go to, the powers, the gear, closing the game, checks.
+fn map_step(c: &Content, s: &RunScenario, p: &mut Playing, step: &RunStep) -> Result<(), String> {
+    match step {
+        RunStep::Go(place) => {
+            let at = next_of(p.run, place)?;
+            let step = TrailStep::Do(Choice::Node(at));
+            enter(c, p.run, at)?;
+            p.trace(step);
+        }
+        RunStep::ClimbTo(place) => climb_to(c, p.run, place)?,
+        RunStep::Equip(powers) => {
+            p.run.equip(c, powers)?;
+            p.trace(TrailStep::Do(Choice::Equip(powers.clone())));
+        }
+        RunStep::StartOn(power) => {
+            p.run.start_on(power)?;
+            p.trace(TrailStep::Do(Choice::StartOn(power.clone())));
+        }
+        RunStep::Raise(stat) => {
+            p.run.raise(c, *stat)?;
+            p.trace(TrailStep::Do(Choice::Raise(*stat)));
+        }
+        RunStep::Branch(id, stat) => {
+            p.run.choose_branch(c, id, *stat)?;
+            p.trace(TrailStep::Do(Choice::Branch(id.clone(), *stat)));
+        }
+        RunStep::TakeGear(slot) => {
+            p.run.take_gear(c, Some(*slot))?;
+            p.trace(TrailStep::Do(Choice::TakeGear(Some(*slot))));
+        }
+        RunStep::Wear(id) => {
+            p.run.wear(c, id)?;
+            p.trace(TrailStep::Do(Choice::Wear(id.clone())));
+        }
+        RunStep::TakeOff(id) => {
+            p.run.take_off(c, id)?;
+            p.trace(TrailStep::Do(Choice::TakeOff(id.clone())));
+        }
+        RunStep::BuyGear => {
+            p.run.buy_gear(c)?;
+            p.trace(TrailStep::Do(Choice::BuyGear));
+        }
+        RunStep::SellGear(id) => {
+            p.run.sell_gear(c, id)?;
+            p.trace(TrailStep::Do(Choice::SellGear(id.clone())));
+        }
+        RunStep::Reload => {
+            // Closed now: on the map the save stands alone; off it, the map save and the steps since go
+            // with it, the node the run is at committed.
+            if p.run.state == RunState::Map {
+                let save = p.run.save().ok_or("only a run on the map is saved")?;
+                *p.run = reload(c, &save)?;
+            } else {
+                let mut save = p.map.clone().ok_or("no map save")?;
+                save.commit(p.run.at().ok_or("off the map, at a node")?);
+                *p.run = reload_steps(c, &save, &p.since)?;
+            }
+            p.map = p.run.save();
+            p.since.clear();
+        }
+        RunStep::ReloadInside(place) => {
+            let at = next_of(p.run, place)?;
+            let mut save = p.run.save().ok_or("only a run on the map is saved")?;
+            save.commit(at);
+            *p.run = reload(c, &save)?;
+            p.map = p.run.save();
+            p.since.clear();
+        }
+        RunStep::Can(inner) => return p.on_copy(c, s, inner).map_err(|e| format!("can't: {e}")),
+        RunStep::Cannot(inner) => {
+            return match p.on_copy(c, s, inner) {
+                Ok(()) => Err("can be done".into()),
+                Err(_) => Ok(()),
+            };
+        }
+        RunStep::Expect(e) => return super::expect::expect(c, s, p.run, e, &unlocks(s)),
+        RunStep::Map(e) => return map::check(c, &p.run.map, p.run.seed, p.run.biome, e),
+        _ => unreachable!("a step on the map"),
+    }
+    Ok(())
 }
 
 /// Climbs, stops played plainly, until a node of kind `p` is next.
@@ -363,8 +587,8 @@ fn climb_to(c: &Content, run: &mut Run, p: &Place) -> Result<(), String> {
     Err(format!("no {p:?} on the way up"))
 }
 
-/// Takes the cards `want` from the reward on offer.
-fn take(c: &Content, run: &mut Run, want: &[String]) -> Result<(), String> {
+/// Takes the cards `want` from the reward on offer; the slots taken.
+fn take(c: &Content, run: &mut Run, want: &[String]) -> Result<Vec<usize>, String> {
     let RunState::Reward(offer) = &run.state else {
         return Err(format!("no reward on offer ({:?})", run.state));
     };
@@ -376,10 +600,12 @@ fn take(c: &Content, run: &mut Run, want: &[String]) -> Result<(), String> {
             .ok_or_else(|| format!("no {id} on offer: {:?}", ids(c, offer)))?;
         slots.push(slot);
     }
-    run.take(c, &slots)
+    run.take(c, &slots)?;
+    Ok(slots)
 }
 
-fn pick_first(c: &Content, run: &mut Run) -> Result<(), String> {
+/// Takes the first card of the event's offer; the card taken.
+fn pick_first(c: &Content, run: &mut Run) -> Result<CardId, String> {
     let RunState::Event(e) = &run.state else {
         return Err(format!("no event ({:?})", run.state));
     };
@@ -387,10 +613,12 @@ fn pick_first(c: &Content, run: &mut Run) -> Result<(), String> {
         return Err(format!("no offer in this event step ({:?})", e.step));
     };
     let first = *offer.first().ok_or("the offer is empty")?;
-    run.event_card(c, first)
+    run.event_card(c, first)?;
+    Ok(first)
 }
 
-fn upgrade(c: &Content, run: &mut Run, id: &str) -> Result<(), String> {
+/// Takes the boss's upgrade of `id`; the slot taken.
+fn upgrade(c: &Content, run: &mut Run, id: &str) -> Result<usize, String> {
     let RunState::Upgrade(offer) = &run.state else {
         return Err(format!("no upgrade on offer ({:?})", run.state));
     };
@@ -399,5 +627,6 @@ fn upgrade(c: &Content, run: &mut Run, id: &str) -> Result<(), String> {
         .iter()
         .position(|&x| x == card)
         .ok_or_else(|| format!("no {id} on offer: {:?}", ids(c, offer)))?;
-    run.upgrade(c, slot)
+    run.upgrade(c, slot)?;
+    Ok(slot)
 }

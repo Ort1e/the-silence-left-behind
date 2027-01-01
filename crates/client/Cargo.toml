@@ -1,6 +1,6 @@
 [package]
 name = "client"
-version = "1.11.1-beta"
+version = "1.11.2"
 edition = "2024"
 license.workspace = true
 repository.workspace = true
@@ -18,7 +18,6 @@ sound = ["dep:rodio", "dep:cpal"]
 dynamic_linking = ["bevy/dynamic_linking"]
 
 [dependencies]
-duel_core = { version = "0.1.0", path = "../duel_core" }
 presenter = { version = "0.1.0", path = "../presenter" }
 cardgen = { version = "0.1.0", path = "../cardgen" }
 # Pinned: Bevy breaks its API about 3 times a year.
@@ -37,6 +36,7 @@ hound = "3"
 
 [dev-dependencies]
 presenter = { version = "0.1.0", path = "../presenter", features = ["test-support"] }
+# Tests and examples only: the game's own code reaches the engine through `presenter`.
 duel_core = { version = "0.1.0", path = "../duel_core", features = ["test-support"] }
 # Which characters the font has (already built, by winit).
 ttf-parser = "0.25"
@@ -52,7 +52,7 @@ rustls = { version = "0.23", default-features = false, features = ["ring"] }
 # The web: one thread (so no special server headers), WebGL2, the data inside the program.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 bevy = { version = "=0.20.1", default-features = false, features = ["webgl2", "web", "bevy_gilrs"] }
-duel_core = { version = "0.1.0", path = "../duel_core", features = ["embedded"] }
+presenter = { version = "0.1.0", path = "../presenter", features = ["embedded"] }
 # The report's download, the sound (WebAudio, without the `sound` feature's libraries), fullscreen.
 web-sys = { version = "0.3", features = ["AudioBuffer", "AudioBufferSourceNode", "AudioContext", "AudioContextState", "AudioDestinationNode", "AudioNode", "AudioParam", "AudioScheduledSourceNode", "BaseAudioContext", "Blob", "BlobPropertyBag", "Document", "Element", "EventTarget", "GainNode", "HtmlAnchorElement", "HtmlElement", "Location", "Navigator", "OrientationLockType", "RequestInit", "Response", "Screen", "ScreenOrientation", "Url", "Window"] }
 # The music: fetched and decoded by the browser.

@@ -3,7 +3,6 @@
 
 use super::{NodeKind, Run, RunState};
 use crate::content::Content;
-use crate::rng::{Rng, mix};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -11,10 +10,6 @@ use std::collections::BTreeMap;
 pub const MAX_TEMPER: u8 = 2;
 /// The difficulty level from which a won run tempers what is worn to `MAX_TEMPER`.
 const FOIL_LEVEL: u32 = 2;
-/// The pieces a run chooses its first one among.
-const OFFERED: usize = 3;
-/// Keeps the start's draw apart from the run's other draws.
-const START_DRAW: u64 = 0x5747_4152_5401;
 
 /// Recorded pieces by id, each with how tempered it is.
 pub type Pieces = BTreeMap<String, u8>;
@@ -42,6 +37,9 @@ pub struct Binder {
     pub pieces: Pieces,
     /// The highest difficulty level open.
     pub level: u32,
+    /// The chosen starting loadout: one piece per slot, worn at the start of a run.
+    /// Empty: the run offers random pieces instead.
+    pub starting: Vec<String>,
 }
 
 impl Binder {
@@ -63,7 +61,35 @@ impl Binder {
         Start {
             pieces: self.pieces.clone(),
             level: level.min(self.level),
+            starting: self.starting.clone(),
         }
+    }
+
+    /// Sets `id` as the starting piece of its slot, replacing the previous one.
+    /// Returns the replaced piece, if any.
+    pub fn set_starting(&mut self, c: &Content, id: &str) -> Option<String> {
+        let slot = c.piece(id)?.slot;
+        let old = self
+            .starting
+            .iter()
+            .find(|x| c.piece(x).is_some_and(|g| g.slot == slot))
+            .cloned();
+        self.starting
+            .retain(|x| c.piece(x).is_none_or(|g| g.slot != slot));
+        self.starting.push(id.to_owned());
+        old
+    }
+
+    /// Removes the starting piece of `slot`, if any.
+    pub fn clear_starting(&mut self, c: &Content, slot: crate::content::Slot) -> Option<String> {
+        let old = self
+            .starting
+            .iter()
+            .find(|x| c.piece(x).is_some_and(|g| g.slot == slot))
+            .cloned();
+        self.starting
+            .retain(|x| c.piece(x).is_none_or(|g| g.slot != slot));
+        old
     }
 }
 
@@ -73,44 +99,35 @@ impl Binder {
 pub struct Start {
     pub pieces: Pieces,
     pub level: u32,
+    /// The chosen starting loadout, one piece per slot; empty: no starting gear.
+    pub starting: Vec<String>,
 }
 
 impl Run {
-    /// Sets a new run up with `start`: its level, how tempered its pieces are, and the pieces offered first.
+    /// Sets a new run up with `start`: its level, how tempered its pieces are, and the chosen starting loadout.
+    /// No random offer: the player chooses exactly what to begin with, in the binder screen.
     pub fn begin_with(&mut self, c: &Content, start: &Start) {
         self.level = start.level.min(c.rules.ranks.levels);
         self.gear.tempered = start.pieces.clone();
-        let fits = |id: &&String| c.piece(id).is_some_and(|g| c.finds(&self.archetype, g));
-        let mut left: Vec<String> = start.pieces.keys().filter(fits).cloned().collect();
-        let mut rng = Rng::new(mix(mix(self.seed ^ START_DRAW)));
-        while self.gear.offer.len() < OFFERED && !left.is_empty() {
-            self.gear
-                .offer
-                .push(left.swap_remove(rng.below(left.len())));
+        self.gear.starting = start
+            .starting
+            .iter()
+            .filter(|id| c.piece(id).is_some_and(|g| c.finds(&self.archetype, g)))
+            .cloned()
+            .collect();
+        let starting = self.gear.starting.clone();
+        for id in &starting {
+            self.gain_gear(c, id);
         }
+        self.gear.first = self.gear.starting.first().cloned();
     }
 
-    /// The pieces on offer: the run's first one, or a boss's.
+    /// The pieces on offer: a boss's.
     pub fn gear_offered(&self) -> Option<&[String]> {
         match &self.state {
             RunState::Gear(offer) => Some(offer),
-            RunState::Map if !self.gear.offer.is_empty() => Some(&self.gear.offer),
             _ => None,
         }
-    }
-
-    /// Takes the first piece in `slot` of the offer (`None`: none).
-    pub(super) fn take_first(&mut self, c: &Content, slot: Option<usize>) -> Result<(), String> {
-        let id = match slot {
-            Some(i) => Some(self.gear.offer.get(i).ok_or("no such piece")?.clone()),
-            None => None,
-        };
-        self.gear.offer.clear();
-        if let Some(id) = id {
-            self.gain_gear(c, &id);
-            self.gear.first = Some(id);
-        }
-        Ok(())
     }
 
     /// Every piece worn is now tempered to `temper` at least, for the binder.

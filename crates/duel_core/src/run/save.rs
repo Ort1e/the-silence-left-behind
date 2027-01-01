@@ -1,7 +1,7 @@
 //! A run kept between two sessions (docs/design/game-design.md, "Saved progress"): always as it was on the map.
 //! What is read back may come from other game data or an edited file: `restore` checks everything a run relies on.
 
-use super::{Map, NodeKind, NodeRef, Run, RunState};
+use super::{Map, NodeKind, NodeRef, Run, RunState, TrailStep};
 use crate::Setup;
 use crate::content::Content;
 use serde::{Deserialize, Serialize};
@@ -59,6 +59,27 @@ impl RunSave {
         }
         check_powers(&run, c)?;
         check_fight(&run, c)?;
+        Ok(run)
+    }
+
+    /// The run with the `steps` done since it was saved on the map applied on it, so a game closed in the
+    /// middle of a node comes back there. The steps must be of the content's data hash (they hold card
+    /// numbers); whether they were is the caller's check. A going to a fight node is not a step, its end
+    /// is: the committed node's fight is entered first, not played. `Err`: a step is refused — `restore`
+    /// alone is the run then.
+    pub fn restore_steps(&self, c: &Content, steps: &[TrailStep]) -> Result<Run, String> {
+        let mut run = self.restore(c)?;
+        if steps.is_empty() {
+            return Ok(run);
+        }
+        if matches!(steps.first(), Some(TrailStep::Fought { .. })) {
+            let node = run.committed.ok_or("a fight's end without its node")?;
+            run.enter(c, node, false)?;
+        }
+        run.committed = None;
+        for step in steps {
+            step.apply(c, &mut run).map(|_| ())?;
+        }
         Ok(run)
     }
 }

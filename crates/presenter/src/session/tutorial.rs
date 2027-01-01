@@ -14,6 +14,8 @@ pub struct Tutorial {
     at: usize,
     /// The screen it goes on to when it ends.
     then: Screen,
+    /// It was started from the help overlay, which comes back when it ends.
+    from_guide: bool,
 }
 
 struct Step {
@@ -25,6 +27,11 @@ struct Step {
 impl Tutorial {
     fn step(&self) -> Option<&Step> {
         self.steps.get(self.at)
+    }
+
+    /// It was started from the guide overlay, which comes back when it ends.
+    pub(super) fn returns_to_guide(&self) -> bool {
+        self.from_guide
     }
 }
 
@@ -101,6 +108,7 @@ impl Session {
             Screen::TutorialOffer => Screen::NewRun,
             other => other,
         };
+        let from_guide = self.nav.has(crate::nav::Sheet::Guide);
         let def = &self.content.help.tutorial;
         let steps = def.steps.iter().map(|step| Step {
             line: self.content.tutorial_sentence(self.lang(), &step.id),
@@ -111,6 +119,7 @@ impl Session {
             steps: steps.collect(),
             at: 0,
             then,
+            from_guide,
         };
         let scenario = def.scenario.clone();
         self.begin_demo(&scenario, String::new(), String::new(), Some(tutorial));
@@ -124,10 +133,14 @@ impl Session {
 
     /// Ends the tutorial, finished or skipped: the flag is kept, and the game goes on.
     pub fn end_tutorial(&mut self) {
-        let then = self.tutorial_under_way().map(|t| t.then);
-        if let Some(then) = then {
+        let back = self.tutorial_under_way().map(|t| (t.then, t.from_guide));
+        if let Some((then, from_guide)) = back {
             let _ = self.restore_aside();
-            self.screen = then;
+            if from_guide {
+                self.open_guide();
+            } else {
+                self.screen = then;
+            }
         }
         self.keep_tutorial_done();
     }

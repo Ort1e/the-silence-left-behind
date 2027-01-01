@@ -3,8 +3,8 @@
 
 use super::{PowerChoice, Screen, Session};
 use duel_core::RunState;
-use duel_core::mirror::{Choice, TrailStep};
 use duel_core::run::NodeRef;
+use duel_core::run::{Choice, TrailStep};
 
 /// The owned powers to choose from, and the fight to start once they are set.
 pub struct Inventory {
@@ -76,25 +76,22 @@ impl Session {
         let start = PowerChoice::starting(&inv.powers, inv.start.as_deref()).map(str::to_owned);
         // Back from a changed fight the run is in `Map` again; nothing changed: nothing traced.
         let changed = run.equipped != ids;
-        match run.equip(&self.content, &ids) {
-            Ok(()) => {
-                // Marked only if it isn't the one the fight would start on anyway.
-                let mark =
-                    start.filter(|id| run.starting_power(&self.content).as_ref() != Some(id));
-                let mark = mark.filter(|id| run.start_on(id).is_ok());
-                if changed {
-                    self.trace(TrailStep::Do(Choice::Equip(ids)));
-                }
-                if let Some(id) = mark {
-                    self.trace(TrailStep::Do(Choice::StartOn(id)));
-                }
-                self.pages.set_inventory(None);
-                match then {
-                    Some(node) => self.enter_fight(node),
-                    None => self.screen = Screen::Map,
-                }
-            }
-            Err(e) => self.error = Some(e),
+        if changed && self.act(TrailStep::Do(Choice::Equip(ids))).is_err() {
+            return;
+        }
+        // Marked only if it isn't the one the fight would start on anyway.
+        let mark = start.filter(|id| {
+            self.flow
+                .run()
+                .is_some_and(|r| r.starting_power(&self.content).as_ref() != Some(id))
+        });
+        if let Some(id) = mark {
+            let _ = self.act(TrailStep::Do(Choice::StartOn(id)));
+        }
+        self.pages.set_inventory(None);
+        match then {
+            Some(node) => self.enter_fight(node),
+            None => self.screen = Screen::Map,
         }
     }
 

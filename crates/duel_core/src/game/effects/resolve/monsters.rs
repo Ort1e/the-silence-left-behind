@@ -2,17 +2,18 @@
 
 use crate::card::{Action, CardId, Filter, Zones};
 use crate::game::{Deed, LogEntry};
-use crate::game::{Game, How, Pile, Target, Who, Zone};
+use crate::game::{Game, How, Pile, Resolution, Target, Who, Zone};
 
 impl Game {
     /// `SpecialSummonFromDeck` / `FromGraveyard`: the matching card of `pile` is special summoned.
     pub(super) fn summon_from_pile(
         &mut self,
-        w: Who,
+        r: &Resolution,
         pile: Pile,
         f: &Filter,
         choice: Option<CardId>,
     ) {
+        let w = r.who;
         // The zone may have been taken since the activation (a curse drawn meanwhile): the card stays in its pile.
         if self.side(w).free_monster_zone().is_some()
             && let Some(i) = self.find(w, pile, f, choice)
@@ -78,7 +79,8 @@ impl Game {
     }
 
     /// `SpecialSummonSelf`: your effect's card leaves your hand for a free monster zone.
-    pub(super) fn special_summon_self(&mut self, w: Who, card: Option<CardId>) {
+    pub(super) fn special_summon_self(&mut self, r: &Resolution, card: Option<CardId>) {
+        let w = r.who;
         // Without a zone, `summon` would lose the card.
         if w == Who::Player
             && self.board.player.free_monster_zone().is_some()

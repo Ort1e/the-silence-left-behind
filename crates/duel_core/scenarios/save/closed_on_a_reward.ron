@@ -1,0 +1,19 @@
+// Closed on a reward screen, the run comes back on that reward: the map save and the steps since the map. After
+// a first fight won at 7000 (1000 taken, a quarter lost: the next start at 7750), the game is closed before any
+// card is taken; opened again, the run is at the reward, with the life the fight left it.
+#![enable(implicit_some)]
+Run(
+    rule: "A run closed on a reward screen comes back on that reward",
+    doc: "docs/design/game-design.md#saved-progress",
+    steps: [
+        Go(Fight),
+        WinWith(7000),
+        // The game is closed here, on the reward screen, and opened again.
+        Reload,
+        Expect((at: Reward, start_life: 7750)),
+        Take([]),
+        // Closed on the map now: the map save stands alone.
+        Reload,
+        Expect((at: Map, floor: 1, start_life: 7750, deck_size: 13)),
+    ],
+)

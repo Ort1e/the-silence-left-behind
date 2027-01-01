@@ -1,25 +1,67 @@
 //! What the screens beside the game show: the page each is on, where they go back to.
 
-use super::{Guide, Inventory, Notes, Screen, TreePage};
+use super::{Inventory, Notes, TreePage};
 use crate::changelog::Release;
 use duel_core::run::Stat;
 use std::collections::BTreeSet;
 
+/// Where a book is: its closed cover, the contents spread, or one entry's spread.
+#[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
+pub enum BookLocation {
+    #[default]
+    Cover,
+    Contents,
+    Page(usize),
+}
+
+impl BookLocation {
+    /// The spread before this one; the cover has no previous spread.
+    pub fn previous(self) -> BookLocation {
+        match self {
+            BookLocation::Cover => BookLocation::Cover,
+            BookLocation::Contents => BookLocation::Cover,
+            BookLocation::Page(0) => BookLocation::Contents,
+            BookLocation::Page(i) => BookLocation::Page(i - 1),
+        }
+    }
+
+    /// The spread after this one; the last entry stays on its spread.
+    pub fn next(self, entries: usize) -> BookLocation {
+        match self {
+            BookLocation::Cover => BookLocation::Contents,
+            BookLocation::Contents if entries > 0 => BookLocation::Page(0),
+            BookLocation::Contents => BookLocation::Contents,
+            BookLocation::Page(i) if i + 1 < entries => BookLocation::Page(i + 1),
+            BookLocation::Page(_) => self,
+        }
+    }
+
+    /// The numbers printed at the bottom of the left and right pages.
+    pub fn numbers(self) -> (Option<usize>, Option<usize>) {
+        match self {
+            BookLocation::Cover => (None, None),
+            BookLocation::Contents => (Some(1), Some(2)),
+            BookLocation::Page(i) => (Some(2 * i + 3), Some(2 * i + 4)),
+        }
+    }
+}
+
+#[derive(Default)]
 pub struct Pages {
     /// Challenge records screen: the page shown.
     records_page: usize,
-    /// Collection screen: the page shown.
-    collection_page: usize,
-    /// Gear screen: the traveler shown.
-    binder_page: usize,
+    /// Collection screen: cover, contents, or the entry spread shown.
+    collection: BookLocation,
+    /// Gear screen: cover, contents, or the traveler spread shown.
+    binder: BookLocation,
+    /// Powers and relics book: cover, contents, or the entry spread shown.
+    powers: BookLocation,
     /// Collection and gear screens: what was new on the page shown (`fresh.rs`).
     marked: BTreeSet<String>,
-    /// The screen the options were opened from, and go back to.
-    options_from: Screen,
     /// Patch notes screen: what it lists.
     notes: Notes,
-    /// Help screen: what it shows.
-    guide: Guide,
+    /// Help book: cover, contents, or the section shown.
+    guide: BookLocation,
     /// Powers screen: what it shows.
     inventory: Option<Inventory>,
     /// Traveler screen: the stat picked.
@@ -32,26 +74,6 @@ pub struct Pages {
     pub(super) demo: Option<Box<super::demo::Demo>>,
     /// A text the player asked to copy, until the window has put it on the clipboard.
     copy: Option<String>,
-}
-
-impl Default for Pages {
-    fn default() -> Pages {
-        Pages {
-            records_page: 0,
-            collection_page: 0,
-            binder_page: 0,
-            marked: BTreeSet::new(),
-            options_from: Screen::Menu,
-            notes: Notes::default(),
-            guide: Guide::default(),
-            inventory: None,
-            stat_pick: None,
-            tree: None,
-            piece_pick: None,
-            demo: None,
-            copy: None,
-        }
-    }
 }
 
 impl Pages {
@@ -76,20 +98,79 @@ impl Pages {
         self.records_page = page;
     }
 
-    pub fn collection_page(&self) -> usize {
-        self.collection_page
+    pub fn collection_location(&self) -> BookLocation {
+        self.collection
+    }
+
+    pub fn collection_page(&self) -> Option<usize> {
+        match self.collection {
+            BookLocation::Page(i) => Some(i),
+            BookLocation::Cover | BookLocation::Contents => None,
+        }
     }
 
     pub fn show_collection_page(&mut self, page: usize) {
-        self.collection_page = page;
+        self.collection = BookLocation::Page(page);
     }
 
-    pub fn binder_page(&self) -> usize {
-        self.binder_page
+    /// Back to the contents spread.
+    pub fn show_collection_contents(&mut self) {
+        self.collection = BookLocation::Contents;
+    }
+
+    /// Close the collection on its cover.
+    pub fn show_collection_cover(&mut self) {
+        self.collection = BookLocation::Cover;
+    }
+
+    pub fn binder_location(&self) -> BookLocation {
+        self.binder
+    }
+
+    pub fn binder_page(&self) -> Option<usize> {
+        match self.binder {
+            BookLocation::Page(i) => Some(i),
+            BookLocation::Cover | BookLocation::Contents => None,
+        }
     }
 
     pub fn show_binder_page(&mut self, page: usize) {
-        self.binder_page = page;
+        self.binder = BookLocation::Page(page);
+    }
+
+    /// Back to the contents spread.
+    pub fn show_binder_contents(&mut self) {
+        self.binder = BookLocation::Contents;
+    }
+
+    /// Close the gear book on its cover.
+    pub fn show_binder_cover(&mut self) {
+        self.binder = BookLocation::Cover;
+    }
+
+    pub fn powers_location(&self) -> BookLocation {
+        self.powers
+    }
+
+    pub fn powers_page(&self) -> Option<usize> {
+        match self.powers {
+            BookLocation::Page(i) => Some(i),
+            BookLocation::Cover | BookLocation::Contents => None,
+        }
+    }
+
+    pub fn show_powers_page(&mut self, page: usize) {
+        self.powers = BookLocation::Page(page);
+    }
+
+    /// Back to the contents spread.
+    pub fn show_powers_contents(&mut self) {
+        self.powers = BookLocation::Contents;
+    }
+
+    /// Close the powers book on its cover.
+    pub fn show_powers_cover(&mut self) {
+        self.powers = BookLocation::Cover;
     }
 
     pub fn marked(&self, id: &str) -> bool {
@@ -100,22 +181,17 @@ impl Pages {
         self.marked = new;
     }
 
-    /// Where the options were opened from.
-    pub fn options_from(&self) -> Screen {
-        self.options_from
-    }
-
     pub fn notes(&self) -> &Notes {
         &self.notes
     }
 
-    pub fn guide(&self) -> &Guide {
-        &self.guide
+    pub fn guide_location(&self) -> BookLocation {
+        self.guide
     }
 
-    /// Shows another section of the help.
-    pub fn show_guide_section(&mut self, section: usize) {
-        self.guide.section = section;
+    /// Opens the help book there.
+    pub fn show_guide(&mut self, at: BookLocation) {
+        self.guide = at;
     }
 
     pub fn inventory(&self) -> Option<&Inventory> {
@@ -152,21 +228,6 @@ impl Pages {
 
     pub(super) fn set_inventory(&mut self, inventory: Option<Inventory>) {
         self.inventory = inventory;
-    }
-
-    /// The options are opened over `from`.
-    pub(super) fn open_options(&mut self, from: Screen) {
-        self.options_from = from;
-    }
-
-    /// The help is opened over `from`, on the section it was on.
-    pub(super) fn open_guide(&mut self, from: Screen) {
-        self.guide.from = from;
-    }
-
-    /// Where the help was opened from.
-    pub(super) fn guide_from(&self) -> Screen {
-        self.guide.from
     }
 
     pub(super) fn open_notes(

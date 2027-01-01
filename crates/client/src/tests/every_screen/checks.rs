@@ -82,16 +82,40 @@ fn opens(app: &mut App, case: &Case, spots: &[Spot]) -> Vec<String> {
     out
 }
 
+/// Book navigation may intentionally repeat a target: a contents entry and a footer arrow both
+/// open the same spread, and the persistent Contents button repeats a footer's destination.
+fn book_navigation(target: &Target) -> bool {
+    matches!(
+        target,
+        Target::Screen(Go::Nav(
+            NavGo::CollectionPage(_)
+                | NavGo::CollectionContents
+                | NavGo::CollectionCover
+                | NavGo::BinderPage(_)
+                | NavGo::BinderContents
+                | NavGo::BinderCover
+                | NavGo::PowersPage(_)
+                | NavGo::PowersContents
+                | NavGo::PowersCover
+                | NavGo::GuideSection(_)
+                | NavGo::GuideContents
+                | NavGo::GuideCover
+        ))
+    )
+}
+
 /// Check 2: No two buttons for one target, nor two at one place. The ActionBar's Back may repeat a
 /// button of the RunBar (spec): the run menu when there is nothing to go back to, an overlay's
 /// own chip that closes it.
-fn duplicates(_app: &mut App, spots: &[Spot]) -> Vec<String> {
+fn duplicates(app: &mut App, spots: &[Spot]) -> Vec<String> {
     let back = action_bar::back();
+    let book_screen = fight(app).open_book().is_some();
     let mut out = Vec::new();
     for (i, a) in spots.iter().enumerate() {
         for b in &spots[i + 1..] {
             let at_back = same(a.rect, back) || same(b.rect, back);
-            if a.target == b.target && !at_back {
+            let is_allowed = book_screen && book_navigation(&a.target) && a.target == b.target;
+            if a.target == b.target && !at_back && !is_allowed {
                 out.push(format!("{:?} twice: {:?} {:?}", a.target, a.rect, b.rect));
             } else if same(a.rect, b.rect) {
                 out.push(format!("{:?} and {:?} at {:?}", a.target, b.target, a.rect));

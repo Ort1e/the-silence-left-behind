@@ -8,10 +8,12 @@ use bevy::ui::UiGlobalTransform;
 /// What a box may stick out by (design pixels): rounding.
 const SLACK: f32 = 1.5;
 
-/// Where a laid-out box is, in design pixels.
+/// Where a laid-out box is, in design pixels: the box it paints in (a turned box reads turned), not
+/// the box it lays out.
 pub(in crate::tests) fn rect(n: &ComputedNode, g: &UiGlobalTransform) -> Rect {
     let k = n.inverse_scale_factor();
-    Rect::from_center_size(g.translation * k, n.size() * k)
+    let r = crate::look::shrink::rect(n, g);
+    Rect::from_corners(r.min * k, r.max * k)
 }
 
 fn outside(inner: Rect, outer: Rect) -> bool {

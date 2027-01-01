@@ -4,7 +4,7 @@
 use crate::layout;
 use crate::layout::part::rect;
 use crate::layout::{button, sizes};
-use bevy::math::Rect;
+use bevy::math::{Rect, Vec2};
 
 /// The whole bar: `0,966 1920x114`.
 pub fn bar() -> Rect {
@@ -41,6 +41,23 @@ pub fn middle() -> Rect {
     Rect::new(b.max.x + gap, b.min.y, m.min.x - gap, b.max.y)
 }
 
+/// The two book controls in the ActionBar's middle: close on the cover, then contents.
+pub fn book_close() -> Rect {
+    book_button(-1.0)
+}
+
+pub fn book_contents() -> Rect {
+    book_button(1.0)
+}
+
+fn book_button(side: f32) -> Rect {
+    let room = middle();
+    let (w, h) = button_size();
+    let gap = sizes::SPACE_L;
+    let center = Vec2::new(room.center().x + side * (w + gap) / 2.0, room.center().y);
+    Rect::from_center_size(center, Vec2::new(w, h))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -62,6 +79,14 @@ mod tests {
             for b in &parts[n + 1..] {
                 assert!(!overlap(*a, *b), "{a:?} {b:?}");
             }
+        }
+        let (close, contents) = (book_close(), book_contents());
+        assert!(!overlap(close, contents));
+        for r in [close, contents] {
+            assert!(
+                middle().contains(r.min) && middle().contains(r.max),
+                "{r:?}"
+            );
         }
     }
 }

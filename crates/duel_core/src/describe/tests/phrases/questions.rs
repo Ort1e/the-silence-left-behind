@@ -3,7 +3,9 @@
 use super::*;
 use crate::Content;
 use crate::card::{Action, Cost, Trigger};
-use crate::game::{CostPick, FieldMonster, PlayerAction, Prompt, Resolution, Waiting, Who, Window};
+use crate::game::{
+    Assault, CostPick, FieldMonster, Pile, PlayerAction, Prompt, Resolution, Waiting, Who, Window,
+};
 use crate::{CardId, Game, fight};
 
 fn windows(card: CardId) -> Vec<Window> {
@@ -100,7 +102,30 @@ fn prompts(free: CardId, paid: CardId) -> Vec<Prompt> {
             cost(Cost::BanishField { count: 1, filter: any() }, 0),
         ],
         Prompt::Recycle { .. } => [recycle(Some(free), 0), recycle(Some(free), 2), recycle(None, 1)],
+        Prompt::Redeclare { .. } => [redeclare()],
+        Prompt::SummonPosition { .. } => [summon_position(free)],
     )
+}
+
+/// The attack to declare again.
+fn redeclare() -> Prompt {
+    Prompt::Redeclare {
+        attack: Assault {
+            who: Who::Player,
+            zone: 0,
+            target: Some(0),
+        },
+    }
+}
+
+/// The battle position of a special summon from the graveyard.
+fn summon_position(card: CardId) -> Prompt {
+    Prompt::SummonPosition {
+        card,
+        pile: Pile::Graveyard,
+        index: 0,
+        resolution: Resolution::new(Who::Player, Some(card), None, None),
+    }
 }
 
 pub(super) fn add(book: &mut Book) {

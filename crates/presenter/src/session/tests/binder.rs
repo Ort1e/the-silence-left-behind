@@ -41,14 +41,15 @@ fn the_next_run_sets_out_with_the_binder_at_the_level_chosen() {
     s.pick_level(0);
     s.setup.seed = "6".to_owned();
     s.start_run();
-    assert_eq!(s.screen, Screen::Gear);
+    // No random offer: the run goes straight to the map.
+    assert_eq!(s.screen, Screen::Map);
     let run = s.flow.run().expect("a run");
     assert_eq!(run.level, 0);
-    assert!(run.gear_offered().is_some());
-    // Closed on the choice, the game comes back to it.
+    assert!(run.gear_offered().is_none());
+    // Closed on the map, the game comes back to it.
     let mut back = keeping(&dir);
     back.resume();
-    assert_eq!(back.screen, Screen::Gear);
+    assert_eq!(back.screen, Screen::Map);
 }
 
 #[test]
@@ -67,6 +68,7 @@ fn a_new_run_shows_its_levels_once_one_is_open() {
 fn the_gear_screen_lists_every_piece_by_slot_and_tells_how_tempered_it_is() {
     let mut s = Session::new(test_content().clone(), None);
     s.open_binder();
+    s.turn_binder(0);
     let empty = BinderView::of(&s);
     assert_eq!(empty.tabs.len(), 1, "a locked traveler has no page");
     assert_eq!(empty.tabs[0].seen, 0);

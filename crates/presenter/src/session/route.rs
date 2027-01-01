@@ -6,8 +6,8 @@ use super::{Screen, Session};
 use crate::text::Challenge as Text;
 use crate::text::Route as Words;
 use duel_core::Content;
-use duel_core::mirror::{Choice, TrailStep};
 use duel_core::run::challenge::{Record, Stamp};
+use duel_core::run::{Choice, TrailStep};
 use duel_core::run::{Map, NodeKind, NodeRef, Run};
 
 /// The route screen.

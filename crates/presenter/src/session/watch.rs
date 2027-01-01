@@ -4,10 +4,10 @@
 
 use super::bot::{Bot, Kind, Stash, Watch};
 use super::{Screen, Session};
-use duel_core::mirror::{Brain, Choice, TrailStep};
+use duel_core::mirror::Brain;
 use duel_core::record::Move;
 use duel_core::run::challenge::{Record, RunResult, Stamp};
-use duel_core::run::{NodeKind, NodeRef, Run};
+use duel_core::run::{Choice, NodeKind, NodeRef, Run, TrailStep};
 
 impl Session {
     /// On the comparison with Mirror Bot shown and done, and the bot of this game is the one that was raced (another

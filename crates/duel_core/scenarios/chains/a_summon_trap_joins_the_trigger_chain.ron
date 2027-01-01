@@ -20,6 +20,7 @@
     steps: [
         Do(Graveyard(card: "lyre_wraith")),
         Do(Pick("sexton")),
+        Do(SummonPosition(card: "sexton", defense: false)),
         // You are asked for Sexton's effect first: the Snare hasn't answered yet.
         Expect((prompt: true, player: (monsters: ["sexton"]), enemy: (spell_traps: ["test_snare"]))),
         Do(Use()),

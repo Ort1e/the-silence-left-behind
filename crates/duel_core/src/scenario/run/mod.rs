@@ -62,9 +62,12 @@ pub struct RunScenario {
     /// Gear the run owns from the start, by id: worn if its slot is empty, else in the bag.
     #[serde(default)]
     pub gear: Vec<String>,
-    /// The pieces of the save's binder, each with its tempering: the run's first pieces are offered among them.
+    /// The pieces of the save's binder, each with its tempering.
     #[serde(default)]
     pub binder: Vec<(String, u8)>,
+    /// The save's chosen starting loadout: worn at the start of the run.
+    #[serde(default)]
+    pub starting: Vec<String>,
     /// The difficulty level of the run.
     #[serde(default)]
     pub level: u32,
@@ -169,7 +172,7 @@ pub enum RunStep {
     Raise(Stat),
     /// The branch of an owned power chosen; `None`: back to its root.
     Branch(String, Option<Stat>),
-    /// The piece in this slot of the offer (from 0), the run's first or a boss's; `Leave` takes none.
+    /// The piece in this slot of a boss's offer (from 0); `Leave` takes none.
     TakeGear(usize),
     /// A piece of the bag worn.
     Wear(String),

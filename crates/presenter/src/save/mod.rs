@@ -19,7 +19,7 @@ use crate::session::journal::End;
 use crate::text::Notice;
 use duel_core::Lang;
 use duel_core::run::challenge::RunResult;
-use duel_core::run::{Binder, RunSave, Unlock};
+use duel_core::run::{Binder, RunSave, TrailStep, Unlock};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -39,6 +39,9 @@ pub struct Save {
     pub settings: Settings,
     /// The run in progress.
     pub run: Option<RunSave>,
+    /// What the run did since it was last on the map (`Session::act` keeps it, `resume` applies it). Empty
+    /// when the run is on the map: the map save stands alone.
+    pub since: Since,
     /// The game version whose patch notes were last shown (`news.rs`); `None` in a 1.0.0 save. A reset keeps it.
     pub seen_version: Option<String>,
     /// The journal of the run in progress, as it was on the map (`session/journal`).
@@ -76,6 +79,18 @@ pub struct Progress {
     pub binders: BTreeMap<String, Binder>,
 }
 
+/// The steps done since `Save::run` was last on the map, and what they wrote. New fields need a default too.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Since {
+    /// The data hash the steps were made on; another one and they are not applied (they hold card numbers).
+    pub data_hash: u64,
+    /// The steps, except the going to a fight node (the map save holds the node, its end is a step).
+    pub steps: Vec<TrailStep>,
+    /// The journal as of the last step (`Save::journal` is the one of the map).
+    pub journal: Journal,
+}
+
 /// What was found and not looked at yet. A save from before the marks has none.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -94,6 +109,7 @@ impl Default for Save {
             language: Lang::default(),
             settings: Settings::default(),
             run: None,
+            since: Since::default(),
             seen_version: None,
             journal: Journal::default(),
             last_journal: None,

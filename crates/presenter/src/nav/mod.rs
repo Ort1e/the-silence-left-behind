@@ -19,7 +19,13 @@ pub enum Overlay {
     /// The finished fight's board, looked at from a result screen.
     Board,
     RunMenu,
-    /// Options: the choice list of one setting, over the options screen.
+    /// The options, over whatever screen they were opened from.
+    Options,
+    /// Controls and pointer help, over the options.
+    Help,
+    /// How the game works, by sections: over the menu, the options or a fight.
+    Guide,
+    /// Options: the choice list of one setting, over the options.
     OptionsPick(OptionPick),
     /// The run's deck, the relics, the traveler and the journal: only read, one at a time.
     Deck,
@@ -40,6 +46,9 @@ pub enum Sheet {
     Drawer,
     Board,
     RunMenu,
+    Options,
+    Help,
+    Guide,
     OptionsPick,
     Deck,
     Relics,
@@ -56,6 +65,9 @@ impl Overlay {
             Overlay::Drawer(_) => Sheet::Drawer,
             Overlay::Board => Sheet::Board,
             Overlay::RunMenu => Sheet::RunMenu,
+            Overlay::Options => Sheet::Options,
+            Overlay::Help => Sheet::Help,
+            Overlay::Guide => Sheet::Guide,
             Overlay::OptionsPick(_) => Sheet::OptionsPick,
             Overlay::Deck => Sheet::Deck,
             Overlay::Relics => Sheet::Relics,

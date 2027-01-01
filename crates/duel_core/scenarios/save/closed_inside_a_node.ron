@@ -1,5 +1,6 @@
-// Closed inside a node, the run comes back with that node as its only choice: a fight can't be dodged. The game is
-// closed during the first fight; opened again, the map offers 1 node, that fight.
+// Closed inside a node, the run comes back with that node as its only choice: a fight can't be dodged, and it
+// starts again as it was. The game is closed during the first fight; opened again, the map offers 1 node, that
+// fight, with the life and the enemy unchanged.
 #![enable(implicit_some)]
 Run(
     rule: "A run closed inside a node comes back with that node as its only choice",
@@ -7,6 +8,6 @@ Run(
     steps: [
         // Enters the first fight, closes the game before it ends, opens it again.
         ReloadInside(Fight),
-        Expect((at: Map, choices: 1, next: [Fight])),
+        Expect((at: Map, choices: 1, next: [Fight], start_life: 8000)),
     ],
 )

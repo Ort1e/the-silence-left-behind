@@ -14,6 +14,7 @@
         Expect((enemy: (spell_traps: ["rb_oathbind"]))),
         // Clangbone's graveyard effect: banish it, special summon Knight.
         Do(Graveyard(card: "clangbone", target: Card("knight"))),
+        Do(SummonPosition(card: "knight", defense: false)),
         Expect((
             player: (monsters: ["knight"], banished: ["clangbone"]),
             enemy: (spell_traps: [], graveyard: ["rb_oathbind"]),

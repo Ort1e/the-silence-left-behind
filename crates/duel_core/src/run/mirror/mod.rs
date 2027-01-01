@@ -3,12 +3,11 @@
 //! The fights are the planner's and the choices are the sensible [`Chooser`]'s (as in `devtools runs`). Same run, same data, same limits: same result, on any machine.
 
 mod brain;
-mod trail;
 
-pub use brain::{Brain, Choice, FightBrain};
-pub use trail::TrailStep;
+pub use brain::{Brain, FightBrain};
 
 use super::Run;
+use super::action::{Choice, TrailStep};
 use super::challenge::RunResult;
 use crate::bot::Limits;
 use crate::content::Content;
@@ -72,8 +71,7 @@ impl Job {
             if let Some((outcome, life)) = brain.end(game) {
                 let power = game.current_power().map(|p| p.id.clone());
                 self.fight = None;
-                self.run.remember_power(power.clone());
-                self.run.finish(c, outcome, life)?;
+                self.run.end_fight(c, outcome, life, power.clone())?;
                 self.trail.push(TrailStep::fought(outcome, life, power));
             }
             return Ok(None);

@@ -382,5 +382,7 @@
         "ChooseOne": "{card}: choose what it does.",
         "TakeDamage": "Take {n} damage",
         "ComesBack": "{card} comes back",
+        "RedeclareAttack": "{card}'s attack changed target: declare it again, or don't attack.",
+        "SummonPosition": "{card}: attack or defense position?",
     },
 }

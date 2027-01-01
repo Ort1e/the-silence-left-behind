@@ -15,6 +15,7 @@
         Do(EndTurn),
         Expect((window: true)),
         Do(Graveyard(card: "clangbone", target: Card("knight"))),
+        Do(SummonPosition(card: "knight", defense: false)),
         Expect((player: (
             spell_traps: ["unfinished_spire"],
             monsters: ["knight"],

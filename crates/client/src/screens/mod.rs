@@ -5,8 +5,10 @@ mod challenge;
 mod rest;
 pub use challenge::watch::PickTag;
 mod binder;
+mod binder_pages;
+pub(crate) mod book;
 mod chest;
-mod collection;
+pub(crate) mod collection;
 mod confirm;
 mod credits;
 mod deck;
@@ -23,11 +25,13 @@ mod menu;
 mod new_run;
 mod notes;
 pub(crate) mod options;
+mod powers;
 mod reset;
 mod reward;
 mod run_over;
 pub(crate) mod scene;
 mod setup;
+pub mod shelf;
 mod shop;
 mod spoils;
 mod stats;
@@ -42,7 +46,8 @@ pub use error::error_window;
 pub use fade::Cover;
 
 use crate::features::{journal, relics, report, route, run_menu};
-use crate::input::Hover;
+use crate::input::scroll::Scrollable;
+use crate::input::{Hover, PointerAt};
 use crate::layout;
 use crate::look::card_big as big;
 use crate::look::icons::Icons;
@@ -78,6 +83,8 @@ pub struct Detail;
 pub fn plugin(app: &mut App) {
     app.add_plugins((
         fade::plugin,
+        book::plugin,
+        shelf::plugin,
         unlocked::plugin,
         spoils::plugin,
         stats::plugin,
@@ -153,16 +160,17 @@ fn draw(
                 }
                 Some(Covering::Screen(Screen::ResetProgress)) => reset::draw(c, &fight),
                 Some(Covering::Screen(Screen::Setup)) => setup::draw(c, &fight, &icons),
-                Some(Covering::Screen(Screen::Options)) => {
-                    options::draw(c, &fight, &icons, &scrolled)
-                }
-                Some(Covering::Screen(Screen::Help)) => help::draw(c, &fight, &icons),
-                Some(Covering::Screen(Screen::Guide)) => guide::draw(c, &fight, &icons, &scrolled),
+                Some(Covering::Options) => options::draw(c, &fight, &icons, &scrolled),
+                Some(Covering::Help) => help::draw(c, &fight, &icons),
+                Some(Covering::Guide) => guide::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Collection)) => {
                     collection::draw(c, &fight, &icons, &scrolled)
                 }
                 Some(Covering::Screen(Screen::Binder)) => {
                     binder::draw(c, &fight, &icons, &scrolled)
+                }
+                Some(Covering::Screen(Screen::Powers)) => {
+                    powers::draw(c, &fight, &icons, &scrolled)
                 }
                 Some(Covering::Screen(Screen::Notes)) => notes::draw(c, &fight, &icons, &scrolled),
                 Some(Covering::Screen(Screen::Credits)) => credits::draw(c, &fight, &icons),
@@ -204,12 +212,14 @@ fn detail_box<'a>(c: &'a mut ChildSpawnerCommands) -> EntityCommands<'a> {
 /// Title, small line and text; the flavor and the rarity if it is a card.
 type About = ([String; 3], Option<String>, Option<Rarity>, Option<CardId>);
 
-/// A detail box: what it holds, and whether it goes away when it has nothing to say.
+/// A detail box: what it holds, whether it goes away when it has nothing to say, and whether it
+/// scrolls its content (a book page's box: the content keeps its natural height there).
 type Told = (
     Entity,
     Option<&'static Children>,
     &'static mut Visibility,
     Has<Floating>,
+    Has<Scrollable>,
 );
 
 /// The fight and what of it is pointed at.
@@ -219,15 +229,18 @@ struct Pointed<'w> {
     hover: Res<'w, Hover>,
 }
 
+#[expect(clippy::too_many_arguments, reason = "screen system")]
 fn detail(
     pointed: Pointed,
+    pointer: Res<PointerAt>,
     icons: Res<Icons>,
     mut commands: Commands,
     mut boxes: Query<Told, With<Detail>>,
+    books: Query<(&ComputedNode, &UiGlobalTransform), With<book::Book>>,
     mut shown: Local<Option<About>>,
 ) {
     let Pointed { fight, hover } = pointed;
-    let wanted = match fight.picking.pinned().or(hover.0) {
+    let wanted = match hover.0.or(fight.picking.pinned()) {
         Some(Target::Screen(go)) => about(&fight, go).map(|x| {
             (
                 x,
@@ -238,7 +251,13 @@ fn detail(
         }),
         _ => None,
     };
-    for (e, children, mut visibility, floating) in &mut boxes {
+    // Over the open book with nothing pointed at, the detail stays: it is what gets scrolled.
+    let over_book = pointer.0.is_some_and(|at| {
+        books
+            .iter()
+            .any(|(n, g)| crate::input::scroll::rect(n, g).contains(at))
+    });
+    for (e, children, mut visibility, floating, scrolling) in &mut boxes {
         // A new box is empty.
         let empty = children.is_none_or(|c| c.is_empty());
         if floating {
@@ -247,6 +266,9 @@ fn detail(
                 None => Visibility::Hidden,
             };
             visibility.set_if_neq(there);
+        }
+        if wanted.is_none() && over_book && !floating {
+            continue;
         }
         if *shown == wanted && empty == wanted.is_none() {
             continue;
@@ -262,7 +284,7 @@ fn detail(
                 if let Some(id) = id {
                     // A card: whole, then its text; the name and numbers are on it.
                     let view = view::card_view(&fight.session, *id);
-                    c.spawn(big::holder()).with_children(|c| {
+                    c.spawn(big::holder(scrolling)).with_children(|c| {
                         big::spawn(c, &icons, voice, &view);
                         c.spawn(big::words()).with_children(|c| {
                             let said = big::Said {
@@ -328,7 +350,7 @@ pub fn about(f: &Fight, go: Go) -> Option<[String; 3]> {
         Go::Nav(NavGo::Entry(i)) if f.session.screen == Screen::Binder => {
             view::BinderView::of(&f.session).about(i)
         }
-        Go::Nav(NavGo::Entry(i)) => collection::about(f, i),
+        Go::Nav(NavGo::Entry(i)) if f.session.screen == Screen::Powers => powers::about(f, i),
         go => setup::about(f, go),
     }
 }

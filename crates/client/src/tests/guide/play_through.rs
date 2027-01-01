@@ -2,9 +2,9 @@
 
 use crate::state::Fight;
 use crate::target::{Go, NavGo, Target};
-use crate::tests::kit::{go, screen};
+use crate::tests::kit::go;
 use crate::tests::{app, fight, test_content};
-use presenter::Screen;
+use presenter::nav::Sheet;
 
 /// Every "Show me" can be played to its end by the moves it asks for, the enemy's turns in between, with the buttons
 /// those moves need on screen.
@@ -27,7 +27,7 @@ fn show_mes(instant: bool) {
     let mut stuck: Vec<String> = Vec::new();
     let mut played = 0;
     for section in 0..sections {
-        go(&mut app, Go::Nav(NavGo::GuideSection(section)));
+        crate::tests::kit::section(&mut app, section);
         let lines = fight(&mut app)
             .session
             .guide_shown()
@@ -43,7 +43,7 @@ fn show_mes(instant: bool) {
                 stuck.push(format!("section {section} line {line}: {why}"));
             }
             go(&mut app, Go::Watch(crate::target::Watch::Stop));
-            assert_eq!(screen(&mut app), Screen::Guide);
+            assert!(fight(&mut app).session.nav.has(Sheet::Guide));
         }
     }
     assert!(played > 10, "only {played} demos");

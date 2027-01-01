@@ -8,6 +8,7 @@ mod walk;
 use client::state::Fight;
 use client::target::{Go, NavGo, OverGo, RunGo, Target};
 use over::over_the_game;
+pub use over::{book, book_asked, book_step};
 use place::put_stop;
 use presenter::Session;
 use walk::{pick_card, relics, start_run, to_first_fight, walk, walk_map};
@@ -183,6 +184,7 @@ pub(super) fn fill_binders(s: &mut Session) {
         let binder = duel_core::run::Binder {
             pieces: pieces.map(|(g, t)| (g.id.clone(), t)).collect(),
             level: c.rules.ranks.levels,
+            starting: Vec::new(),
         };
         s.keeper.save.progress.binders.insert(class.clone(), binder);
     }

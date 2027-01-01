@@ -2,7 +2,7 @@
 //! options an enemy effect lets you choose.
 
 use crate::card::{Action, CardId};
-use crate::game::{CostPick, Game, Paying, PlayerAction, Prompt, Resolution, Target, Who};
+use crate::game::{CostPick, Game, How, Paying, PlayerAction, Prompt, Resolution, Target, Who};
 use crate::game::{LogEntry, Note};
 
 impl Game {
@@ -45,6 +45,29 @@ impl Game {
                 out.push(PlayerAction::StopRecycling);
                 out
             }
+            Prompt::Redeclare { attack } => {
+                let d = attack.who.other();
+                let mut out: Vec<PlayerAction> = (0..self.rules.zones)
+                    .filter(|&z| self.side(d).monsters[z].is_some())
+                    .map(|t| PlayerAction::Attack {
+                        attacker: attack.zone,
+                        target: Some(t),
+                    })
+                    .collect();
+                // A direct attack only when the opponent has no monster, as in the battle phase.
+                if out.is_empty() {
+                    out.push(PlayerAction::Attack {
+                        attacker: attack.zone,
+                        target: None,
+                    });
+                }
+                out.push(PlayerAction::Pass);
+                out
+            }
+            Prompt::SummonPosition { .. } => vec![
+                PlayerAction::SummonPosition { defense: false },
+                PlayerAction::SummonPosition { defense: true },
+            ],
         }
     }
 
@@ -62,7 +85,15 @@ impl Game {
                 }),
                 PlayerAction::Pick { card: picked },
             ) => {
-                self.resolve_action(&resolution.aimed(Some(Target::Card(*picked))), &action);
+                let aimed = resolution.aimed(Some(Target::Card(*picked)));
+                // The picked card's summon may ask its battle position before it resolves.
+                if let Some(question) = self.summon_position_question(&aimed, &action) {
+                    let mut cont = resolution.clone();
+                    cont.target = aimed.target;
+                    self.queue.prompt = Some(question.prompt(action.clone(), cont));
+                    return;
+                }
+                self.resolve_action(&aimed, &action);
                 self.resolve_actions(resolution);
             }
             (
@@ -86,6 +117,41 @@ impl Game {
                 }),
                 PlayerAction::Recycle { .. } | PlayerAction::StopRecycling,
             ) => self.answer_recycle(a, action, picked, resolution),
+            (Some(Prompt::Redeclare { attack }), PlayerAction::Attack { target, .. }) => {
+                // The attack is declared again, at its new target (or directly).
+                self.battle(attack.who, attack.zone, *target);
+            }
+            (Some(Prompt::Redeclare { .. }), PlayerAction::Pass) => {
+                // Not redeclared: the monster has spent its attack this turn.
+                self.note(LogEntry::NoLongerHappens);
+            }
+            (
+                Some(Prompt::SummonPosition {
+                    card,
+                    pile,
+                    index,
+                    resolution,
+                }),
+                PlayerAction::SummonPosition { defense },
+            ) => {
+                let w = resolution.who;
+                // The pile may have been reordered since (a bot's imagined line): find the card, not the index.
+                let i = self
+                    .side(w)
+                    .pile(pile)
+                    .iter()
+                    .position(|&x| x == card)
+                    .unwrap_or(index);
+                let (c, from) = self.take(w, pile, i);
+                debug_assert_eq!(c, card);
+                let how = if *defense {
+                    How::SpecialDefense
+                } else {
+                    How::Special
+                };
+                self.summon(w, c, how, from);
+                self.resolve_actions(resolution);
+            }
             (p, a) => self.answer_cost_prompt(p, a),
         }
     }

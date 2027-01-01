@@ -14,7 +14,7 @@ fn at_boss(c: &Content, seed: u64, cards: &[&str]) -> Run {
 
 /// The ids offered once the boss is beaten, sorted.
 fn offer(c: &Content, run: &mut Run) -> Vec<String> {
-    run.finish(c, Outcome::Won, 5000).unwrap();
+    run.end_fight(c, Outcome::Won, 5000, None).unwrap();
     let RunState::Upgrade(offer) = &run.state else {
         panic!("no offer: {:?}", run.state);
     };
@@ -79,7 +79,7 @@ fn an_upgraded_card_gets_no_second_upgrade() {
 
     let mut run = at_boss(c, 8, &["keen_blade", "soaring_spire"]);
     run.removed.push("unfinished_spire".into());
-    run.finish(c, Outcome::Won, 5000).unwrap();
+    run.end_fight(c, Outcome::Won, 5000, None).unwrap();
     assert!(
         matches!(run.state, RunState::Gear(_)),
         "nothing left to upgrade: the gear comes at once"
@@ -90,7 +90,7 @@ fn an_upgraded_card_gets_no_second_upgrade() {
 fn a_lost_boss_fight_offers_nothing() {
     let c = test_content();
     let mut run = at_boss(c, 5, &[]);
-    run.finish(c, Outcome::Lost, 0).unwrap();
+    run.end_fight(c, Outcome::Lost, 0, None).unwrap();
     assert_eq!(run.state, RunState::Lost);
 }
 

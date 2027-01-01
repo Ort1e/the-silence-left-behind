@@ -348,7 +348,7 @@ fn a_skipped_fight_is_a_win() {
     }
     let mut real = s.flow.run().cloned().expect("run");
     let full = real.start_life;
-    real.finish(&s.content, Outcome::Won, full / 2)
+    real.end_fight(&s.content, Outcome::Won, full / 2, None)
         .expect("won");
     s.win_fight(full / 2);
     let run = s.flow.run().expect("run");

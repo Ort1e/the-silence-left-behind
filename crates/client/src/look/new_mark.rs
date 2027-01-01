@@ -10,21 +10,35 @@ const OUT: f32 = 6.0;
 
 /// On the corner of a button.
 pub fn dot(c: &mut ChildSpawnerCommands) {
-    c.spawn((
+    c.spawn(mark(Node {
+        position_type: PositionType::Absolute,
+        top: px(-OUT),
+        right: px(-OUT),
+        ..default()
+    }));
+}
+
+/// At the end of a line that a scrolling list would clip a corner of.
+pub fn in_line(c: &mut ChildSpawnerCommands) {
+    c.spawn(mark(Node {
+        flex_shrink: 0.0,
+        ..default()
+    }));
+}
+
+fn mark(at: Node) -> impl Bundle {
+    (
         Node {
-            position_type: PositionType::Absolute,
-            top: px(-OUT),
-            right: px(-OUT),
             width: px(DOT),
             height: px(DOT),
             border: px(2.0).all(),
             border_radius: BorderRadius::MAX,
-            ..default()
+            ..at
         },
         BackgroundColor(theme::GLOW),
         BorderColor::all(theme::BACKGROUND),
         Pickable::IGNORE,
-    ));
+    )
 }
 
 /// On a card, over its picture.

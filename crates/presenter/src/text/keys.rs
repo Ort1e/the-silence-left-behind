@@ -1,7 +1,7 @@
 //! From a key to its sentence.
 
 use super::{
-    Ask, Binder, CardWord, Challenge, Collection, Console, Credits, Gear, Guide, Help, Hud,
+    Ask, Binder, Book, CardWord, Challenge, Collection, Console, Credits, Gear, Guide, Help, Hud,
     Journal, Menu, Notes, Notice, Options, Report, Route, Stop, Voice, told,
 };
 use duel_core::lang::keys as written;
@@ -78,6 +78,7 @@ fn all_keys() -> impl Iterator<Item = &'static Key> {
         Notice::KEYS,
         Options::KEYS,
         Binder::KEYS,
+        Book::KEYS,
         Collection::KEYS,
         Notes::KEYS,
         Credits::KEYS,

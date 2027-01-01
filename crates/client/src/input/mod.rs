@@ -195,8 +195,8 @@ const WHILE_TYPING: [KeyCode; 8] = [
     KeyCode::NumpadEnter,
     KeyCode::PageUp,
     KeyCode::PageDown,
-    KeyCode::ArrowUp,
-    KeyCode::ArrowDown,
+    KeyCode::ArrowLeft,
+    KeyCode::ArrowRight,
     KeyCode::Backspace,
 ];
 
@@ -207,7 +207,7 @@ fn typing(
     mut fight: ResMut<Playing>,
 ) {
     // Only reading must not mark the fight as changed.
-    let report = fight.nav.report().is_some();
+    let report = fight.session.nav.report().is_some();
     let console = fight.typing();
     for key in typed.read() {
         if key.state.is_pressed()

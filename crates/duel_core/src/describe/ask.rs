@@ -89,6 +89,16 @@ impl Game {
                     n: max.saturating_sub(picked.len() as u8),
                 }
             }
+            Prompt::Redeclare { attack } => {
+                let card = self.board.player.monsters[attack.zone]
+                    .as_ref()
+                    .map(|m| name(m.card))
+                    .unwrap_or_else(|| l.say(PromptPhrase::SomePower));
+                PromptPhrase::RedeclareAttack { card }
+            }
+            Prompt::SummonPosition { card, .. } => {
+                PromptPhrase::SummonPosition { card: name(*card) }
+            }
         };
         Some(l.say(phrase))
     }

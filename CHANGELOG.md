@@ -9,6 +9,26 @@ A release's first bullet, above the categories, sums it up; the game shows it un
 
 ## Unreleased
 
+## 1.11.2 - 2027-01-01
+
+### Changes
+
+- The start menu is reworked: the title stays on top, the buttons move to the left, and a large shelf of books stands on the right, the whole room in a warm, dusty light.
+- Gear, Collection and Help are now books on that shelf, joined by a new one for the powers and the relics, which leave the Collection. Each has its own leather, size and gilt bands; the one you point at rises, and a badge marks what you have not looked at yet.
+- A book slides off the shelf and opens on its cover, then a contents spread; turn its pages with Left and Right. Each side of a page scrolls on its own. With reduced motion, everything is just there.
+- The help has a double page per section. Opened during a run or a fight, it skips its cover and returns to the section you read last.
+- You now choose your starting gear: click found pieces in the Gear book, one per slot. A run begins with exactly those; the random starting offer is gone.
+- Closing the game in the middle of a reward or an event no longer loses the run: it resumes where it was.
+
+### Bug fixes
+
+- An attack whose target changed while it waited (a special summon during the declaration, for example) is declared again instead of being lost; not redeclared, it still counts as the monster's attack this turn.
+- Special summoning from the deck or the graveyard now asks the battle position, attack or defense, when it resolves.
+
+### Technical
+
+- Internal cleanup of how a run's steps are played and saved.
+
 ## 1.11.1-beta - 2026-12-30
 
 ### Changes

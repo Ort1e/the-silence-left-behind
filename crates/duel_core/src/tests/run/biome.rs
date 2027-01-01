@@ -10,7 +10,7 @@ fn at_boss(run: &mut Run, life: i32) {
 
 /// Beats the boss, takes the first upgrade if one is offered and no gear.
 fn beat_boss(c: &Content, run: &mut Run) {
-    run.finish(c, Outcome::Won, 1000).unwrap();
+    run.end_fight(c, Outcome::Won, 1000, None).unwrap();
     if let RunState::Upgrade(_) = run.state {
         run.upgrade(c, 0).unwrap();
     }

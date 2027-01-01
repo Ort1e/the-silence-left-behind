@@ -1,8 +1,9 @@
 //! The collection screen: every card of the classes, the generic cards and the enemies' cards, a page each,
-//! grouped by rarity; a card not seen yet is a face-down slot. Then the powers (locked or not) and the relics.
+//! grouped by rarity; a card not seen yet is a face-down slot. The powers and the relics are their own book
+//! (`powers.rs`).
 
 use super::{CardView, deck_key, relic_text};
-use crate::session::Session;
+use crate::session::{BookLocation, Session};
 use crate::text::{CardWord, Collection};
 use duel_core::CardId;
 use duel_core::Rarity;
@@ -36,9 +37,18 @@ pub struct Entry {
     pub new: Option<String>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PageCategory {
+    Doctrine,
+    Cards,
+    PowersAndRelics,
+    Enemy,
+}
+
 #[derive(Debug, Clone)]
 pub struct Page {
     pub name: String,
+    pub category: PageCategory,
     pub rows: Vec<RarityRow>,
     /// The titled lists of the page without cards: powers and relics.
     pub lists: Vec<(String, Vec<Entry>)>,
@@ -51,9 +61,23 @@ pub struct Page {
 }
 
 impl Page {
-    /// Its tab: the name and how many were seen.
+    /// The category and the page's name, for its heading and contents entry.
+    pub fn title(&self, s: &Session) -> String {
+        let category = match self.category {
+            PageCategory::Doctrine => s.say(Collection::Doctrine),
+            PageCategory::Cards => s.say(Collection::Cards),
+            PageCategory::PowersAndRelics => s.say(Collection::Powers),
+            PageCategory::Enemy => s.say(Collection::Enemies),
+        };
+        s.say(Collection::CategorizedPage {
+            category,
+            name: self.name.clone(),
+        })
+    }
+
+    /// Its tab: the category, name and how many were seen.
     pub fn tab(&self, s: &Session) -> String {
-        let (name, n, all) = (self.name.clone(), self.seen, self.all);
+        let (name, n, all) = (self.title(s), self.seen, self.all);
         s.say(Collection::Page { name, n, all })
     }
 }
@@ -65,8 +89,9 @@ pub struct CollectionView {
     pub cards_seen: String,
     /// "N of M flavor texts revealed".
     pub flavors: String,
-    /// The page shown, from 0.
-    pub at: usize,
+    /// The page shown, from 0; `None` on the cover and contents spread.
+    pub at: Option<usize>,
+    pub location: BookLocation,
     pub title: String,
     pub hint: String,
     /// The label over the enemies' tabs.
@@ -111,7 +136,8 @@ fn slot(s: &Session, c: CardId) -> CardView {
 }
 
 /// A page of cards: one row per rarity, or one row for an enemy.
-fn page(s: &Session, name: String, cards: &[CardId], enemy: bool) -> Page {
+fn page(s: &Session, category: PageCategory, name: String, cards: &[CardId]) -> Page {
+    let enemy = category == PageCategory::Enemy;
     let rarities = match enemy {
         true => vec![None],
         false => [
@@ -139,6 +165,7 @@ fn page(s: &Session, name: String, cards: &[CardId], enemy: bool) -> Page {
         .filter(|&&c| s.seen(&s.content.cards.get(c).id));
     Page {
         name,
+        category,
         rows: rows.collect(),
         lists: vec![],
         enemy,
@@ -149,7 +176,7 @@ fn page(s: &Session, name: String, cards: &[CardId], enemy: bool) -> Page {
 }
 
 /// Those of these ids not looked at yet.
-fn fresh<'a>(s: &Session, ids: impl Iterator<Item = &'a String>) -> BTreeSet<String> {
+pub(super) fn fresh<'a>(s: &Session, ids: impl Iterator<Item = &'a String>) -> BTreeSet<String> {
     ids.filter(|id| s.fresh(id)).cloned().collect()
 }
 
@@ -199,7 +226,7 @@ pub fn powers(s: &Session) -> Vec<Entry> {
     powers
 }
 
-fn relic_defs(s: &Session) -> impl Iterator<Item = &RelicDef> {
+pub(super) fn relic_defs(s: &Session) -> impl Iterator<Item = &RelicDef> {
     let class = playable(s).into_iter().flat_map(|a| &a.relics);
     class.chain(&s.content.relics).filter(|r| r.implemented())
 }
@@ -209,39 +236,9 @@ pub fn relics(s: &Session) -> Vec<Entry> {
     relic_defs(s).map(|r| relic(s, r)).collect()
 }
 
-/// The entries of the open list page (powers and relics).
-pub fn entries(s: &Session) -> Vec<Entry> {
-    let view = collection(s);
-    let Some(page) = view.pages.get(view.at) else {
-        return vec![];
-    };
-    page.lists
-        .iter()
-        .flat_map(|(_, es)| es.iter().cloned())
-        .collect()
-}
-
-/// How many pages: the classes, the generic cards, the powers and relics, the enemies.
+/// How many pages: the classes, the generic cards, the enemies.
 pub fn page_count(s: &Session) -> usize {
-    playable(s).len() + 2 + s.content.enemies.len()
-}
-
-fn powers_and_relics(s: &Session) -> Page {
-    let (powers, relics) = (powers(s), relics(s));
-    let entries = powers.iter().chain(&relics);
-    let seen = entries.clone().filter(|e| e.on).count();
-    Page {
-        name: s.say(Collection::PowersAndRelics),
-        rows: vec![],
-        seen,
-        all: entries.count(),
-        lists: vec![
-            (s.say(Collection::Powers), powers),
-            (s.say(Collection::Relics), relics),
-        ],
-        enemy: false,
-        new: fresh(s, relic_defs(s).map(|r| &r.id)),
-    }
+    playable(s).len() + 1 + s.content.enemies.len()
 }
 
 /// What a page has that was not looked at yet.
@@ -261,9 +258,9 @@ pub fn collection(s: &Session) -> CollectionView {
     let c = &s.content;
     let mut pages = Vec::new();
     let mut all: Vec<CardId> = Vec::new();
-    let mut add = |pages: &mut Vec<Page>, name: String, source: &str, enemy: bool| {
+    let mut add = |pages: &mut Vec<Page>, name: String, source: &str, category: PageCategory| {
         let cards = cards_of(s, source);
-        pages.push(page(s, name, &cards, enemy));
+        pages.push(page(s, category, name, &cards));
         all.extend(cards);
     };
     for a in playable(s) {
@@ -271,14 +268,18 @@ pub fn collection(s: &Session) -> CollectionView {
             &mut pages,
             s.voice().archetype(a),
             &format!("archetypes/{}", a.id),
-            false,
+            PageCategory::Doctrine,
         );
     }
-    add(&mut pages, s.say(Collection::Generic), GENERIC, false);
-    pages.push(powers_and_relics(s));
+    add(
+        &mut pages,
+        s.say(Collection::Generic),
+        GENERIC,
+        PageCategory::Cards,
+    );
     for e in &c.enemies {
         let cards = pool_cards(s, e);
-        pages.push(page(s, s.voice().enemy(e), &cards, true));
+        pages.push(page(s, PageCategory::Enemy, s.voice().enemy(e), &cards));
         // A Doctrine plays its class's cards, already counted with the class.
         if !c.rules.doctrines.contains(&e.id) {
             all.extend(cards);
@@ -306,6 +307,7 @@ pub fn collection(s: &Session) -> CollectionView {
         cards_seen,
         flavors,
         at: s.pages.collection_page(),
+        location: s.pages.collection_location(),
         title: s.say(Collection::Title),
         hint: s.say(Collection::Hint),
         enemies: s.say(Collection::Enemies),

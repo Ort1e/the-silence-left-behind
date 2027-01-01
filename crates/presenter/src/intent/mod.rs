@@ -179,6 +179,7 @@ impl Intent {
             PlayerAction::PayCost { pick } => (paying(g, *pick), Verb::Pick, vec![]),
             PlayerAction::Recycle { card } => (Item::Banished(*card), Verb::Pick, vec![]),
             PlayerAction::StopRecycling => (Item::Button(Button::Done), Verb::Done, vec![]),
+            PlayerAction::SummonPosition { defense } => summon_position(g, *defense),
         };
         Intent {
             source,
@@ -186,6 +187,20 @@ impl Intent {
             picks,
         }
     }
+}
+
+/// The battle position answer of the open `Prompt::SummonPosition`: the summoned card, summoned or in defense.
+fn summon_position(g: &Game, defense: bool) -> (Item, Verb, Vec<Item>) {
+    let card = match g.prompt() {
+        Some(Prompt::SummonPosition { card, .. }) => *card,
+        _ => g.player().hand.first().copied().unwrap_or(0),
+    };
+    let verb = if defense {
+        Verb::SummonDefense
+    } else {
+        Verb::Summon
+    };
+    (Item::Card(card), verb, vec![])
 }
 
 /// The card of the trigger `index` of the open prompt: legal only while it is open.

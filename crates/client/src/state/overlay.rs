@@ -14,6 +14,9 @@ pub enum Covering {
     Relics,
     Traveler,
     Deck,
+    Options,
+    Help,
+    Guide,
     Screen(Screen),
 }
 
@@ -22,13 +25,16 @@ impl Fight {
     /// (or, when it is `broken`, only its error). The run menu, a pile and Abandon's question are
     /// drawn over it, not in its place.
     pub fn cover(&self) -> Option<Covering> {
-        let open = self.nav.top_down().find_map(|o| match o {
+        let open = self.session.nav.top_down().find_map(|o| match o {
             Overlay::Report(_) => Some(Covering::Report),
             Overlay::Log(_) => self.log_over().then_some(Covering::Log),
             Overlay::Relics => self.relics_over().then_some(Covering::Relics),
             Overlay::Traveler => self.traveler_over().then_some(Covering::Traveler),
             Overlay::Deck => self.deck_over().then_some(Covering::Deck),
             Overlay::Board => Some(Covering::Board),
+            Overlay::Options => Some(Covering::Options),
+            Overlay::Help => Some(Covering::Help),
+            Overlay::Guide => Some(Covering::Guide),
             Overlay::Abandon
             | Overlay::RunMenu
             | Overlay::OptionsPick(_)
@@ -40,7 +46,7 @@ impl Fight {
 
     /// The options setting whose choice list is open, if any (drawn over the options screen).
     pub fn options_pick(&self) -> Option<presenter::intent::OptionPick> {
-        self.nav.top_down().find_map(|o| match o {
+        self.session.nav.top_down().find_map(|o| match o {
             Overlay::OptionsPick(p) => Some(*p),
             _ => None,
         })
@@ -60,16 +66,16 @@ mod tests {
         f.session.setup.seed = "7".to_owned();
         f.session.start_run();
         assert_eq!(f.cover(), Some(Covering::Screen(Screen::Map)));
-        f.nav.open(Overlay::Deck);
+        f.session.nav.open(Overlay::Deck);
         assert_eq!(f.cover(), Some(Covering::Deck));
-        f.nav.open(Overlay::Relics);
+        f.session.nav.open(Overlay::Relics);
         assert_eq!(f.cover(), Some(Covering::Relics));
-        f.nav.open(Overlay::Log(None));
+        f.session.nav.open(Overlay::Log(None));
         assert_eq!(f.cover(), Some(Covering::Log));
-        f.nav.open(Overlay::Report(ReportPanel::default()));
+        f.session.nav.open(Overlay::Report(ReportPanel::default()));
         assert_eq!(f.cover(), Some(Covering::Report));
-        f.nav.close(Sheet::Report);
-        f.nav.close(Sheet::Log);
+        f.session.nav.close(Sheet::Report);
+        f.session.nav.close(Sheet::Log);
         assert_eq!(f.cover(), Some(Covering::Relics));
     }
 }

@@ -142,4 +142,8 @@ pub(crate) enum PromptPhrase {
     /// The labels of its options.
     TakeDamage { n: i32 },
     ComesBack { card: String },
+    /// A changed attack is declared again: a new target, or none.
+    RedeclareAttack { card: String },
+    /// A special summon: its battle position.
+    SummonPosition { card: String },
 }}

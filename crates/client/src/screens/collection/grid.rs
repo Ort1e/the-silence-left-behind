@@ -3,15 +3,15 @@
 
 use super::GAP;
 use crate::input::Clickable;
-use crate::input::scroll::{self, Memory, Scrollable};
-use crate::layout::collection::{GRID, LABEL, PER_ROW};
+use crate::input::scroll::{self, Memory, ScrollKey, Scrollable};
+use crate::layout::book;
+use crate::layout::collection::{LABEL, PER_ROW};
 use crate::look::card;
 use crate::look::card_face;
 use crate::look::hit_box;
 use crate::look::icons::Icons;
 use crate::look::new_mark;
 use crate::look::theme::{self, text};
-use crate::place;
 use crate::state::Fight;
 use crate::target::{Go, OverGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
@@ -22,7 +22,8 @@ use presenter::view::{CardView, Page};
 /// Room kept around the cards inside the scroll area: their shadow and edge glow stay visible.
 const MARGIN: f32 = 10.0;
 
-/// The page's cards, a heading and a wrapped row group per rarity, in a scroll area with its bar.
+/// The page's cards, a heading and a wrapped row group per rarity, in a scroll area with its bar, filling the
+/// book's even page.
 pub fn cards(
     c: &mut ChildSpawnerCommands,
     f: &Fight,
@@ -30,64 +31,76 @@ pub fn cards(
     (number, page): (usize, &Page),
     at: &Memory,
 ) {
-    let (grid, per_row) = (GRID, PER_ROW);
-    let inner = grid.width() - scroll::BAR - GAP - 2.0 * MARGIN;
+    let page_w = book::left_page().width() - 2.0 * book::PAGE_PAD;
+    let inner = page_w - scroll::BAR - GAP - 2.0 * MARGIN;
+    let per_row = PER_ROW;
     // The whole frame, never cropped: 3:4, the height follows the width.
     let width = ((inner - (per_row - 1) as f32 * GAP) / per_row as f32).floor();
     let size = Vec2::new(width, (width * 4.0 / 3.0).round());
-    let top = if at.0 == number { at.1 } else { 0.0 };
-    let area = Rect::new(
-        grid.min.x,
-        grid.min.y,
-        grid.max.x - scroll::BAR - GAP,
-        grid.max.y,
-    );
-    let mut list = c.spawn((
+    let key = scroll::collection_cards_key(number);
+    let top = at.get(key);
+    c.spawn((
         Node {
-            flex_direction: FlexDirection::Column,
-            row_gap: px(GAP),
-            padding: px(MARGIN).all(),
-            overflow: Overflow::scroll_y(),
-            ..place(area)
+            flex_direction: FlexDirection::Row,
+            column_gap: px(GAP),
+            width: percent(100.0),
+            flex_grow: 1.0,
+            min_height: px(0.0),
+            ..default()
         },
-        ScrollPosition(Vec2::new(0.0, top)),
-        Scrollable,
         Pickable::IGNORE,
-    ));
-    let list_id = list.id();
-    list.with_children(|c| {
-        for row in &page.rows {
-            if let Some(heading) = row.heading.as_ref() {
-                c.spawn((
-                    Node {
-                        height: px(LABEL),
-                        flex_shrink: 0.0,
-                        ..default()
-                    },
-                    Pickable::IGNORE,
-                ))
-                .with_child(text(
-                    heading.clone(),
-                    theme::BODY_S,
-                    theme::rarity_color(row.rarity),
-                ));
-            }
-            let wrap = Node {
-                flex_wrap: FlexWrap::Wrap,
-                column_gap: px(GAP),
+    ))
+    .with_children(|c| {
+        let mut list = c.spawn((
+            Node {
+                flex_direction: FlexDirection::Column,
                 row_gap: px(GAP),
-                flex_shrink: 0.0,
-                margin: UiRect::bottom(px(GAP)),
+                padding: px(MARGIN).all(),
+                overflow: Overflow::scroll_y(),
+                flex_grow: 1.0,
+                min_width: px(0.0),
                 ..default()
-            };
-            c.spawn((wrap, Pickable::IGNORE)).with_children(|c| {
-                for v in &row.cards {
-                    slot(c, f, icons, v, size);
+            },
+            ScrollPosition(Vec2::new(0.0, top)),
+            ScrollKey(key),
+            Scrollable,
+            Pickable::IGNORE,
+        ));
+        let list_id = list.id();
+        list.with_children(|c| {
+            for row in &page.rows {
+                if let Some(heading) = row.heading.as_ref() {
+                    c.spawn((
+                        Node {
+                            height: px(LABEL),
+                            flex_shrink: 0.0,
+                            ..default()
+                        },
+                        Pickable::IGNORE,
+                    ))
+                    .with_child(text(
+                        heading.clone(),
+                        theme::BODY_S,
+                        theme::rarity_color(row.rarity),
+                    ));
                 }
-            });
-        }
+                let wrap = Node {
+                    flex_wrap: FlexWrap::Wrap,
+                    column_gap: px(GAP),
+                    row_gap: px(GAP),
+                    flex_shrink: 0.0,
+                    margin: UiRect::bottom(px(GAP)),
+                    ..default()
+                };
+                c.spawn((wrap, Pickable::IGNORE)).with_children(|c| {
+                    for v in &row.cards {
+                        slot(c, f, icons, v, size);
+                    }
+                });
+            }
+        });
+        scroll::bar_in(c, list_id);
     });
-    scroll::bar(c, area, list_id);
 }
 
 /// A card seen (pointed at, it is read), or a face-down slot.

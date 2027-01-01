@@ -8,6 +8,7 @@
     board: (player: (graveyard: ["sexton"], deck: ["knell_golem"], energy: 3)),
     steps: [
         Do(Power(target: Card("sexton"))),
+        Do(SummonPosition(card: "sexton", defense: false)),
         Expect((player: (monsters: ["sexton"], graveyard: ["knell_golem"], deck_size: 0))),
     ],
 )

@@ -1,7 +1,7 @@
 //! The traveler's second page: the Power tree. A power is shown, a branch (or its root) picked, then confirmed.
 
 use super::Session;
-use duel_core::mirror::{Choice, TrailStep};
+use duel_core::run::{Choice, TrailStep};
 use duel_core::run::{Run, Stat};
 
 /// What the page shows.
@@ -84,16 +84,9 @@ impl Session {
         let Some((id, stat)) = pick else {
             return;
         };
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.choose_branch(&self.content, &id, stat) {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::Branch(id, stat)));
-                page.pick = None;
-                self.pages.set_tree(Some(page));
-            }
-            Err(e) => self.error = Some(e),
+        if self.act(TrailStep::Do(Choice::Branch(id, stat))).is_ok() {
+            page.pick = None;
+            self.pages.set_tree(Some(page));
         }
     }
 }

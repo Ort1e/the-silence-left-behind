@@ -1,7 +1,7 @@
 //! The decisions the player makes while effects resolve: what an open prompt asks.
 
 use crate::card::{Action, CardId, Cost, Filter, Trigger};
-use crate::game::{PlayerAction, Resolution, Target};
+use crate::game::{Assault, Pile, PlayerAction, Resolution, Target};
 
 /// A decision the player makes before anything else goes on.
 /// While one is open, `legal_actions()` lists only its answers.
@@ -53,6 +53,19 @@ pub enum Prompt {
         picked: Vec<CardId>,
         resolution: Resolution,
         options: Vec<CardId>,
+    },
+    /// A declared attack's attacker or target changed while it waited for its answers: the attack is
+    /// declared again, at a new target or directly (`Pass`: not at all — the monster has then spent
+    /// its attack this turn).
+    Redeclare { attack: Assault },
+    /// Your special summon resolves: the monster's battle position, attack or defense. The card waits
+    /// in its pile (`pile`, `index`) until the position is answered. `resolution`: the effect, with its
+    /// actions after the summon.
+    SummonPosition {
+        card: CardId,
+        pile: Pile,
+        index: usize,
+        resolution: Resolution,
     },
 }
 

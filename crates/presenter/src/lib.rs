@@ -33,5 +33,5 @@ pub use duel_core::run::Stat;
 pub use icon::Icon;
 pub use intent::{Intent, Item, Selection, Verb};
 pub use save::{AnalyticsConsent, Settings, Store, TextSize};
-pub use session::{Answers, Header, MIRROR_THREADED, Screen, Session, Speed, told};
+pub use session::{Answers, BookLocation, Header, MIRROR_THREADED, Screen, Session, Speed, told};
 pub use text::Voice;

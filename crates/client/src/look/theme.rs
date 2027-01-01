@@ -49,10 +49,31 @@ pub fn run_lights(s: &Session) -> Lights {
 
 /// The light of the screens outside a run.
 pub const LIGHT_SETUP: Color = Color::srgb(0.155, 0.125, 0.22);
+/// The start menu's old, dusty light: warm browns, not the cool setup blue. It is the room that is lit, edge to
+/// light, and a second, weaker light on the shelf.
+pub const MENU_BACK: Color = Color::srgb(0.125, 0.097, 0.074);
+pub const MENU_LIGHT: Color = Color::srgb(0.245, 0.182, 0.122);
+pub const MENU_SHELF_LIGHT: Color = Color::srgba(0.95, 0.66, 0.34, 0.06);
+pub const MENU_MUTED: Color = Color::srgb(0.74, 0.68, 0.57);
+/// The wood of the shelf: its boards, their edge, and the back behind the books.
+pub const WOOD: Color = Color::srgb(0.27, 0.18, 0.115);
+pub const WOOD_EDGE: Color = Color::srgb(0.44, 0.31, 0.20);
+pub const WOOD_BACK: Color = Color::srgb(0.105, 0.072, 0.05);
 pub const PANEL: Color = Color::srgb(0.125, 0.13, 0.175);
 pub const PANEL_EDGE: Color = Color::srgb(0.40, 0.42, 0.52);
 pub const CARD: Color = Color::srgb(0.16, 0.165, 0.215);
 pub const CARD_DIM: Color = Color::srgb(0.10, 0.105, 0.135);
+/// A page of a book: old paper in a low light, dark enough for the cards and the light text on it.
+pub const PAGE: Color = Color::srgb(0.245, 0.203, 0.155);
+/// A page where it turns down into the spine.
+pub const PAGE_SHADE: Color = Color::srgb(0.145, 0.116, 0.088);
+pub const PAGE_EDGE: Color = Color::srgb(0.43, 0.355, 0.265);
+/// What is written large on a page, and over the open book.
+pub const PAGE_HEAD: Color = Color::srgb(0.93, 0.79, 0.53);
+/// A box sunk in a page, and the boxes that lie in it: had, or not yet.
+pub const PAGE_BOX: Color = Color::srgb(0.165, 0.134, 0.102);
+pub const PAGE_CARD: Color = Color::srgb(0.285, 0.233, 0.172);
+pub const PAGE_CARD_DIM: Color = Color::srgb(0.13, 0.105, 0.08);
 pub const ZONE: Color = Color::srgba(0.5, 0.55, 0.7, 0.08);
 pub const ZONE_EDGE: Color = Color::srgba(0.5, 0.55, 0.7, 0.38);
 pub const TEXT: Color = Color::srgb(0.93, 0.93, 0.95);

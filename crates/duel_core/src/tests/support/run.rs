@@ -112,7 +112,7 @@ pub(in crate::tests) fn bot_run(c: &Content, seed: u64) -> Run {
                     NodeKind::Fight | NodeKind::Elite | NodeKind::Boss => {
                         let g = run.enter(c, node, false).unwrap();
                         let (outcome, life) = bot_fight(g);
-                        run.finish(c, outcome, life).unwrap();
+                        run.end_fight(c, outcome, life, None).unwrap();
                     }
                 }
             }

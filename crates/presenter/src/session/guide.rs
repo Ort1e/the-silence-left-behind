@@ -1,47 +1,48 @@
-//! The help screen ("the guide" in the code, apart from the controls' `Screen::Help`): the sections of
-//! `data/help.ron`, one at a time, each one page that scrolls (with the wheel).
+//! The help ("the guide" in the code, apart from the controls' help): a book laid over the screen, with a double
+//! page per section of `data/help.ron`.
 
-use super::{Screen, Session};
+use super::{BookLocation, Session};
+use crate::nav::{Overlay, Sheet};
 use duel_core::content::HelpSection;
 
-/// What the help screen shows.
-#[derive(Debug, Clone)]
-pub struct Guide {
-    pub section: usize,
-    /// The screen it was opened from, and goes back to.
-    pub(super) from: Screen,
-}
-
-impl Default for Guide {
-    fn default() -> Guide {
-        Guide {
-            section: 0,
-            from: Screen::Menu,
-        }
-    }
-}
-
 impl Session {
+    /// Takes the help from the start menu's shelf: closed, like its other books.
+    pub fn take_guide(&mut self) {
+        self.pages.show_guide(BookLocation::Cover);
+        self.lay_guide();
+    }
+
+    /// Opens the help over the screen in use, where it was last read: a question is waiting, so never on the cover.
     pub fn open_guide(&mut self) {
-        self.pages.open_guide(self.screen);
-        self.screen = Screen::Guide;
+        if self.pages.guide_location() == BookLocation::Cover {
+            self.pages.show_guide(BookLocation::Contents);
+        }
+        self.lay_guide();
+    }
+
+    fn lay_guide(&mut self) {
+        self.nav.close(Sheet::Options);
+        self.nav.close(Sheet::Help);
+        self.nav.open(Overlay::Guide);
     }
 
     /// Opens the help on the section with this id (the first one if there is none).
     pub fn open_guide_at(&mut self, id: &str) {
-        self.open_guide();
         let at = self.content.help.sections.iter().position(|s| s.id == id);
-        self.pages.show_guide_section(at.unwrap_or(0));
+        self.pages.show_guide(BookLocation::Page(at.unwrap_or(0)));
+        self.lay_guide();
     }
 
     pub fn close_guide(&mut self) {
-        self.screen = self.pages.guide_from();
+        self.nav.close(Sheet::Guide);
     }
 
-    /// The section shown, in the player's language.
+    /// The section the help is open on, in the player's language.
     pub fn guide_shown(&self) -> Option<HelpSection> {
         let mut sections = self.content.help_sections(self.lang());
-        let at = self.pages.guide().section;
+        let BookLocation::Page(at) = self.pages.guide_location() else {
+            return None;
+        };
         (at < sections.len()).then(|| sections.swap_remove(at))
     }
 

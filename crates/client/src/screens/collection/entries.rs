@@ -3,49 +3,58 @@
 
 use super::GAP;
 use crate::input::Clickable;
-use crate::input::scroll::{self, Memory, Reveals, Scrollable};
-use crate::layout::collection::GRID;
+use crate::input::scroll::{self, Memory, ScrollKey, Scrollable};
+use crate::layout::book;
 use crate::look::hit_box;
 use crate::look::panel;
 use crate::look::theme::{self, text};
 use crate::screens::setup::label;
 use crate::target::{Go, NavGo, Target};
 use bevy::ecs::hierarchy::ChildSpawnerCommands;
-use bevy::math::Rect;
 use bevy::prelude::*;
 use presenter::view::{Entry, Page};
 
-/// The page's titled entry lists.
-pub fn list(c: &mut ChildSpawnerCommands, (number, page): (usize, &Page), at: &Memory) {
-    let width = 420.0;
-    let room = GRID;
-    let area = Rect::new(
-        room.min.x,
-        room.min.y,
-        room.max.x - scroll::BAR - GAP,
-        room.max.y,
-    );
-    let top = if at.0 == number { at.1 } else { 0.0 };
-    let mut list = c.spawn((
-        panel::scrolling(area),
-        ScrollPosition(Vec2::new(0.0, top)),
-        Scrollable,
-        Reveals,
-    ));
-    let list_id = list.id();
-    list.with_children(|c| {
-        let mut offset = 0;
-        for (heading, entries) in &page.lists {
-            label(c, heading.clone());
-            grid(c, |c| {
-                for (i, e) in entries.iter().enumerate() {
-                    entry(c, e, offset + i, width);
+/// The page's entry lists, filling the book's even page. `key` is the scroll memory key.
+pub fn list(c: &mut ChildSpawnerCommands, page: &Page, at: &Memory, key: usize) {
+    let page_w = book::left_page().width() - 2.0 * book::PAGE_PAD;
+    // Two entries a row, with the bar beside the list.
+    let width = (panel::filled_inner(page_w - scroll::BAR - GAP) - 10.0) / 2.0;
+    let top = at.get(key);
+    c.spawn((
+        Node {
+            flex_direction: FlexDirection::Row,
+            column_gap: px(GAP),
+            width: percent(100.0),
+            flex_grow: 1.0,
+            min_height: px(0.0),
+            ..default()
+        },
+        Pickable::IGNORE,
+    ))
+    .with_children(|c| {
+        let mut list = c.spawn((
+            panel::scrolling_fill(),
+            ScrollPosition(Vec2::new(0.0, top)),
+            ScrollKey(key),
+            Scrollable,
+        ));
+        let list_id = list.id();
+        list.with_children(|c| {
+            let mut offset = 0;
+            for (heading, entries) in &page.lists {
+                if !heading.is_empty() {
+                    label(c, heading.clone());
                 }
-            });
-            offset += entries.len();
-        }
+                grid(c, |c| {
+                    for (i, e) in entries.iter().enumerate() {
+                        entry(c, e, offset + i, width);
+                    }
+                });
+                offset += entries.len();
+            }
+        });
+        scroll::bar_in(c, list_id);
     });
-    scroll::bar(c, area, list_id);
 }
 
 fn grid(c: &mut ChildSpawnerCommands, fill: impl FnOnce(&mut ChildSpawnerCommands)) {
@@ -80,9 +89,13 @@ fn entry(c: &mut ChildSpawnerCommands, e: &Entry, i: usize, width: f32) {
             border_radius: BorderRadius::all(px(8.0)),
             ..default()
         },
-        BackgroundColor(if e.on { theme::CARD } else { theme::CARD_DIM }),
-        BorderColor::all(theme::PANEL_EDGE),
-        hit_box::Edge(theme::PANEL_EDGE),
+        BackgroundColor(if e.on {
+            theme::PAGE_CARD
+        } else {
+            theme::PAGE_CARD_DIM
+        }),
+        BorderColor::all(theme::PAGE_EDGE),
+        hit_box::Edge(theme::PAGE_EDGE),
         Clickable(Target::Screen(Go::Nav(NavGo::Entry(i)))),
     ))
     .with_children(|c| {

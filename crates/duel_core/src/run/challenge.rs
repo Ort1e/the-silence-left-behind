@@ -2,8 +2,9 @@
 
 use std::cmp::Ordering;
 
+use super::action::TrailStep;
 use super::daily::Day;
-use super::mirror::{self, TrailStep};
+use super::mirror;
 use super::{Run, RunState, Start, Unlock};
 use crate::bot::{self, Limits};
 use crate::content::Content;

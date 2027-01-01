@@ -64,7 +64,7 @@ fn the_map_depends_on_the_seed_alone() {
         // What happens in the run doesn't touch it.
         let node = next_fight(&c, &mut run);
         let _ = run.enter(&c, node, false).unwrap();
-        run.finish(&c, Outcome::Won, 1).unwrap();
+        run.end_fight(&c, Outcome::Won, 1, None).unwrap();
         run.take(&c, &[0]).unwrap();
         assert_eq!(run.map, map, "seed {seed}");
     }
@@ -98,7 +98,7 @@ fn offer_after(c: &Content, seed: u64, first: NodeRef, node: NodeRef) -> Vec<Car
             return Vec::new();
         }
         run.enter(c, n, false).unwrap();
-        run.finish(c, Outcome::Won, c.rules.player_life_points)
+        run.end_fight(c, Outcome::Won, c.rules.player_life_points, None)
             .unwrap();
         if n == node {
             let RunState::Reward(offer) = &run.state else {

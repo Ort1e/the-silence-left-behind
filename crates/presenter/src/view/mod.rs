@@ -13,20 +13,23 @@ mod binder;
 mod card;
 mod collection;
 mod events;
+mod powers;
 mod prompt;
 mod screens;
 mod stats;
 pub use prompt::{Asking, ChoiceView, Press, PromptView, ShelfCard, Tone};
 pub use screens::*;
 mod table;
-pub use binder::{BinderPiece, BinderTab, BinderView, binder_pages};
+pub use binder::{BinderPiece, BinderTab, BinderView, Loadout, binder_pages};
 pub(crate) use binder::{binder_new, binder_waits};
 pub use card::{CardKind, CardView};
 pub use collection::{
-    CollectionView, Entry, Page, RarityRow, collection, entries, page_count, playable,
+    CollectionView, Entry, Page, PageCategory, RarityRow, collection, page_count, playable,
 };
 pub(crate) use collection::{collection_new, collection_waits};
 pub use events::EventView;
+pub use powers::{PowersView, powers_book, powers_entries, powers_page_count};
+pub(crate) use powers::{powers_new, powers_waits};
 pub use table::{KnownCard, Table};
 
 /// The order of a deck list: monsters, spells, traps, Vestiges; each by English name.

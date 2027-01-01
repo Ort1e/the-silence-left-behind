@@ -5,11 +5,12 @@
 use super::{Screen, Session};
 use crate::text::Notice;
 use duel_core::Outcome;
-use duel_core::mirror::{Choice, TrailStep};
-use duel_core::record::FightRecord;
 use duel_core::run::challenge::Challenge;
 use duel_core::run::daily::Day;
-use duel_core::run::{NodeKind, NodeRef, Run, RunState};
+use duel_core::run::{Choice, TrailStep};
+use duel_core::run::{NodeRef, Run, RunState};
+
+mod action;
 
 impl Session {
     /// The highest difficulty level open to the class chosen.
@@ -71,63 +72,12 @@ impl Session {
 
     /// Map: goes to `node` and starts its fight, or opens its chest, event or rest site.
     pub fn pick_node(&mut self, node: NodeRef) {
-        let before = self.before(node);
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        let visit = match run.map.node(node).map(|n| n.kind) {
-            Some(NodeKind::Chest) => Some((run.open_chest(&self.content, node), Screen::Chest)),
-            Some(NodeKind::Event) => Some((run.open_event(node), Screen::Event)),
-            Some(NodeKind::Rest) => Some((run.open_rest(node), Screen::Rest)),
-            Some(NodeKind::Reminder) => {
-                Some((run.open_reminder(&self.content, node), Screen::Shop))
-            }
-            _ => None,
-        };
-        if let Some((result, screen)) = visit {
-            match result {
-                Ok(()) => {
-                    self.error = None;
-                    self.screen = screen;
-                    self.see_run();
-                    self.keep_gone(before);
-                    self.trace(TrailStep::Do(Choice::Node(node)));
-                }
-                Err(e) => self.error = Some(e),
-            }
-            return;
-        }
-        self.enter_fight(node);
+        let _ = self.act(TrailStep::Do(Choice::Node(node)));
     }
 
     /// Starts the fight of `node` with the equipped powers.
     pub(super) fn enter_fight(&mut self, node: NodeRef) {
-        let before = self.before(node);
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        let start = run.clone();
-        // Read before `enter`, which moves the run on.
-        let setup = run.fight_setup(&self.content, node, true);
-        let seed = run.next_fight_seed(node);
-        let game = run.enter(&self.content, node, true);
-        if let Some(n) = run.map.node(node) {
-            self.bout.set_enemy(n.enemy.clone());
-        }
-        let record = FightRecord::new(&run.archetype, self.bout.enemy(), seed, &setup);
-        match game {
-            Ok(g) => {
-                self.keep_gone(before);
-                self.trace(TrailStep::Do(Choice::Node(node)));
-                self.show_fight(Ok(g), record);
-                self.bout.set_start(start, node);
-                self.screen = Screen::Fight;
-            }
-            Err(e) => {
-                self.error = Some(e);
-                self.screen = Screen::Map;
-            }
-        }
+        let _ = self.act(TrailStep::Do(Choice::Node(node)));
     }
 
     /// Does the finished fight on screen go on by itself to its result screen? A run's own fights do; a single
@@ -166,17 +116,8 @@ impl Session {
         }
         let power = self.bout.power();
         self.record_analytics_fight(outcome, life);
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        run.remember_power(power.clone());
-        if let Err(e) = run.finish(&self.content, outcome, life) {
-            self.error = Some(e);
-            return;
-        }
-        self.trace(TrailStep::fought(outcome, life, power));
+        let _ = self.act(TrailStep::fought(outcome, life, power));
         self.flow.clear_picked();
-        self.show_run();
     }
 
     /// The run on the map: its first pieces, while they are on offer.

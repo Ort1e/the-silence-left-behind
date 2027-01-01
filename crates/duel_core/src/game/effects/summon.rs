@@ -6,7 +6,7 @@ use crate::game::{FieldMonster, Game, How, Occasion, Spot, Who, Zone};
 
 impl Game {
     /// Puts `c`, which comes from `from`, on the field and queues its summon effects (they wait for the
-    /// chain to end). Returns its zone.
+    /// chain to end). Returns its zone. Its battle position comes from the card and the way it comes.
     pub(in crate::game) fn summon(
         &mut self,
         w: Who,
@@ -25,7 +25,8 @@ impl Game {
         }
         // A Cortege monster is never in defense position.
         let defense = self.card(c).kind != Kind::Cortege
-            && (self.card(c).defense_position || how == How::NormalDefense);
+            && (self.card(c).defense_position
+                || matches!(how, How::NormalDefense | How::SpecialDefense));
         let mut m = FieldMonster::new(c, !defense);
         m.fresh = true;
         // A normal summon can't change position the turn it is made; a special summon or a tag in can.
@@ -46,7 +47,7 @@ impl Game {
         self.gear_on_summon(w, z);
         self.add_counters(w, CounterSource::OwnSummon);
         // A normal summon is never answered (`responses/an_enemy_trap_on_special_summons_lets_a_normal_one_be`).
-        if how == How::Special {
+        if matches!(how, How::Special | How::SpecialDefense) {
             self.occurs(Occasion::SpecialSummon {
                 who: w,
                 card: c,
@@ -62,5 +63,15 @@ impl Game {
         }
         self.ally_triggers(w, z, Trigger::OnAllySummoned);
         Some(z)
+    }
+
+    /// True when `w`'s special summon of `card` asks the player for its battle position at resolution:
+    /// not a Cortege (never in defense), not one that can only defend.
+    pub(in crate::game) fn position_chosen(&self, w: Who, card: CardId) -> bool {
+        if self.piloted(w) {
+            return false;
+        }
+        let d = self.card(card);
+        d.kind != Kind::Cortege && !d.defense_position
     }
 }

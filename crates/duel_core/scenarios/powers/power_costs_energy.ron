@@ -12,6 +12,7 @@
     steps: [
         Expect((power: "overture")),
         Do(Power(target: Card("sexton"))),
+        Do(SummonPosition(card: "sexton", defense: false)),
         Expect((player: (energy: 0, monsters: ["sexton"], graveyard: []))),
     ],
 )

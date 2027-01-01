@@ -50,16 +50,16 @@ impl Fight {
         Context {
             screen: self.session.screen,
             over: [
-                self.nav.has(Sheet::Report),
-                self.session.screen == Screen::Help,
+                self.session.nav.has(Sheet::Report),
+                self.session.nav.has(Sheet::Help),
                 self.log_over(),
                 self.deck_over(),
                 self.traveler_over(),
                 self.run_menu_over(),
-                self.nav.has(Sheet::Abandon),
+                self.session.nav.has(Sheet::Abandon),
             ],
             open: [
-                self.nav.has(Sheet::Drawer),
+                self.session.nav.has(Sheet::Drawer),
                 fight && self.over() && !self.playback.playing() && !self.end_dismissed,
                 fight && !self.picker().is_empty(),
             ],
@@ -91,7 +91,7 @@ impl Fight {
         // A card to choose: in the picker, a pile, the hand or on the field.
         let chosen = || among(&|t| fight && self.choosing() && self.glows(t) && !self.selected(t));
         let drawer = || {
-            let open = self.nav.has(Sheet::Drawer);
+            let open = self.session.nav.has(Sheet::Drawer);
             among(&|t| open && matches!(t, Target::Card(_) | Target::Look(_)))
         };
         let next = || among(&|t| fight && t == Target::Next && self.answers(t));
@@ -101,7 +101,8 @@ impl Fight {
         // Abandon's question: Cancel is focused first.
         let ask = || {
             among(&|t| {
-                self.nav.has(Sheet::Abandon) && t == Target::Screen(Go::Over(OverGo::AbandonNo))
+                self.session.nav.has(Sheet::Abandon)
+                    && t == Target::Screen(Go::Over(OverGo::AbandonNo))
             })
         };
         ask()
@@ -121,7 +122,7 @@ impl Fight {
     pub fn menu_key(&mut self) {
         let go = if self.can(Go::Over(OverGo::RunMenu)) {
             Go::Over(OverGo::RunMenu)
-        } else if self.session.screen == Screen::Options {
+        } else if self.session.nav.has(Sheet::Options) {
             Go::Nav(NavGo::Back)
         } else {
             Go::Nav(NavGo::Options)

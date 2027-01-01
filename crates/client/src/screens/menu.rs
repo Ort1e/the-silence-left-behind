@@ -1,8 +1,9 @@
 //! The start menu.
 
-use super::{column, frame};
+use super::{column, frame, shelf};
 use crate::layout::action_bar;
-use crate::layout::menu::{INTRO, area};
+use crate::layout::menu::{INTRO, bookshelf_at, left_column};
+use crate::look::books::Volume;
 use crate::look::button::{Role, big, with_icon};
 use crate::look::icons::Icons;
 use crate::look::theme::{self, text};
@@ -59,7 +60,7 @@ fn row(c: &mut ChildSpawnerCommands, icons: &Icons, (role, size): (Role, f32), i
     });
 }
 
-/// What leads on first, then what to play, what was found, how to play, and the rest smaller.
+/// What leads on first, then what to play, how to play, and the rest smaller.
 fn lines(c: &mut ChildSpawnerCommands, icons: &Icons, v: MenuView) {
     let (main, usual) = (
         (Role::Main, theme::HEADING),
@@ -87,19 +88,8 @@ fn lines(c: &mut ChildSpawnerCommands, icons: &Icons, v: MenuView) {
     };
     row(c, icons, main, vec![first]);
     row(c, icons, usual, play);
-    let found = vec![
-        (Destination::Gear, v.gear, Go::Nav(NavGo::Binder)),
-        (
-            Destination::Collection,
-            v.collection,
-            Go::Nav(NavGo::Collection),
-        ),
-    ];
-    row(c, icons, usual, found);
-    let learn = vec![
-        (Destination::Help, v.help, Go::Nav(NavGo::Guide)),
-        (Destination::Tutorial, v.tutorial, Go::Nav(NavGo::Tutorial)),
-    ];
+    // Help is a book on the shelf; only the tutorial stays in the column.
+    let learn = vec![(Destination::Tutorial, v.tutorial, Go::Nav(NavGo::Tutorial))];
     row(c, icons, usual, learn);
     let mut rest = vec![
         (Destination::Options, v.options, Go::Nav(NavGo::Options)),
@@ -111,9 +101,34 @@ fn lines(c: &mut ChildSpawnerCommands, icons: &Icons, v: MenuView) {
     row(c, icons, (Role::Secondary, theme::BODY), rest);
 }
 
+/// The shelf on the right: the gear, collection, powers and help books standing spine out.
+fn bookshelf(c: &mut ChildSpawnerCommands, v: &MenuView) {
+    // In the order of `Volume::ALL`: a book slides out of its own place (`layout::menu::spine`).
+    let books = Volume::ALL.map(|volume| {
+        let (title, new) = match volume {
+            Volume::Gear => (&v.gear, v.gear_new),
+            Volume::Collection => (&v.collection, v.collection_new),
+            Volume::Powers => (&v.powers, v.powers_new),
+            Volume::Help => (&v.help, false),
+        };
+        shelf::Spine { volume, title, new }
+    });
+    c.spawn((
+        place(bookshelf_at()),
+        Pickable::IGNORE,
+        crate::look::shrink::Shrink,
+    ))
+    .with_children(|c| shelf::shelf(c, &books));
+}
+
 pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
-    frame::base(c);
     let mut v = MenuView::of(&f.session, crate::VERSION);
+    // No Panel over the menu itself: it would hide the room's light (`look::backdrop`).
+    if v.analytics.is_some() {
+        frame::base(c);
+    } else {
+        frame::bar_strip(c);
+    }
     let ends = (
         (
             Destination::Log,
@@ -131,7 +146,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
         frame::banner(c, crate::NAME);
         let intro = INTRO;
         c.spawn(column(intro))
-            .with_child(text(v.intro.clone(), theme::BODY, theme::MUTED));
+            .with_child(text(v.intro.clone(), theme::BODY, theme::MENU_MUTED));
     }
     if let Some(prompt) = v.analytics.take() {
         // Analytics consent replaces the menu's title, introduction and buttons until answered.
@@ -153,7 +168,8 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
             );
         });
     } else {
-        buttons(c, area(), |c| lines(c, icons, v));
+        bookshelf(c, &v);
+        buttons(c, left_column(), |c| lines(c, icons, v));
     }
     if let Some(notice) = notice {
         c.spawn(column(action_bar::middle()))

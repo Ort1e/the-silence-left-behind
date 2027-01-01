@@ -92,7 +92,8 @@ impl Fight {
         match go {
             RunGo::Reward(i) => {
                 let room = s.flow.picked().contains(&i) || s.flow.picked().len() < s.reward_picks();
-                let offered = on(Screen::Reward) && !self.nav.has(Sheet::Deck) && i < run.offered;
+                let offered =
+                    on(Screen::Reward) && !self.session.nav.has(Sheet::Deck) && i < run.offered;
                 when(offered && room, move |f| f.session.toggle_reward(i))
             }
             RunGo::Upgrade(i) => when(on(Screen::Upgrade) && i < run.offered, move |f| {
@@ -105,9 +106,12 @@ impl Fight {
                 f.session.pick_shelf(i);
             }),
             RunGo::Take if on(Screen::Gear) => when(true, |f| f.session.take_gear()),
-            RunGo::Take => when(on(Screen::Reward) && !self.nav.has(Sheet::Deck), |f| {
-                f.session.take_rewards();
-            }),
+            RunGo::Take => when(
+                on(Screen::Reward) && !self.session.nav.has(Sheet::Deck),
+                |f| {
+                    f.session.take_rewards();
+                },
+            ),
             _ => None,
         }
     }

@@ -117,20 +117,21 @@ fn a_report_holds_the_game_and_the_run_and_no_file_path() {
     s.open_options();
     let report = s.report(&meta());
     for wanted in [
-        "Version: 9.8.7",
-        "Platform: test machine",
-        "Window: 1280x720 px, scale 1",
-        "Date: 2000-02-29 12:34 UTC",
-        "Language: en",
-        "Screen: Options, over Fight",
-        "Run seed: 5",
-        "State: Fight",
-        "=== Message ===",
-        "=== Journal ===",
-        "=== Fight log ===",
-        "=== End ===",
+        "Version: 9.8.7".to_owned(),
+        format!("Data hash: {:#x}", s.content.data_hash),
+        "Platform: test machine".to_owned(),
+        "Window: 1280x720 px, scale 1".to_owned(),
+        "Date: 2000-02-29 12:34 UTC".to_owned(),
+        "Language: en".to_owned(),
+        "Screen: Fight, over it: Options".to_owned(),
+        "Run seed: 5".to_owned(),
+        "State: Fight".to_owned(),
+        "=== Message ===".to_owned(),
+        "=== Journal ===".to_owned(),
+        "=== Fight log ===".to_owned(),
+        "=== End ===".to_owned(),
     ] {
-        assert!(report.contains(wanted), "{wanted}\n{report}");
+        assert!(report.contains(&wanted), "{wanted}\n{report}");
     }
     let folder = dir.file();
     let folder = folder.parent().and_then(|p| p.parent()).expect("a folder");

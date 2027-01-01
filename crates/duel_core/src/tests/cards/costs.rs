@@ -186,6 +186,10 @@ fn a_special_summon_pays_the_same_cost() {
         choice: None,
     })
     .unwrap();
+    // The special summon asks its battle position first: the card is still in the deck.
+    assert_eq!(g.board.player.deck.len(), 6, "{:?}", g.log());
+    g.apply(PlayerAction::SummonPosition { defense: false })
+        .unwrap();
     assert_eq!(g.board.player.deck.len(), 5, "{:?}", g.log());
     g.apply(USE).unwrap();
     answer_prompts(&mut g, None);

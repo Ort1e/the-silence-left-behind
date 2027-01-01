@@ -15,6 +15,7 @@
         Do(Power(target: Card("sexton"))),
         Legal([NextPower("cadenza"), NextPower("requiem")]),
         Do(NextPower("requiem")),
+        Do(SummonPosition(card: "sexton", defense: false)),
         Expect((power: "requiem", player: (monsters: ["sexton"], energy: 0))),
         // Sexton's optional summon effect (send 1 Dirgewrought monster from the deck to the graveyard).
         Legal([Use(), Decline]),

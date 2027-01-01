@@ -68,6 +68,7 @@ impl Asking<'_> {
                     | Asked::DiscardCost { .. }
                     | Asked::Cost { .. }
                     | Asked::Recycle { .. }
+                    | Asked::SummonPosition { .. }
             )
         );
         let mine = !self.playing && !self.session.mirror.watching();

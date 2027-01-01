@@ -126,6 +126,9 @@ fn charm_boosts_the_first_summon_until_the_end_of_the_turn() {
         .into_iter()
         .find(|a| matches!(a, PlayerAction::ActivateSpell { hand: h, .. } if Some(*h) == hand));
     g.apply(breath.unwrap()).unwrap();
+    // The revived monster's position is asked first.
+    g.apply(PlayerAction::SummonPosition { defense: false })
+        .unwrap();
     let second = g.board.player.monsters[1].as_ref().unwrap().card;
     assert_eq!(g.atk(Who::Player, 1), g.card(second).atk, "only the first");
     g.apply(PlayerAction::EndTurn).unwrap();

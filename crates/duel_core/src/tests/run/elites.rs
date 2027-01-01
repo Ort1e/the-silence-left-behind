@@ -98,8 +98,11 @@ fn a_piece_already_held_turns_into_shards() {
     run.gear.bag.push(piece);
     let mut without = run.clone();
     without.gear.bag.clear();
-    run.finish(c, Outcome::Won, run.start_life).unwrap();
-    without.finish(c, Outcome::Won, without.start_life).unwrap();
+    run.end_fight(c, Outcome::Won, run.start_life, None)
+        .unwrap();
+    without
+        .end_fight(c, Outcome::Won, without.start_life, None)
+        .unwrap();
     let shards = c.rules.gear.elite_shards;
     assert_eq!(run.gear.spoils, Some(Spoils::Shards(shards)));
     assert_eq!(run.shards, without.shards + shards);
@@ -121,7 +124,8 @@ fn a_signature_piece_is_found_only_on_its_wearer() {
             "{id} is the other traveler's"
         );
     }
-    run.finish(c, Outcome::Won, run.start_life).unwrap();
+    run.end_fight(c, Outcome::Won, run.start_life, None)
+        .unwrap();
     run.upgrade(c, 0).unwrap();
     let RunState::Gear(offered) = &run.state else {
         panic!("no gear: {:?}", run.state);

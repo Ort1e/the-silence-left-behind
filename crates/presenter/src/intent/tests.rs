@@ -45,11 +45,15 @@ fn check_meaning(g: &Game, label: &str, seen: &mut BTreeSet<String>) {
         let it = Intent::of(g, &a);
         let words = g.describe(&a);
         let verb = match it.verb {
-            Verb::Summon => ["Normal summon", "Cortege summon", "Effigy summon"]
-                .iter()
-                .any(|w| words.starts_with(w)),
+            Verb::Summon => {
+                ["Normal summon", "Cortege summon", "Effigy summon"]
+                    .iter()
+                    .any(|w| words.starts_with(w))
+                    || (words.starts_with("Special summon") && words.contains(" in attack"))
+            }
             Verb::SummonDefense => {
-                words.starts_with("Normal summon") && words.contains(" in defense")
+                (words.starts_with("Normal summon") && words.contains(" in defense"))
+                    || (words.starts_with("Special summon") && words.contains(" in defense"))
             }
             Verb::Set => words.starts_with("Set "),
             Verb::Position => words.starts_with("Change "),

@@ -51,7 +51,7 @@ pub fn look(app: &mut App) {
     // Esc closes the deck, not the screen, nor opens the pause; the button opens it again.
     key(app, Key::Cancel);
     let f = fight(app);
-    assert!(!f.nav.has(Sheet::Deck) && f.session.screen == screen && !f.session.paused());
+    assert!(!f.session.nav.has(Sheet::Deck) && f.session.screen == screen && !f.session.paused());
     // The RunBar has a Deck button; elsewhere it is in the run menu.
     let w = app.world_mut();
     let bar = w
@@ -61,11 +61,11 @@ pub fn look(app: &mut App) {
     go(app, Go::Over(OverGo::Deck));
     go(app, Go::Over(OverGo::Deck));
     if bar {
-        assert!(!fight(app).nav.has(Sheet::Deck) && !fight(app).run_menu_over());
+        assert!(!fight(app).session.nav.has(Sheet::Deck) && !fight(app).run_menu_over());
         return;
     }
     // Opened from the run menu, closing it returns to the menu; Esc closes that too.
-    assert!(!fight(app).nav.has(Sheet::Deck) && fight(app).run_menu_over());
+    assert!(!fight(app).session.nav.has(Sheet::Deck) && fight(app).run_menu_over());
     key(app, Key::Cancel);
     assert!(!fight(app).run_menu_over());
 }

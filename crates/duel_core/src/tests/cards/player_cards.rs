@@ -214,3 +214,87 @@ fn knell_golem_destroys_a_set_trap_and_reprise_brings_it_back() {
         "back in the deck, to mill again"
     );
 }
+
+/// Clangbone's special summon from the graveyard asks the player for the battle position.
+fn clangbone_summons(g: &mut Game, sexton: CardId) {
+    let clangbone = id(g, "clangbone");
+    g.board.player.graveyard = vec![clangbone, sexton];
+    let a = g
+        .legal_actions()
+        .into_iter()
+        .find(|a| {
+            matches!(a, PlayerAction::GraveyardEffect { choice: Some(Target::Card(c)), .. } if *c == sexton)
+        })
+        .expect("Clangbone's graveyard effect aimed at the other card");
+    g.apply(a).unwrap();
+    assert!(
+        matches!(g.queue.prompt, Some(Prompt::SummonPosition { .. })),
+        "{:?}",
+        g.queue.prompt
+    );
+    assert!(g.board.player.banished.contains(&clangbone));
+}
+
+#[test]
+fn a_special_summon_from_the_graveyard_can_be_in_defense() {
+    let mut g = quiet(31, true);
+    let sexton = id(&g, "sexton");
+    clangbone_summons(&mut g, sexton);
+    g.apply(PlayerAction::SummonPosition { defense: true })
+        .unwrap();
+    let m = g
+        .board
+        .player
+        .monsters
+        .iter()
+        .flatten()
+        .find(|m| m.card == sexton)
+        .expect("Sexton is summoned");
+    assert!(!m.attack_position, "{:?}", g.log());
+}
+
+#[test]
+fn a_special_summon_from_the_graveyard_can_stay_in_attack() {
+    let mut g = quiet(31, true);
+    let sexton = id(&g, "sexton");
+    clangbone_summons(&mut g, sexton);
+    g.apply(PlayerAction::SummonPosition { defense: false })
+        .unwrap();
+    let m = g
+        .board
+        .player
+        .monsters
+        .iter()
+        .flatten()
+        .find(|m| m.card == sexton)
+        .expect("Sexton is summoned");
+    assert!(m.attack_position, "{:?}", g.log());
+}
+
+/// A card that can only defend (Aegis of Hush) is special summoned in defense without being asked.
+#[test]
+fn a_defense_only_monster_special_summoned_stays_in_defense() {
+    let mut g = quiet(31, true);
+    let (heirs, wall) = (id(&g, "heirs_of_ash"), id(&g, "aegis_of_hush"));
+    g.board.player.hand = vec![heirs];
+    g.board.player.graveyard = vec![wall];
+    g.apply(PlayerAction::ActivateSpell {
+        hand: 0,
+        target: Some(Target::Card(wall)),
+    })
+    .unwrap();
+    assert!(
+        !matches!(g.queue.prompt, Some(Prompt::SummonPosition { .. })),
+        "{:?}",
+        g.queue.prompt
+    );
+    let m = g
+        .board
+        .player
+        .monsters
+        .iter()
+        .flatten()
+        .find(|m| m.card == wall)
+        .expect("the wall is summoned");
+    assert!(!m.attack_position, "{:?}", g.log());
+}

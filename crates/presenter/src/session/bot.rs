@@ -2,9 +2,9 @@
 
 use super::bout::SetAside;
 use super::{Leg, RouteStop, RouteView, journal, racer};
-use duel_core::mirror::{Brain, Choice, FightBrain, TrailStep};
+use duel_core::mirror::{Brain, FightBrain};
 use duel_core::run::challenge::{Challenge, RunResult};
-use duel_core::run::{NodeRef, Run};
+use duel_core::run::{Choice, NodeRef, Run, TrailStep};
 use duel_core::{Content, Limits};
 
 #[derive(Default)]

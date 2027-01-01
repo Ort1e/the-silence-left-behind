@@ -1,6 +1,7 @@
 //! The game being played: setup, run, fight, and what happened in the last update. The run
 //! glue is in `run/`, the choices before a run or a fight in `setup.rs`, the fight in progress in `fight.rs`.
 
+use crate::nav::Navigation;
 use crate::save::{Keeper, Store};
 use crate::text::Notice;
 use duel_core::record::FightRecord;
@@ -49,11 +50,10 @@ pub use bout::Bout;
 pub use challenge::ChallengeOver;
 pub use console::{ConsoleState, Effect as ConsoleEffect};
 pub use flow::RunFlow;
-pub use guide::Guide;
 pub use inventory::Inventory;
 pub use journal::Journal;
 pub use notes::Notes;
-pub use pages::Pages;
+pub use pages::{BookLocation, Pages};
 pub use racer::THREADED as MIRROR_THREADED;
 pub use report::{ReportMeta, report_name};
 pub use route::{Leg, RouteStop, RouteView};
@@ -84,6 +84,8 @@ pub struct Session {
     pub bout: Bout,
     /// The run in progress.
     pub flow: RunFlow,
+    /// What is open over the screen: the deck, the journal, the run menu, the options…
+    pub nav: Navigation,
     /// The screens beside the game.
     pub pages: Pages,
     /// Mirror Bot.
@@ -152,6 +154,7 @@ impl Session {
                 Screen::Fight
             },
             flow: RunFlow::default(),
+            nav: Navigation::default(),
             pages: Pages::default(),
             mirror: MirrorBot::default(),
             error: None,

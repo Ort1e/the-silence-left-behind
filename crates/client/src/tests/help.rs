@@ -12,6 +12,7 @@ use crate::tests::kit::{go, run};
 use bevy::prelude::*;
 use duel_core::run::NodeKind;
 use presenter::Screen;
+use presenter::nav::Sheet;
 use presenter::text::Help;
 
 fn shows(app: &mut App, h: Help) -> bool {
@@ -67,11 +68,11 @@ fn the_help_opens_from_options_and_esc_closes_it() {
     go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::Controls));
     let f = fight(&mut app);
-    assert_eq!(f.session.screen, Screen::Help);
+    assert!(f.session.nav.has(Sheet::Help));
     assert!(shows(&mut app, Help::EndTurn) && shows(&mut app, Help::Drag));
     key(&mut app, Key::Deck);
     key(&mut app, Key::Cancel);
-    assert_eq!(fight(&mut app).session.screen, Screen::Options);
+    assert!(fight(&mut app).session.nav.has(Sheet::Options));
 }
 
 /// The old global Help shortcut is gone, while Options still opens the screen.
@@ -88,9 +89,9 @@ fn help_is_not_a_global_shortcut() {
     key(&mut app, Key::Cancel);
     assert!(fight(&mut app).run_menu_over());
     go(&mut app, Go::Nav(NavGo::Options));
-    assert_eq!(fight(&mut app).session.screen, Screen::Options);
+    assert!(fight(&mut app).session.nav.has(Sheet::Options));
     go(&mut app, Go::Nav(NavGo::Controls));
-    assert_eq!(fight(&mut app).session.screen, Screen::Help);
+    assert!(fight(&mut app).session.nav.has(Sheet::Help));
 }
 
 #[test]

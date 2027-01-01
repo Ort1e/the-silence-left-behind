@@ -99,23 +99,43 @@ type Laid = (
     &'static InheritedVisibility,
 );
 
+/// The axis-aligned box `r` paints in once the global transform `g` is applied to it: its corners
+/// through the transform. A node turned or scaled by itself or an ancestor paints a different box than
+/// the one it lays out; an unturned, unscaled `g` gives `r` back at `g.translation`.
+fn painted(r: Rect, g: &UiGlobalTransform) -> Rect {
+    let (mut min, mut max) = (Vec2::splat(f32::INFINITY), Vec2::splat(f32::NEG_INFINITY));
+    for c in [
+        r.min,
+        Vec2::new(r.max.x, r.min.y),
+        r.max,
+        Vec2::new(r.min.x, r.max.y),
+    ] {
+        let p = g.transform_point2(c);
+        min = min.min(p);
+        max = max.max(p);
+    }
+    Rect::from_corners(min, max)
+}
+
 /// Where a text's glyphs are, in the same units as `rect` (physical pixels): its node may be larger or
 /// smaller than what is written. Bevy lays the text out at the window's scale factor, so `glyph.position`
-/// and the atlas rect are already physical: they add to the physical corner without any conversion.
+/// and the atlas rect are already physical. The glyphs lie in the node's own space, from its content
+/// corner around its center, and the global transform turns them like the node is turned.
 pub fn ink(n: &ComputedNode, g: &UiGlobalTransform, laid: &TextLayoutInfo) -> Option<Rect> {
-    let corner = g.translation - n.size() / 2.0 + n.content_inset().min_inset;
+    let corner = -n.size() / 2.0 + n.content_inset().min_inset;
     laid.glyphs
         .iter()
         .map(|glyph| {
             let size = glyph.atlas_info.rect.size();
-            Rect::from_center_size(corner + glyph.position, size)
+            painted(Rect::from_center_size(corner + glyph.position, size), g)
         })
         .reduce(|a, b| a.union(b))
 }
 
-/// The node's rect in physical pixels.
+/// The node's box in physical pixels, as painted: its corners through the global transform, so a turned
+/// node reads as the box it covers, not the box it lays out.
 pub(crate) fn rect(n: &ComputedNode, g: &UiGlobalTransform) -> Rect {
-    Rect::from_center_size(g.translation, n.size())
+    painted(Rect::from_center_size(Vec2::ZERO, n.size()), g)
 }
 
 /// What the box holds that is out of it, or a text out of its own parent: words and buttons only, not a
@@ -199,5 +219,42 @@ fn shrink(
                 fonts.needed.0 = true;
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use bevy::math::Affine2;
+
+    /// A global transform that turns by `angle` around `at`, as the layout writes it.
+    fn turned(angle: f32, at: Vec2) -> UiGlobalTransform {
+        Affine2::from_mat2_translation(Mat2::from(Rot2::radians(angle)), at).into()
+    }
+
+    fn near(a: Rect, b: Rect) -> bool {
+        (a.min - b.min).length() < 1e-3 && (a.max - b.max).length() < 1e-3
+    }
+
+    #[test]
+    fn an_unturned_box_paints_where_it_lays() {
+        let g = turned(0.0, Vec2::new(500.0, 500.0));
+        let r = painted(
+            Rect::from_center_size(Vec2::ZERO, Vec2::new(100.0, 20.0)),
+            &g,
+        );
+        let want = Rect::from_center_size(Vec2::new(500.0, 500.0), Vec2::new(100.0, 20.0));
+        assert!(near(r, want), "{r:?} vs {want:?}");
+    }
+
+    #[test]
+    fn a_box_turned_a_quarter_turn_paints_tall_and_narrow() {
+        let g = turned(std::f32::consts::FRAC_PI_2, Vec2::new(500.0, 500.0));
+        let r = painted(
+            Rect::from_center_size(Vec2::ZERO, Vec2::new(100.0, 20.0)),
+            &g,
+        );
+        let want = Rect::from_center_size(Vec2::new(500.0, 500.0), Vec2::new(20.0, 100.0));
+        assert!(near(r, want), "{r:?} vs {want:?}");
     }
 }

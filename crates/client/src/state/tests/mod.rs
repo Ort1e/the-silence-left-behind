@@ -121,9 +121,9 @@ fn a_drag_to_nowhere_changes_nothing() {
 #[test]
 fn a_click_beside_closes_the_drawer() {
     each_decision(|f| {
-        f.nav.open(Overlay::Drawer(Pile::Graveyard));
+        f.session.nav.open(Overlay::Drawer(Pile::Graveyard));
         f.close_drawer();
-        assert!(f.picking.held().is_some() || !f.nav.has(Sheet::Drawer));
+        assert!(f.picking.held().is_some() || !f.session.nav.has(Sheet::Drawer));
     });
 }
 
@@ -151,11 +151,11 @@ fn held_cards_are_let_go() {
             f.click(t);
             assert_eq!(f.picking.held(), None);
             f.click(t);
-            f.nav.open(Overlay::Drawer(Pile::Graveyard));
+            f.session.nav.open(Overlay::Drawer(Pile::Graveyard));
             f.cancel();
-            assert!(f.picking.held().is_none() && f.nav.has(Sheet::Drawer));
+            assert!(f.picking.held().is_none() && f.session.nav.has(Sheet::Drawer));
             f.cancel();
-            assert!(!f.nav.has(Sheet::Drawer) && state(f) == before);
+            assert!(!f.session.nav.has(Sheet::Drawer) && state(f) == before);
             held += 1;
         }
     });

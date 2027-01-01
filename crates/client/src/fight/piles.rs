@@ -75,7 +75,7 @@ pub fn wanted(f: &Fight) -> Vec<Want> {
         w.look.selected |= s.selected;
         out.push(w);
     }
-    if let (Some(p), Some(g)) = (f.nav.drawer(), f.session.bout.table()) {
+    if let (Some(p), Some(g)) = (f.session.nav.drawer(), f.session.bout.table()) {
         let cards = f.drawer_cards(p);
         let n = cards.len();
         for (i, (c, copies)) in cards.into_iter().enumerate() {
@@ -249,7 +249,7 @@ fn drawer(
     open: Query<Entity, With<DrawerPanel>>,
     mut shown: Local<Option<Option<Pile>>>,
 ) {
-    let now = fight.nav.drawer();
+    let now = fight.session.nav.drawer();
     if *shown == Some(now) {
         return;
     }
@@ -257,7 +257,9 @@ fn drawer(
     for e in &open {
         commands.entity(e).despawn();
     }
-    let Some(p) = fight.nav.drawer() else { return };
+    let Some(p) = fight.session.nav.drawer() else {
+        return;
+    };
     commands
         .spawn((
             DrawerPanel,

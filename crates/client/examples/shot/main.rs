@@ -11,6 +11,8 @@
 //! as the enemy).
 //! `large`: the largest text; `colorblind`: the other palette.
 //! `term`: the first marked word on screen is pointed at.
+//! `book:<gear|collection|powers|help>[:<n>]`: a book of the shelf on its cover, or after `n` turns forward; with
+//! `[ms]`: that long into its last motion.
 //! `guide<n>`: the help's n-th section (from 0).
 //! `elite:map|fight|reward|traveler`: an elite's node, its fight, what it leaves, the pieces worn.
 //! `relics`: a run's first fight with two relics, the first pointed at.
@@ -26,7 +28,7 @@ use bevy::window::ExitCondition;
 use bevy::winit::WinitPlugin;
 use client::input::Hover;
 use client::state::{Fight, Start};
-use client::target::{Go, OverGo, Pile, RunGo, SetupGo, Target};
+use client::target::{Go, NavGo, OverGo, Pile, RunGo, SetupGo, Target};
 use client::{FightScreen, Playing};
 use duel_core::Zone;
 use duel_core::{Lang, Who};
@@ -203,6 +205,7 @@ fn take_picture(app: &mut App, (w, h): (u32, u32), when: Frames, path: String) {
         attack,
         shot_at,
         roll,
+        book,
     } = when;
     app.add_systems(
         Startup,
@@ -236,6 +239,11 @@ fn take_picture(app: &mut App, (w, h): (u32, u32), when: Frames, path: String) {
                 fight.animate();
                 fight.click(Target::Screen(Go::Run(RunGo::EventChoice(i))));
             }
+            if let Some(((take, turns), seen)) = book
+                && *n + seen == shot_at
+            {
+                screens::book_step(&mut fight, take, turns);
+            }
             if *n == shot_at {
                 c.spawn(Screenshot::image(t.0.clone()))
                     .observe(save_to_disk(path.clone()));
@@ -254,6 +262,8 @@ struct Frames {
     attack: bool,
     shot_at: u32,
     roll: Option<usize>,
+    /// A book's last step, and how many frames of its motion are seen.
+    book: Option<((NavGo, usize), u32)>,
 }
 
 fn main() {
@@ -265,7 +275,11 @@ fn main() {
     let mode = asked.mode();
     let nohover = asked.nohover;
     // As in a window of this size.
-    if let Some(m) = mode {
+    let moving = mode.filter(|_| asked.number(7, 0) > 0);
+    let book = moving.and_then(screens::book_asked);
+    if let Some(b) = book {
+        screens::book(&mut fight, b, true);
+    } else if let Some(m) = mode {
         screen(&mut fight, m);
     }
     let shown_for = match mode {
@@ -290,6 +304,7 @@ fn main() {
         attack,
         shot_at,
         roll,
+        book: book.map(|b| (b, asked.number(7, 0) / 16)),
     };
     let mut app = App::new();
     if let Some(script) = script {

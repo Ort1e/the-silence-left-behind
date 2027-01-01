@@ -100,6 +100,10 @@ pub enum PlayerAction {
     },
     /// `Prompt::Recycle`: shuffle the ones picked, no more.
     StopRecycling,
+    /// `Prompt::SummonPosition`: the battle position of the special summoned monster.
+    SummonPosition {
+        defense: bool,
+    },
 }
 
 /// A trigger of `who` waiting for the chain to end.

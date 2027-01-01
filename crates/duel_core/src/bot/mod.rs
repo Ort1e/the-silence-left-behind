@@ -207,6 +207,14 @@ fn score(g: &Game, a: &PlayerAction) -> i32 {
         PlayerAction::PayCost { pick } => i32::from(g.usual_cost_answer() == Some(*pick)),
         PlayerAction::Recycle { card } => recycle_value(g, *card),
         PlayerAction::StopRecycling => -100,
+        // The greedy bot summons to attack, never to defend.
+        PlayerAction::SummonPosition { defense } => {
+            if *defense {
+                -100
+            } else {
+                10
+            }
+        }
         // Pay a discard cost with the weakest card.
         PlayerAction::DiscardCost { hand } => {
             let d = g.card(p.hand[*hand]);

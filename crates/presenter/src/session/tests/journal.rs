@@ -101,16 +101,27 @@ fn a_whole_run_is_in_its_journal() {
     assert_eq!(back.last_journal(), Some(&j));
 }
 
-/// A node gone to before the game was closed is written once: the save holds the journal of the map.
+/// A node gone to before the game was closed is written once: closed there, the visit is resumed where it
+/// was, and its journal section is written once.
 #[test]
 fn an_interrupted_visit_is_written_once() {
     let dir = Folder::new("journal-visit");
     let mut s = begin(&dir, 3);
     let node = choices(&s)[0];
     s.pick_node(node);
-    assert_ne!(s.screen, Screen::Map);
-    let mut s = reopen(&dir);
-    visit(&mut s, node);
+    let screen = s.screen;
+    assert_ne!(screen, Screen::Map);
+    let mut s = open(&dir);
+    s.resume();
+    assert_eq!(s.screen, screen);
+    assert_eq!(s.flow.run().expect("a run").at(), Some(node));
+    match s.screen {
+        Screen::Chest => s.leave_chest(),
+        Screen::Shop => s.leave_shop(),
+        Screen::Rest => play_rest(&mut s),
+        Screen::Event => play_event(&mut s),
+        other => panic!("{other:?}"),
+    }
     while s.screen != Screen::Map {
         step(&mut s, "first node");
     }

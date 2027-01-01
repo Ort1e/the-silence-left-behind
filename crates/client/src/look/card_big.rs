@@ -18,21 +18,24 @@ pub fn size() -> Vec2 {
     Vec2::new(w, (w * 4.0 / 3.0).round())
 }
 
-/// The node holding the card and its text, in a column.
-pub fn holder() -> impl Bundle + use<> {
-    (
-        Node {
-            flex_direction: FlexDirection::Column,
-            align_items: AlignItems::Center,
-            column_gap: px(sizes::SPACE_M),
-            row_gap: px(sizes::SPACE_M),
-            overflow: Overflow::clip(),
-            // `clip` keeps its content's height as its least: the box's height wins.
-            min_height: px(0.0),
-            ..default()
-        },
-        Pickable::IGNORE,
-    )
+/// The node holding the card and its text, in a column. In a scrolled box (`in_a_scroller`), the
+/// content keeps its natural height and overflows: the box scrolls it, and the words keep their
+/// room instead of shrinking their texts to fit.
+pub fn holder(in_a_scroller: bool) -> impl Bundle + use<> {
+    let mut node = Node {
+        flex_direction: FlexDirection::Column,
+        align_items: AlignItems::Center,
+        column_gap: px(sizes::SPACE_M),
+        row_gap: px(sizes::SPACE_M),
+        overflow: Overflow::clip(),
+        // `clip` keeps its content's height as its least: the box's height wins.
+        min_height: px(0.0),
+        ..default()
+    };
+    if in_a_scroller {
+        node.flex_shrink = 0.0;
+    }
+    (node, Pickable::IGNORE)
 }
 
 /// The card itself, at `size()`.

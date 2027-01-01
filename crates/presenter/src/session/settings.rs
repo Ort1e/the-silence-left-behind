@@ -1,7 +1,8 @@
 //! The settings and the options screen: every change is kept in the save at once.
 
-use super::{Answers, Screen, Session, Speed};
+use super::{Answers, Session, Speed};
 use crate::analytics::new_secret;
+use crate::nav::{Overlay, Sheet};
 use crate::save::{AnalyticsConsent, Settings, TextSize};
 
 impl Session {
@@ -105,23 +106,21 @@ impl Session {
         self.settings().analytics == AnalyticsConsent::Unasked
     }
 
-    /// Opens the options over the screen in use (a fight or the map: the game waits meanwhile).
+    /// Opens the options over the screen in use (a fight or the map: the game waits meanwhile). They
+    /// remember no screen: closing them leaves the screen under them untouched.
     pub fn open_options(&mut self) {
-        if self.screen != Screen::Options {
-            self.pages.open_options(self.screen);
-            self.screen = Screen::Options;
-        }
+        self.nav.close(Sheet::Help);
+        self.nav.close(Sheet::Guide);
+        self.nav.open(Overlay::Options);
     }
 
-    /// Back to where the options were opened from.
+    /// Closes the options.
     pub fn close_options(&mut self) {
-        if self.screen == Screen::Options {
-            self.screen = self.pages.options_from();
-        }
+        self.nav.close(Sheet::Options);
     }
 
-    /// The options are open over a fight or the map: they pause it.
+    /// The options are open over a run screen: they pause it.
     pub fn paused(&self) -> bool {
-        self.screen == Screen::Options && self.pages.options_from() != Screen::Menu
+        self.nav.has(Sheet::Options) && self.screen.in_run()
     }
 }

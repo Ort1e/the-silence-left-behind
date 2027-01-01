@@ -11,6 +11,7 @@ use crate::look::z;
 use crate::target::{Go, OptionGo, OptionPick, OverGo, Target};
 use crate::{Playing, Step, changed, place};
 use bevy::prelude::*;
+use presenter::nav::Sheet;
 use presenter::text::Options;
 use presenter::{AnalyticsConsent, Session, Speed, TextSize};
 
@@ -28,7 +29,7 @@ fn show(fight: Res<Playing>, mut commands: Commands, old: Query<Entity, With<Pic
     let Some(p) = fight.options_pick() else {
         return;
     };
-    if fight.session.screen != presenter::Screen::Options {
+    if !fight.session.nav.has(Sheet::Options) {
         return;
     }
     let s = &fight.session;

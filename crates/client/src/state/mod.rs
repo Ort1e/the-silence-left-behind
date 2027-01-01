@@ -36,7 +36,6 @@ pub use shown::{Choice, ShelfCard};
 pub use watch::Replay;
 
 use crate::target::Target;
-use presenter::nav::Navigation;
 use presenter::{CardId, Content, Setup};
 use presenter::{Intent, Selection, Session};
 
@@ -67,8 +66,6 @@ pub struct Fight {
     pub picking: Picking,
     /// The events being shown, and the board they got to.
     pub playback: Playback,
-    /// What is open over the screen: the deck, the journal, the run menu, a pile…
-    pub nav: Navigation,
     /// The controls while Mirror Bot is watched (`watch.rs`).
     pub replay: Replay,
     pub end_dismissed: bool,
@@ -113,7 +110,6 @@ impl Fight {
             session,
             picking: Picking::default(),
             playback: Playback::default(),
-            nav: Navigation::default(),
             replay: Replay::default(),
             end_dismissed: false,
             silent: muted,
@@ -128,7 +124,7 @@ impl Fight {
 
     /// A new fight is on screen: nothing open over it.
     pub(crate) fn opened(&mut self) {
-        self.nav.clear();
+        self.session.nav.clear();
         self.picking.forget();
         self.end_dismissed = false;
         if let Some(g) = self.session.bout.table() {

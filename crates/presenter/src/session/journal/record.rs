@@ -107,13 +107,16 @@ impl Session {
         };
     }
 
-    /// The saved run goes on, and its journal; a save without one starts it here.
-    pub(in crate::session) fn resume_journal(&mut self) {
+    /// The saved run goes on, and its journal; a save without one starts it here. `since`: the journal the
+    /// steps done since the map wrote, when they were applied on the run.
+    pub(in crate::session) fn resume_journal(&mut self, since: Option<&Journal>) {
         let Some(run) = self.flow.run() else { return };
-        let mut journal = self.keeper.save.journal.clone();
+        let mut journal = since.map_or_else(|| self.keeper.save.journal.clone(), |j| j.clone());
         if journal.is_empty() {
             journal.section("Resumed run".to_owned());
             journal.line("The journal starts here: it was not in the save.".to_owned());
+        } else if since.is_some() {
+            journal.line("The game was opened again: the run goes on where it was.".to_owned());
         } else {
             journal.line("The game was opened again: the run goes on from the map.".to_owned());
         }

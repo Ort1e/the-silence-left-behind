@@ -12,12 +12,12 @@ impl Fight {
 
     /// The relics cover the whole screen.
     pub fn relics_over(&self) -> bool {
-        self.nav.has(Sheet::Relics) && self.relics_at_hand()
+        self.session.nav.has(Sheet::Relics) && self.relics_at_hand()
     }
 
     /// Opens or closes them; the deck and the journal close.
     pub(crate) fn toggle_relics(&mut self) {
-        self.nav.toggle_reading(Overlay::Relics);
+        self.session.nav.toggle_reading(Overlay::Relics);
         self.picking.take_drag();
     }
 

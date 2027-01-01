@@ -143,6 +143,12 @@ pub(in crate::tests) fn go(app: &mut App, go: Go) {
     app.update();
 }
 
+/// Opens the help, which is on screen, on a section by its content table.
+pub(in crate::tests) fn section(app: &mut App, i: usize) {
+    go(app, Go::Nav(NavGo::GuideContents));
+    go(app, Go::Nav(NavGo::GuideSection(i)));
+}
+
 pub(in crate::tests) fn layers(app: &mut App) -> usize {
     let w = app.world_mut();
     w.query::<&Layer>().iter(w).count()
@@ -318,7 +324,7 @@ pub(in crate::tests) fn faults(app: &mut App) -> Vec<String> {
 
 /// No English name on screen, if the game isn't in English. Closes the log: it stays English.
 pub(in crate::tests) fn no_english_name(app: &mut App, label: &str) {
-    fight(app).nav.close(Sheet::Log);
+    fight(app).session.nav.close(Sheet::Log);
     fight(app).touched();
     app.update();
     let shown = texts(app);

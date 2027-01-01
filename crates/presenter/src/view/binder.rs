@@ -5,7 +5,7 @@ use super::Entry;
 use super::collection::{playable, pool_cards};
 use crate::Icon;
 use crate::scene::portrait;
-use crate::session::Session;
+use crate::session::{BookLocation, Session};
 use crate::text::{Binder, Collection, Gear};
 use crate::view::screens::{PieceView, slot_icon, slot_name};
 use duel_core::Rarity;
@@ -26,6 +26,10 @@ pub struct BinderTab {
 /// One piece, found or not.
 #[derive(Debug, Clone)]
 pub struct BinderPiece {
+    /// The piece's id, for choosing it as starting.
+    pub id: String,
+    /// Its index in `content.gear`, for the click target.
+    pub gear_index: usize,
     pub name: String,
     pub icon: Icon,
     /// Known once it is found.
@@ -38,20 +42,40 @@ pub struct BinderPiece {
     pub tempered: Option<String>,
     /// Says it was found since the page was last open.
     pub new: Option<String>,
+    /// Chosen as the starting piece of its slot.
+    pub chosen: bool,
+    /// The "Starting" mark, shown on chosen pieces.
+    pub starting_label: Option<String>,
     /// Pointed at: its title, small line and text.
     pub about: [String; 3],
+}
+
+/// The traveler's starting loadout, for the book's odd page.
+pub struct Loadout {
+    pub heading: String,
+    /// The chosen starting pieces, one per slot.
+    pub worn: Vec<BinderPiece>,
+    /// The bag, under the worn pieces; its label, shown when it is not empty.
+    pub bag: (String, Vec<BinderPiece>),
 }
 
 pub struct BinderView {
     pub title: String,
     pub hint: String,
+    /// How to choose the starting loadout; shown when a traveler is chosen.
+    pub starting_hint: String,
     pub tabs: Vec<BinderTab>,
-    /// The traveler shown, from 0.
-    pub at: usize,
+    /// The traveler shown, from 0; `None` on the cover and contents spread.
+    pub at: Option<usize>,
+    pub location: BookLocation,
+    /// The traveler shown's name, for the page's heading.
+    pub traveler_name: Option<String>,
     /// A column per slot: its name, its pieces.
     pub slots: Vec<(String, Vec<BinderPiece>)>,
     /// The heading of the sets, then each: `on` once a piece of it is found.
     pub sets: (String, Vec<Entry>),
+    /// The traveler shown's current loadout.
+    pub loadout: Loadout,
 }
 
 impl BinderView {
@@ -60,17 +84,31 @@ impl BinderView {
 
     pub fn of(s: &Session) -> BinderView {
         let travelers = playable(s);
-        let at = s.pages.binder_page().min(travelers.len().saturating_sub(1));
-        let (slots, sets) = travelers
-            .get(at)
+        let location = s.pages.binder_location();
+        let at = s
+            .pages
+            .binder_page()
+            .map(|p| p.min(travelers.len().saturating_sub(1)));
+        let (slots, sets) = at
+            .and_then(|a| travelers.get(a))
             .map_or_else(Default::default, |a| page(s, a));
+        let loadout = at
+            .and_then(|a| travelers.get(a))
+            .map_or_else(|| Loadout::empty(s), |a| loadout(s, a));
+        let traveler_name = at
+            .and_then(|a| travelers.get(a))
+            .map(|a| s.voice().archetype(a));
         BinderView {
             title: s.say(Binder::Open),
             hint: s.say(Binder::Hint),
+            starting_hint: s.say(Binder::StartingHint),
             tabs: travelers.iter().map(|a| tab(s, a)).collect(),
             at,
+            location,
+            traveler_name,
             slots,
             sets: (s.say(Gear::Sets), sets),
+            loadout,
         }
     }
 
@@ -146,13 +184,21 @@ fn source(s: &Session, g: &GearDef) -> String {
     }
 }
 
-/// The piece numbered `n`, tempered `temper` times if it is found.
-fn piece(s: &Session, n: usize, g: &GearDef, temper: Option<u8>) -> BinderPiece {
+/// The piece numbered `n`, tempered `temper` times if it is found; `chosen`: picked as starting.
+fn piece(s: &Session, n: usize, g: &GearDef, temper: Option<u8>, chosen: bool) -> BinderPiece {
+    let gear_index = s
+        .content
+        .gear
+        .iter()
+        .position(|x| x.id == g.id)
+        .unwrap_or(0);
     let slot = slot_name(s, g.slot);
     let small = s.say(Binder::Numbered { n, slot });
     let Some(t) = temper else {
         let (name, from) = (s.say(Collection::NotFound), source(s, g));
         return BinderPiece {
+            id: g.id.clone(),
+            gear_index,
             name: name.clone(),
             icon: slot_icon(g.slot),
             rarity: None,
@@ -160,6 +206,8 @@ fn piece(s: &Session, n: usize, g: &GearDef, temper: Option<u8>) -> BinderPiece 
             temper,
             tempered: None,
             new: None,
+            chosen: false,
+            starting_label: None,
             about: [name, small, from],
         };
     };
@@ -167,6 +215,8 @@ fn piece(s: &Session, n: usize, g: &GearDef, temper: Option<u8>) -> BinderPiece 
     let parts = [Some(p.stats.clone()), p.tempered.clone(), p.effect, p.set];
     let text: Vec<String> = parts.into_iter().flatten().collect();
     BinderPiece {
+        id: g.id.clone(),
+        gear_index,
         name: p.name.clone(),
         icon: p.icon,
         rarity: Some(p.rarity),
@@ -174,6 +224,8 @@ fn piece(s: &Session, n: usize, g: &GearDef, temper: Option<u8>) -> BinderPiece 
         temper,
         tempered: p.tempered,
         new: s.marked(&g.id).then(|| s.say(Collection::New)),
+        chosen,
+        starting_label: chosen.then(|| s.say(Binder::Starting)),
         about: [p.name, small, text.join("\n")],
     }
 }
@@ -206,16 +258,46 @@ fn sets(s: &Session, class: &str) -> Vec<Entry> {
 
 type Columns = Vec<(String, Vec<BinderPiece>)>;
 
+impl Loadout {
+    fn empty(s: &Session) -> Loadout {
+        Loadout {
+            heading: s.say(Binder::Loadout),
+            worn: Vec::new(),
+            bag: (s.say(Gear::Bag), Vec::new()),
+        }
+    }
+}
+
+/// The starting loadout of `a`'s traveler: the pieces chosen in the binder, one per slot.
+/// The run's live gear is the traveler screen's job, not this one.
+fn loadout(s: &Session, a: &ArchetypeDef) -> Loadout {
+    let mut out = Loadout::empty(s);
+    let starting = s.starting_pieces(&a.id);
+    let kept = kept(s, &a.id);
+    let temper = |id: &str| kept.and_then(|k| k.get(id).copied());
+    let mut n = 0;
+    for id in &starting {
+        let Some(g) = s.content.piece(id) else {
+            continue;
+        };
+        n += 1;
+        out.worn.push(piece(s, n, g, temper(id), true));
+    }
+    out
+}
+
 /// The page of `a`'s traveler.
 fn page(s: &Session, a: &ArchetypeDef) -> (Columns, Vec<Entry>) {
     let kept = kept(s, &a.id);
+    let starting = s.starting_pieces(&a.id);
     let pieces = s.content.gear.iter().filter(|g| s.content.finds(&a.id, g));
     let numbered: Vec<(usize, &GearDef)> = pieces.enumerate().collect();
     let column = |slot: Slot| {
         let of = numbered.iter().filter(|(_, g)| g.slot == slot);
         let of = of.map(|&(i, g)| {
             let temper = kept.and_then(|k| k.get(&g.id).copied());
-            piece(s, i + 1, g, temper)
+            let chosen = starting.contains(&g.id);
+            piece(s, i + 1, g, temper, chosen)
         });
         (slot_name(s, slot), of.collect())
     };

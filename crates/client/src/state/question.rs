@@ -91,7 +91,7 @@ impl Fight {
     }
 
     pub fn prompt(&self) -> Prompt {
-        let ended = self.end_dismissed || self.nav.has(presenter::nav::Sheet::Board);
+        let ended = self.end_dismissed || self.session.nav.has(presenter::nav::Sheet::Board);
         let p = self.asked(|a| a.prompt(|| self.telling(), ended));
         p.map(target)
     }

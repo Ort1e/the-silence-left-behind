@@ -72,6 +72,7 @@ pub fn draw(c: &mut ChildSpawnerCommands, f: &Fight, icons: &Icons) {
 fn message(c: &mut ChildSpawnerCommands, f: &Fight) {
     let s = &f.session;
     let written = f
+        .session
         .nav
         .report()
         .map(|p| p.message.as_str())

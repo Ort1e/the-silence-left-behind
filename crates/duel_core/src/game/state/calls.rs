@@ -4,8 +4,8 @@ use crate::card::{CardId, Cost};
 use crate::game::{CostPick, PlayerAction, Prompt, Who};
 
 /// A declared attack: `who`'s monster in `zone`, on the monster in `target` (`None`: directly).
-#[derive(Clone, Copy)]
-pub(crate) struct Assault {
+#[derive(Debug, Clone, Copy)]
+pub struct Assault {
     pub who: Who,
     pub zone: usize,
     pub target: Option<usize>,

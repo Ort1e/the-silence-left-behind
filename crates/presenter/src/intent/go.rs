@@ -164,6 +164,10 @@ pub enum NavGo {
     GuideAt(&'static str),
     /// The help: shows this section.
     GuideSection(usize),
+    /// Help: back to the contents spread.
+    GuideContents,
+    /// Help: close the book on its cover.
+    GuideCover,
     /// The help: shows this page of the section.
     /// The help: plays the scenario of this line of the section shown, on the fight screen ("Show me").
     ShowMe(usize),
@@ -191,10 +195,28 @@ pub enum NavGo {
     Collection,
     /// Collection: shows this page.
     CollectionPage(usize),
+    /// Collection: back to the contents spread.
+    CollectionContents,
+    /// Collection: close the book on its cover.
+    CollectionCover,
     /// Menu: the gear found.
     Binder,
     /// Gear screen: shows this traveler's.
     BinderPage(usize),
+    /// Gear screen: back to the contents spread.
+    BinderContents,
+    /// Gear screen: close the book on its cover.
+    BinderCover,
+    /// Menu: the powers and the relics, as their own book.
+    Powers,
+    /// Powers book: shows this page.
+    PowersPage(usize),
+    /// Powers book: back to the contents spread.
+    PowersContents,
+    /// Powers book: close the book on its cover.
+    PowersCover,
+    /// Gear screen: toggles this piece (index in `content.gear`) as the starting one of its slot.
+    StartingPiece(usize),
     /// Collection: a power or a relic, gear screen: a piece or a set. Only read.
     Entry(usize),
     /// Menu: who made the game.

@@ -246,6 +246,12 @@ pub enum ScenarioMove {
     Recycle(String),
     /// Reprise: shuffle the ones picked, no more.
     StopRecycling,
+    /// The battle position of your special summon as it resolves.
+    SummonPosition {
+        card: String,
+        #[serde(default)]
+        defense: bool,
+    },
 }
 
 /// What an effect targets.

@@ -8,14 +8,24 @@ use presenter::nav::{Overlay, Sheet};
 use presenter::{Item, Verb};
 
 impl Fight {
+    /// A click on a collection card or entry toggles its pin; don't clear it first.
+    fn toggles_pin(t: Target) -> bool {
+        matches!(
+            t,
+            Target::Screen(Go::Over(OverGo::Look(_)) | Go::Nav(NavGo::Entry(_)))
+        )
+    }
+
     pub fn click(&mut self, t: Target) {
-        self.picking.pin(None);
+        if !Self::toggles_pin(t) {
+            self.picking.pin(None);
+        }
         // The release of a drag also arrives as a click.
         if self.picking.drag_live() || self.end_roll() {
             return;
         }
         // The question of Abandon is over everything: only its answers.
-        if self.nav.has(Sheet::Abandon)
+        if self.session.nav.has(Sheet::Abandon)
             && !matches!(
                 t,
                 Target::Screen(Go::Over(OverGo::AbandonYes) | Go::Over(OverGo::AbandonNo))
@@ -31,7 +41,7 @@ impl Fight {
             Go::Over(OverGo::SendReport),
         ]
         .map(Target::Screen);
-        if self.nav.has(Sheet::Report) && !report.contains(&t) {
+        if self.session.nav.has(Sheet::Report) && !report.contains(&t) {
             return;
         }
         if t == Target::Mute {
@@ -51,10 +61,10 @@ impl Fight {
         self.touched();
         match t {
             Target::Pile(p) => {
-                if self.nav.drawer() == Some(p) {
-                    self.nav.close(Sheet::Drawer);
+                if self.session.nav.drawer() == Some(p) {
+                    self.session.nav.close(Sheet::Drawer);
                 } else {
-                    self.nav.open(Overlay::Drawer(p));
+                    self.session.nav.open(Overlay::Drawer(p));
                 }
             }
             Target::Next => {
@@ -167,15 +177,15 @@ impl Fight {
 
     /// A click beside everything closes the open pile (not under a question, a report or a drag).
     pub fn close_drawer(&mut self) {
-        if !self.nav.has(Sheet::Drawer)
-            || self.nav.has(Sheet::Abandon)
-            || self.nav.has(Sheet::Report)
+        if !self.session.nav.has(Sheet::Drawer)
+            || self.session.nav.has(Sheet::Abandon)
+            || self.session.nav.has(Sheet::Report)
             || self.picking.drag_live()
             || self.picking.held().is_some()
         {
             return;
         }
-        self.nav.close(Sheet::Drawer);
+        self.session.nav.close(Sheet::Drawer);
         self.touched();
     }
 
@@ -183,7 +193,7 @@ impl Fight {
     pub fn can_cancel(&self) -> bool {
         self.picking.drag().is_some()
             || self.picking.held().is_some()
-            || self.nav.has(Sheet::Drawer)
+            || self.session.nav.has(Sheet::Drawer)
     }
 
     /// Esc or right click: closes the topmost thing only.
@@ -193,62 +203,90 @@ impl Fight {
         if self.picking.take_drag().is_some_and(|d| d.live) || self.picking.held().is_some() {
             self.cancel_selection();
         } else {
-            self.nav.close(Sheet::Drawer);
+            self.session.nav.close(Sheet::Drawer);
         }
+    }
+
+    /// The keys that an open overlay takes before the screen: pinned panel, roll, question, menu role,
+    /// the options, help or guide on top, the run menu, the choice list, the reading panels. True: handled.
+    fn key_overlays(&mut self, k: Key) -> bool {
+        // A pinned panel goes first: Esc only lets it go.
+        if k != Key::Read && self.picking.pinned().is_some() {
+            self.picking.pin(None);
+            return k == Key::Cancel;
+        }
+        if self.end_roll() {
+            return true;
+        }
+        if let Some(d) = self.confirm_dialog() {
+            self.confirm_key(d, k);
+            return true;
+        }
+        if k == Key::Menu {
+            self.menu_role();
+            return true;
+        }
+        // The options, the help or the guide on top: Esc closes it.
+        if k == Key::Cancel
+            && self
+                .session
+                .nav
+                .top_down()
+                .next()
+                .is_some_and(|o| matches!(o.sheet(), Sheet::Options | Sheet::Help | Sheet::Guide))
+        {
+            self.go(Go::Nav(NavGo::Back));
+            return true;
+        }
+        // Esc only closes the run menu; any other key closes them and does what it does.
+        if self.run_menu_over() {
+            self.close_run_menu();
+            return k == Key::Cancel;
+        }
+        false
+    }
+
+    /// The keys of the reading panels and of the screens above them.
+    fn key_screens(&mut self, k: Key) -> bool {
+        // The options' choice list: any key closes it; Esc only closes it.
+        if self.options_pick().is_some() {
+            self.session.nav.close(Sheet::OptionsPick);
+            self.touched();
+            return k == Key::Cancel;
+        }
+        if self.session.nav.has(Sheet::Report) {
+            self.report_key(k);
+            return true;
+        }
+        if self.log_over() {
+            self.log_key(k);
+            return true;
+        }
+        if self.relics_over() {
+            self.relics_key(k);
+            return true;
+        }
+        if self.traveler_over() {
+            self.traveler_key(k);
+            return true;
+        }
+        if self.deck_over() {
+            self.deck_key(k);
+            return true;
+        }
+        if self.screen().is_some() {
+            self.screen_key(k);
+            return true;
+        }
+        false
     }
 
     pub fn key(&mut self, k: Key) {
         if k == Key::Cancel {
             self.picking.forget();
         }
-        // A pinned panel goes first: Esc only lets it go.
-        if k != Key::Read && self.picking.pinned().is_some() {
-            self.picking.pin(None);
-            if k == Key::Cancel {
-                return;
-            }
-        }
-        if self.end_roll() {
+        if self.key_overlays(k) || self.key_screens(k) {
             return;
-        }
-        if let Some(d) = self.confirm_dialog() {
-            return self.confirm_key(d, k);
-        }
-        if k == Key::Menu {
-            return self.menu_role();
-        }
-        // Esc only closes the run menu; any other key closes them and does what it does.
-        if self.run_menu_over() {
-            self.close_run_menu();
-            if k == Key::Cancel {
-                return;
-            }
-        }
-        // The options' choice list: any key closes it; Esc only closes it.
-        if self.options_pick().is_some() {
-            self.nav.close(Sheet::OptionsPick);
-            self.touched();
-            if k == Key::Cancel {
-                return;
-            }
-        }
-        if self.nav.has(Sheet::Report) {
-            return self.report_key(k);
-        }
-        if self.log_over() {
-            return self.log_key(k);
-        }
-        if self.relics_over() {
-            return self.relics_key(k);
-        }
-        if self.traveler_over() {
-            return self.traveler_key(k);
-        }
-        if self.deck_over() {
-            return self.deck_key(k);
-        }
-        if self.screen().is_some() {
-            return self.screen_key(k);
         }
         match k {
             Key::EndTurn => self.click(Target::EndTurn),

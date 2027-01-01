@@ -55,7 +55,7 @@ impl Fight {
     pub fn answers(&self, t: Target) -> bool {
         match t {
             Target::Screen(go) => self.can(go),
-            Target::Mute => !self.nav.has(Sheet::Abandon),
+            Target::Mute => !self.session.nav.has(Sheet::Abandon),
             Target::Cancel => !self.frozen() && self.can_cancel(),
             // The screen hides it.
             _ if self.frozen() => false,

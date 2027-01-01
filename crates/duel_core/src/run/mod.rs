@@ -3,6 +3,7 @@
 //! and a starting life that shrinks with the damage taken.
 //! No UI: the front end and tests drive it.
 
+mod action;
 mod binder;
 mod biome;
 pub mod challenge;
@@ -30,6 +31,7 @@ mod swap;
 pub mod unlock;
 mod upgrade;
 
+pub use action::{Choice, TrailStep};
 pub use binder::{Binder, MAX_TEMPER, Pieces, Start, record};
 pub use event::{EventState, EventStep, Gain, Risk};
 pub use gear::{Gear, Spoils};
@@ -230,7 +232,7 @@ impl Run {
 
     /// Nodes the player can go to now (none unless the state is `Map`).
     pub fn choices(&self) -> Vec<NodeRef> {
-        if self.state != RunState::Map || !self.gear.offer.is_empty() {
+        if self.state != RunState::Map {
             return Vec::new();
         }
         if let Some(node) = self.committed {
@@ -341,17 +343,30 @@ impl Run {
         Ok(game)
     }
 
-    /// Notes the power active at the end of the fight, to start the next one on it. Call before `finish`.
-    pub fn remember_power(&mut self, power: Option<String>) {
+    /// Notes the power active at the end of the fight, to start the next one on it.
+    fn remember_power(&mut self, power: Option<String>) {
         if power.is_some() {
             self.last_power = power;
         }
     }
 
-    /// Ends the current fight: a loss ends the run, a boss offers an upgrade (then the next biome, or the
-    /// run is won after the last boss), any other win a card reward. `life_left`: the player's life points at the end; a won fight lowers
-    /// the next starting life by `rules.life.loss_percent` of the damage taken.
-    pub fn finish(&mut self, c: &Content, outcome: Outcome, life_left: i32) -> Result<(), String> {
+    /// Ends the current fight, the one way to: the power active at its end starts the next one on it, then the
+    /// fight finishes. `life_left`: the player's life points at the end.
+    pub fn end_fight(
+        &mut self,
+        c: &Content,
+        outcome: Outcome,
+        life_left: i32,
+        power: Option<String>,
+    ) -> Result<(), String> {
+        self.remember_power(power);
+        self.finish(c, outcome, life_left)
+    }
+
+    /// Finishes the fight `end_fight` remembered the power of: a loss ends the run, a boss offers an upgrade
+    /// (then the next biome, or the run is won after the last boss), any other win a card reward; a won fight
+    /// lowers the next starting life by `rules.life.loss_percent` of the damage taken.
+    fn finish(&mut self, c: &Content, outcome: Outcome, life_left: i32) -> Result<(), String> {
         if self.state != RunState::Fight {
             return Err("no fight to finish".to_owned());
         }

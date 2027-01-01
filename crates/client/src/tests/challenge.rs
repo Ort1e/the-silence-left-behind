@@ -141,7 +141,7 @@ fn route(app: &mut App) {
     go(app, stop);
     assert!(fight(app).chosen(stop) && fight(app).chosen(mine));
     let replay = Go::Route(Route::Replay);
-    super::frame::check_overlay(app, Screen::Route);
+    super::frame::check_overlay(app, crate::state::Covering::Screen(Screen::Route));
     let shown = crate::tests::kit::buttons(app);
     let main = crate::layout::action_bar::main();
     assert!(shown.contains(&(Target::Screen(replay), main)), "replay");
@@ -290,9 +290,16 @@ fn the_daily_run_starts_from_the_menu_and_its_line_is_copied() {
     let mut app = app(Fight::open(test_content().clone(), true).instant());
     fight(&mut app).session.set_show_mirror(true);
     go(&mut app, Go::Challenge(ChallengeGo::Daily));
-    // The day's three pieces are offered before the map.
-    assert_eq!(screen(&mut app), Screen::Gear);
-    fight(&mut app).session.take_gear();
+    // The day's three pieces are worn at the start: the run opens on the map.
+    let worn = fight(&mut app)
+        .session
+        .flow
+        .run()
+        .expect("the daily run")
+        .gear
+        .worn
+        .len();
+    assert_eq!(worn, 3);
     assert_eq!(screen(&mut app), Screen::Map);
     // Given up, not lost in a fight: the day's map may open on none.
     go(&mut app, Go::Over(OverGo::Abandon));

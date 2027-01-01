@@ -2,6 +2,7 @@
 //! whether it can be made: `act.rs`, then one file per area.
 
 mod act;
+mod books;
 mod nav;
 mod over;
 mod run;
@@ -63,15 +64,7 @@ impl Fight {
             Go::Route(r) => self.route_chosen(r),
             Go::Set(OptionGo::Volume(v)) => v > 0 && v <= s.settings().volume,
             Go::Set(OptionGo::MusicVolume(v)) => v > 0 && v <= s.settings().music,
-            Go::Nav(NavGo::CollectionPage(i)) => {
-                s.screen == Screen::Collection && s.pages.collection_page() == i
-            }
-            Go::Nav(NavGo::BinderPage(i)) => {
-                s.screen == Screen::Binder && s.pages.binder_page() == i
-            }
-            Go::Nav(NavGo::GuideSection(i)) => {
-                s.screen == Screen::Guide && s.pages.guide().section == i
-            }
+            Go::Nav(_) => self.open_book().is_some_and(|b| b.volume.go(b.at) == go),
             Go::Set(OptionGo::Mute) => self.muted(),
             Go::Set(OptionGo::ShowMirror(on)) => s.shows_mirror() == on,
             Go::Set(OptionGo::Speed(speed)) => s.settings().speed == speed,
@@ -87,7 +80,7 @@ impl Fight {
     /// Keys of the other screens.
     pub(super) fn screen_key(&mut self, k: Key) {
         // Looking at the board: the keys only come back from it.
-        if self.nav.has(Sheet::Board) {
+        if self.session.nav.has(Sheet::Board) {
             match k {
                 Key::Cancel | Key::Enter => self.go(Go::Over(OverGo::Board)),
                 Key::Mute => self.toggle_mute(),
@@ -100,12 +93,15 @@ impl Fight {
             (Key::Deck, _) => self.go(Go::Over(OverGo::Deck)),
             (Key::Traveler, _) => self.go(Go::Over(OverGo::Traveler)),
             (Key::Log, _) => self.go(Go::Over(OverGo::Log)),
+            (Key::Older | Key::Newer, _) if self.session.nav.has(Sheet::Guide) => {
+                self.turn_page(k);
+            }
             (
                 Key::Older | Key::Newer,
                 Screen::Collection
                 | Screen::Binder
+                | Screen::Powers
                 | Screen::Notes
-                | Screen::Guide
                 | Screen::ChallengeRecords
                 | Screen::Route,
             ) => {
@@ -123,7 +119,7 @@ impl Fight {
             (Key::Enter, Screen::Traveler) if self.can(Go::Run(RunGo::ChangeGear)) => {
                 self.go(Go::Run(RunGo::ChangeGear))
             }
-            (Key::Cancel, Screen::Reward) if self.nav.has(Sheet::Deck) => {
+            (Key::Cancel, Screen::Reward) if self.session.nav.has(Sheet::Deck) => {
                 self.go(Go::Over(OverGo::Deck))
             }
             (Key::Enter, _) if self.can(Go::Run(RunGo::TakeCard)) => {
@@ -166,8 +162,14 @@ impl Fight {
         self.touched();
     }
 
-    /// The collection's, the records' page before, or after, if there is one.
+    /// The book's spread before or after, or another screen's page.
     fn turn_page(&mut self, k: Key) {
+        if let Some(book) = self.open_book() {
+            if let Some(to) = book.turned(k == Key::Newer) {
+                self.go(book.volume.go(to));
+            }
+            return;
+        }
         let s = &self.session;
         let (page, go): (usize, fn(usize) -> Go) = match s.screen {
             // The notes are one page, scrolled.
@@ -179,10 +181,7 @@ impl Fight {
                 let leg = s.mirror.route().map_or(0, |r| r.leg);
                 (leg, |i| Go::Route(Route::Biome(i)))
             }
-            Screen::Binder => (s.pages.binder_page(), |p| Go::Nav(NavGo::BinderPage(p))),
-            _ => (s.pages.collection_page(), |p| {
-                Go::Nav(NavGo::CollectionPage(p))
-            }),
+            _ => return,
         };
         let page = match k {
             Key::Older => page.checked_sub(1),

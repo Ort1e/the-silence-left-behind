@@ -3,4 +3,5 @@ result
 .direnv/
 dist/
 .env
+.env.*
 __pycache__/

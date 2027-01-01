@@ -1,11 +1,58 @@
-//! A run's trail: what was done in it, in order. Applied again to a new run of the same seed, class and unlocks, it
-//! gives the same run, without playing its fights (`docs/design/game-design.md`, "Saved progress").
+//! A run's actions: what changes it, in order. A trail of them, applied again to a new run of the same seed,
+//! class and unlocks, gives the same run, without playing its fights (`docs/design/game-design.md`, "Saved progress").
 
-use super::Choice;
+use super::{NodeKind, NodeRef, Run, RunState, Stat};
+use crate::card::CardId;
 use crate::content::Content;
 use crate::game::{Game, Outcome};
-use crate::run::{NodeKind, Run, RunState};
 use serde::{Deserialize, Serialize};
+
+/// One thing done outside a fight: the `Run` method to call, and with what.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Choice {
+    Equip(Vec<String>),
+    /// The power the next fights start on. The player's only: Mirror Bot keeps the default.
+    StartOn(String),
+    /// A stat point placed.
+    Raise(Stat),
+    /// The branch of a power chosen (`Run::choose_branch`).
+    Branch(String, Option<Stat>),
+    /// Goes to this node of the map.
+    Node(NodeRef),
+    /// The reward slots to take.
+    Take(Vec<usize>),
+    /// Keeps the relic the open chest offers.
+    TakeRelic,
+    /// Refuses the chest's relic (none was offered).
+    LeaveChest,
+    /// Buys the card on this shelf of the Reminder.
+    BuyCard(usize),
+    BuyRelic,
+    BuyGear,
+    /// Sells this piece of the bag at the Reminder. The player's only: Mirror Bot keeps its pieces.
+    SellGear(String),
+    /// Wears this piece of the bag.
+    Wear(String),
+    /// Puts this worn piece in the bag.
+    TakeOff(String),
+    /// The slot of the boss's pieces to take, or none.
+    TakeGear(Option<usize>),
+    /// Pays the Reminder to remove this card.
+    BuyRemoval(CardId),
+    LeaveReminder,
+    Upgrade(usize),
+    Rest,
+    Prepare,
+    RestCard(CardId),
+    /// The offered card in this slot, for the one picked.
+    RestSwap(usize),
+    /// Back from the swap, to rest instead.
+    RestBack,
+    LeaveRest,
+    EventChoice(usize),
+    EventCard(CardId),
+    LeaveEvent,
+}
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum TrailStep {
@@ -16,7 +63,7 @@ pub enum TrailStep {
     Fought {
         won: bool,
         life: i32,
-        /// The power active at the end (`Run::remember_power`); a fight started on it next.
+        /// The power active at the end (`Run::end_fight`); a fight started on it next.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         power: Option<String>,
     },
@@ -38,9 +85,7 @@ impl TrailStep {
             },
             TrailStep::Fought { won, life, power } => {
                 let outcome = if *won { Outcome::Won } else { Outcome::Lost };
-                let life = *life;
-                run.remember_power(power.clone());
-                run.finish(c, outcome, life)?;
+                run.end_fight(c, outcome, *life, power.clone())?;
             }
         }
         Ok(None)

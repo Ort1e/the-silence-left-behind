@@ -32,11 +32,9 @@ fn screen(s: Screen) -> &'static str {
         Screen::Upgrade => "upgrade",
         Screen::Gear => "boss gear",
         Screen::RunOver => "run over",
-        Screen::Options => "options",
-        Screen::Help => "help",
-        Screen::Guide => "guide",
         Screen::Collection => "collection",
         Screen::Binder => "gear found",
+        Screen::Powers => "powers",
         Screen::Notes => "notes",
         Screen::Credits => "credits",
     }
@@ -51,12 +49,15 @@ fn overlay(o: Covering) -> &'static str {
         Covering::Traveler => "traveler, read",
         Covering::Deck => "deck",
         Covering::Board => "board",
+        Covering::Options => "options",
+        Covering::Help => "help",
+        Covering::Guide => "guide",
         Covering::Screen(s) => screen(s),
     }
 }
 
 /// Every screen, for the test below. A new variant already fails to build in `screen`; add it here too.
-const ALL: [Screen; 28] = [
+const ALL: [Screen; 26] = [
     Screen::Menu,
     Screen::NewRun,
     Screen::TutorialOffer,
@@ -78,11 +79,9 @@ const ALL: [Screen; 28] = [
     Screen::Upgrade,
     Screen::Gear,
     Screen::RunOver,
-    Screen::Options,
-    Screen::Help,
-    Screen::Guide,
     Screen::Collection,
     Screen::Binder,
+    Screen::Powers,
     Screen::Notes,
     Screen::Credits,
 ];
@@ -96,6 +95,9 @@ fn every_screen_and_overlay_has_a_case() {
         Covering::Traveler,
         Covering::Deck,
         Covering::Board,
+        Covering::Options,
+        Covering::Help,
+        Covering::Guide,
     ];
     let screens = ALL
         .into_iter()

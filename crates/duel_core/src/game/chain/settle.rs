@@ -1,7 +1,7 @@
 //! The one loop that moves the fight on after a play or a step of the enemy's turn.
 
 use super::Stage;
-use crate::game::{Game, LogEntry, Who};
+use crate::game::{Assault, Game, LogEntry, Prompt, Who};
 
 impl Game {
     /// Goes on until you are asked something or nothing waits any more (the queued steps are `run_steps`'s).
@@ -35,11 +35,33 @@ impl Game {
         };
         let a = held.attack;
         if !held.negated && self.attack_changed(a.who, a.zone, a.target) {
-            self.note(LogEntry::NoLongerHappens);
-            return true;
+            return self.redeclare_attack(a);
         }
         self.resolve_battle(a, held.negated, held.protected);
         true
+    }
+
+    /// The attack's attacker or target changed while it waited for its answers (a special summon
+    /// during the declaration, a response that took the target away): the attack is declared again,
+    /// at a new target or directly. The piloted side picks what it beats; you are asked. Not
+    /// redeclared, the monster has spent its attack this turn.
+    fn redeclare_attack(&mut self, a: Assault) -> bool {
+        let can = self.side(a.who).monsters[a.zone]
+            .as_ref()
+            .is_some_and(|m| m.attack_position && !m.face_down && !m.cannot_attack);
+        if !can {
+            self.note(LogEntry::NoLongerHappens);
+            return true;
+        }
+        if self.piloted(a.who) {
+            match self.pool_target(a.who, a.zone) {
+                Some(target) => self.battle(a.who, a.zone, target),
+                None => self.note(LogEntry::NoLongerHappens),
+            }
+            return true;
+        }
+        self.queue.prompt = Some(Prompt::Redeclare { attack: a });
+        false
     }
 
     /// Whose turn it is.

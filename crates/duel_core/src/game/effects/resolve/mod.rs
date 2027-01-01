@@ -11,12 +11,16 @@ mod prompts;
 impl Game {
     /// Resolves `r.rest` in order. A deck pick of yours with more than one candidate stops
     /// here and opens `Prompt::Pick`, an enemy effect you choose with more than one option
-    /// `Prompt::Choice`; answering it goes on with the rest (`prompts.rs`).
+    /// `Prompt::Choice`; answering it goes on with the rest (`prompts.rs`). So does the battle
+    /// position of your special summon (`Prompt::SummonPosition`).
     pub(in crate::game) fn resolve_actions(&mut self, mut r: Resolution) {
-        let w = r.who;
-        let mut rest = std::mem::take(&mut r.rest).into_iter();
-        while let Some(a) = rest.next() {
-            if let Some(question) = self.question(w, &a) {
+        let rest = std::mem::take(&mut r.rest);
+        let mut i = 0;
+        while i < rest.len() {
+            let a = rest[i].clone();
+            // What waits after this action, for a prompt that stops on it.
+            let left = rest[i + 1..].to_vec();
+            if let Some(question) = self.question(&r, &a) {
                 // An action that stops on a question takes effect through it: noted here, for the docs.
                 let reg = &self.reg;
                 crate::used::note(
@@ -24,10 +28,11 @@ impl Game {
                     || format!("{a:?}"),
                     || r.card.map(|c| reg.get(c).id.clone()),
                 );
-                self.queue.prompt = Some(question.prompt(a, r.then(rest.collect())));
+                self.queue.prompt = Some(question.prompt(a, r.clone().then(left)));
                 return;
             }
-            self.resolve_action(&r, &a);
+            self.resolve_action(&r.clone().then(left), &a);
+            i += 1;
         }
     }
 
@@ -71,9 +76,9 @@ impl Game {
             Action::ReturnBanished => self.return_own_banished(w, card),
             Action::Accord => self.pool_accord(w),
             // Monsters: summons, stats, removal.
-            Action::SpecialSummonFromDeck(f) => self.summon_from_pile(w, Pile::Deck, f, choice),
+            Action::SpecialSummonFromDeck(f) => self.summon_from_pile(r, Pile::Deck, f, choice),
             Action::SpecialSummonFromGraveyard(f) => {
-                self.summon_from_pile(w, Pile::Graveyard, f, choice);
+                self.summon_from_pile(r, Pile::Graveyard, f, choice);
             }
             Action::CortegeSummonFromGraveyard
             | Action::CortegeSummonFewer
@@ -81,7 +86,7 @@ impl Game {
             Action::TargetTurnAtk(v) => self.boost_target(w, choice, *v),
             Action::SummonFromPool(f) => self.summon_from_pool(w, f, zone),
             Action::AmalgamSummon => self.pool_amalgam(w),
-            Action::SpecialSummonSelf => self.special_summon_self(w, card),
+            Action::SpecialSummonSelf => self.special_summon_self(r, card),
             Action::MustNormalSummon => self.must_normal_summon(w, card),
             Action::AttachBanished(f) => self.attach_banished(w, zone, f, choice),
             Action::SetAtk(v) => self.with_monster_mut(w, zone, |m| m.atk_override = Some(*v)),

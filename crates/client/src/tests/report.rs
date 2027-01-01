@@ -64,7 +64,7 @@ fn the_report_is_among_the_tools_and_the_fight_waits_under_it() {
     go(&mut app, Go::Over(OverGo::RunMenu));
     go(&mut app, Go::Over(OverGo::Report));
     let mut f = fight(&mut app);
-    assert!(!f.run_menu_over() && f.nav.has(Sheet::Report));
+    assert!(!f.run_menu_over() && f.session.nav.has(Sheet::Report));
     assert!(!f.answers(Target::EndTurn));
     // Nothing else answers: not the run menu, not their keys.
     f.click(Target::Screen(Go::Nav(NavGo::Options)));
@@ -72,7 +72,7 @@ fn the_report_is_among_the_tools_and_the_fight_waits_under_it() {
     f.key(Key::EndTurn);
     app.update();
     let f = fight(&mut app);
-    assert!(f.session.screen == Screen::Fight && !f.log_over() && f.nav.has(Sheet::Report));
+    assert!(f.session.screen == Screen::Fight && !f.log_over() && f.session.nav.has(Sheet::Report));
 }
 
 /// The state only asks: one request per click, then the screen tells how it went.

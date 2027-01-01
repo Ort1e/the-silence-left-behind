@@ -16,6 +16,7 @@ use presenter::view::{CardView, SideView};
 use presenter::{Intent, Item, Verb};
 
 mod animation;
+mod book;
 mod boss;
 mod card_at_work;
 mod challenge;

@@ -8,6 +8,7 @@ use crate::state::Fight;
 use crate::target::{Go, NavGo, Target, Watch};
 use bevy::prelude::*;
 use presenter::Screen;
+use presenter::nav::Sheet;
 
 /// A player who has not seen the tutorial, at the menu.
 fn fresh() -> App {
@@ -125,8 +126,9 @@ fn it_is_replayed_from_the_menu_and_from_the_help() {
     go(&mut app, Go::Watch(Watch::Stop));
     assert_eq!(screen(&mut app), Screen::Menu);
     go(&mut app, Go::Nav(NavGo::Guide));
+    go(&mut app, Go::Nav(NavGo::GuideContents));
     go(&mut app, Go::Nav(NavGo::Tutorial));
     assert!(fight(&mut app).session.tutorialing());
     go(&mut app, Go::Watch(Watch::Stop));
-    assert_eq!(screen(&mut app), Screen::Guide);
+    assert!(fight(&mut app).session.nav.has(Sheet::Guide));
 }

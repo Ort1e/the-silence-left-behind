@@ -44,7 +44,7 @@ fn deck_panel(app: &mut App) {
     }
     fight(app).key(Key::Cancel);
     app.update();
-    assert!(!fight(app).nav.has(Sheet::Deck) && fight(app).can(Go::Run(RunGo::Take)));
+    assert!(!fight(app).session.nav.has(Sheet::Deck) && fight(app).can(Go::Run(RunGo::Take)));
 }
 
 /// What a run did so far.

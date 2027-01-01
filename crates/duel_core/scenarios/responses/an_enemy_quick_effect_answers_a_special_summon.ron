@@ -32,6 +32,7 @@
     ),
     steps: [
         Do(Graveyard(card: "lyre_wraith")),
+        Do(SummonPosition(card: "knight", defense: false)),
         Expect((
             player: (monsters: [], graveyard: ["knight"], banished: ["lyre_wraith"]),
             enemy: (monsters: ["test_warden"], graveyard: [], banished: ["sill"]),

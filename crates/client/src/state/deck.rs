@@ -27,7 +27,7 @@ impl Fight {
 
     /// The run's deck covers the whole screen.
     pub fn deck_over(&self) -> bool {
-        let open = self.nav.has(Sheet::Deck);
+        let open = self.session.nav.has(Sheet::Deck);
         open && self.session.screen != Screen::Reward && self.deck_at_hand()
     }
 
@@ -36,7 +36,8 @@ impl Fight {
         let over =
             self.deck_over() || self.log_over() || self.relics_over() || self.run_menu_over();
         let over = over || self.traveler_over();
-        let over = over || self.nav.has(Sheet::Report) || self.nav.has(Sheet::Abandon);
+        let over =
+            over || self.session.nav.has(Sheet::Report) || self.session.nav.has(Sheet::Abandon);
         self.screen().is_some() || over
     }
 

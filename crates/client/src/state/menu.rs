@@ -6,16 +6,11 @@ use super::Fight;
 use crate::layout::confirm_dialog::Answer;
 use crate::look::confirm_dialog::ConfirmDialog;
 use crate::target::{Go, Key, NavGo, OverGo};
-use presenter::Screen;
 use presenter::nav::{Overlay, Sheet};
 
 impl Fight {
     /// Something is open over the screen that Back closes.
     pub fn any_overlay(&self) -> bool {
-        let screen = matches!(
-            self.session.screen,
-            Screen::Options | Screen::Guide | Screen::Help
-        );
         let open = [
             Sheet::Deck,
             Sheet::Log,
@@ -23,8 +18,11 @@ impl Fight {
             Sheet::Traveler,
             Sheet::Report,
             Sheet::Abandon,
+            Sheet::Options,
+            Sheet::Help,
+            Sheet::Guide,
         ];
-        open.iter().any(|&l| self.nav.has(l)) || screen
+        open.iter().any(|&l| self.session.nav.has(l))
     }
 
     /// After a click: an overlay opened from the open menu returns to it once it is closed.
@@ -41,12 +39,12 @@ impl Fight {
                 | Go::Over(OverGo::Abandon)
         );
         if menu_was_open && opens && self.any_overlay() {
-            self.nav.open(Overlay::BackToMenu);
+            self.session.nav.open(Overlay::BackToMenu);
         } else if !self.any_overlay()
-            && self.nav.close(Sheet::BackToMenu)
+            && self.session.nav.close(Sheet::BackToMenu)
             && self.run_menu_at_hand()
         {
-            self.nav.open(Overlay::RunMenu);
+            self.session.nav.open(Overlay::RunMenu);
         }
     }
 
@@ -55,16 +53,16 @@ impl Fight {
         if self.run_menu_over() {
             return self.go(Go::Over(OverGo::RunMenu));
         }
-        self.nav.close_reading();
-        self.nav.close(Sheet::Report);
-        self.nav.close(Sheet::BackToMenu);
+        self.session.nav.close_reading();
+        self.session.nav.close(Sheet::Report);
+        self.session.nav.close(Sheet::BackToMenu);
         self.menu_key();
         self.touched();
     }
 
     /// Abandon's question, while it is open.
     pub fn confirm_dialog(&self) -> Option<ConfirmDialog> {
-        let asked = self.nav.has(Sheet::Abandon);
+        let asked = self.session.nav.has(Sheet::Abandon);
         asked.then(|| ConfirmDialog::new(true))
     }
 

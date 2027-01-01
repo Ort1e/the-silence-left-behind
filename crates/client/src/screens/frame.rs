@@ -82,7 +82,7 @@ fn strip(r: Rect, radius: f32) -> impl Bundle {
 }
 
 /// A button at a rect: the parts' look, a label and its icon, if any.
-fn button_at(
+pub(crate) fn button_at(
     c: &mut ChildSpawnerCommands,
     (r, target): (Rect, Target),
     role: Role,
@@ -261,6 +261,17 @@ pub fn pager(
     (older, newer): (Turn, Turn),
     label: &str,
 ) {
+    pager_with_label(c, icons, (older, newer), label, None);
+}
+
+/// The same, with the label as a button when `label_target` is given.
+pub fn pager_with_label(
+    c: &mut ChildSpawnerCommands,
+    icons: &Icons,
+    (older, newer): (Turn, Turn),
+    label: &str,
+    label_target: Option<Target>,
+) {
     let size = theme::BAR;
     for (at, go) in [(pager::older(), older), (pager::newer(), newer)] {
         if let Some((words, target)) = go {
@@ -268,7 +279,21 @@ pub fn pager(
             button_at(c, (at, target), role, (icons, None), Some((&words, size)));
         }
     }
-    plain(c, pager::label(), (icons, None), (label, size));
+    let at = pager::label();
+    match label_target {
+        Some(target) => {
+            let mut b = c.spawn(button_node(target));
+            b.entry::<Node>().and_modify(move |mut n| {
+                let p = place(at);
+                (n.position_type, n.left, n.top) = (p.position_type, p.left, p.top);
+                (n.width, n.height, n.min_height) = (p.width, p.height, px(0.0));
+                n.justify_content = JustifyContent::Center;
+                n.align_items = AlignItems::Center;
+            });
+            b.with_child(text(label.to_owned(), size, theme::TEXT));
+        }
+        None => plain(c, at, (icons, None), (label, size)),
+    }
 }
 
 /// What the run is at (life, floor, relics, powers) and the buttons of the run.

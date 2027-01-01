@@ -19,7 +19,7 @@ fn at_reminder(c: &Content) -> Run {
                 NodeKind::Fight | NodeKind::Boss => {
                     let g = run.enter(c, first, false).unwrap();
                     let (outcome, life) = bot_fight(g);
-                    run.finish(c, outcome, life).unwrap();
+                    run.end_fight(c, outcome, life, None).unwrap();
                     if let RunState::Reward(_) = run.state {
                         run.take(c, &[]).unwrap();
                     }

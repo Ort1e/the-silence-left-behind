@@ -133,7 +133,7 @@ impl Game {
 
     /// What the monster of `w` in zone `z` would attack: the strongest monster it beats, or directly (`Some(None)`)
     /// if the opponent has none.
-    fn pool_target(&self, w: Who, z: usize) -> Option<Option<usize>> {
+    pub(in crate::game) fn pool_target(&self, w: Who, z: usize) -> Option<Option<usize>> {
         let d = w.other();
         let a = self.atk(w, z);
         let zones: Vec<usize> = (0..self.rules.zones)

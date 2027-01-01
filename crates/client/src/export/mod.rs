@@ -105,7 +105,7 @@ fn export(
     mut outbox: ResMut<Outbox>,
 ) {
     // Only reading it must not mark the fight as changed.
-    let panel = fight.nav.report();
+    let panel = fight.session.nav.report();
     if panel.is_none_or(|p| p.asked.is_none()) {
         return;
     }

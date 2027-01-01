@@ -21,6 +21,7 @@
         // Downbeat has resolved; Lyre Wraith resolves now and asks for its card.
         Expect((prompt: true, player: (spell_traps: ["unfinished_spire"]), enemy: (monsters: []))),
         Do(Pick("knight")),
+        Do(SummonPosition(card: "knight", defense: false)),
         Expect((
             window: false,
             turn: 2,

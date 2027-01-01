@@ -13,7 +13,7 @@ impl Fight {
 
     /// The page, only read, covers the screen.
     pub fn traveler_over(&self) -> bool {
-        self.nav.has(Sheet::Traveler) && self.traveler_at_hand()
+        self.session.nav.has(Sheet::Traveler) && self.traveler_at_hand()
     }
 
     /// The button and its key: opens the page or leaves it. Read over a screen, its branches close first.
@@ -23,18 +23,18 @@ impl Fight {
                 if self.session.pages.tree().is_some() {
                     self.session.close_tree();
                 } else {
-                    self.nav.close(Sheet::Traveler);
+                    self.session.nav.close(Sheet::Traveler);
                 }
             }
             // A run watched is only read.
             Screen::Map if !self.session.mirror.watching() => {
-                self.nav.close_reading();
+                self.session.nav.close_reading();
                 self.session.open_traveler();
             }
             Screen::Traveler => self.session.leave_traveler(),
             _ => {
                 self.session.close_tree();
-                self.nav.toggle_reading(Overlay::Traveler);
+                self.session.nav.toggle_reading(Overlay::Traveler);
                 self.picking.take_drag();
             }
         }

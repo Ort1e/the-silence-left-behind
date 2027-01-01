@@ -41,16 +41,12 @@ pub enum Screen {
     Gear,
     /// The run is won or lost.
     RunOver,
-    /// Sound, enemy speed, window, language. Over a fight or the map it is the pause.
-    Options,
-    /// Controls and pointer help, opened from Options.
-    Help,
-    /// How the game works, by sections: from the menu, the options and the tools.
-    Guide,
     /// Every card seen so far (the others face down), the powers, the relics.
     Collection,
     /// The gear each traveler found, for good, and how tempered it is.
     Binder,
+    /// The powers and the relics, as their own book.
+    Powers,
     /// The patch notes: once after an update, or every release.
     Notes,
     /// Who made the game and what it uses: one page, from the menu.

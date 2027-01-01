@@ -83,6 +83,9 @@ pub fn ron_move(m: &ScenarioMove) -> String {
         ScenarioMove::PayWith(c) => format!("PayWith({c:?})"),
         ScenarioMove::Recycle(c) => format!("Recycle({c:?})"),
         ScenarioMove::StopRecycling => "StopRecycling".into(),
+        ScenarioMove::SummonPosition { card, defense } => {
+            format!("SummonPosition(card: {card:?}, defense: {defense})")
+        }
     }
 }
 

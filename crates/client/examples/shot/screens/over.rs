@@ -3,7 +3,7 @@
 use super::screen;
 use client::features::report::Exported;
 use client::state::Fight;
-use client::target::{Go, NavGo, OverGo, RunGo, Target};
+use client::target::{Go, Key, NavGo, OverGo, RunGo, Target};
 
 /// `tutorial<n>`: the first-fight tutorial, `n` steps in.
 fn tutorial(fight: &mut Fight, mode: &str) {
@@ -24,6 +24,38 @@ fn tutorial(fight: &mut Fight, mode: &str) {
     }
     while fight.session.bout.busy() {
         fight.click(Target::Next);
+    }
+}
+
+/// What takes the book of `book:<name>[:<n>]` from the shelf, and how many turns forward it is opened.
+pub fn book_asked(mode: &str) -> Option<(NavGo, usize)> {
+    let mut parts = mode.strip_prefix("book:")?.split(':');
+    let take = match parts.next() {
+        Some("gear") => NavGo::Binder,
+        Some("powers") => NavGo::Powers,
+        Some("help") => NavGo::Guide,
+        _ => NavGo::Collection,
+    };
+    let turns = parts.next().and_then(|n| n.parse().ok()).unwrap_or(0);
+    Some((take, turns))
+}
+
+/// A book of the shelf, on its cover or turned to. `moving`: short of its last step, which is left to be seen.
+pub fn book(fight: &mut Fight, (take, turns): (NavGo, usize), moving: bool) {
+    super::fill_binders(&mut fight.session);
+    fight.session.open_menu();
+    fight.click(Target::Screen(Go::Nav(NavGo::AnalyticsDecline)));
+    let steps = turns + usize::from(!moving);
+    for step in 0..steps {
+        book_step(fight, take, step);
+    }
+}
+
+/// Takes the book from the shelf, then turns it, a step at a time.
+pub fn book_step(fight: &mut Fight, take: NavGo, step: usize) {
+    match step {
+        0 => fight.click(Target::Screen(Go::Nav(take))),
+        _ => fight.key(Key::Newer),
     }
 }
 
@@ -98,6 +130,11 @@ pub(super) fn over_the_game(fight: &mut Fight, mode: &str) -> bool {
             };
             if let Some(i) = page {
                 fight.click(Target::Screen(Go::Nav(NavGo::CollectionPage(i))));
+            }
+        }
+        _ if mode.starts_with("book:") => {
+            if let Some(asked) = book_asked(mode) {
+                book(fight, asked, false);
             }
         }
         _ if mode.starts_with("tutorial") => tutorial(fight, mode),

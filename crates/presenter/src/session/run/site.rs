@@ -1,63 +1,32 @@
 //! Rest, event and chest screens.
 
-use super::super::{Screen, Session};
+use super::super::Session;
 use duel_core::CardId;
-use duel_core::mirror::{Choice, TrailStep};
+use duel_core::run::{Choice, TrailStep};
 use duel_core::run::{EventStep, RestStep, Run};
 
 impl Session {
     /// Rest screen: back to the map.
     pub fn leave_rest(&mut self) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.leave_rest() {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::LeaveRest));
-                self.screen = Screen::Map;
-                self.keep_run();
-            }
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::LeaveRest));
     }
 
     /// Event screen: takes the choice `i` (it can end the run).
     pub fn choose_event(&mut self, i: usize) {
         self.flow.clear_card_pick();
         self.note_choice(i);
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.choose_event(&self.content, i) {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::EventChoice(i)));
-                self.show_run();
-            }
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::EventChoice(i)));
     }
 
     /// Rest screen: takes the life.
     pub fn rest(&mut self) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.rest(&self.content) {
-            Ok(()) => self.trace(TrailStep::Do(Choice::Rest)),
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::Rest));
     }
 
     /// Rest screen: goes on to the card swap.
     pub fn prepare(&mut self) {
         self.flow.clear_card_pick();
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.prepare(&self.content) {
-            Ok(()) => self.trace(TrailStep::Do(Choice::Prepare)),
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::Prepare));
     }
 
     /// Event, rest and Reminder screens: can this card be removed, or taken?
@@ -97,14 +66,12 @@ impl Session {
 
     /// Event and rest screens: removes or takes the picked card.
     pub fn take_card(&mut self) {
-        match self.flow.take_card(&self.content) {
-            Some(Ok(choice)) => {
-                self.trace(TrailStep::Do(choice));
-                self.see_run();
-            }
-            Some(Err(e)) => self.error = Some(e),
-            None => {}
-        }
+        let Some(choice) = self.flow.card_choice() else {
+            return;
+        };
+        self.flow.clear_card_pick();
+        self.flow.set_removing(false);
+        let _ = self.act(TrailStep::Do(choice));
     }
 
     /// Event and rest screens: back from the card removal or swap (the offer to the list, the list to the choices).
@@ -120,57 +87,21 @@ impl Session {
             self.flow.set_removing(false);
             return;
         }
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match TrailStep::Back.apply(&self.content, run) {
-            Ok(_) => self.trace(TrailStep::Back),
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Back);
     }
 
     /// Event screen: back to the map, or to the card reward it gave.
     pub fn leave_event(&mut self) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.leave_event(&self.content) {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::LeaveEvent));
-                self.show_run();
-                self.keep_run();
-            }
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::LeaveEvent));
     }
 
     /// Chest screen: keep the relic offered, back to the map.
     pub fn take_chest_relic(&mut self) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.take_chest_relic() {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::TakeRelic));
-                self.screen = Screen::Map;
-                self.keep_run();
-            }
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::TakeRelic));
     }
 
     /// Chest screen: refuse the relic offered (if any), back to the map.
     pub fn leave_chest(&mut self) {
-        let Some(run) = self.flow.run_in_progress() else {
-            return;
-        };
-        match run.leave_chest() {
-            Ok(()) => {
-                self.trace(TrailStep::Do(Choice::LeaveChest));
-                self.screen = Screen::Map;
-                self.keep_run();
-            }
-            Err(e) => self.error = Some(e),
-        }
+        let _ = self.act(TrailStep::Do(Choice::LeaveChest));
     }
 }

@@ -30,7 +30,7 @@ impl Fight {
 
     /// The panel is open over the screen.
     pub fn run_menu_over(&self) -> bool {
-        self.nav.has(Sheet::RunMenu) && self.run_menu_at_hand()
+        self.session.nav.has(Sheet::RunMenu) && self.run_menu_at_hand()
     }
 
     /// The panel's buttons: only what does something here.
@@ -98,7 +98,7 @@ impl Fight {
     }
 
     pub(crate) fn close_run_menu(&mut self) {
-        if self.nav.close(Sheet::RunMenu) {
+        if self.session.nav.close(Sheet::RunMenu) {
             self.touched();
         }
     }

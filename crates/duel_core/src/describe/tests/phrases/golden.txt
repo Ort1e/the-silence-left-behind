@@ -3151,6 +3151,12 @@ Prompt.Recycle.2
 Prompt.Recycle.3
   en: {power}: pick up to 2 banished cards to shuffle into your deck, or stop.
   fr: {power} : choisissez jusqu'à 2 cartes bannies à mélanger dans votre deck, ou arrêtez.
+Prompt.Redeclare.1
+  en: {card}'s attack changed target: declare it again, or don't attack.
+  fr: L'attaque de « {card} » a changé de cible : déclarez-la à nouveau, ou n'attaquez pas.
+Prompt.SummonPosition.1
+  en: {card}: attack or defense position?
+  fr: « {card} » : position attaque ou défense ?
 Prompt.no_power
   en: Power: pick a card from your deck to add to the hand.
   fr: Pouvoir : choisissez une carte de votre deck à ajouter à la main.

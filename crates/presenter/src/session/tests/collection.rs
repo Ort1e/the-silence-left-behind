@@ -65,28 +65,23 @@ fn a_new_save_has_seen_only_the_starters() {
                 .flat_map(|r| &r.cards)
                 .all(|v| v.card.is_none())
     );
-    let powers = view
+    // The relics are their own book now: a new save has found only the starters.
+    let book = crate::view::powers_book(&s);
+    let relics_page = book
         .pages
         .iter()
-        .find(|p| p.name == s.say(crate::text::Collection::PowersAndRelics))
-        .expect("the powers page");
-    // One page lists the powers of every class the save can play, another the relics.
+        .find(|p| p.name == s.say(crate::text::Collection::Relics))
+        .expect("the relics page");
+    let relics = &relics_page.lists[0].1;
     let starters = ["Ferryman's Obol", "Mourner's Bell"];
     let known = |r: &&crate::view::Entry| r.on;
     assert!(
-        powers.lists[1]
-            .1
+        relics
             .iter()
             .filter(known)
             .all(|r| starters.contains(&r.name.as_str()))
     );
-    assert!(
-        powers.lists[1]
-            .1
-            .iter()
-            .filter(|r| !r.on)
-            .all(|r| r.text.is_empty())
-    );
+    assert!(relics.iter().filter(|r| !r.on).all(|r| r.text.is_empty()));
     // Counted over the pages shown: not those of a locked class.
     assert!(view.cards_seen.contains(&format!("{} of", wanted.len())));
 }
@@ -185,10 +180,10 @@ fn an_older_save_has_seen_what_it_revealed_and_its_run() {
 fn every_power_is_locked_or_unlocked() {
     let mut s = Session::new(test_content().clone(), None);
     let page = |s: &Session| {
-        let view = collection(s);
-        view.pages
+        crate::view::powers_book(s)
+            .pages
             .into_iter()
-            .find(|p| p.name == s.say(crate::text::Collection::PowersAndRelics))
+            .find(|p| p.name == s.say(crate::text::Collection::Powers))
             .expect("the powers page")
     };
     // One page lists the powers of every class the save can play.

@@ -39,6 +39,32 @@ pub fn scrolling(r: Rect) -> impl Bundle {
     )
 }
 
+/// The width left inside a `scrolling_fill` of this width, its page's own edge taken off.
+pub fn filled_inner(width: f32) -> f32 {
+    width - 2.0 * theme::EDGE - 2.0 * (sizes::SPACE_M + theme::EDGE)
+}
+
+/// Like `scrolling`, but filling its parent, as a book page's own list.
+pub fn scrolling_fill() -> impl Bundle {
+    (
+        Node {
+            flex_direction: FlexDirection::Column,
+            row_gap: px(sizes::SPACE_S),
+            padding: px(sizes::SPACE_M).all(),
+            overflow: Overflow::scroll_y(),
+            flex_grow: 1.0,
+            min_width: px(0.0),
+            min_height: px(0.0),
+            border: px(theme::EDGE).all(),
+            border_radius: BorderRadius::all(px(theme::RADIUS_PANEL)),
+            ..default()
+        },
+        BackgroundColor(theme::PAGE_BOX),
+        BorderColor::all(theme::PAGE_EDGE),
+        Pickable::IGNORE,
+    )
+}
+
 /// A Panel that lays its children out in a column: padded, clipped, and not clickable itself.
 pub fn padded(r: Rect) -> impl Bundle {
     (

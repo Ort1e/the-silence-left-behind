@@ -81,7 +81,7 @@ fn clicking_a_pile_opens_and_closes_its_drawer() {
     fight(&mut app).click(Target::Pile(p));
     app.update();
     assert!(drawer_shown(&mut app));
-    assert_eq!(fight(&mut app).nav.drawer(), Some(p));
+    assert_eq!(fight(&mut app).session.nav.drawer(), Some(p));
     // The drawer's cards are wanted on screen, in order, with their copy counts.
     let f = fight(&mut app);
     let cards = f.drawer_cards(p);
@@ -96,7 +96,7 @@ fn clicking_a_pile_opens_and_closes_its_drawer() {
     fight(&mut app).click(Target::Pile(p));
     app.update();
     assert!(!drawer_shown(&mut app));
-    assert!(fight(&mut app).nav.drawer().is_none());
+    assert!(fight(&mut app).session.nav.drawer().is_none());
 }
 
 /// The question bar shows the fight's prompt, and the verb buttons appear over a held card.

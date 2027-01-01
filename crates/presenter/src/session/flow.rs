@@ -1,10 +1,10 @@
 //! The run in progress and the choices on its screens, and the challenge it races against.
 
 use super::ChallengeOver;
-use duel_core::mirror::{Choice, TrailStep};
+use duel_core::CardId;
 use duel_core::run::challenge::Challenge;
+use duel_core::run::{Choice, TrailStep};
 use duel_core::run::{EventStep, NodeRef, RestStep, Run, RunState, Unlock};
-use duel_core::{CardId, Content};
 
 #[derive(Default)]
 pub struct RunFlow {
@@ -175,39 +175,18 @@ impl RunFlow {
         }
     }
 
-    /// Takes the cards picked of the reward: the slots taken. `None` without a run.
-    pub(super) fn take_reward(&mut self, c: &Content) -> Option<Result<Vec<usize>, String>> {
-        let run = self.run.as_mut()?;
-        Some(
-            run.take(c, &self.picked)
-                .map(|()| std::mem::take(&mut self.picked)),
-        )
-    }
-
-    /// Takes the upgrade picked: its slot. `None` without a run or a pick.
-    pub(super) fn take_upgrade(&mut self, c: &Content) -> Option<Result<usize, String>> {
-        let run = self.run.as_mut()?;
-        let &slot = self.picked.first()?;
-        Some(run.upgrade(c, slot).map(|()| {
-            self.picked.clear();
-            slot
-        }))
-    }
-
-    /// Removes or takes the picked card: the choice made. `None` if there is nothing to take.
-    pub(super) fn take_card(&mut self, c: &Content) -> Option<Result<Choice, String>> {
-        let card = self.card_pick.take();
-        let (run, card) = (self.run.as_mut()?, card?);
-        let choice = match &run.state {
+    /// Removes or takes the picked card: the choice it makes. `None` if there is nothing to pick.
+    pub(super) fn card_choice(&self) -> Option<Choice> {
+        let card = self.card_pick?;
+        let run = self.run.as_ref()?;
+        Some(match &run.state {
             RunState::Shop(_) => Choice::BuyRemoval(card),
             RunState::Rest(RestStep::Offer { cards, .. }) => {
                 Choice::RestSwap(cards.iter().position(|&x| x == card)?)
             }
             RunState::Rest(_) => Choice::RestCard(card),
             _ => Choice::EventCard(card),
-        };
-        self.removing = false;
-        Some(choice.apply(c, run).map(|_| choice))
+        })
     }
 
     /// Marks a pick on its screen: is there something to see before it is made?

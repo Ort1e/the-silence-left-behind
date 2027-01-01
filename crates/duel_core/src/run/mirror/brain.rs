@@ -2,63 +2,14 @@
 //! `Job` applies them to its own run; a front end applies the same ones to show the bot playing.
 
 use crate::bot::{LONGEST, Limits, MAX_STEPS, Pilot, Planner};
-use crate::card::CardId;
 use crate::content::Content;
 use crate::game::{Game, Outcome};
 use crate::record::Move;
 use crate::rng::mix;
-use crate::run::Stat;
+use crate::run::action::Choice;
 use crate::run::matchup;
 use crate::run::sensible::{Chooser, GearChange, Purchase};
 use crate::run::{EventStep, NodeRef, RestStep, Run, RunState};
-use serde::{Deserialize, Serialize};
-
-/// One thing the bot does outside a fight: the `Run` method to call, and with what.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Choice {
-    Equip(Vec<String>),
-    /// The power the next fights start on. The player's only: Mirror Bot keeps the default.
-    StartOn(String),
-    /// A stat point placed.
-    Raise(Stat),
-    /// The branch of a power chosen (`Run::choose_branch`).
-    Branch(String, Option<Stat>),
-    /// Goes to this node of the map.
-    Node(NodeRef),
-    /// The reward slots to take.
-    Take(Vec<usize>),
-    /// Keeps the relic the open chest offers.
-    TakeRelic,
-    /// Refuses the chest's relic (none was offered).
-    LeaveChest,
-    /// Buys the card on this shelf of the Reminder.
-    BuyCard(usize),
-    BuyRelic,
-    BuyGear,
-    /// Sells this piece of the bag at the Reminder. The player's only: Mirror Bot keeps its pieces.
-    SellGear(String),
-    /// Wears this piece of the bag.
-    Wear(String),
-    /// Puts this worn piece in the bag.
-    TakeOff(String),
-    /// The slot of the boss's pieces to take, or none.
-    TakeGear(Option<usize>),
-    /// Pays the Reminder to remove this card.
-    BuyRemoval(CardId),
-    LeaveReminder,
-    Upgrade(usize),
-    Rest,
-    Prepare,
-    RestCard(CardId),
-    /// The offered card in this slot, for the one picked.
-    RestSwap(usize),
-    /// Back from the swap, to rest instead.
-    RestBack,
-    LeaveRest,
-    EventChoice(usize),
-    EventCard(CardId),
-    LeaveEvent,
-}
 
 /// What Mirror Bot remembers from one choice to the next.
 pub struct Brain {
@@ -98,9 +49,6 @@ impl Brain {
                 .map_or(&[], Vec::as_slice),
         };
         Ok(match &run.state {
-            RunState::Map if !run.gear.offer.is_empty() => {
-                Choice::TakeGear(chooser.gear(c, run, &run.gear.offer))
-            }
             RunState::Map => {
                 if let Some(stat) = chooser.raise(c, run) {
                     Choice::Raise(stat)

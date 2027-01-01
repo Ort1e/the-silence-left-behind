@@ -9,7 +9,7 @@ use presenter::{Screen, Settings};
 impl Fight {
     pub(super) fn option_action(&self, go: OptionGo) -> Option<Act> {
         let s = &self.session;
-        let options = s.screen == Screen::Options;
+        let options = s.nav.has(Sheet::Options);
         let ok = match go {
             OptionGo::Volume(v) | OptionGo::MusicVolume(v) => options && v <= Settings::VOLUME_MAX,
             OptionGo::Fullscreen(_) => options && has_fullscreen(),
@@ -18,7 +18,7 @@ impl Fight {
         when(ok, move |f| {
             f.apply_option(go);
             // A choice list picks its value and closes.
-            f.nav.close(Sheet::OptionsPick);
+            f.session.nav.close(Sheet::OptionsPick);
         })
     }
 

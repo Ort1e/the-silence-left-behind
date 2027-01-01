@@ -24,7 +24,7 @@ impl Fight {
 
     /// The journal covers the whole screen.
     pub fn log_over(&self) -> bool {
-        self.nav.has(Sheet::Log) && self.log_at_hand()
+        self.session.nav.has(Sheet::Log) && self.log_at_hand()
     }
 
     /// What the journal shows: in a fight, only the lines the board has shown.
@@ -40,13 +40,17 @@ impl Fight {
     /// The page shown (0 = the oldest), and how many there are: the newest one first.
     pub fn log_page(&self) -> (usize, usize) {
         let pages = journal::pages(self.log_rows().len(), self.page_rows());
-        let page = self.nav.log_page().map_or(pages - 1, |p| p.min(pages - 1));
+        let page = self
+            .session
+            .nav
+            .log_page()
+            .map_or(pages - 1, |p| p.min(pages - 1));
         (page, pages)
     }
 
     /// Opens or closes it, on its newest page; the deck closes.
     pub(crate) fn toggle_log(&mut self) {
-        self.nav.toggle_reading(Overlay::Log(None));
+        self.session.nav.toggle_reading(Overlay::Log(None));
         self.picking.take_drag();
     }
 
@@ -71,14 +75,14 @@ impl Fight {
             // The run moved on: the journal stays open on its newest page, with the answer.
             ConsoleEffect::Won => {
                 self.opened();
-                self.nav.open(Overlay::Log(None));
+                self.session.nav.open(Overlay::Log(None));
                 self.playback.cut();
             }
             ConsoleEffect::Left => {
                 self.opened();
                 self.playback.cut();
                 // The run is left for the single fight's setup: the journal closes.
-                self.nav.close(Sheet::Log);
+                self.session.nav.close(Sheet::Log);
             }
         }
     }

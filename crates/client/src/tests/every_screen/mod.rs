@@ -25,13 +25,16 @@ pub(super) fn state(f: &Fight) -> String {
     let mut s = format!("{:?}", f.session.screen);
     let over = [
         (f.run_menu_over(), "tools"),
-        (f.nav.has(Sheet::Deck), "deck"),
+        (f.session.nav.has(Sheet::Deck), "deck"),
         (f.log_over(), "log"),
-        (f.nav.has(Sheet::Board), "board"),
+        (f.session.nav.has(Sheet::Board), "board"),
         (f.relics_over(), "relics"),
         (f.traveler_over(), "traveler"),
-        (f.nav.has(Sheet::Report), "report"),
-        (f.nav.has(Sheet::Abandon), "confirm"),
+        (f.session.nav.has(Sheet::Report), "report"),
+        (f.session.nav.has(Sheet::Abandon), "confirm"),
+        (f.session.nav.has(Sheet::Options), "options"),
+        (f.session.nav.has(Sheet::Help), "help"),
+        (f.session.nav.has(Sheet::Guide), "guide"),
     ];
     for (on, name) in over {
         if on {

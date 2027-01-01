@@ -255,6 +255,39 @@ fn collection_view_builds_from_session() {
 }
 
 #[test]
+fn collection_page_titles_include_their_category() {
+    let content = Content::load_default().expect("data/ loads");
+    let session = crate::session::Session::new(content, Some(0));
+    let view = crate::view::collection::collection(&session);
+    let doctrine = view
+        .pages
+        .iter()
+        .find(|p| p.category == PageCategory::Doctrine)
+        .expect("a doctrine page");
+    assert_eq!(
+        doctrine.title(&session),
+        format!(
+            "{}: {}",
+            session.say(crate::text::Collection::Doctrine),
+            doctrine.name
+        )
+    );
+    let enemy = view
+        .pages
+        .iter()
+        .find(|p| p.category == PageCategory::Enemy)
+        .expect("an enemy page");
+    assert_eq!(
+        enemy.title(&session),
+        format!(
+            "{}: {}",
+            session.say(crate::text::Collection::Enemies),
+            enemy.name
+        )
+    );
+}
+
+#[test]
 fn collection_view_pages_have_cards() {
     let content = Content::load_default().expect("data/ loads");
     let session = crate::session::Session::new(content, Some(0));
@@ -277,18 +310,16 @@ fn collection_view_pages_have_cards() {
 }
 
 #[test]
-fn collection_view_powers_and_relics_page() {
+fn powers_book_has_powers_and_relics_pages() {
     let content = Content::load_default().expect("data/ loads");
     let session = crate::session::Session::new(content, Some(0));
-    let view = crate::view::collection::collection(&session);
-    // Find the powers and relics page
-    let pr_page = view.pages.iter().find(|p| !p.lists.is_empty());
-    assert!(pr_page.is_some(), "should have a powers/relics page");
-    let pr_page = pr_page.unwrap();
-    assert!(!pr_page.lists.is_empty());
-    // Entries should have names
-    for entry in pr_page.lists.iter().flat_map(|(_, es)| es) {
-        assert!(!entry.name.is_empty(), "entry should have a name");
+    let book = crate::view::powers_book(&session);
+    assert_eq!(book.pages.len(), 2, "a powers page and a relics page");
+    for page in &book.pages {
+        assert!(!page.lists.is_empty(), "each page lists its entries");
+        for entry in page.lists.iter().flat_map(|(_, es)| es) {
+            assert!(!entry.name.is_empty(), "entry should have a name");
+        }
     }
 }
 

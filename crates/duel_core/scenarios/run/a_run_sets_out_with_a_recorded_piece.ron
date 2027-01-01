@@ -1,14 +1,17 @@
-// Four pieces in the binder: three are offered, and no way is open until one is taken or all are left.
+// The binder's chosen piece is worn at the start of the run, and never sold.
 #![enable(implicit_some)]
 Run(
-    rule: "A run starts with one piece chosen among three of the binder, and that piece is never sold",
+    rule: "A run starts with the piece chosen in the binder, and that piece is never sold",
     doc: "docs/design/traveler.md#the-collection",
     binder: [("walking_staff", 1), ("plain_scarf", 0), ("blank_letter", 0), ("patched_coat", 0)],
+    starting: ["walking_staff"],
     shards: 300,
     steps: [
-        Expect((gear_offered: 3, choices: 0, worn: [])),
-        TakeGear(0),
-        Expect((gear_offered: 0)),
+        Expect((gear_offered: 0, worn: ["walking_staff"], bag: [])),
         ClimbTo(Reminder),
+        Go(Reminder),
+        Cannot(SellGear("walking_staff")),
+        Leave,
+        Expect((at: Map)),
     ],
 )

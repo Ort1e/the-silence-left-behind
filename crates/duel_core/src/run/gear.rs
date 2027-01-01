@@ -20,8 +20,8 @@ pub struct Gear {
     pub spoils: Option<Spoils>,
     /// The binder's pieces when the run began, each as tempered as it stays for this run.
     pub tempered: Pieces,
-    /// The first pieces on offer: one is taken, or none, before the run goes anywhere.
-    pub offer: Vec<String>,
+    /// The chosen starting loadout: never sold.
+    pub starting: Vec<String>,
     /// The piece the run started with: never sold.
     pub first: Option<String>,
     /// What the run adds to the binder: the pieces seen, with the tempering they earned.
@@ -184,7 +184,7 @@ impl Run {
         let Some(at) = self.gear.bag.iter().position(|x| x == id) else {
             return Err(format!("'{id}' isn't in the bag"));
         };
-        if self.gear.first.as_deref() == Some(id) {
+        if self.gear.starting.iter().any(|x| x == id) {
             return Err("the piece you set out with isn't for sale".to_owned());
         }
         let price = self.sell_price(c, id);
@@ -215,11 +215,8 @@ impl Run {
         Ok(RunState::Gear(offer))
     }
 
-    /// Takes the piece in `slot` of the offer (`None`: none): the run's first one, or a boss's, then the next biome.
+    /// Takes the piece in `slot` of a boss's offer (`None`: none), then the next biome.
     pub fn take_gear(&mut self, c: &Content, slot: Option<usize>) -> Result<(), String> {
-        if self.state == RunState::Map && !self.gear.offer.is_empty() {
-            return self.take_first(c, slot);
-        }
         let RunState::Gear(offer) = &self.state else {
             return Err("no gear offered".to_owned());
         };

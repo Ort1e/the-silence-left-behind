@@ -5,6 +5,7 @@ use crate::input::Clickable;
 use crate::layout::part::overlap;
 use crate::layout::{action_bar, run_bar};
 use crate::screens::frame::RunBar;
+use crate::state::Covering;
 use crate::target::{Go, NavGo, OverGo, RunGo, SetupGo, Target};
 use crate::tests::kit::{buttons, go, in_fight_bar, placed, run};
 use bevy::prelude::*;
@@ -23,27 +24,27 @@ const MAIN: [Go; 6] = [
 /// The screen on show: the run bar, Back and the main action at their rects, and nothing else
 /// under the bars.
 pub fn check(app: &mut App, screen: Screen) {
-    bars(app, screen, 1);
+    bars(app, Covering::Screen(screen), 1);
 }
 
 /// A layer over a screen: Back at its rect, no run bar of its own.
-pub fn check_overlay(app: &mut App, screen: Screen) {
-    bars(app, screen, 0);
+pub fn check_overlay(app: &mut App, covering: Covering) {
+    bars(app, covering, 0);
 }
 
-fn bars(app: &mut App, screen: Screen, run_bars: usize) {
+fn bars(app: &mut App, covering: Covering, run_bars: usize) {
     let w = app.world_mut();
     let mut q = w.query::<(Entity, &RunBar)>();
     let bars = q.iter(w).filter(|(e, _)| !in_fight_bar(w, *e)).count();
-    assert_eq!(bars, run_bars, "{screen:?}: the run bar");
+    assert_eq!(bars, run_bars, "{covering:?}: the run bar");
     let shown = buttons(app);
     let at = |r: Rect| shown.iter().any(|b| b.1 == r);
-    assert!(at(action_bar::back()), "{screen:?}: Back");
+    assert!(at(action_bar::back()), "{covering:?}: Back");
     let bad = spec(app);
-    assert!(bad.is_empty(), "{screen:?}: {bad:?}");
+    assert!(bad.is_empty(), "{covering:?}: {bad:?}");
     for (n, (a, ra)) in shown.iter().enumerate() {
         for (b, rb) in &shown[n + 1..] {
-            assert!(!overlap(*ra, *rb), "{screen:?}: {a:?} {b:?}");
+            assert!(!overlap(*ra, *rb), "{covering:?}: {a:?} {b:?}");
         }
     }
 }
@@ -73,17 +74,26 @@ pub(super) fn spec(app: &mut App) -> Vec<String> {
     out
 }
 
-/// The collection, outside a run: Back at its rect on every page.
+/// The collection, outside a run: Back at its rect on the content table and on every page.
 #[test]
 fn the_collection_has_back_at_the_spec_rect() {
     use super::{app, test_content};
+    use crate::state::Covering;
     use crate::state::Fight;
+    use crate::target::Key;
     let mut app = app(Fight::open(test_content().clone(), false).instant());
     go(&mut app, Go::Nav(NavGo::Collection));
+    check_overlay(&mut app, Covering::Screen(Screen::Collection));
     let pages = presenter::view::page_count(&fight(&mut app).session);
     for i in 0..pages {
-        go(&mut app, Go::Nav(NavGo::CollectionPage(i)));
-        check_overlay(&mut app, Screen::Collection);
+        if i == 0 {
+            go(&mut app, Go::Nav(NavGo::CollectionContents));
+            go(&mut app, Go::Nav(NavGo::CollectionPage(0)));
+        } else {
+            fight(&mut app).key(Key::Newer);
+            app.update();
+        }
+        check_overlay(&mut app, Covering::Screen(Screen::Collection));
     }
 }
 
@@ -97,8 +107,8 @@ fn the_guide_has_back_at_the_spec_rect() {
     let f = fight(&mut app);
     let sections = f.session.content.help_sections(f.session.lang()).len();
     for i in 0..sections {
-        go(&mut app, Go::Nav(NavGo::GuideSection(i)));
-        check_overlay(&mut app, Screen::Guide);
+        crate::tests::kit::section(&mut app, i);
+        check_overlay(&mut app, Covering::Guide);
     }
 }
 
@@ -110,9 +120,9 @@ fn the_help_has_back_at_the_spec_rect() {
     let mut app = app(Fight::open(test_content().clone(), false).instant());
     go(&mut app, Go::Nav(NavGo::Options));
     go(&mut app, Go::Nav(NavGo::Controls));
-    check_overlay(&mut app, Screen::Help);
+    check_overlay(&mut app, Covering::Help);
     fight(&mut app).controller = true;
-    check_overlay(&mut app, Screen::Help);
+    check_overlay(&mut app, Covering::Help);
 }
 
 /// A new run and the single fight (dev): Back and the main action at their rects.
@@ -122,7 +132,7 @@ fn new_run_and_setup_have_back_and_main_at_the_spec_rects() {
     use crate::state::Fight;
     let mut app = app(Fight::open(test_content().clone(), false).instant());
     go(&mut app, Go::Nav(NavGo::NewRun));
-    check_overlay(&mut app, Screen::NewRun);
+    check_overlay(&mut app, Covering::Screen(Screen::NewRun));
     {
         let mut f = fight(&mut app);
         f.session.open_setup();
@@ -150,7 +160,7 @@ fn the_relics_chip_opens_the_relics_and_not_the_inventory() {
     go(&mut app, Go::Over(OverGo::Relics));
     assert!(fight(&mut app).relics_over());
     assert_eq!(fight(&mut app).session.screen, Screen::Map, "the map waits");
-    check_overlay(&mut app, Screen::Map);
+    check_overlay(&mut app, Covering::Screen(Screen::Map));
     // Its Back button is the chip's own target, like the deck's and the journal's.
     go(&mut app, Go::Over(OverGo::Relics));
     assert!(!fight(&mut app).relics_over());
@@ -163,7 +173,7 @@ fn the_options_have_back_and_report_at_the_spec_rects() {
     use crate::state::Fight;
     let mut app = app(Fight::open(test_content().clone(), false).instant());
     go(&mut app, Go::Nav(NavGo::Options));
-    check_overlay(&mut app, Screen::Options);
+    check_overlay(&mut app, Covering::Options);
     let at = (Target::Screen(Go::Over(OverGo::Report)), action_bar::main());
     assert!(buttons(&mut app).contains(&at),);
 }

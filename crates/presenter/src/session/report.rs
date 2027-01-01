@@ -2,7 +2,7 @@
 //! like the log. No file path goes in it (it can hold the user's name): no save notice, no folder.
 //! `devtools replay --report` plays its last fight again (`duel_core::record`).
 
-use super::{Journal, Screen, Session};
+use super::{Journal, Session};
 use duel_core::record::{LOG_SECTION, REPLAY_SECTION, heading};
 use duel_core::run::daily::Day;
 use duel_core::run::{EventStep, RestStep, Run, RunState};
@@ -104,15 +104,17 @@ impl Session {
         let [y, mo, d, h, mi, _] = utc(meta.time);
         p.section("Game");
         p.line(format!("Version: {}", meta.version));
+        p.line(format!("Data hash: {:#x}", self.content.data_hash));
         p.line(format!("Platform: {}", meta.platform));
         p.line(format!("Window: {}", meta.window));
         p.line(format!("Date: {y:04}-{mo:02}-{d:02} {h:02}:{mi:02} UTC"));
         p.line(format!("Language: {}", self.lang().code()));
         p.line(format!("Settings: {}", ron_line(&save.settings)));
-        // The options are over the screen that was left.
-        let screen = match self.screen {
-            Screen::Options => format!("Options, over {:?}", self.pages.options_from()),
-            screen => format!("{screen:?}"),
+        // What is open over the screen, the top one first.
+        let over: Vec<String> = self.nav.top_down().map(|o| format!("{o:?}")).collect();
+        let screen = match over.as_slice() {
+            [] => format!("{:?}", self.screen),
+            [..] => format!("{:?}, over it: {}", self.screen, over.join(", ")),
         };
         p.line(format!("Screen: {screen}"));
         let errors = self.error.iter().chain(&self.setup.error);

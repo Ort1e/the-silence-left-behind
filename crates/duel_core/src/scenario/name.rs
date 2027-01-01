@@ -115,7 +115,17 @@ pub fn name(g: &Game, a: &PlayerAction) -> ScenarioMove {
         }),
         PlayerAction::Recycle { card } => ScenarioMove::Recycle(id(g, *card)),
         PlayerAction::StopRecycling => ScenarioMove::StopRecycling,
+        PlayerAction::SummonPosition { defense } => summon_position(g, *defense),
     }
+}
+
+/// The battle position answer of the open `Prompt::SummonPosition`.
+fn summon_position(g: &Game, defense: bool) -> ScenarioMove {
+    let card = match &g.queue.prompt {
+        Some(Prompt::SummonPosition { card, .. }) => id(g, *card),
+        _ => String::new(),
+    };
+    ScenarioMove::SummonPosition { card, defense }
 }
 
 /// A scenario's move with its lists sorted, so it compares with `name`.
@@ -196,6 +206,7 @@ pub fn ids(m: &ScenarioMove) -> Vec<&str> {
         | ScenarioMove::Recycle(c) => {
             vec![c.as_str()]
         }
+        ScenarioMove::SummonPosition { card, .. } => vec![card.as_str()],
         ScenarioMove::NextPower(_)
         | ScenarioMove::EndTurn
         | ScenarioMove::Pass
